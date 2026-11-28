@@ -517,13 +517,13 @@ public class ScriptEMT implements IScriptLoader {
                 getModItem(ElectroMagicTools.ID, "NanosuitWing", 1, wildcard),
                 getModItem(IndustrialCraft2.ID, "itemArmorQuantumChestplate", 1, wildcard),
                 OrePrefixes.wireFine.ingredient(Materials.Osmium),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Osmium),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Osmium),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Osmium),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Osmium));
         TCHelper.addResearchPage(
                 "QuantumWings",
@@ -553,15 +553,15 @@ public class ScriptEMT implements IScriptLoader {
                 getModItem(IndustrialCraft2.ID, "itemArmorQuantumChestplate", 1, wildcard),
                 getModItem(ElectroMagicTools.ID, "ShieldBlock", 1, 0),
                 OrePrefixes.wireFine.ingredient(Materials.Naquadah),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
+                ItemList.IridiumAlloyPlate.get(1),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Naquadah),
                 getModItem(ElectroMagicTools.ID, "ShieldBlock", 1, 0),
                 OrePrefixes.wireFine.ingredient(Materials.Naquadah),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
+                ItemList.IridiumAlloyPlate.get(1),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Naquadah));
         TCHelper.addResearchPage(
                 "InfusedQuantumArmor",
@@ -775,9 +775,9 @@ public class ScriptEMT implements IScriptLoader {
                 OrePrefixes.plate.ingredient(Materials.Void),
                 ItemList.Electric_Motor_EV.get(1L),
                 OrePrefixes.wireGt08.ingredient(Materials.Titanium),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.wireGt08.ingredient(Materials.Titanium),
                 ItemList.Electric_Motor_EV.get(1L),
                 OrePrefixes.plate.ingredient(Materials.Void));
@@ -844,7 +844,7 @@ public class ScriptEMT implements IScriptLoader {
                         .add(Aspect.MAGIC, 16).add(Aspect.FIRE, 8),
                 getModItem(ElectroMagicTools.ID, "ThaumiumDrill", 1, wildcard),
                 getModItem(Thaumcraft.ID, "ItemShovelElemental", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 Circuits.LuV.getIngredient(),
                 getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 0),
                 OrePrefixes.plate.ingredient(Materials.Void),
@@ -852,7 +852,7 @@ public class ScriptEMT implements IScriptLoader {
                 OrePrefixes.plate.ingredient(Materials.Void),
                 getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 0),
                 Circuits.LuV.getIngredient(),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0));
+                ItemList.IridiumAlloyPlate.get(1));
         TCHelper.addResearchPage(
                 "DrilloftheRockbreaker",
                 new ResearchPage(
@@ -912,7 +912,7 @@ public class ScriptEMT implements IScriptLoader {
                         .add(Aspect.GREED, 24).add(Aspect.MAGIC, 16).add(Aspect.AIR, 8),
                 getModItem(ElectroMagicTools.ID, "ThaumiumChainsaw", 1, wildcard),
                 getModItem(Thaumcraft.ID, "ItemAxeElemental", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 Circuits.LuV.getIngredient(),
                 getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 0),
                 OrePrefixes.plate.ingredient(Materials.Void),
@@ -920,7 +920,7 @@ public class ScriptEMT implements IScriptLoader {
                 OrePrefixes.plate.ingredient(Materials.Void),
                 getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 0),
                 Circuits.LuV.getIngredient(),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0));
+                ItemList.IridiumAlloyPlate.get(1));
         TCHelper.addResearchPage(
                 "ChainsawoftheStream",
                 new ResearchPage(
@@ -1104,9 +1104,9 @@ public class ScriptEMT implements IScriptLoader {
                 OrePrefixes.plate.ingredient(Materials.Void),
                 Circuits.IV.getIngredient(),
                 ItemList.Sensor_EV.get(1L),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 ItemList.Sensor_EV.get(1L),
                 Circuits.IV.getIngredient(),
                 OrePrefixes.plate.ingredient(Materials.Void),
@@ -1870,7 +1870,7 @@ public class ScriptEMT implements IScriptLoader {
                         .add(TCAspects.ELECTRUM.getAspect(), 8),
                 getModItem(Thaumcraft.ID, "ItemHoeElemental", 1, 0),
                 getModItem(IndustrialCraft2.ID, "itemToolHoe", 1, wildcard),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 Circuits.LuV.getIngredient(),
                 getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 0),
                 OrePrefixes.plate.ingredient(Materials.Void),
@@ -1878,7 +1878,7 @@ public class ScriptEMT implements IScriptLoader {
                 OrePrefixes.plate.ingredient(Materials.Void),
                 getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 0),
                 Circuits.LuV.getIngredient(),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0));
+                ItemList.IridiumAlloyPlate.get(1));
         TCHelper.addResearchPage(
                 "ElectricHoeofGrowth",
                 new ResearchPage(
@@ -1986,17 +1986,17 @@ public class ScriptEMT implements IScriptLoader {
                         .add(DarkAspects.WRATH, 32).add(Aspect.AIR, 24).add(Aspect.FIRE, 24).add(Aspect.BEAST, 16),
                 getModItem(ElectroMagicTools.ID, "Mjolnir", 1, 0),
                 getModItem(IndustrialCraft2.ID, "itemNanoSaber", 1, wildcard),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 getModItem(Thaumcraft.ID, "ItemResource", 1, 1),
                 getModItem(Thaumcraft.ID, "ItemResource", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard),
                 getModItem(Thaumcraft.ID, "FocusHellbat", 1, 0),
                 getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 getModItem(Thaumcraft.ID, "ItemResource", 1, 0),
                 getModItem(Thaumcraft.ID, "ItemResource", 1, 1),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0));
+                ItemList.IridiumAlloyPlate.get(1));
         TCHelper.addResearchPage(
                 "SuperchargedMjolnir",
                 new ResearchPage(
@@ -2096,13 +2096,13 @@ public class ScriptEMT implements IScriptLoader {
                 getModItem(Thaumcraft.ID, "FocusPortableHole", 1, 0),
                 OrePrefixes.plate.ingredient(Materials.ReinforcedGlass),
                 ItemList.Block_TungstenSteelReinforced.get(1L),
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
+                ItemList.MixedAlloyPlate.get(1),
                 OrePrefixes.plate.ingredient(Materials.Reinforced),
                 ItemList.Block_TungstenSteelReinforced.get(1L),
                 OrePrefixes.plate.ingredient(Materials.ReinforcedGlass),
                 ItemList.Block_TungstenSteelReinforced.get(1L),
                 OrePrefixes.plate.ingredient(Materials.Reinforced),
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
+                ItemList.MixedAlloyPlate.get(1),
                 ItemList.Block_TungstenSteelReinforced.get(1L));
         TCHelper.addResearchPage(
                 "ShieldFocus",
@@ -2130,7 +2130,7 @@ public class ScriptEMT implements IScriptLoader {
                 'a',
                 getModItem(Thaumcraft.ID, "blockCosmeticSolid", 1, 1),
                 'b',
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
+                ItemList.MixedAlloyPlate.get(1),
                 'c',
                 getModItem(Thaumcraft.ID, "blockCosmeticSolid", 1, 1),
                 'd',
@@ -2142,7 +2142,7 @@ public class ScriptEMT implements IScriptLoader {
                 'g',
                 getModItem(Thaumcraft.ID, "blockCosmeticSolid", 1, 1),
                 'h',
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
+                ItemList.MixedAlloyPlate.get(1),
                 'i',
                 getModItem(Thaumcraft.ID, "blockCosmeticSolid", 1, 1));
         TCHelper.addResearchPage(
@@ -2311,7 +2311,7 @@ public class ScriptEMT implements IScriptLoader {
                         .add(Aspect.EXCHANGE, 48).add(Aspect.MAGIC, 16).add(Aspect.MIND, 8).add(Aspect.AURA, 32),
                 getModItem(ElectroMagicTools.ID, "ChargingFocus", 1, 0),
                 getModItem(ElectroMagicTools.ID, "EMTMachines", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.gearGtSmall.ingredient(Materials.Void),
                 OrePrefixes.plate.ingredient(Materials.Void),
                 OrePrefixes.wireGt01.ingredient(Materials.TungstenSteel),
@@ -2319,7 +2319,7 @@ public class ScriptEMT implements IScriptLoader {
                 OrePrefixes.wireGt01.ingredient(Materials.TungstenSteel),
                 OrePrefixes.plate.ingredient(Materials.Void),
                 OrePrefixes.gearGtSmall.ingredient(Materials.Void),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0));
+                ItemList.IridiumAlloyPlate.get(1));
         TCHelper.addResearchPage(
                 "WandFocusWandCharging",
                 new ResearchPage(
@@ -2513,13 +2513,13 @@ public class ScriptEMT implements IScriptLoader {
                         .add(Aspect.MAGIC, 32).add(Aspect.GREED, 64).add(Aspect.MIND, 16),
                 getModItem(Thaumcraft.ID, "blockStoneDevice", 1, 5),
                 ItemList.Machine_IV_Replicator.get(1L),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.gemExquisite.ingredient(Materials.Diamond),
                 getModItem(Thaumcraft.ID, "blockCrystal", 1, 6),
                 getModItem(Thaumcraft.ID, "blockJar", 1, 0),
                 getModItem(Thaumcraft.ID, "blockCrystal", 1, 6),
                 OrePrefixes.gemExquisite.ingredient(Materials.Diamond),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0));
+                ItemList.IridiumAlloyPlate.get(1));
         TCHelper.addResearchPage(
                 "IndustrialWandChargingStation",
                 new ResearchPage(TCHelper.findInfusionRecipe(getModItem(ElectroMagicTools.ID, "EMTMachines", 1, 0))));

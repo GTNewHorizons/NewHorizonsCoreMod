@@ -260,7 +260,6 @@ public enum NHItemList {
     IndustryFrame("IndustryFrame", GENERIC),
     InfernalBrick("InfernalBrick", GENERIC),
     IoStoneDust("IoStoneDust", SPACE),
-    IridiumAlloyItemCasing("IridiumAlloyItemCasing", GENERIC),
     IrradiantReinforcedAluminiumPlate("IrradiantReinforcedAluminiumPlate", SOLAR),
     IrradiantReinforcedBedrockiumPlate("IrradiantReinforcedBedrockiumPlate", SOLAR),
     IrradiantReinforcedChromePlate("IrradiantReinforcedChromePlate", SOLAR),

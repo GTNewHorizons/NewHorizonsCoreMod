@@ -195,15 +195,15 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 "craftingToolHardHammer");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "reactorPlating", 1, 0),
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
                 "plateDenseLead",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced");
+                "plateMixedAlloy",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
+                "plateMixedAlloy");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "reactorPlatingHeat", 1, 0),
                 "plateDenseCopper",
@@ -218,13 +218,13 @@ public class ScriptIndustrialCraft implements IScriptLoader {
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "reactorPlatingExplosive", 1, 0),
                 "plateDenseLead",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
                 "plateDenseLead",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
                 getModItem(IndustrialCraft2.ID, "reactorPlating", 1, 0),
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
                 "plateDenseLead",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
                 "plateDenseLead");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 7),
@@ -581,13 +581,13 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 "screwSteel");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemDoorAlloy", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
+                ItemList.MixedAlloyPlate.get(1),
                 ItemList.ReinforcedGlass.get(1L),
                 "craftingToolHardHammer",
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
+                ItemList.MixedAlloyPlate.get(1),
                 "ringLead",
                 "screwLead",
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
+                ItemList.MixedAlloyPlate.get(1),
                 "plateDenseLead",
                 "craftingToolScrewdriver");
         addShapedRecipe(
@@ -636,26 +636,26 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 "circuitBasic");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemArmorAlloyChestplate", 1, 0),
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
                 "craftingToolHardHammer",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
                 getModItem(Railcraft.ID, "armor.steel.plate", 1, 0),
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
                 getModItem(Minecraft.ID, "leather_chestplate", 1, 0),
-                "plateAlloyAdvanced");
+                "plateMixedAlloy");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemArmorAlloyChestplate", 1, 0),
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
                 "craftingToolHardHammer",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
                 getModItem(Minecraft.ID, "leather_chestplate", 1, 0),
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
                 getModItem(Railcraft.ID, "armor.steel.plate", 1, 0),
-                "plateAlloyAdvanced");
+                "plateMixedAlloy");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemArmorCFPack", 1, 26),
                 "itemCasingSteel",
@@ -669,14 +669,14 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 "itemCasingSteel");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemNanoSaber", 1, 0),
-                "plateAlloyIridium",
+                "plateIridiumAlloy",
                 createItemStack(
                         TinkersGregworks.ID,
                         "tGregToolPartLargeSwordBlade",
                         1,
                         1529,
                         "{material:\"TungstenSteel\"}"),
-                "plateAlloyIridium",
+                "plateIridiumAlloy",
                 "circuitMaster",
                 "batteryData",
                 "circuitMaster",
@@ -1139,8 +1139,7 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolMEter", 1, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("molten.glowstone", 288)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(IndustrialCraft2.ID, "itemPartAlloy", 3, 0), ItemList.ReinforcedGlass.get(1L))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.MixedAlloyPlate.get(3), ItemList.ReinforcedGlass.get(1L))
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "itemDoorAlloy", 1, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("molten.lead", 720)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
@@ -1308,7 +1307,7 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Steel, Shapes.plate, 4),
                         getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 2, 0),
-                        getModItem(IndustrialCraft2.ID, "itemPartAlloy", 2, 0),
+                        ItemList.MixedAlloyPlate.get(2),
                         ItemList.Casing_LV.get(1L))
                 .circuit(1).itemOutputs(getModItem(IndustrialCraft2.ID, "blockMachine", 1, 12))
                 .duration(1 * SECONDS + 5 * TICKS).eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);

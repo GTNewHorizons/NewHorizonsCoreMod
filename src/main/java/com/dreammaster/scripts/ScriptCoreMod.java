@@ -141,9 +141,9 @@ public class ScriptCoreMod implements IScriptLoader {
                 getModItem(IndustrialCraft2.ID, "reactorCoolantSix", 1, 1),
                 ItemList.Emitter_HV.get(1L),
                 getModItem(IndustrialCraft2.ID, "reactorCoolantSix", 1, 1),
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced");
+                "plateMixedAlloy",
+                "plateMixedAlloy",
+                "plateMixedAlloy");
         addShapedRecipe(
                 NHItemList.DiamondDrillTip.get(),
                 "plateDiamond",
@@ -157,12 +157,12 @@ public class ScriptCoreMod implements IScriptLoader {
                 "plateSteel");
         addShapedRecipe(
                 NHItemList.ReinforcedIridiumDrillTip.get(),
-                "plateAlloyIridium",
+                "plateIridiumAlloy",
                 "plateSteel",
-                "plateAlloyIridium",
-                "plateAlloyIridium",
+                "plateIridiumAlloy",
+                "plateIridiumAlloy",
                 "plateSteel",
-                "plateAlloyIridium",
+                "plateIridiumAlloy",
                 "plateSteel",
                 "craftingToolHardHammer",
                 "plateSteel");
@@ -891,19 +891,19 @@ public class ScriptCoreMod implements IScriptLoader {
                 .fluidOutputs(
                         MaterialLibAPI.getFluidStack(Materials.EnrichedBacterialSludge, FluidShapes.fluidLiquid, 750))
                 .duration(6 * SECONDS + 8 * TICKS).eut(4).addTo(brewingRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0))
-                .itemOutputs(NHItemList.IridiumAlloyItemCasing.get(2))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.IridiumAlloyPlate.get(1))
+                .itemOutputs(ItemList.IridiumAlloyItemCasing.get(2))
                 .fluidInputs(FluidRegistry.getFluidStack("water", 288)).duration(1 * MINUTES).eut(TierEU.RECIPE_HV / 2)
                 .addTo(cutterRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0))
-                .itemOutputs(NHItemList.IridiumAlloyItemCasing.get(2)).fluidInputs(GTModHandler.getDistilledWater(160))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.IridiumAlloyPlate.get(1))
+                .itemOutputs(ItemList.IridiumAlloyItemCasing.get(2)).fluidInputs(GTModHandler.getDistilledWater(160))
                 .duration(1 * MINUTES).eut(TierEU.RECIPE_HV / 2).addTo(cutterRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0))
-                .itemOutputs(NHItemList.IridiumAlloyItemCasing.get(2))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.IridiumAlloyPlate.get(1))
+                .itemOutputs(ItemList.IridiumAlloyItemCasing.get(2))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 64)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_HV / 2).addTo(cutterRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0))
-                .itemOutputs(NHItemList.IridiumAlloyItemCasing.get(2))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.IridiumAlloyPlate.get(1))
+                .itemOutputs(ItemList.IridiumAlloyItemCasing.get(2))
                 .fluidInputs(
                         MaterialLibAPI
                                 .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 10))
@@ -1051,11 +1051,8 @@ public class ScriptCoreMod implements IScriptLoader {
                         MaterialLibAPI.getFluidStack(Materials.FermentedBacterialSludge, FluidShapes.fluidLiquid, 10))
                 .fluidOutputs(FluidRegistry.getFluidStack("mutagen", 1)).duration(3 * SECONDS).eut(TierEU.RECIPE_EV)
                 .addTo(distilleryRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
-                        ItemList.Shape_Extruder_Casing.get(0L))
-                .itemOutputs(NHItemList.IridiumAlloyItemCasing.get(2)).duration(20 * SECONDS).eut(384)
+        GTValues.RA.stdBuilder().itemInputs(ItemList.IridiumAlloyPlate.get(1), ItemList.Shape_Extruder_Casing.get(0L))
+                .itemOutputs(ItemList.IridiumAlloyItemCasing.get(2)).duration(20 * SECONDS).eut(384)
                 .addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(getModItem(TinkerConstruct.ID, "materials", 1, 5), ItemList.Shape_Extruder_Plate.get(0L))
@@ -1222,7 +1219,7 @@ public class ScriptCoreMod implements IScriptLoader {
         GTValues.RA.stdBuilder().itemInputs(getModItem(PamsHarvestCraft.ID, "whitemushroomItem", 1, 0))
                 .itemOutputs(NHItemList.MushroomPowder.get(2)).outputChances(10000).duration(15 * SECONDS).eut(2)
                 .addTo(maceratorRecipes);
-        GTValues.RA.stdBuilder().itemInputs(NHItemList.IridiumAlloyItemCasing.get())
+        GTValues.RA.stdBuilder().itemInputs(ItemList.IridiumAlloyItemCasing.get(1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Iridium, Shapes.dustSmall, 8)).outputChances(10000)
                 .duration(15 * SECONDS).eut(2).addTo(maceratorRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(GalaxySpace.ID, "item.UnknowCrystal", 1, 0))
