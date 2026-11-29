@@ -6038,7 +6038,7 @@ public class ScriptThaumcraft implements IScriptLoader {
                 getModItem(IndustrialCraft2.ID, "itemRemote", 1, 0),
                 new AspectList().add(Aspect.METAL, 6).add(Aspect.TOOL, 4).add(Aspect.SENSES, 4).add(Aspect.ENTROPY, 2));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemCellEmpty", 1, 0),
+                ItemList.Cell_Empty.get(1),
                 new AspectList().add(Aspect.CRAFT, 2).add(Aspect.METAL, 2).add(Aspect.CRYSTAL, 2));
         ThaumcraftApi.registerObjectTag(
                 getModItem(IndustrialCraft2.ID, "itemTinCan", 1, 0),

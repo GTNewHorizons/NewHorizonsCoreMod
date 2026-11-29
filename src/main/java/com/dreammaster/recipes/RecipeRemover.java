@@ -1439,7 +1439,6 @@ public class RecipeRemover {
         removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "itemwcarbonrotor", 1, 0));
         removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "itemToolWrench", 1, 0));
         removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "itemupgradekit", 1, 0));
-        removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "itemFluidCell", 1, 0));
         removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "blockMachine", 1, 1));
         removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "reactorReflector", 1, wildcard));
         removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "reactorReflectorThick", 1, wildcard));
