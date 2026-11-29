@@ -31,13 +31,13 @@ public class AutoclaveRecipes implements Runnable {
     public void run() {
         spaceRecipes();
 
-        GTValues.RA.stdBuilder().itemInputs(NHItemList.LapotronDust.get(30))
-                .itemOutputs(NHItemList.RawLapotronCrystal.get()).outputChances(10000)
+        GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Lapotron, Shapes.dust, 30))
+                .itemOutputs(ItemList.RawLapotronCrystal.get(1)).outputChances(10000)
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.EnergeticAlloy, FluidShapes.fluidMolten, 576))
                 .duration(2 * MINUTES).eut(TierEU.RECIPE_HV).addTo(autoclaveRecipes);
 
-        GTValues.RA.stdBuilder().itemInputs(NHItemList.LapotronDust.get(30))
-                .itemOutputs(NHItemList.RawLapotronCrystal.get()).outputChances(10000)
+        GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Lapotron, Shapes.dust, 30))
+                .itemOutputs(ItemList.RawLapotronCrystal.get(1)).outputChances(10000)
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.VibrantAlloy, FluidShapes.fluidMolten, 288))
                 .duration(60 * SECONDS).eut(TierEU.RECIPE_HV).addTo(autoclaveRecipes);
 

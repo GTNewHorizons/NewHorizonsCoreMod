@@ -1168,8 +1168,8 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
         GTModHandler.addCraftingRecipe(
                 getModItem(IndustrialCraft2.ID, "itemArmorEnergypack", 1, WILDCARD),
                 GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "CSC", "EXE", "STS", 'E', getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, WILDCARD),
-                        'C', Circuits.HV.getIngredient(), 'X',
+                new Object[] { "CSC", "EXE", "STS", 'E', ItemList.EnergyCrystal.get(1), 'C',
+                        Circuits.HV.getIngredient(), 'X',
                         getModItem(IndustrialCraft2.ID, "itemArmorAdvBatpack", 1, WILDCARD), 'T',
                         OrePrefixes.wireGt08.ingredient(Materials.Gold), 'S',
                         OrePrefixes.itemCasing.ingredient(Materials.StainlessSteel) });

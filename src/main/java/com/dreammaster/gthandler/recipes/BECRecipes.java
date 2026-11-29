@@ -133,7 +133,7 @@ public class BECRecipes implements Runnable {
 
         final ItemStack[] batteries = new ItemStack[] { ItemList.Battery_RE_ULV_Tantalum.get(64),
                 ItemList.Battery_RE_LV_Lithium.get(64), ItemList.Battery_RE_MV_Lithium.get(64),
-                ItemList.Battery_RE_HV_Lithium.get(64), GTModHandler.getIC2Item("lapotronCrystal", 64L, 26),
+                ItemList.Battery_RE_HV_Lithium.get(64), ItemList.LapotronCrystal.get(64),
                 ItemList.Energy_LapotronicOrb.get(64), ItemList.Energy_LapotronicOrb2.get(64),
                 ItemList.Energy_Module.get(64), ItemList.Energy_Cluster.get(64), ItemList.BatteryHull_UHV_Full.get(64),
                 ItemList.BatteryHull_UEV_Full.get(64), ItemList.BatteryHull_UIV_Full.get(64), ItemList.ZPM3.get(64),

@@ -245,9 +245,9 @@ public class ScriptOpenModularTurrets implements IScriptLoader {
                 "plateDarkSteel",
                 getModItem(EnderIO.ID, "itemMaterial", 1, 6),
                 "plateDarkSteel",
-                getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard),
+                ItemList.EnergyCrystal.get(1),
                 getModItem(OpenModularTurrets.ID, "sensorTierThreeItem", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard),
+                ItemList.EnergyCrystal.get(1),
                 "plateDarkSteel",
                 "plateEnderiumBase",
                 "plateDarkSteel");

@@ -5796,7 +5796,7 @@ public class ScriptThaumcraft implements IScriptLoader {
                 new AspectList().add(TCAspects.RADIO.getAspect(), 3).add(Aspect.METAL, 3).add(Aspect.EXCHANGE, 6)
                         .add(Aspect.CRYSTAL, 10));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemDust2", 1, 2),
+                MaterialLibAPI.getStack(Materials.Energium, Shapes.dust, 1),
                 new AspectList().add(Aspect.GREED, 4).add(Aspect.ENERGY, 3).add(Aspect.MECHANISM, 2)
                         .add(Aspect.CRYSTAL, 3));
         ThaumcraftApi.registerObjectTag(
@@ -5848,10 +5848,10 @@ public class ScriptThaumcraft implements IScriptLoader {
                 getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0),
                 new AspectList().add(Aspect.METAL, 1).add(TCAspects.ELECTRUM.getAspect(), 1).add(Aspect.VOID, 1));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, 0),
+                ItemList.EnergyCrystal.get(1),
                 new AspectList().add(Aspect.GREED, 6).add(Aspect.ENERGY, 9).add(Aspect.CRYSTAL, 4));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, 0),
+                ItemList.LapotronCrystal.get(1),
                 new AspectList().add(Aspect.GREED, 8).add(Aspect.ENERGY, 11).add(Aspect.SENSES, 5));
         ThaumcraftApi.registerObjectTag(
                 getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, 0),

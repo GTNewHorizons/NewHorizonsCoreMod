@@ -922,36 +922,6 @@ public class ScriptCoreMod implements IScriptLoader {
                 .addTo(laserEngraverRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        GTUtility.copyAmount(0, MaterialLibAPI.getStack(Materials.Ruby, Shapes.lens, 1)),
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard))
-                .itemOutputs(NHItemList.EngravedEnergyChip.get()).duration(30 * SECONDS).eut(TierEU.RECIPE_IV / 2)
-                .addTo(laserEngraverRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        GTUtility.copyAmount(0, MaterialLibAPI.getStack(Materials.Jasper, Shapes.lens, 1)),
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard))
-                .itemOutputs(NHItemList.EngravedEnergyChip.get()).duration(30 * SECONDS).eut(TierEU.RECIPE_IV / 2)
-                .addTo(laserEngraverRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        GTUtility.copyAmount(0, MaterialLibAPI.getStack(Materials.Spinel, Shapes.lens, 1)),
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard))
-                .itemOutputs(NHItemList.EngravedEnergyChip.get()).duration(30 * SECONDS).eut(TierEU.RECIPE_IV / 2)
-                .addTo(laserEngraverRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        GTUtility.copyAmount(0, MaterialLibAPI.getStack(Materials.GarnetRed, Shapes.lens, 1)),
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard))
-                .itemOutputs(NHItemList.EngravedEnergyChip.get()).duration(30 * SECONDS).eut(TierEU.RECIPE_IV / 2)
-                .addTo(laserEngraverRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        GTUtility.copyAmount(0, MaterialLibAPI.getStack(Materials.InfusedFire, Shapes.lens, 1)),
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard))
-                .itemOutputs(NHItemList.EngravedEnergyChip.get()).duration(30 * SECONDS).eut(TierEU.RECIPE_IV / 2)
-                .addTo(laserEngraverRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
                         GTUtility.copyAmount(0, MaterialLibAPI.getStack(Materials.InfusedAir, Shapes.lens, 1)),
                         MaterialLibAPI.getStack(Materials.GarnetYellow, Shapes.gemExquisite, 1))
                 .itemOutputs(NHItemList.EngravedQuantumChip.get()).duration(1 * MINUTES).eut(TierEU.RECIPE_LuV)
@@ -971,25 +941,25 @@ public class ScriptCoreMod implements IScriptLoader {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTUtility.copyAmount(0, MaterialLibAPI.getStack(Materials.EnderEye, Shapes.lens, 1)),
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard))
+                        ItemList.EnergyCrystal.get(1))
                 .itemOutputs(NHItemList.NanoCrystal.get()).duration(30 * SECONDS).eut(TierEU.RECIPE_HV)
                 .addTo(laserEngraverRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTUtility.copyAmount(0, MaterialLibAPI.getStack(Materials.EnderPearl, Shapes.lens, 1)),
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard))
+                        ItemList.EnergyCrystal.get(1))
                 .itemOutputs(NHItemList.NanoCrystal.get()).duration(30 * SECONDS).eut(TierEU.RECIPE_HV)
                 .addTo(laserEngraverRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTUtility.copyAmount(0, MaterialLibAPI.getStack(Materials.EnderEye, Shapes.lens, 1)),
-                        getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard))
+                        ItemList.LapotronCrystal.get(1))
                 .itemOutputs(NHItemList.QuantumCrystal.get()).duration(40 * SECONDS).eut(TierEU.RECIPE_EV)
                 .addTo(laserEngraverRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTUtility.copyAmount(0, MaterialLibAPI.getStack(Materials.EnderPearl, Shapes.lens, 1)),
-                        getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard))
+                        ItemList.LapotronCrystal.get(1))
                 .itemOutputs(NHItemList.QuantumCrystal.get()).duration(40 * SECONDS).eut(TierEU.RECIPE_EV)
                 .addTo(laserEngraverRecipes);
         GTValues.RA.stdBuilder()
@@ -1120,7 +1090,7 @@ public class ScriptCoreMod implements IScriptLoader {
                 .addTo(formingPressRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        NHItemList.EngravedEnergyChip.get(),
+                        ItemList.EngravedEnergyChip.get(1),
                         getModItem(BuildCraftSilicon.ID, "redstoneChipset", 1, 7))
                 .itemOutputs(NHItemList.EmeraldAdvancedCoreChip.get()).duration(15 * SECONDS).eut(TierEU.RECIPE_EV / 2)
                 .addTo(formingPressRecipes);

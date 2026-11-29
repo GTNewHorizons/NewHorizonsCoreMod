@@ -12,7 +12,6 @@ import static gregtech.api.enums.Mods.ThaumicTinkerer;
 import static gregtech.api.util.GTRecipeBuilder.INGOTS;
 import static gregtech.api.util.GTRecipeBuilder.MINUTES;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
-import static gregtech.api.util.GTRecipeBuilder.WILDCARD;
 import static gregtech.api.util.GTRecipeConstants.AssemblyLine;
 import static gregtech.api.util.GTRecipeConstants.RESEARCH_ITEM;
 import static gregtech.api.util.GTRecipeConstants.SCANNING;
@@ -79,7 +78,7 @@ public class ScriptMatterManipulator implements IScriptLoader {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.itemCasing, 8),
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, WILDCARD), // energy crystal
+                        ItemList.EnergyCrystal.get(1), // energy crystal
                         MaterialLibAPI.getStack(Materials.SuperconductorHV, TEBlockShapes.wireGt01, 12),
                         Circuits.HV.get(2),
                         MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.screw, 16))

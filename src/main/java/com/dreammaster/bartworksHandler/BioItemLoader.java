@@ -138,7 +138,7 @@ public class BioItemLoader {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        ItemList.IC2_Energium_Dust.get(8),
+                        MaterialLibAPI.getStack(Materials.Energium, Shapes.dust, 8),
                         MaterialLibAPI.getStack(Materials.Mytryl, Shapes.dust, 1),
                         getModItem(PamsHarvestCraft.ID, "seaweedItem", 64))
                 .special(BioCultureEnum.getPetriDish(BioCultureEnum.TcetieisFucusSerratus.bioCulture))

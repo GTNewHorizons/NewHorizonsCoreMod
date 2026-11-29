@@ -21,7 +21,6 @@ import static gregtech.api.util.GTRecipeBuilder.WILDCARD;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 
-import gregtech.api.enums.ItemList;
 import gregtech.api.util.GTModHandler;
 
 public class GT_Recipe_Remover implements Runnable {
@@ -229,8 +228,6 @@ public class GT_Recipe_Remover implements Runnable {
         GTModHandler.removeRecipeByOutputDelayed(getModItem(Forestry.ID, "engine", 1, 2), false, true, true);
         GTModHandler.removeRecipeByOutputDelayed(getModItem(Forestry.ID, "engine", 1, 4), false, true, true);
         // IC2
-        GTModHandler.removeRecipeByOutputDelayed(ItemList.IC2_Energium_Dust.get(1L));
-        GTModHandler.removeRecipeByOutputDelayed(ItemList.IC2_LapotronCrystal.get(1L));
         GTModHandler.removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "itemArmorNanoBoots", 1));
         GTModHandler.removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "itemArmorNanoChestplate", 1));
         GTModHandler.removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "itemArmorNanoHelmet", 1));

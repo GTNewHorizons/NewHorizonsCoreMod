@@ -1423,7 +1423,7 @@ public class ScriptRailcraft implements IScriptLoader {
                 "circuitAdvanced",
                 "itemCasingAluminium",
                 "cableGt02Platinum",
-                getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard),
+                ItemList.LapotronCrystal.get(1),
                 "cableGt02Platinum",
                 "itemCasingAluminium",
                 "circuitAdvanced",

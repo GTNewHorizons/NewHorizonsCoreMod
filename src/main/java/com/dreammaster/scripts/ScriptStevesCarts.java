@@ -662,7 +662,7 @@ public class ScriptStevesCarts implements IScriptLoader {
                 "blockEmerald",
                 "gemFlawlessDiamond",
                 "circuitAdvanced",
-                getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard),
+                ItemList.EnergyCrystal.get(1),
                 "circuitAdvanced",
                 "plateGlowstone",
                 getModItem(StevesCarts2.ID, "upgrade", 1, 0),

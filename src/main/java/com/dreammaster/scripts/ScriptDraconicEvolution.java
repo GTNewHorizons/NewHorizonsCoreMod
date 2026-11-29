@@ -702,7 +702,7 @@ public class ScriptDraconicEvolution implements IScriptLoader {
                 'a',
                 "plateDraconiumAwakened",
                 'b',
-                NHItemList.EngravedEnergyChip.get(),
+                ItemList.EngravedEnergyChip.get(1),
                 'c',
                 getModItem(DraconicEvolution.ID, "wyvernCore", 1, 0));
         ExtremeCraftingManager.getInstance().addExtremeShapedOreRecipe(

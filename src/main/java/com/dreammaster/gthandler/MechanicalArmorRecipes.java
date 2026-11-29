@@ -92,7 +92,7 @@ public class MechanicalArmorRecipes {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        ItemList.IC2_EnergyCrystal.getWildcard(1),
+                        ItemList.EnergyCrystal.get(1),
                         MaterialLibAPI.getStack(Materials.EnergeticAlloy, Shapes.wireFine, 64),
                         Circuits.HV.get(1))
                 .fluidInputs(

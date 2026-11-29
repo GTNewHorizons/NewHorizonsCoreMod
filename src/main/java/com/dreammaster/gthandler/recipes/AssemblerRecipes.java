@@ -638,10 +638,10 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, WILDCARD),
+                        ItemList.EnergyCrystal.get(1),
+                        ItemList.EnergyCrystal.get(1),
+                        ItemList.EnergyCrystal.get(1),
+                        ItemList.EnergyCrystal.get(1),
                         getModItem(IndustrialCraft2.ID, "reactorHeatSwitchSpread", 1, 1),
                         getModItem(IndustrialCraft2.ID, "reactorHeatSwitchSpread", 1, 1),
                         MaterialLibAPI.getStack(Materials.Gold, TEBlockShapes.cableGt04, 1))
@@ -651,10 +651,10 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, WILDCARD),
+                        ItemList.LapotronCrystal.get(1),
+                        ItemList.LapotronCrystal.get(1),
+                        ItemList.LapotronCrystal.get(1),
+                        ItemList.LapotronCrystal.get(1),
                         getModItem(IndustrialCraft2.ID, "reactorHeatSwitchDiamond", 1, 1),
                         getModItem(IndustrialCraft2.ID, "reactorHeatSwitchDiamond", 1, 1),
                         MaterialLibAPI.getStack(Materials.Aluminium, TEBlockShapes.cableGt08, 1))
@@ -942,9 +942,9 @@ public class AssemblerRecipes implements Runnable {
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Glass, FluidShapes.fluidMolten, 72))
                 .duration(30 * SECONDS).eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().itemInputs(NHItemList.RawLapotronCrystal.get(), Circuits.HV.get(2))
-                .itemOutputs(GTModHandler.getIC2Item("lapotronCrystal", 1L, 26)).duration(16 * SECONDS)
-                .eut(TierEU.RECIPE_EV).addTo(assemblerRecipes);
+        GTValues.RA.stdBuilder().itemInputs(ItemList.RawLapotronCrystal.get(1), Circuits.HV.get(2))
+                .itemOutputs(ItemList.LapotronCrystal.get(1)).duration(16 * SECONDS).eut(TierEU.RECIPE_EV)
+                .addTo(assemblerRecipes);
 
         GTValues.RA.stdBuilder()
                 .itemInputs(ItemList.Firebrick.get(24), MaterialLibAPI.getStack(Materials.Gypsum, Shapes.dust, 8))

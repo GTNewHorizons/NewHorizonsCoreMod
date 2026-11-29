@@ -599,10 +599,10 @@ public class MixerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        ItemList.IC2_Energium_Dust.get(9L),
+                        MaterialLibAPI.getStack(Materials.Energium, Shapes.dust, 9),
                         MaterialLibAPI.getStack(Materials.Lapis, Shapes.dust, 6))
-                .circuit(2).itemOutputs(NHItemList.LapotronDust.get(15)).duration(30 * SECONDS).eut(TierEU.RECIPE_HV)
-                .addTo(mixerRecipes);
+                .circuit(2).itemOutputs(MaterialLibAPI.getStack(Materials.Lapotron, Shapes.dust, 15))
+                .duration(30 * SECONDS).eut(TierEU.RECIPE_HV).addTo(mixerRecipes);
 
         GTValues.RA.stdBuilder()
                 .itemInputs(

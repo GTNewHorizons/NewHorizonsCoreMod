@@ -1006,7 +1006,7 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 'c',
                 ItemList.Field_Generator_HV.get(1L),
                 'd',
-                getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard),
+                ItemList.LapotronCrystal.get(1),
                 'e',
                 ItemList.Electric_Motor_EV.get(1L),
                 'f',
@@ -1451,9 +1451,9 @@ public class ScriptIndustrialCraft implements IScriptLoader {
         GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "blockBasalt", 1, 0))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Basalt, Shapes.dust, 1)).outputChances(10000)
                 .duration(15 * SECONDS).eut(2).addTo(maceratorRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard))
-                .itemOutputs(NHItemList.LapotronDust.get(30)).outputChances(10000).duration(15 * SECONDS).eut(2)
-                .addTo(maceratorRecipes);
+        GTValues.RA.stdBuilder().itemInputs(ItemList.LapotronCrystal.get(1))
+                .itemOutputs(MaterialLibAPI.getStack(Materials.Lapotron, Shapes.dust, 30)).outputChances(10000)
+                .duration(15 * SECONDS).eut(2).addTo(maceratorRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Coal, Shapes.dust, 8),
