@@ -1216,7 +1216,7 @@ public class ScriptEFR implements IScriptLoader {
                 .itemInputs(
                         getModItem(EtFuturumRequiem.ID, "old_gravel", 4),
                         getModItem(BiomesOPlenty.ID, "driedDirt", 4))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("steam"), 400))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Steam, FluidShapes.fluidGas, 400))
                 .itemOutputs(getModItem(EtFuturumRequiem.ID, "coarse_dirt", 8, 0)).duration(8 * SECONDS).eut(2)
                 .addTo(mixerRecipes);
 
@@ -1224,7 +1224,7 @@ public class ScriptEFR implements IScriptLoader {
                 .itemInputs(
                         getModItem(TinkerConstruct.ID, "slime.gel", 4, 1),
                         getModItem(TinkerConstruct.ID, "GlueBlock", 4, 0))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("steam"), 4000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Steam, FluidShapes.fluidGas, 4000))
                 .itemOutputs(getModItem(EtFuturumRequiem.ID, "slime", 16, 0)).duration(40 * SECONDS).eut(2)
                 .addTo(mixerRecipes);
 

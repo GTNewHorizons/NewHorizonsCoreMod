@@ -6,13 +6,14 @@ import static gregtech.api.enums.Mods.BinnieCore;
 import java.util.Collections;
 import java.util.List;
 
-import net.minecraftforge.fluids.FluidRegistry;
-
 import com.dreammaster.block.BlockList;
+import com.ruling_0.materiallib.api.MaterialLibAPI;
 
 import forestry.api.recipes.RecipeManagers;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Mods;
+import gregtech.api.enums.materials.FluidShapes;
+import gregtech.api.enums.materials.Materials;
 
 public class ScriptBinniesCore implements IScriptLoader {
 
@@ -42,7 +43,7 @@ public class ScriptBinniesCore implements IScriptLoader {
 
         RecipeManagers.carpenterManager.addRecipe(
                 5,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 null,
                 getModItem(BinnieCore.ID, "storage", 1, 0),
                 "abc",
@@ -68,7 +69,7 @@ public class ScriptBinniesCore implements IScriptLoader {
                 "screwWood");
         RecipeManagers.carpenterManager.addRecipe(
                 10,
-                FluidRegistry.getFluidStack("creosote", 2000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 2000),
                 getModItem(BinnieCore.ID, "storage", 1, 0),
                 getModItem(BinnieCore.ID, "storage", 1, 1),
                 "abc",
@@ -94,7 +95,7 @@ public class ScriptBinniesCore implements IScriptLoader {
                 "screwCopper");
         RecipeManagers.carpenterManager.addRecipe(
                 10,
-                FluidRegistry.getFluidStack("creosote", 2000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 2000),
                 ItemList.Casing_Gearbox_Steel.get(1L),
                 getModItem(BinnieCore.ID, "storage", 1, 1),
                 "abc",
@@ -120,7 +121,7 @@ public class ScriptBinniesCore implements IScriptLoader {
                 "screwCopper");
         RecipeManagers.carpenterManager.addRecipe(
                 15,
-                FluidRegistry.getFluidStack("creosote", 3000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 3000),
                 getModItem(BinnieCore.ID, "storage", 1, 1),
                 getModItem(BinnieCore.ID, "storage", 1, 2),
                 "abc",
@@ -146,7 +147,7 @@ public class ScriptBinniesCore implements IScriptLoader {
                 "screwBronze");
         RecipeManagers.carpenterManager.addRecipe(
                 15,
-                FluidRegistry.getFluidStack("creosote", 3000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 3000),
                 getModItem(BinnieCore.ID, "storage", 1, 1),
                 getModItem(BinnieCore.ID, "storage", 1, 3),
                 "abc",
@@ -172,7 +173,7 @@ public class ScriptBinniesCore implements IScriptLoader {
                 "screwIron");
         RecipeManagers.carpenterManager.addRecipe(
                 15,
-                FluidRegistry.getFluidStack("creosote", 3000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 3000),
                 ItemList.Casing_Gearbox_Steel.get(1L),
                 getModItem(BinnieCore.ID, "storage", 1, 3),
                 "abc",
@@ -198,7 +199,7 @@ public class ScriptBinniesCore implements IScriptLoader {
                 "screwIron");
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("creosote", 4000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 4000),
                 getModItem(BinnieCore.ID, "storage", 1, 2),
                 getModItem(BinnieCore.ID, "storage", 1, 4),
                 "abc",
@@ -224,7 +225,7 @@ public class ScriptBinniesCore implements IScriptLoader {
                 "screwGold");
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("creosote", 4000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 4000),
                 getModItem(BinnieCore.ID, "storage", 1, 3),
                 getModItem(BinnieCore.ID, "storage", 1, 4),
                 "abc",
@@ -250,7 +251,7 @@ public class ScriptBinniesCore implements IScriptLoader {
                 "screwGold");
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("creosote", 4000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 4000),
                 ItemList.Casing_Gearbox_Steel.get(1L),
                 getModItem(BinnieCore.ID, "storage", 1, 4),
                 "abc",
@@ -276,7 +277,7 @@ public class ScriptBinniesCore implements IScriptLoader {
                 "screwGold");
         RecipeManagers.carpenterManager.addRecipe(
                 25,
-                FluidRegistry.getFluidStack("creosote", 5000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 5000),
                 getModItem(BinnieCore.ID, "storage", 1, 4),
                 getModItem(BinnieCore.ID, "storage", 1, 5),
                 "abc",
@@ -302,7 +303,7 @@ public class ScriptBinniesCore implements IScriptLoader {
                 "screwDiamond");
         RecipeManagers.carpenterManager.addRecipe(
                 25,
-                FluidRegistry.getFluidStack("creosote", 5000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 5000),
                 ItemList.Casing_Gearbox_Steel.get(1L),
                 getModItem(BinnieCore.ID, "storage", 1, 5),
                 "abc",
