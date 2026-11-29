@@ -277,7 +277,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Polybenzimidazole, Shapes.plate, 1),
-                        GTModHandler.getIC2Item("carbonMesh", 1L))
+                        ItemList.CarbonFiberMesh.get(1))
                 .circuit(4).itemOutputs(ItemList.Duct_Tape.get(2L))
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.GlueAdvanced, FluidShapes.fluidLiquid, 200))
                 .duration(6 * SECONDS).eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
@@ -407,20 +407,19 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(BlockList.NeutroniumBars.get(4)).duration(20 * SECONDS).eut(TierEU.RECIPE_IV / 2)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().itemInputs(GTModHandler.getIC2Item("carbonPlate", 4L), NHItemList.MoldBoots.get(0))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.CarbonFiberPlate.get(4), NHItemList.MoldBoots.get(0))
                 .itemOutputs(NHItemList.CarbonPartBoots.get()).duration(20 * SECONDS).eut(TierEU.RECIPE_MV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder()
-                .itemInputs(GTModHandler.getIC2Item("carbonPlate", 8L), NHItemList.MoldChestplate.get(0))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.CarbonFiberPlate.get(8), NHItemList.MoldChestplate.get(0))
                 .itemOutputs(NHItemList.CarbonPartChestplate.get()).duration(20 * SECONDS).eut(TierEU.RECIPE_MV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().itemInputs(GTModHandler.getIC2Item("carbonPlate", 5L), NHItemList.MoldHelmet.get(0))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.CarbonFiberPlate.get(5), NHItemList.MoldHelmet.get(0))
                 .itemOutputs(NHItemList.CarbonPartHelmet.get()).duration(20 * SECONDS).eut(TierEU.RECIPE_MV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().itemInputs(GTModHandler.getIC2Item("carbonPlate", 7L), NHItemList.MoldLeggings.get(0))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.CarbonFiberPlate.get(7), NHItemList.MoldLeggings.get(0))
                 .itemOutputs(NHItemList.CarbonPartLeggings.get()).duration(20 * SECONDS).eut(TierEU.RECIPE_MV)
                 .addTo(assemblerRecipes);
 
@@ -1371,7 +1370,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Copper, Shapes.plateDouble, 1),
                         MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 4),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 2, 0),
+                        ItemList.CarbonFiberPlate.get(2),
                         MaterialLibAPI.getStack(Materials.Graphite, Shapes.dust, 16))
                 .circuit(1).itemOutputs(getModItem(IndustrialCraft2.ID, "reactorReflector", 1, 1)).requiresCleanRoom()
                 .duration(60 * SECONDS).eut(TierEU.RECIPE_HV).addTo(assemblerRecipes);
@@ -1380,7 +1379,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Beryllium, Shapes.plateDouble, 1),
                         MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 4),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 2, 0),
+                        ItemList.CarbonFiberPlate.get(2),
                         MaterialLibAPI.getStack(Materials.Graphite, Shapes.dust, 8))
                 .circuit(1).itemOutputs(getModItem(IndustrialCraft2.ID, "reactorReflector", 1, 1)).requiresCleanRoom()
                 .duration(45 * SECONDS).eut(TierEU.RECIPE_HV).addTo(assemblerRecipes);
@@ -1389,7 +1388,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.TungstenCarbide, Shapes.plateDouble, 1),
                         MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 4),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 2, 0),
+                        ItemList.CarbonFiberPlate.get(2),
                         MaterialLibAPI.getStack(Materials.Graphite, Shapes.dust, 4))
                 .circuit(1).itemOutputs(getModItem(IndustrialCraft2.ID, "reactorReflector", 1, 1)).requiresCleanRoom()
                 .duration(20 * SECONDS).eut(TierEU.RECIPE_HV).addTo(assemblerRecipes);
@@ -1432,7 +1431,7 @@ public class AssemblerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.TungstenCarbide, Shapes.plateDouble, 36),
                         MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 64),
                         MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 32),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 48, 0),
+                        ItemList.CarbonFiberPlate.get(48),
                         MaterialLibAPI.getStack(Materials.Graphite, Shapes.dust, 64),
                         MaterialLibAPI.getStack(Materials.Graphite, Shapes.dust, 32))
                 .circuit(2).itemOutputs(ItemList.Neutron_Reflector.get(1L)).requiresCleanRoom()
@@ -1444,7 +1443,7 @@ public class AssemblerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Beryllium, Shapes.plateDouble, 36),
                         MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 64),
                         MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 32),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 48, 0),
+                        ItemList.CarbonFiberPlate.get(48),
                         MaterialLibAPI.getStack(Materials.Graphite, Shapes.dust, 64),
                         MaterialLibAPI.getStack(Materials.Graphite, Shapes.dust, 64),
                         MaterialLibAPI.getStack(Materials.Graphite, Shapes.dust, 64))
@@ -7135,7 +7134,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         ItemList.MixedAlloyPlate.get(4),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 4),
+                        ItemList.CarbonFiberPlate.get(4),
                         NHItemList.AluminiumIronPlate.get())
                 .circuit(3).itemOutputs(NHItemList.ReinforcedAluminiumIronPlate.get()).duration(5 * SECONDS)
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
@@ -8498,7 +8497,7 @@ public class AssemblerRecipes implements Runnable {
                         ItemList.Circuit_Silicon_Wafer.get(2),
                         Circuits.LV.get(2),
                         ItemList.ReinforcedGlass.get(1L),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
+                        ItemList.CarbonFiberPlate.get(1),
                         MaterialLibAPI.getStack(Materials.RedAlloy, TEBlockShapes.wireGt01, 2),
                         NHItemList.AluminiumIronPlate.get())
                 .itemOutputs(ItemList.Cover_SolarPanel.get(1L))

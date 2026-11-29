@@ -45,11 +45,7 @@ public class ScriptNuclearControl implements IScriptLoader {
         final ItemStack NC2_REMOTE_SENSOR_KIT = getModItem(IC2NuclearControl.ID, "ItemRemoteSensorKit", 1, 0);
         final ItemStack NC2_PANEL_MEMORY_CARD = getModItem(IC2NuclearControl.ID, "ItemPanelMemoryCard", 1, 0);
 
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        NC2_REMOTE_SENSOR_KIT,
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 2, 0),
-                        Circuits.LV.get(2))
+        GTValues.RA.stdBuilder().itemInputs(NC2_REMOTE_SENSOR_KIT, ItemList.CarbonFiberPlate.get(2), Circuits.LV.get(2))
                 .itemOutputs(NC2_PANEL_MEMORY_CARD).duration(10 * SECONDS).eut(TierEU.RECIPE_LV / 2)
                 .addTo(assemblerRecipes);
 
@@ -158,9 +154,9 @@ public class ScriptNuclearControl implements IScriptLoader {
                 getModItem(IC2NuclearControl.ID, "ItemUpgrade", 1, 0),
                 getModItem(IC2NuclearControl.ID, "blockNuclearControlMain", 1, 4),
                 getModItem(IC2NuclearControl.ID, "ItemUpgrade", 1, 1),
-                "plateAlloyCarbon",
+                "plateCarbonFiber",
                 "circuitAdvanced",
-                "plateAlloyCarbon",
+                "plateCarbonFiber",
                 "craftingToolWrench",
                 "craftingToolHardHammer",
                 "craftingToolScrewdriver");
@@ -169,9 +165,9 @@ public class ScriptNuclearControl implements IScriptLoader {
                 getModItem(IC2NuclearControl.ID, "ItemUpgrade", 1, 0),
                 getModItem(IC2NuclearControl.ID, "blockNuclearControlMain", 1, 5),
                 getModItem(IC2NuclearControl.ID, "ItemUpgrade", 1, 1),
-                "plateAlloyCarbon",
+                "plateCarbonFiber",
                 "plateSteel",
-                "plateAlloyCarbon",
+                "plateCarbonFiber",
                 "craftingToolWrench",
                 "craftingToolHardHammer",
                 "craftingToolScrewdriver");
@@ -249,9 +245,9 @@ public class ScriptNuclearControl implements IScriptLoader {
                 getModItem(IndustrialCraft2.ID, "itemFreq", 1, 0),
                 getModItem(IC2NuclearControl.ID, "blockNuclearControlMain", 1, 5),
                 getModItem(IndustrialCraft2.ID, "itemFreq", 1, 0),
-                "plateAlloyCarbon",
+                "plateCarbonFiber",
                 getModItem(IC2NuclearControl.ID, "ItemUpgrade", 1, 0),
-                "plateAlloyCarbon");
+                "plateCarbonFiber");
 
         GTValues.RA.stdBuilder() // Remote Sensor Kit
                 .itemInputs(
@@ -331,7 +327,7 @@ public class ScriptNuclearControl implements IScriptLoader {
                         getModItem(IC2NuclearControl.ID, "ItemUpgrade", 1, 0),
                         getModItem(IC2NuclearControl.ID, "blockNuclearControlMain", 1, 4),
                         getModItem(IC2NuclearControl.ID, "ItemUpgrade", 1, 1),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
+                        ItemList.CarbonFiberPlate.get(1),
                         Circuits.HV.get(1))
                 .itemOutputs(getModItem(IC2NuclearControl.ID, "blockNuclearControlMain", 1, 9)).duration(20 * SECONDS)
                 .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
@@ -340,7 +336,7 @@ public class ScriptNuclearControl implements IScriptLoader {
                         getModItem(IC2NuclearControl.ID, "ItemUpgrade", 1, 0),
                         getModItem(IC2NuclearControl.ID, "blockNuclearControlMain", 1, 5),
                         getModItem(IC2NuclearControl.ID, "ItemUpgrade", 1, 1),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
+                        ItemList.CarbonFiberPlate.get(1),
                         MaterialLibAPI.getStack(Materials.Steel, Shapes.plate, 1))
                 .itemOutputs(getModItem(IC2NuclearControl.ID, "blockNuclearControlMain", 1, 10)).duration(20 * SECONDS)
                 .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);

@@ -482,13 +482,13 @@ public class ScriptEMT implements IScriptLoader {
                 getModItem(ElectroMagicTools.ID, "ThaumiumWing", 1, 0),
                 getModItem(IndustrialCraft2.ID, "itemArmorNanoChestplate", 1, wildcard),
                 OrePrefixes.wireFine.ingredient(Materials.Titanium),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
+                ItemList.CarbonFiberPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Titanium),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
+                ItemList.CarbonFiberPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Titanium),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
+                ItemList.CarbonFiberPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Titanium),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
+                ItemList.CarbonFiberPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Titanium));
         TCHelper.addResearchPage(
                 "NanosuitWings",

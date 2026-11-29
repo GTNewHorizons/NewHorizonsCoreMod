@@ -56,7 +56,7 @@ public class MechanicalArmorRecipes {
                 .itemInputs(
                         NHItemList.MoldHelmet.get(0),
                         MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 20),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 5, 0, missing))
+                        ItemList.CarbonFiberPlate.get(5))
                 .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 2000))
                 .itemOutputs(ItemList.Mechanical_Helmet.get(1)).duration(20 * SECONDS).eut(TierEU.RECIPE_HV)
                 .addTo(formingPressRecipes);
@@ -65,7 +65,7 @@ public class MechanicalArmorRecipes {
                 .itemInputs(
                         NHItemList.MoldChestplate.get(0),
                         MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 32),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 8, 0, missing))
+                        ItemList.CarbonFiberPlate.get(8))
                 .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 2000))
                 .itemOutputs(ItemList.Mechanical_Chestplate.get(1)).duration(20 * SECONDS).eut(TierEU.RECIPE_HV)
                 .addTo(formingPressRecipes);
@@ -74,7 +74,7 @@ public class MechanicalArmorRecipes {
                 .itemInputs(
                         NHItemList.MoldLeggings.get(0),
                         MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 28),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 7, 0, missing))
+                        ItemList.CarbonFiberPlate.get(7))
                 .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 2000))
                 .itemOutputs(ItemList.Mechanical_Leggings.get(1)).duration(20 * SECONDS).eut(TierEU.RECIPE_HV)
                 .addTo(formingPressRecipes);
@@ -83,7 +83,7 @@ public class MechanicalArmorRecipes {
                 .itemInputs(
                         NHItemList.MoldBoots.get(0),
                         MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 16),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 4, 0, missing))
+                        ItemList.CarbonFiberPlate.get(4))
                 .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 2000))
                 .itemOutputs(ItemList.Mechanical_Boots.get(1)).duration(20 * SECONDS).eut(TierEU.RECIPE_HV)
                 .addTo(formingPressRecipes);
@@ -135,7 +135,7 @@ public class MechanicalArmorRecipes {
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.stick, 2),
                         ItemList.Electric_Piston_HV.get(1),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 8, 0, missing),
+                        ItemList.CarbonFiberPlate.get(8),
                         MaterialLibAPI.getStack(Materials.Aluminium, Shapes.foil, 16))
                 .fluidInputs(
                         MaterialLibAPI.getFluidStack(Materials.StainlessSteel, FluidShapes.fluidMolten, INGOTS * 2))

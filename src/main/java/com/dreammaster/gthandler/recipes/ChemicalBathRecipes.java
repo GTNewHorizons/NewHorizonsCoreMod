@@ -40,7 +40,6 @@ import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.enums.materials.TEBlockShapes;
 import gregtech.api.material.MaterialUtils;
-import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTUtility;
 
 public class ChemicalBathRecipes implements Runnable {
@@ -137,7 +136,7 @@ public class ChemicalBathRecipes implements Runnable {
                 .itemOutputs(MaterialLibAPI.getStack(Materials.EpoxidFiberReinforced, Shapes.plate, 1))
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Epoxid, FluidShapes.fluidMolten, 144))
                 .duration(12 * SECONDS).eut(TierEU.RECIPE_LV / 2).addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(GTModHandler.getIC2Item("carbonFiber", 1))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.RawCarbonFiber.get(1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.EpoxidFiberReinforced, Shapes.plate, 1))
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Epoxid, FluidShapes.fluidMolten, 144))
                 .duration(12 * SECONDS).eut(TierEU.RECIPE_LV / 2).addTo(chemicalBathRecipes);

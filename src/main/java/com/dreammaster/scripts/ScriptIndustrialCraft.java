@@ -297,15 +297,15 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 12));
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 9),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
+                ItemList.CarbonFiberPlate.get(1),
+                ItemList.CarbonFiberPlate.get(1),
+                ItemList.CarbonFiberPlate.get(1),
+                ItemList.CarbonFiberPlate.get(1),
                 "ringIridium",
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0));
+                ItemList.CarbonFiberPlate.get(1),
+                ItemList.CarbonFiberPlate.get(1),
+                ItemList.CarbonFiberPlate.get(1),
+                ItemList.CarbonFiberPlate.get(1));
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemwcarbonrotor", 1, 1),
                 GregtechItemList.TungstenSteelShaft.get(1),
@@ -1306,7 +1306,7 @@ public class ScriptIndustrialCraft implements IScriptLoader {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Steel, Shapes.plate, 4),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 2, 0),
+                        ItemList.CarbonFiberPlate.get(2),
                         ItemList.MixedAlloyPlate.get(2),
                         ItemList.Casing_LV.get(1L))
                 .circuit(1).itemOutputs(getModItem(IndustrialCraft2.ID, "blockMachine", 1, 12))
@@ -1336,15 +1336,12 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "itemPartCoalChunk", 1, 0)).duration(1 * MINUTES)
                 .eut(TierEU.RECIPE_MV).specialValue(1000).addTo(blastFurnaceRecipes);
         GTValues.RA.stdBuilder().itemInputs(NHItemList.BioOrganicMesh.get(1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemPartCarbonMesh", 1, 0)).duration(30 * SECONDS)
-                .eut(TierEU.RECIPE_MV).specialValue(1000).addTo(blastFurnaceRecipes);
+                .itemOutputs(ItemList.CarbonFiberMesh.get(1)).duration(30 * SECONDS).eut(TierEU.RECIPE_MV)
+                .specialValue(1000).addTo(blastFurnaceRecipes);
         GTValues.RA.stdBuilder().itemInputs(NHItemList.BioCarbonPlate.get(1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0)).duration(30 * SECONDS)
-                .eut(TierEU.RECIPE_MV).specialValue(1000).addTo(blastFurnaceRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonMesh", 8, 0),
-                        NHItemList.ExtruderShapeBoat.get(0))
+                .itemOutputs(ItemList.CarbonFiberPlate.get(1)).duration(30 * SECONDS).eut(TierEU.RECIPE_MV)
+                .specialValue(1000).addTo(blastFurnaceRecipes);
+        GTValues.RA.stdBuilder().itemInputs(ItemList.CarbonFiberMesh.get(8), NHItemList.ExtruderShapeBoat.get(0))
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "itemBoat", 1, 0)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_LV).addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
