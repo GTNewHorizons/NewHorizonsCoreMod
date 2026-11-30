@@ -1562,7 +1562,7 @@ public class ScriptRailcraft implements IScriptLoader {
                         "{display:{Lore:[0:\"§7§oDesigned by Railcraft, Inc.\"]}}"));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Railcraft.ID, "backpack.trackman.t1", 1, 0),
                 getModItem(Railcraft.ID, "backpack.trackman.t2", 1, 0),
                 "abc",
@@ -1588,7 +1588,7 @@ public class ScriptRailcraft implements IScriptLoader {
                 getModItem(Forestry.ID, "craftingMaterial", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Railcraft.ID, "backpack.iceman.t1", 1, 0),
                 getModItem(Railcraft.ID, "backpack.iceman.t2", 1, 0),
                 "abc",
@@ -1614,7 +1614,7 @@ public class ScriptRailcraft implements IScriptLoader {
                 getModItem(Forestry.ID, "craftingMaterial", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Railcraft.ID, "backpack.apothecary.t1", 1, 0),
                 getModItem(Railcraft.ID, "backpack.apothecary.t2", 1, 0),
                 "abc",

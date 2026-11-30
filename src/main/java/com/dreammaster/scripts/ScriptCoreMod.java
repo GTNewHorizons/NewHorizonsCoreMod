@@ -644,7 +644,7 @@ public class ScriptCoreMod implements IScriptLoader {
                 .addTo(extractorRecipes);
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("seedoil", 500),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 500),
                 getModItem(Forestry.ID, "sturdyMachine", 1, 0),
                 NHItemList.EngineCore.get(),
                 "abc",

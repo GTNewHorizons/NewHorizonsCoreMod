@@ -2637,7 +2637,7 @@ public class ScriptForestry implements IScriptLoader {
                 MaterialLibAPI.getStack(Materials.Steel, Shapes.screw, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 1000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 1000),
                 null,
                 getModItem(Forestry.ID, "core", 1, 1),
                 "abc",
@@ -2661,7 +2661,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Minecraft.ID, "fence", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 1000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 1000),
                 getModItem(Forestry.ID, "frameImpregnated", 1, 0),
                 getModItem(Forestry.ID, "apiculture", 1, 0),
                 "abc",
@@ -2713,7 +2713,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "crate", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 1000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 1000),
                 getModItem(Minecraft.ID, "chest", 1, 0),
                 getModItem(Forestry.ID, "arboriculture", 1, 0),
                 "abc",
@@ -2739,7 +2739,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "crate", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 1000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 1000),
                 getModItem(Minecraft.ID, "chest", 1, 0),
                 getModItem(Forestry.ID, "lepidopterology", 1, 0),
                 "abc",
@@ -5215,7 +5215,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 10,
-                FluidRegistry.getFluidStack("seedoil", 100),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 100),
                 null,
                 getModItem(Forestry.ID, "oakStick", 1, 0),
                 "abc",
@@ -5225,7 +5225,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Minecraft.ID, "stick", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 10,
-                FluidRegistry.getFluidStack("seedoil", 100),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 100),
                 null,
                 getModItem(Forestry.ID, "oakStick", 1, 0),
                 "abc",
@@ -5235,7 +5235,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Natura.ID, "natura.stick", 1, wildcard));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("seedoil", 250),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 250),
                 null,
                 getModItem(Forestry.ID, "frameImpregnated", 1, 0),
                 "abc",
@@ -5435,7 +5435,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "honeyDrop", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("seedoil", 200),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 200),
                 getModItem(Minecraft.ID, "paper", 1, 0),
                 getModItem(Forestry.ID, "letters", 4, 0),
                 "abc",
@@ -5453,7 +5453,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Minecraft.ID, "paper", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("seedoil", 200),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 200),
                 getModItem(Minecraft.ID, "paper", 1, 0),
                 getModItem(Forestry.ID, "letters", 4, 0),
                 "abc",
@@ -5471,7 +5471,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Minecraft.ID, "paper", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("seedoil", 200),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 200),
                 getModItem(Minecraft.ID, "paper", 1, 0),
                 getModItem(Forestry.ID, "letters", 4, 0),
                 "abc",
@@ -5489,7 +5489,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Minecraft.ID, "paper", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 40,
-                FluidRegistry.getFluidStack("seedoil", 400),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 400),
                 getModItem(Minecraft.ID, "book", 1, 0),
                 getModItem(Forestry.ID, "catalogue", 1, 0),
                 "abc",
@@ -5499,7 +5499,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "stamps", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 40,
-                FluidRegistry.getFluidStack("seedoil", 400),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 400),
                 getModItem(Minecraft.ID, "book", 1, 0),
                 getModItem(Forestry.ID, "catalogue", 1, 0),
                 "abc",
@@ -5509,7 +5509,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "stamps", 1, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 40,
-                FluidRegistry.getFluidStack("seedoil", 400),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 400),
                 getModItem(Minecraft.ID, "book", 1, 0),
                 getModItem(Forestry.ID, "catalogue", 1, 0),
                 "abc",
@@ -5519,7 +5519,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "stamps", 1, 2));
         RecipeManagers.carpenterManager.addRecipe(
                 40,
-                FluidRegistry.getFluidStack("seedoil", 400),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 400),
                 getModItem(Minecraft.ID, "book", 1, 0),
                 getModItem(Forestry.ID, "catalogue", 1, 0),
                 "abc",
@@ -5529,7 +5529,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "stamps", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 40,
-                FluidRegistry.getFluidStack("seedoil", 400),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 400),
                 getModItem(Minecraft.ID, "book", 1, 0),
                 getModItem(Forestry.ID, "catalogue", 1, 0),
                 "abc",
@@ -5539,7 +5539,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "stamps", 1, 4));
         RecipeManagers.carpenterManager.addRecipe(
                 40,
-                FluidRegistry.getFluidStack("seedoil", 400),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 400),
                 getModItem(Minecraft.ID, "book", 1, 0),
                 getModItem(Forestry.ID, "catalogue", 1, 0),
                 "abc",
@@ -5549,7 +5549,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "stamps", 1, 5));
         RecipeManagers.carpenterManager.addRecipe(
                 40,
-                FluidRegistry.getFluidStack("seedoil", 400),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 400),
                 getModItem(Minecraft.ID, "book", 1, 0),
                 getModItem(Forestry.ID, "catalogue", 1, 0),
                 "abc",
@@ -5577,7 +5577,7 @@ public class ScriptForestry implements IScriptLoader {
                 ItemList.Plank_Oak.get(1L));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Forestry.ID, "minerBag", 1, 0),
                 getModItem(Forestry.ID, "minerBagT2", 1, 0),
                 "abc",
@@ -5603,7 +5603,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "craftingMaterial", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Forestry.ID, "diggerBag", 1, 0),
                 getModItem(Forestry.ID, "diggerBagT2", 1, 0),
                 "abc",
@@ -5629,7 +5629,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "craftingMaterial", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Forestry.ID, "foresterBag", 1, 0),
                 getModItem(Forestry.ID, "foresterBagT2", 1, 0),
                 "abc",
@@ -5655,7 +5655,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "craftingMaterial", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Forestry.ID, "hunterBag", 1, 0),
                 getModItem(Forestry.ID, "hunterBagT2", 1, 0),
                 "abc",
@@ -5681,7 +5681,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "craftingMaterial", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Forestry.ID, "builderBag", 1, 0),
                 getModItem(Forestry.ID, "builderBagT2", 1, 0),
                 "abc",
@@ -5707,7 +5707,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "craftingMaterial", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Forestry.ID, "coinBag", 1, 0),
                 getModItem(Forestry.ID, "coinBagT2", 1, 0),
                 "abc",
@@ -5747,25 +5747,25 @@ public class ScriptForestry implements IScriptLoader {
                 new ItemStack(BOPBlockRegistrator.sapling_Rainforest, 1, 0),
                 75,
                 1.f,
-                FluidRegistry.getFluidStack("biomass", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Biomass, FluidShapes.fluidLiquid, 1000),
                 FluidRegistry.getFluidStack("juice", 1));
         RecipeManagers.fermenterManager.addRecipe(
                 new ItemStack(BOPBlockRegistrator.sapling_Rainforest, 1, 0),
                 75,
                 1.f,
-                FluidRegistry.getFluidStack("biomass", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Biomass, FluidShapes.fluidLiquid, 1000),
                 FluidRegistry.getFluidStack("for.honey", 1));
         RecipeManagers.fermenterManager.addRecipe(
                 new ItemStack(BOPBlockRegistrator.sapling_Rainforest, 1, 0),
                 75,
                 1.f,
-                FluidRegistry.getFluidStack("biomass", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Biomass, FluidShapes.fluidLiquid, 1000),
                 FluidRegistry.getFluidStack("honey", 1));
         RecipeManagers.fermenterManager.addRecipe(
                 new ItemStack(BOPBlockRegistrator.sapling_Rainforest, 1, 0),
                 50,
                 1.f,
-                FluidRegistry.getFluidStack("biomass", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Biomass, FluidShapes.fluidLiquid, 1000),
                 FluidRegistry.getFluidStack("water", 1));
         GTValues.RA.stdBuilder().itemInputs(getModItem(Forestry.ID, "mulch", 1, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("short.mead", 1000))

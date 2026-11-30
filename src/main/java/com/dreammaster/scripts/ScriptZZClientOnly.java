@@ -17,6 +17,7 @@ import com.dreammaster.config.CoreModConfig;
 import com.dreammaster.item.NHItemList;
 import com.dreammaster.main.MainRegistry;
 import com.dreammaster.network.msg.ZZClientOnlySyncMessage;
+import com.ruling_0.materiallib.api.MaterialLibAPI;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Optional;
@@ -29,6 +30,8 @@ import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Mods;
 import gregtech.api.enums.TierEU;
+import gregtech.api.enums.materials.FluidShapes;
+import gregtech.api.enums.materials.Materials;
 import gregtech.api.util.GTRecipe;
 
 public class ScriptZZClientOnly implements IScriptLoader {
@@ -57,7 +60,7 @@ public class ScriptZZClientOnly implements IScriptLoader {
 
                     new CarpenterRecipe(
                             10,
-                            FluidRegistry.getFluidStack("seedoil", 100),
+                            MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 100),
                             getModItem(Minecraft.ID, "paper", 1, 0),
                             ShapedRecipeCustom.createShapedRecipe(
                                     getModItem(Forestry.ID, "stamps", 1, 0),
@@ -82,7 +85,7 @@ public class ScriptZZClientOnly implements IScriptLoader {
                                     ItemList.Credit_Greg_Copper.get(1L))),
                     new CarpenterRecipe(
                             10,
-                            FluidRegistry.getFluidStack("seedoil", 100),
+                            MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 100),
                             getModItem(Minecraft.ID, "paper", 1, 0),
                             ShapedRecipeCustom.createShapedRecipe(
                                     getModItem(Forestry.ID, "stamps", 1, 0),
@@ -93,7 +96,7 @@ public class ScriptZZClientOnly implements IScriptLoader {
                                     ItemList.Credit_Greg_Cupronickel.get(1L))),
                     new CarpenterRecipe(
                             10,
-                            FluidRegistry.getFluidStack("seedoil", 100),
+                            MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 100),
                             getModItem(Minecraft.ID, "paper", 1, 0),
                             ShapedRecipeCustom.createShapedRecipe(
                                     getModItem(Forestry.ID, "stamps", 1, 0),
@@ -118,7 +121,7 @@ public class ScriptZZClientOnly implements IScriptLoader {
                                     ItemList.Credit_Copper.get(1L))),
                     new CarpenterRecipe(
                             10,
-                            FluidRegistry.getFluidStack("seedoil", 100),
+                            MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 100),
                             getModItem(Minecraft.ID, "paper", 1, 0),
                             ShapedRecipeCustom.createShapedRecipe(
                                     getModItem(Forestry.ID, "stamps", 1, 1),
@@ -131,7 +134,7 @@ public class ScriptZZClientOnly implements IScriptLoader {
                                     ItemList.Credit_Greg_Cupronickel.get(1L))),
                     new CarpenterRecipe(
                             10,
-                            FluidRegistry.getFluidStack("seedoil", 100),
+                            MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 100),
                             getModItem(Minecraft.ID, "paper", 1, 0),
                             ShapedRecipeCustom.createShapedRecipe(
                                     getModItem(Forestry.ID, "stamps", 1, 2),
@@ -150,7 +153,7 @@ public class ScriptZZClientOnly implements IScriptLoader {
                                     ItemList.Credit_Greg_Cupronickel.get(1L))),
                     new CarpenterRecipe(
                             10,
-                            FluidRegistry.getFluidStack("seedoil", 100),
+                            MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 100),
                             getModItem(Minecraft.ID, "paper", 1, 0),
                             ShapedRecipeCustom.createShapedRecipe(
                                     getModItem(Forestry.ID, "stamps", 1, 3),
@@ -165,7 +168,7 @@ public class ScriptZZClientOnly implements IScriptLoader {
                                     ItemList.Credit_Greg_Cupronickel.get(1L))),
                     new CarpenterRecipe(
                             10,
-                            FluidRegistry.getFluidStack("seedoil", 100),
+                            MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 100),
                             getModItem(Minecraft.ID, "paper", 1, 0),
                             ShapedRecipeCustom.createShapedRecipe(
                                     getModItem(Forestry.ID, "stamps", 1, 4),
@@ -186,7 +189,7 @@ public class ScriptZZClientOnly implements IScriptLoader {
                                     ItemList.Credit_Greg_Cupronickel.get(1L))),
                     new CarpenterRecipe(
                             10,
-                            FluidRegistry.getFluidStack("seedoil", 100),
+                            MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 100),
                             getModItem(Minecraft.ID, "paper", 1, 0),
                             ShapedRecipeCustom.createShapedRecipe(
                                     getModItem(Forestry.ID, "stamps", 1, 5),
@@ -211,7 +214,7 @@ public class ScriptZZClientOnly implements IScriptLoader {
                                     ItemList.Credit_Greg_Silver.get(1L))),
                     new CarpenterRecipe(
                             10,
-                            FluidRegistry.getFluidStack("seedoil", 100),
+                            MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 100),
                             getModItem(Minecraft.ID, "paper", 1, 0),
                             ShapedRecipeCustom.createShapedRecipe(
                                     getModItem(Forestry.ID, "stamps", 1, 6),

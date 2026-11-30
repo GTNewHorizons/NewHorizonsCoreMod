@@ -37,6 +37,7 @@ import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Mods;
 import gregtech.api.enums.TierEU;
+import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.enums.materials.TEBlockShapes;
@@ -120,7 +121,7 @@ public class ScriptMagicBees implements IScriptLoader {
         ForestryHelper.removeCarpenterRecipe(getModItem(MagicBees.ID, "backpack.thaumaturgeT2", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(MagicBees.ID, "backpack.thaumaturgeT1", 1, 0),
                 getModItem(MagicBees.ID, "backpack.thaumaturgeT2", 1, 0),
                 "abc",
