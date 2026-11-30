@@ -876,8 +876,9 @@ public class ScriptCoreMod implements IScriptLoader {
                 .outputChances(5000).fluidInputs(FluidRegistry.getFluidStack("methanol", 8))
                 .duration(7 * SECONDS + 10 * TICKS).eut(20).addTo(autoclaveRecipes);
         GTValues.RA.stdBuilder().itemInputs(ItemList.IC2_Plantball.get(16)).itemOutputs(NHItemList.RawBioFiber.get())
-                .outputChances(9000).fluidInputs(FluidRegistry.getFluidStack("fuel", 8)).duration(5 * SECONDS).eut(20)
-                .addTo(autoclaveRecipes);
+                .outputChances(9000)
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Diesel, FluidShapes.fluidLiquid, 8))
+                .duration(5 * SECONDS).eut(20).addTo(autoclaveRecipes);
         GTValues.RA.stdBuilder().itemInputs(ItemList.IC2_Plantball.get(16)).itemOutputs(NHItemList.RawBioFiber.get())
                 .outputChances(10000).fluidInputs(FluidRegistry.getFluidStack("nitrofuel", 8))
                 .duration(2 * SECONDS + 10 * TICKS).eut(20).addTo(autoclaveRecipes);
