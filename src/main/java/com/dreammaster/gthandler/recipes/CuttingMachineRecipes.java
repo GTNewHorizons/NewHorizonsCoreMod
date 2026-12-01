@@ -22,7 +22,6 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.material.MaterialUtils;
-import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTUtility;
 
 public class CuttingMachineRecipes implements Runnable {
@@ -138,7 +137,8 @@ public class CuttingMachineRecipes implements Runnable {
 
             GTValues.RA.stdBuilder()
                     .itemInputs(getModItem(ProjectRedIllumination.ID, "projectred.illumination.lamp", 1, 16))
-                    .itemOutputs(getModItem(ZTones.ID, "lampf", 4, 0)).fluidInputs(GTModHandler.getDistilledWater(75L))
+                    .itemOutputs(getModItem(ZTones.ID, "lampf", 4, 0))
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 75))
                     .duration(10 * SECONDS).eut(4).addTo(cutterRecipes);
 
             GTValues.RA.stdBuilder()
@@ -164,7 +164,8 @@ public class CuttingMachineRecipes implements Runnable {
 
             GTValues.RA.stdBuilder()
                     .itemInputs(getModItem(ProjectRedIllumination.ID, "projectred.illumination.lamp", 1, 24))
-                    .itemOutputs(getModItem(ZTones.ID, "lampt", 4, 0)).fluidInputs(GTModHandler.getDistilledWater(75L))
+                    .itemOutputs(getModItem(ZTones.ID, "lampt", 4, 0))
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 75))
                     .duration(10 * SECONDS).eut(4).addTo(cutterRecipes);
 
             GTValues.RA.stdBuilder()
@@ -190,7 +191,8 @@ public class CuttingMachineRecipes implements Runnable {
 
             GTValues.RA.stdBuilder()
                     .itemInputs(getModItem(ProjectRedIllumination.ID, "projectred.illumination.lamp", 1, 23))
-                    .itemOutputs(getModItem(ZTones.ID, "lampb", 4, 0)).fluidInputs(GTModHandler.getDistilledWater(75L))
+                    .itemOutputs(getModItem(ZTones.ID, "lampb", 4, 0))
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 75))
                     .duration(10 * SECONDS).eut(4).addTo(cutterRecipes);
 
             GTValues.RA.stdBuilder()
@@ -242,7 +244,7 @@ public class CuttingMachineRecipes implements Runnable {
                         .fluidInputs(GTUtility.getWater(4L)).itemOutputs(getModItem(Chisel.ID, "carpet", 2, meta))
                         .duration(5 * SECONDS).eut(7).addTo(cutterRecipes);
                 GTValues.RA.stdBuilder().itemInputs(getModItem(Chisel.ID, "carpet_block", 1, meta))
-                        .fluidInputs(GTModHandler.getDistilledWater(3L))
+                        .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 3))
                         .itemOutputs(getModItem(Chisel.ID, "carpet", 2, meta)).duration(5 * SECONDS).eut(7)
                         .addTo(cutterRecipes);
                 GTValues.RA.stdBuilder().itemInputs(getModItem(Chisel.ID, "carpet_block", 1, meta))

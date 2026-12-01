@@ -41,7 +41,6 @@ import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.fluid.GTFluidFactory;
 import gregtech.api.material.MaterialUtils;
-import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTUtility;
 import gregtech.api.util.recipe.Sievert;
 
@@ -117,8 +116,8 @@ public class BioItemLoader {
                 .addTo(centrifugeRecipes);
 
         RA.stdBuilder().itemInputs(new ItemStack(BIOTEMS, 1, 1)).circuit(11).itemOutputs(new ItemStack(BIOTEMS, 1, 2))
-                .fluidInputs(GTModHandler.getDistilledWater(1000)).duration(30 * SECONDS).eut(TierEU.RECIPE_HV)
-                .addTo(mixerRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 1000))
+                .duration(30 * SECONDS).eut(TierEU.RECIPE_HV).addTo(mixerRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.MeatRaw, Shapes.dust, 1))
                 .fluidOutputs(new FluidStack(BIOFLUIDS[1], 125)).duration(15 * SECONDS).eut(TierEU.RECIPE_MV)

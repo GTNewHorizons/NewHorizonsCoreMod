@@ -8237,7 +8237,8 @@ public class AssemblerRecipes implements Runnable {
                             getModItem(GalaxySpace.ID, "tcetieblocks", 64, 0),
                             getModItem(GalaxySpace.ID, "tcetieblocks", 64, 2),
                             getModItem(GalaxySpace.ID, "tcetiedandelions", 64, 4))
-                    .circuit(17).fluidInputs(GTModHandler.getDistilledWater(10000))
+                    .circuit(17)
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 10000))
                     .itemOutputs(new ItemStack(ModBlocks.blocks.get("TE"), 1, 0)).duration(15 * SECONDS)
                     .eut(TierEU.RECIPE_UEV).addTo(assemblerRecipes);
             // Alpha Centauri Bb

@@ -897,7 +897,8 @@ public class ScriptCoreMod implements IScriptLoader {
                 .fluidInputs(FluidRegistry.getFluidStack("water", 288)).duration(1 * MINUTES).eut(TierEU.RECIPE_HV / 2)
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(ItemList.IridiumAlloyPlate.get(1))
-                .itemOutputs(ItemList.IridiumAlloyItemCasing.get(2)).fluidInputs(GTModHandler.getDistilledWater(160))
+                .itemOutputs(ItemList.IridiumAlloyItemCasing.get(2))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 160))
                 .duration(1 * MINUTES).eut(TierEU.RECIPE_HV / 2).addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(ItemList.IridiumAlloyPlate.get(1))
                 .itemOutputs(ItemList.IridiumAlloyItemCasing.get(2))
@@ -1214,8 +1215,8 @@ public class ScriptCoreMod implements IScriptLoader {
                 .fluidInputs(GTUtility.getWater(20)).duration(22 * SECONDS).eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(new ItemStack(Blocks.obsidian))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Obsidian, Shapes.plate, 2))
-                .fluidInputs(GTModHandler.getDistilledWater(15)).duration(22 * SECONDS).eut(TierEU.RECIPE_LV)
-                .addTo(cutterRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 15))
+                .duration(22 * SECONDS).eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(new ItemStack(Blocks.obsidian))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Obsidian, Shapes.plate, 2))
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 5))

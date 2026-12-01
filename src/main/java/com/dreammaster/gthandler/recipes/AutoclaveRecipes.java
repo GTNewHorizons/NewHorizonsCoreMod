@@ -22,7 +22,6 @@ import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.material.MaterialUtils;
-import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTUtility;
 
 public class AutoclaveRecipes implements Runnable {
@@ -48,8 +47,8 @@ public class AutoclaveRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(getModItem(EnderZoo.ID, "enderFragment", 4, 0)).circuit(2)
                 .itemOutputs(new ItemStack(Items.ender_pearl, 1, 0)).outputChances(9000)
-                .fluidInputs(GTModHandler.getDistilledWater(50L)).duration(45 * SECONDS).eut(TierEU.RECIPE_LV)
-                .addTo(autoclaveRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 50))
+                .duration(45 * SECONDS).eut(TierEU.RECIPE_LV).addTo(autoclaveRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(getModItem(EnderZoo.ID, "enderFragment", 4, 0)).circuit(3)
                 .itemOutputs(new ItemStack(Items.ender_pearl, 1, 0)).outputChances(10000)
@@ -63,8 +62,8 @@ public class AutoclaveRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.EnderPearl, Shapes.dust, 1)).circuit(2)
                 .itemOutputs(new ItemStack(Items.ender_pearl, 1, 0)).outputChances(9000)
-                .fluidInputs(GTModHandler.getDistilledWater(75L)).duration(60 * SECONDS).eut(TierEU.RECIPE_LV)
-                .addTo(autoclaveRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 75))
+                .duration(60 * SECONDS).eut(TierEU.RECIPE_LV).addTo(autoclaveRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.EnderPearl, Shapes.dust, 1)).circuit(3)
                 .itemOutputs(new ItemStack(Items.ender_pearl, 1, 0)).outputChances(10000)
@@ -88,8 +87,8 @@ public class AutoclaveRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.GalliumArsenide, Shapes.dust, 2))
                 .itemOutputs(ItemList.GalliumArsenideCrystal.get(1L)).outputChances(9000)
-                .fluidInputs(GTModHandler.getDistilledWater(100L)).duration(20 * SECONDS).eut(TierEU.RECIPE_HV)
-                .addTo(autoclaveRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 100))
+                .duration(20 * SECONDS).eut(TierEU.RECIPE_HV).addTo(autoclaveRecipes);
 
         if (GalacticraftMars.isModLoaded()) {
 

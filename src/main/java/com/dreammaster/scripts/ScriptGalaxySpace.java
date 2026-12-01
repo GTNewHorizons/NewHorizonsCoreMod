@@ -302,7 +302,8 @@ public class ScriptGalaxySpace implements IScriptLoader {
                 .fluidInputs(GTUtility.getWater(1000)).duration(3 * MINUTES).eut(TierEU.RECIPE_HV)
                 .addTo(autoclaveRecipes);
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.MysteriousCrystal, Shapes.dust, 1))
-                .itemOutputs(getGSItem("item.UnknowCrystal", 1, 0)).fluidInputs(GTModHandler.getDistilledWater(1000))
+                .itemOutputs(getGSItem("item.UnknowCrystal", 1, 0))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 1000))
                 .duration(2 * MINUTES).eut(TierEU.RECIPE_HV).addTo(autoclaveRecipes);
         GTValues.RA.stdBuilder().itemInputs(ItemList.TaHfNanoparticles.get(1))
                 .itemOutputs(ItemList.TaHfCNanofibers.get(5))
