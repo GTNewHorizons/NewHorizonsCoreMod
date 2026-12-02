@@ -7,8 +7,12 @@ import static gregtech.api.recipe.RecipeMaps.fluidHeaterRecipes;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
 import static net.minecraftforge.fluids.FluidRegistry.getFluidStack;
 
+import com.ruling_0.materiallib.api.MaterialLibAPI;
+
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.TierEU;
+import gregtech.api.enums.materials.FluidShapes;
+import gregtech.api.enums.materials.Materials;
 import gregtech.api.util.GTModHandler;
 
 public class FluidHeaterRecipes implements Runnable {
@@ -17,8 +21,8 @@ public class FluidHeaterRecipes implements Runnable {
     public void run() {
 
         GTValues.RA.stdBuilder().fluidInputs(GTModHandler.getSteam(3840))
-                .fluidOutputs(GTModHandler.getSuperHeatedSteam(3840)).duration(5 * SECONDS).eut(TierEU.RECIPE_LuV)
-                .addTo(fluidHeaterRecipes);
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.SuperheatedSteam, FluidShapes.fluidGas, 3840))
+                .duration(5 * SECONDS).eut(TierEU.RECIPE_LuV).addTo(fluidHeaterRecipes);
         if (PamsHarvestCraft.isModLoaded()) {
             GTValues.RA.stdBuilder().fluidInputs(getFluidStack("milk", 250))
                     .itemOutputs(getModItem(PamsHarvestCraft.ID, "freshmilkItem", 1, 0)).duration(2 * SECONDS)
