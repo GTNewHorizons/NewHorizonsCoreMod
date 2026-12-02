@@ -616,7 +616,7 @@ public class AssemblerRecipes implements Runnable {
         // IC2 Charging Batteries
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 4, WILDCARD),
+                        ItemList.Battery_RE_LV_Sodium.get(4),
                         Circuits.LV.get(1),
                         MaterialLibAPI.getStack(Materials.Tin, TEBlockShapes.cableGt01, 1))
                 .circuit(1).itemOutputs(getModItem(IndustrialCraft2.ID, "itemBatChargeRE", 1, 0))
@@ -625,10 +625,7 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, WILDCARD),
+                        ItemList.Battery_RE_MV_Sodium.get(4),
                         getModItem(IndustrialCraft2.ID, "reactorHeatSwitchSpread", 1, 1),
                         getModItem(IndustrialCraft2.ID, "reactorHeatSwitch", 1, 1),
                         MaterialLibAPI.getStack(Materials.Copper, TEBlockShapes.cableGt02, 1))

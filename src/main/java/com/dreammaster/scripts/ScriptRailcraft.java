@@ -932,12 +932,12 @@ public class ScriptRailcraft implements IScriptLoader {
                 getModItem(Railcraft.ID, "detector", 1, 10),
                 "plateRedAlloy",
                 "plateSteel",
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, wildcard),
+                ItemList.Battery_RE_MV_Sodium.get(1),
                 "plateSteel");
         addShapedRecipe(
                 getModItem(Railcraft.ID, "machine.gamma", 2, 7),
                 "plateSteel",
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, wildcard),
+                ItemList.Battery_RE_MV_Sodium.get(1),
                 "plateSteel",
                 "plateRedAlloy",
                 getModItem(Railcraft.ID, "detector", 1, 10),

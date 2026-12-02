@@ -1155,14 +1155,14 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
         GTModHandler.addCraftingRecipe(
                 getModItem(IndustrialCraft2.ID, "itemArmorBatpack", 1, WILDCARD),
                 GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "RCR", "RAR", "RTR", 'R', getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0),
-                        'C', Circuits.LV.getIngredient(), 'A', OrePrefixes.itemCasing.ingredient(Materials.Aluminium),
-                        'T', OrePrefixes.wireGt02.ingredient(Materials.Tin) });
+                new Object[] { "RCR", "RAR", "RTR", 'R', ItemList.Battery_RE_LV_Sodium.get(1), 'C',
+                        Circuits.LV.getIngredient(), 'A', OrePrefixes.itemCasing.ingredient(Materials.Aluminium), 'T',
+                        OrePrefixes.wireGt02.ingredient(Materials.Tin) });
         GTModHandler.addCraftingRecipe(
                 getModItem(IndustrialCraft2.ID, "itemArmorAdvBatpack", 1, WILDCARD),
                 GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "RCR", "RAR", "RTR", 'R', getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, WILDCARD),
-                        'C', Circuits.MV.getIngredient(), 'A',
+                new Object[] { "RCR", "RAR", "RTR", 'R', ItemList.Battery_RE_MV_Sodium.get(1), 'C',
+                        Circuits.MV.getIngredient(), 'A',
                         getModItem(IndustrialCraft2.ID, "itemArmorBatpack", 1, WILDCARD), 'T',
                         OrePrefixes.wireGt04.ingredient(Materials.AnnealedCopper) });
         GTModHandler.addCraftingRecipe(
@@ -1173,12 +1173,6 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
                         getModItem(IndustrialCraft2.ID, "itemArmorAdvBatpack", 1, WILDCARD), 'T',
                         OrePrefixes.wireGt08.ingredient(Materials.Gold), 'S',
                         OrePrefixes.itemCasing.ingredient(Materials.StainlessSteel) });
-        GTModHandler.addCraftingRecipe(
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, WILDCARD),
-                GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "WdW", "HBH", "HXH", 'W', OrePrefixes.wireGt02.ingredient(Materials.Copper), 'H',
-                        OrePrefixes.itemCasing.ingredient(Materials.Copper), 'X',
-                        OrePrefixes.itemCasing.ingredient(Materials.Lead), 'B', ItemList.Battery_Hull_MV });
         if (GalacticraftCore.isModLoaded()) GTModHandler.addCraftingRecipe(
                 getModItem(IndustrialCraft2.ID, "itemNightvisionGoggles", 1, WILDCARD),
                 GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,

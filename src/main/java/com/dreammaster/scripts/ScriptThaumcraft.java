@@ -5844,18 +5844,11 @@ public class ScriptThaumcraft implements IScriptLoader {
                 new AspectList().add(Aspect.METAL, 6).add(Aspect.TOOL, 4).add(Aspect.SENSES, 4)
                         .add(TCAspects.ELECTRUM.getAspect(), 2));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0),
-                new AspectList().add(Aspect.METAL, 1).add(TCAspects.ELECTRUM.getAspect(), 1).add(Aspect.VOID, 1));
-        ThaumcraftApi.registerObjectTag(
                 ItemList.EnergyCrystal.get(1),
                 new AspectList().add(Aspect.GREED, 6).add(Aspect.ENERGY, 9).add(Aspect.CRYSTAL, 4));
         ThaumcraftApi.registerObjectTag(
                 ItemList.LapotronCrystal.get(1),
                 new AspectList().add(Aspect.GREED, 8).add(Aspect.ENERGY, 11).add(Aspect.SENSES, 5));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, 0),
-                new AspectList().add(TCAspects.ELECTRUM.getAspect(), 2).add(Aspect.METAL, 2).add(Aspect.VOID, 2)
-                        .add(Aspect.ENERGY, 1));
         ThaumcraftApi.registerObjectTag(
                 getModItem(IndustrialCraft2.ID, "itemBatChargeRE", 1, 0),
                 new AspectList().add(Aspect.METAL, 2).add(TCAspects.ELECTRUM.getAspect(), 2).add(Aspect.VOID, 2));

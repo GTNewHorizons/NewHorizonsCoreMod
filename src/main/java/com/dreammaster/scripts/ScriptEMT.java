@@ -708,7 +708,7 @@ public class ScriptEMT implements IScriptLoader {
                 OrePrefixes.plate.ingredient(Materials.Diamond),
                 ItemList.Electric_Motor_MV.get(1L),
                 OrePrefixes.wireGt02.ingredient(Materials.Copper),
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, wildcard),
+                ItemList.Battery_RE_MV_Sodium.get(1),
                 OrePrefixes.wireGt02.ingredient(Materials.Copper),
                 ItemList.Electric_Motor_MV.get(1L),
                 OrePrefixes.plate.ingredient(Materials.Diamond));
@@ -1035,7 +1035,7 @@ public class ScriptEMT implements IScriptLoader {
                 'g',
                 getModItem(ProjectRedIntegration.ID, "projectred.integration.gate", 1, 10),
                 'h',
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, wildcard),
+                ItemList.Battery_RE_MV_Sodium.get(1),
                 'i',
                 getModItem(ProjectRedIntegration.ID, "projectred.integration.gate", 1, 10));
         TCHelper.addResearchPage(

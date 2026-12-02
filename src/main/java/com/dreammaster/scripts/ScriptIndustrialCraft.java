@@ -104,11 +104,11 @@ public class ScriptIndustrialCraft implements IScriptLoader {
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "blockGenerator", 1, 8),
                 "itemCasingSteel",
-                getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0),
+                ItemList.Battery_RE_LV_Sodium.get(1),
                 "itemCasingSteel",
-                getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0),
+                ItemList.Battery_RE_LV_Sodium.get(1),
                 ItemList.Hull_MV.get(1L),
-                getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0),
+                ItemList.Battery_RE_LV_Sodium.get(1),
                 "circuitBasic",
                 getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 5),
                 ItemList.Electric_Motor_MV.get(1L));
@@ -128,22 +128,22 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 "cableGt01Tin",
                 "plateSteel",
                 "cableGt01Tin",
-                getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0),
+                ItemList.Battery_RE_LV_Sodium.get(1),
                 ItemList.Hull_LV.get(1L),
-                getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0),
+                ItemList.Battery_RE_LV_Sodium.get(1),
                 "plateSteel",
-                getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0),
+                ItemList.Battery_RE_LV_Sodium.get(1),
                 "plateSteel");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "blockElectric", 1, 7),
                 "cableGt01AnyCopper",
                 "plateBronze",
                 "cableGt01AnyCopper",
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, wildcard),
+                ItemList.Battery_RE_MV_Sodium.get(1),
                 ItemList.Hull_MV.get(1L),
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, wildcard),
+                ItemList.Battery_RE_MV_Sodium.get(1),
                 "plateBronze",
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, wildcard),
+                ItemList.Battery_RE_MV_Sodium.get(1),
                 "plateBronze");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "blockElectric", 1, 1),
@@ -1164,8 +1164,7 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 1))
                 .fluidInputs(FluidRegistry.getFluidStack("molten.gold", 288)).duration(1 * MINUTES)
                 .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(Circuits.LV.get(1), getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0))
+        GTValues.RA.stdBuilder().itemInputs(Circuits.LV.get(1), ItemList.Battery_RE_LV_Sodium.get(1))
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 2))
                 .fluidInputs(FluidRegistry.getFluidStack("molten.copper", 144)).duration(1 * MINUTES)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
@@ -1297,7 +1296,7 @@ public class ScriptIndustrialCraft implements IScriptLoader {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Steel, Shapes.itemCasing, 2),
-                        getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 3, 0),
+                        ItemList.Battery_RE_LV_Sodium.get(3),
                         ItemList.Hull_MV.get(1L),
                         Circuits.LV.get(1),
                         getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 5),

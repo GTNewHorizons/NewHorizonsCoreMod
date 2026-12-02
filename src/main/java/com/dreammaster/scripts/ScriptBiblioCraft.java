@@ -22,6 +22,7 @@ import net.minecraft.item.ItemStack;
 import com.ruling_0.materiallib.api.MaterialLibAPI;
 
 import gregtech.api.enums.GTValues;
+import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Mods;
 import gregtech.api.enums.TierEU;
 import gregtech.api.enums.ToolDictNames;
@@ -682,7 +683,7 @@ public class ScriptBiblioCraft implements IScriptLoader {
                 getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 3),
                 "gearGtSmallIron",
                 "plateIron",
-                getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1),
+                ItemList.Battery_RE_LV_Sodium.get(1),
                 "plateIron");
 
         addShapedRecipe(
