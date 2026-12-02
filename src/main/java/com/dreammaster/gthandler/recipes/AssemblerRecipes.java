@@ -799,8 +799,8 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
                 .itemInputs(NHItemList.LedoxCompressedPlate.get(), NHItemList.CallistoIceCompressedPlate.get())
                 .itemOutputs(NHItemList.IceCompressedPlate.get(2))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 1000)).duration(15 * SECONDS)
-                .eut(TierEU.RECIPE_IV).addTo(assemblerRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 1000))
+                .duration(15 * SECONDS).eut(TierEU.RECIPE_IV).addTo(assemblerRecipes);
 
         // UEV-UXV casings+hulls
 
@@ -6500,8 +6500,8 @@ public class AssemblerRecipes implements Runnable {
                         getModItem(GalaxySpace.ID, "item.CompressedPlates", 1, 7),
                         getModItem(GalaxySpace.ID, "item.CompressedPlates", 1, 3))
                 .itemOutputs(NHItemList.LeadOriharukonPlate.get(2))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 1000)).duration(15 * SECONDS)
-                .eut(TierEU.RECIPE_UV).addTo(assemblerRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 1000))
+                .duration(15 * SECONDS).eut(TierEU.RECIPE_UV).addTo(assemblerRecipes);
 
         // rocket parts
 

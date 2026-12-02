@@ -862,8 +862,8 @@ public class ScriptCoreMod implements IScriptLoader {
                         getModItem(GalaxySpace.ID, "item.CompressedPlates", 1, 3),
                         getModItem(GalaxySpace.ID, "item.CompressedPlates", 1, 6))
                 .itemOutputs(NHItemList.LeadNickelPlate.get(2))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2coolant", 2000)).duration(30 * SECONDS)
-                .eut(TierEU.RECIPE_EV / 2).addTo(assemblerRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 2000))
+                .duration(30 * SECONDS).eut(TierEU.RECIPE_EV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.MysteriousCrystal, Shapes.dust, 1))
                 .itemOutputs(getModItem(GalaxySpace.ID, "item.UnknowCrystal", 1, 0)).outputChances(10000)
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Void, FluidShapes.fluidMolten, 288))

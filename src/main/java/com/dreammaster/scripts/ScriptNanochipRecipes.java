@@ -29,7 +29,6 @@ import java.util.Arrays;
 import java.util.List;
 
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 
 import com.dreammaster.item.NHItemList;
@@ -1946,7 +1945,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         }),
                 Arrays.asList(
                         MaterialLibAPI.getFluidStack(Materials.Indalloy140, FluidShapes.fluidMolten, 2 * INGOTS),
-                        FluidRegistry.getFluidStack("ic2coolant", 10000),
+                        MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 10000),
                         MaterialLibAPI.getFluidStack(Materials.Radon, FluidShapes.fluidGas, 2500)),
                 CircuitComponent.WetwareMainframe,
                 90 * SECONDS,

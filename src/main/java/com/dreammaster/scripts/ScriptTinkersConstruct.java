@@ -68,6 +68,7 @@ import gregtech.api.enums.StoneType;
 import gregtech.api.enums.TierEU;
 import gregtech.api.enums.ToolDictNames;
 import gregtech.api.enums.materials.BlockShapes;
+import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.OreShapes;
 import gregtech.api.enums.materials.Shapes;
@@ -1981,7 +1982,7 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                 FluidRegistry.getFluidStack("molten.zinc", TConstruct.nuggetLiquidValue * 5),
                 FluidRegistry.getFluidStack("steel.molten", TConstruct.nuggetLiquidValue * 2),
                 FluidRegistry.getFluidStack("obsidian.molten", TConstruct.nuggetLiquidValue * 2));
-        Smeltery.addSmelteryFuel(FluidRegistry.getFluid("ic2hotcoolant"), 900, 55);
+        Smeltery.addSmelteryFuel(MaterialLibAPI.getFluid(Materials.HotCoolant, FluidShapes.fluidLiquid), 900, 55);
         Smeltery.addSmelteryFuel(FluidRegistry.getFluid("ic2pahoehoelava"), 3000, 90);
         DryingRackRecipes.addDryingRecipe(
                 getModItem(TinkerConstruct.ID, "strangeFood", 1, 1),

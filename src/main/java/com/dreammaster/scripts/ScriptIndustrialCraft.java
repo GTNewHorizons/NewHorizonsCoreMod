@@ -52,6 +52,7 @@ import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.enums.ToolDictNames;
 import gregtech.api.enums.materials.CellShapes;
+import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.enums.materials.TEBlockShapes;
@@ -1430,15 +1431,16 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 .eut(1).addTo(cannerRecipes);
         GTValues.RA.stdBuilder().itemInputs(NHItemList.TenKCell.get())
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "reactorCoolantSimple", 1, 1))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2coolant", 1000)).duration(16).eut(1).addTo(cannerRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 1000))
+                .duration(16).eut(1).addTo(cannerRecipes);
         GTValues.RA.stdBuilder().itemInputs(NHItemList.ThirtyKCell.get())
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "reactorCoolantTriple", 1, 1))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2coolant", 3000)).duration(2 * SECONDS + 8 * TICKS).eut(1)
-                .addTo(cannerRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 3000))
+                .duration(2 * SECONDS + 8 * TICKS).eut(1).addTo(cannerRecipes);
         GTValues.RA.stdBuilder().itemInputs(NHItemList.SixtyKCell.get())
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "reactorCoolantSix", 1, 1))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2coolant", 6000)).duration(4 * SECONDS + 16 * TICKS).eut(1)
-                .addTo(cannerRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 6000))
+                .duration(4 * SECONDS + 16 * TICKS).eut(1).addTo(cannerRecipes);
         GTValues.RA.stdBuilder().itemInputs(NHItemList.MoldBoots.get(0))
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "itemArmorRubBoots", 1, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("molten.rubber", 720)).duration(15 * SECONDS)
@@ -1491,9 +1493,10 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 .itemInputs(MaterialLibAPI.getStack(Materials.StainlessSteel, TEBlockShapes.pipeLarge, 1))
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 64, 0))
                 .duration(17 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_HV / 2).addTo(wiremillRecipes);
-        GTValues.RA.stdBuilder().fluidInputs(FluidRegistry.getFluidStack("ic2hotcoolant", 1000))
-                .fluidOutputs(FluidRegistry.getFluidStack("ic2coolant", 1000)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_MV).addTo(vacuumFreezerRecipes);
+        GTValues.RA.stdBuilder()
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.HotCoolant, FluidShapes.fluidLiquid, 1000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 1000))
+                .duration(10 * SECONDS).eut(TierEU.RECIPE_MV).addTo(vacuumFreezerRecipes);
     }
 
     private static class ArmorRepairRecipe extends ShapedOreRecipe {

@@ -147,7 +147,7 @@ public class AssemblingLineRecipes implements Runnable {
                 .fluidInputs(
                         MaterialLibAPI.getFluidStack(Materials.GrowthMediumSterilized, FluidShapes.fluidLiquid, 250),
                         MaterialUtils.fluid(Materials.UUMatter, 250L),
-                        FluidRegistry.getFluidStack("ic2coolant", 1000))
+                        MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 1000))
                 .itemOutputs(ItemList.Circuit_Chip_NeuroCPU.get(1L)).eut(TierEU.RECIPE_ZPM).duration(30 * SECONDS)
                 .addTo(AssemblyLine);
 
@@ -165,7 +165,7 @@ public class AssemblingLineRecipes implements Runnable {
                 .fluidInputs(
                         MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidLiquid, 500),
                         MaterialUtils.fluid(Materials.UUMatter, 500L),
-                        FluidRegistry.getFluidStack("ic2coolant", 2000))
+                        MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 2000))
                 .itemOutputs(ItemList.Circuit_Chip_BioCPU.get(1L)).eut(TierEU.RECIPE_UHV / 2).duration(30 * SECONDS)
                 .addTo(AssemblyLine);
 
@@ -616,7 +616,7 @@ public class AssemblingLineRecipes implements Runnable {
                     new FluidStack[] {
                             MaterialLibAPI.getFluidStack(Materials.SolderingAlloy, FluidShapes.fluidMolten, 3_744),
                             MaterialLibAPI.getFluidStack(Materials.Naquadria, FluidShapes.fluidMolten, 4_032),
-                            new FluidStack(FluidRegistry.getFluid("ic2coolant"), 20_000) },
+                            MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 20_000) },
                     NHItemList.NanoCircuitOrigin.get(1),
                     400 * SECONDS,
                     (int) TierEU.RECIPE_UEV);
@@ -822,7 +822,7 @@ public class AssemblingLineRecipes implements Runnable {
                             MaterialLibAPI.getStack(Materials.Polybenzimidazole, Shapes.foil, 64) },
                     new FluidStack[] { new FluidStack(FluidRegistry.getFluid("molten.mutatedlivingsolder"), 3_744),
                             MaterialLibAPI.getFluidStack(Materials.Naquadria, FluidShapes.fluidMolten, 4_032),
-                            new FluidStack(FluidRegistry.getFluid("ic2coolant"), 20_000) },
+                            MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 20_000) },
                     NHItemList.NanoCircuit.get(1),
                     400 * SECONDS,
                     (int) TierEU.RECIPE_UIV);
@@ -1163,7 +1163,7 @@ public class AssemblingLineRecipes implements Runnable {
                             ItemList.Field_Generator_LuV.get(2))
                     .itemOutputs(ItemList.Electromagnet_Steel.get(1))
                     .fluidInputs(
-                            new FluidStack(FluidRegistry.getFluid("ic2coolant"), 8000),
+                            MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 8000),
                             MaterialLibAPI.getFluidStack(Materials.Cobalt, FluidShapes.fluidMolten, 2304),
                             MaterialLibAPI.getFluidStack(Materials.VanadiumGallium, FluidShapes.fluidMolten, 2304))
                     .duration(60 * SECONDS).eut((int) TierEU.RECIPE_LuV).addTo(AssemblyLine);
@@ -1179,7 +1179,7 @@ public class AssemblingLineRecipes implements Runnable {
                             ItemList.Field_Generator_ZPM.get(2))
                     .itemOutputs(ItemList.Electromagnet_Neodymium.get(1))
                     .fluidInputs(
-                            new FluidStack(FluidRegistry.getFluid("ic2coolant"), 16000),
+                            MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 16000),
                             MaterialLibAPI.getFluidStack(Materials.Cobalt, FluidShapes.fluidMolten, 4608),
                             MaterialLibAPI.getFluidStack(Materials.Osmiridium, FluidShapes.fluidMolten, 2304))
                     .duration(60 * SECONDS).eut(TierEU.RECIPE_ZPM).addTo(AssemblyLine);

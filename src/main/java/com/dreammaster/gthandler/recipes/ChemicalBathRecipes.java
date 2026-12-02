@@ -99,33 +99,33 @@ public class ChemicalBathRecipes implements Runnable {
         // Cooling Hot Netherrack Bricks
         GTValues.RA.stdBuilder().itemInputs(NHItemList.HotNetherrackBrick.get())
                 .itemOutputs(NHItemList.InfernalBrick.get())
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 250))
-                .fluidOutputs(new FluidStack(FluidRegistry.getFluid("ic2hotcoolant"), 250)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(chemicalBathRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 250))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.HotCoolant, FluidShapes.fluidLiquid, 250))
+                .duration(10 * SECONDS).eut(TierEU.RECIPE_LV).addTo(chemicalBathRecipes);
         // Cooling Hot Kanthal MV
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Kanthal, Shapes.ingotHot, 1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Kanthal, Shapes.ingot, 1))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 250))
-                .fluidOutputs(new FluidStack(FluidRegistry.getFluid("ic2hotcoolant"), 250)).duration(40 * SECONDS)
-                .eut(TierEU.RECIPE_MV).addTo(chemicalBathRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 250))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.HotCoolant, FluidShapes.fluidLiquid, 250))
+                .duration(40 * SECONDS).eut(TierEU.RECIPE_MV).addTo(chemicalBathRecipes);
         // Cooling Hot Tantalum MV
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Tantalum, Shapes.ingotHot, 1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Tantalum, Shapes.ingot, 1))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 250))
-                .fluidOutputs(new FluidStack(FluidRegistry.getFluid("ic2hotcoolant"), 250)).duration(1 * MINUTES)
-                .eut(TierEU.RECIPE_MV).addTo(chemicalBathRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 250))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.HotCoolant, FluidShapes.fluidLiquid, 250))
+                .duration(1 * MINUTES).eut(TierEU.RECIPE_MV).addTo(chemicalBathRecipes);
         // Cooling Hot Silicon MV
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Silicon, Shapes.ingotHot, 1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Silicon, Shapes.ingot, 1))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 250))
-                .fluidOutputs(new FluidStack(FluidRegistry.getFluid("ic2hotcoolant"), 250)).duration(20 * SECONDS)
-                .eut(TierEU.RECIPE_MV).addTo(chemicalBathRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 250))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.HotCoolant, FluidShapes.fluidLiquid, 250))
+                .duration(20 * SECONDS).eut(TierEU.RECIPE_MV).addTo(chemicalBathRecipes);
         // Cooling Hot SiliconSG MV
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.SiliconSG, Shapes.ingotHot, 1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.SiliconSG, Shapes.ingot, 1))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 250))
-                .fluidOutputs(new FluidStack(FluidRegistry.getFluid("ic2hotcoolant"), 250)).duration(30 * SECONDS)
-                .eut(TierEU.RECIPE_MV).addTo(chemicalBathRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 250))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.HotCoolant, FluidShapes.fluidLiquid, 250))
+                .duration(30 * SECONDS).eut(TierEU.RECIPE_MV).addTo(chemicalBathRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(NHItemList.MysteriousCrystalGemExquisite.get())
                 .itemOutputs(NHItemList.MysteriousCrystalLens.get())

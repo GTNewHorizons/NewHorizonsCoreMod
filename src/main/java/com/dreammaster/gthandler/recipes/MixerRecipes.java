@@ -54,7 +54,7 @@ public class MixerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.CallistoIce, Shapes.dust, 1),
                         MaterialLibAPI.getStack(Materials.Ledox, Shapes.dust, 1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Ice, Shapes.dust, 2))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 2000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 2000))
                 .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 2000))
                 .duration(10 * SECONDS).eut(TierEU.RECIPE_HV).addTo(mixerRecipes);
 

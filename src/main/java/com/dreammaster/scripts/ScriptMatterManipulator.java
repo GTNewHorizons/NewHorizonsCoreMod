@@ -237,7 +237,7 @@ public class ScriptMatterManipulator implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.HSSS, Shapes.screw, 16))
                 .fluidInputs(
                         MaterialLibAPI.getFluidStack(Materials.Indalloy140, FluidShapes.fluidMolten, INGOTS * 8),
-                        new FluidStack(FluidRegistry.getFluid("ic2coolant"), 16000))
+                        MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 16000))
                 .itemOutputs(MMItemList.PowerCore2.get(1)).duration(1 * MINUTES).eut((int) TierEU.RECIPE_LuV)
                 .addTo(AssemblyLine);
 
@@ -253,7 +253,7 @@ public class ScriptMatterManipulator implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.HSSS, Shapes.screw, 16))
                 .fluidInputs(
                         MaterialLibAPI.getFluidStack(Materials.Indalloy140, FluidShapes.fluidMolten, INGOTS * 16),
-                        new FluidStack(FluidRegistry.getFluid("ic2coolant"), 32000))
+                        MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 32000))
                 .itemOutputs(MMItemList.ComputerCore2.get(1)).duration(1 * MINUTES).eut((int) TierEU.RECIPE_LuV)
                 .addTo(AssemblyLine);
 
@@ -273,7 +273,7 @@ public class ScriptMatterManipulator implements IScriptLoader {
                         MaterialLibAPI.getFluidStack(Materials.Indalloy140, FluidShapes.fluidMolten, INGOTS * 16),
                         MaterialLibAPI.getFluidStack(Materials.Quantium, FluidShapes.fluidMolten, INGOTS * 16),
                         MaterialLibAPI.getFluidStack(Materials.Duranium, FluidShapes.fluidMolten, INGOTS * 8),
-                        new FluidStack(FluidRegistry.getFluid("ic2coolant"), 32000))
+                        MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 32000))
                 .itemOutputs(MMItemList.TeleporterCore2.get(1)).duration(1 * MINUTES).eut((int) TierEU.RECIPE_LuV)
                 .addTo(AssemblyLine);
 
