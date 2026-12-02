@@ -38,9 +38,11 @@ import static gregtech.api.util.GTRecipeBuilder.MINUTES;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
 import static gregtech.api.util.GTRecipeBuilder.TICKS;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -57,7 +59,6 @@ import com.dreammaster.recipes.Recipe;
 import com.dreammaster.tinkersConstruct.TConstructHelper;
 
 import cpw.mods.fml.common.registry.GameRegistry;
-import gregtech.GTMod;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
@@ -78,6 +79,7 @@ import tconstruct.library.crafting.Smeltery;
 public class ScriptTinkersConstruct implements IScriptLoader {
 
     private static final MantleManualRecipeRegistry MANTLE = MantleManualRecipeRegistry.getInstance();
+    private static final int TINKERS_DUST_TEMPERATURE_OFFSET = -75;
 
     @Override
     public String getScriptName() {
@@ -1704,58 +1706,14 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                 NHItemList.BowFletchingCast.get(0),
                 NHItemList.BowStringCast.get(0));
 
-        // Iron
-        List<ItemStack> melterStacksIron = new ArrayList<>();
-        addOresForMaterial(Materials.Iron, melterStacksIron);
-        addOresForMaterial(Materials.BrownLimonite, melterStacksIron);
-        addOresForMaterial(Materials.YellowLimonite, melterStacksIron);
-        addOresForMaterial(Materials.BandedIron, melterStacksIron);
-        addOresForMaterial(Materials.BasalticMineralSand, melterStacksIron);
-        addOresForMaterial(Materials.GraniticMineralSand, melterStacksIron);
-        addOresForMaterial(Materials.Magnetite, melterStacksIron);
-        addOresForMaterial(Materials.Pyrite, melterStacksIron);
-        TConstructHelper.getMeltingAdder(FluidType.getFluidType("Iron"), 100, 144)
-                .smelteryGroup(OrePrefixes.ore, Materials.Iron).add(melterStacksIron);
+        addDirectSmeltingMelting(FluidType.getFluidType("Iron"), Materials.Iron, 100);
+        addDirectSmeltingMelting(FluidType.getFluidType("Copper"), Materials.Copper, 50);
+        addDirectSmeltingMelting(FluidType.getFluidType("Tin"), Materials.Tin, 0);
+        addDirectSmeltingMelting(FluidType.getFluidType("Gold"), Materials.Gold, 200);
+        addDirectSmeltingMelting(FluidType.getFluidType("Aluminum"), Materials.Aluminium, 50);
 
-        // Copper
-        List<ItemStack> melterStacksCopper = new ArrayList<>();
-        addOresForMaterial(Materials.Copper, melterStacksCopper);
-        addOresForMaterial(Materials.Malachite, melterStacksCopper);
-        addOresForMaterial(Materials.Tetrahedrite, melterStacksCopper);
-        addOresForMaterial(Materials.Chalcopyrite, melterStacksCopper);
-        TConstructHelper.getMeltingAdder(FluidType.getFluidType("Copper"), 50, 144)
-                .smelteryGroup(OrePrefixes.ore, Materials.Copper).add(melterStacksCopper);
-
-        // Tin
-        List<ItemStack> melterStacksTin = new ArrayList<>();
-        addOresForMaterial(Materials.Tin, melterStacksTin);
-        TConstructHelper.getMeltingAdder(FluidType.getFluidType("Tin"), 0, 144)
-                .smelteryGroup(OrePrefixes.ore, Materials.Tin).add(melterStacksTin);
-
-        // Cassiterite
-        List<ItemStack> melterStacksCassiterite = new ArrayList<>();
-        addOresForMaterial(Materials.Cassiterite, melterStacksCassiterite);
-        addOresForMaterial(Materials.CassiteriteSand, melterStacksCassiterite);
-        TConstructHelper.getMeltingAdder(FluidType.getFluidType("Tin"), 200, 288)
-                .smelteryGroup(OrePrefixes.ore, Materials.Cassiterite).add(melterStacksCassiterite);
-
-        // Gold
-        List<ItemStack> melterStacksGold = new ArrayList<>();
-        addOresForMaterial(Materials.Gold, melterStacksGold);
-        TConstructHelper.getMeltingAdder(FluidType.getFluidType("Gold"), 200, 144)
-                .smelteryGroup(OrePrefixes.ore, Materials.Gold).add(melterStacksGold);
-
-        // Aluminum
-        List<ItemStack> melterStacksAluminum = new ArrayList<>();
-        addOresForMaterial(Materials.Aluminium, melterStacksAluminum);
-        TConstructHelper.getMeltingAdder(FluidType.getFluidType("Aluminum"), 50, 144)
-                .smelteryGroup(OrePrefixes.ore, Materials.Aluminium).add(melterStacksAluminum);
-
-        // Emerald
-        List<ItemStack> melterStacksEmerald = new ArrayList<>();
-        addOresForMaterial(Materials.Emerald, melterStacksEmerald);
         TConstructHelper.getMeltingAdder(FluidType.getFluidType("Emerald"), 225, 640)
-                .smelteryGroup(OrePrefixes.ore, Materials.Emerald).add(melterStacksEmerald);
+                .smelteryGroup(OrePrefixes.ore, Materials.Emerald).add(oreForms(Materials.Emerald));
 
         TConstructHelper.getMeltingAdder(FluidType.getFluidType("Steel"), 100, 576).add(
                 ItemList.Shape_Empty.get(1L),
@@ -2088,17 +2046,38 @@ public class ScriptTinkersConstruct implements IScriptLoader {
         MantleClientRegistry.registerManualIcon("steam_compressor", ItemList.Machine_Bronze_Compressor.get(1));
     }
 
-    private void addOresForMaterial(Materials material, List<ItemStack> stacks) {
-        stacks.add(GTOreDictUnificator.get(OrePrefixes.rawOre, material, 1L));
-        stacks.add(GTOreDictUnificator.get(OrePrefixes.ore, material, 1L));
-        stacks.add(GTOreDictUnificator.get(OrePrefixes.oreNetherrack, material, 1L));
-        stacks.add(GTOreDictUnificator.get(OrePrefixes.oreEndstone, material, 1L));
-        if (GTMod.proxy.enableBlackGraniteOres) {
-            stacks.add(GTOreDictUnificator.get(OrePrefixes.oreBlackgranite, material, 1L));
-        }
-        if (GTMod.proxy.enableRedGraniteOres) {
-            stacks.add(GTOreDictUnificator.get(OrePrefixes.oreRedgranite, material, 1L));
-        }
+    private void addDirectSmeltingMelting(FluidType fluidType, Materials metal, int oreTemperatureOffset) {
+        directSmeltingSources(metal).filter(OrePrefixes.ore::doGenerateItem)
+                .collect(Collectors.groupingBy(material -> material.mOreMultiplier)).forEach(
+                        (oreMultiplier, materials) -> TConstructHelper
+                                .getMeltingAdder(
+                                        fluidType,
+                                        oreTemperatureOffset,
+                                        TConstruct.ingotLiquidValue * oreMultiplier)
+                                .smelteryGroup("directSmeltingOre" + metal.mName + "x" + oreMultiplier)
+                                .add(materials.stream().flatMap(ScriptTinkersConstruct::oreForms)));
+
+        TConstructHelper.getMeltingAdder(fluidType, TINKERS_DUST_TEMPERATURE_OFFSET, TConstruct.ingotLiquidValue)
+                .smelteryGroup(OrePrefixes.dust, metal).add(
+                        directSmeltingSources(metal).filter(material -> material != metal)
+                                .map(material -> GTOreDictUnificator.get(OrePrefixes.dust, material, 1L))
+                                .filter(Objects::nonNull));
+    }
+
+    private static Stream<Materials> directSmeltingSources(Materials metal) {
+        return Arrays.stream(Materials.values()).filter(material -> material.mDirectSmelting == metal);
+    }
+
+    private static Stream<ItemStack> oreForms(Materials material) {
+        return Stream
+                .of(
+                        OrePrefixes.rawOre,
+                        OrePrefixes.ore,
+                        OrePrefixes.oreNetherrack,
+                        OrePrefixes.oreEndstone,
+                        OrePrefixes.oreBlackgranite,
+                        OrePrefixes.oreRedgranite)
+                .map(prefix -> GTOreDictUnificator.get(prefix, material, 1L)).filter(Objects::nonNull);
     }
 
 }
