@@ -1983,7 +1983,6 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                 FluidRegistry.getFluidStack("steel.molten", TConstruct.nuggetLiquidValue * 2),
                 FluidRegistry.getFluidStack("obsidian.molten", TConstruct.nuggetLiquidValue * 2));
         Smeltery.addSmelteryFuel(MaterialLibAPI.getFluid(Materials.HotCoolant, FluidShapes.fluidLiquid), 900, 55);
-        Smeltery.addSmelteryFuel(FluidRegistry.getFluid("ic2pahoehoelava"), 3000, 90);
         DryingRackRecipes.addDryingRecipe(
                 getModItem(TinkerConstruct.ID, "strangeFood", 1, 1),
                 6000,
