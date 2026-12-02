@@ -1409,26 +1409,6 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 64, 0))
                 .duration(1 * SECONDS + 12 * TICKS).eut(TierEU.RECIPE_MV).addTo(extruderRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemFoamSprayer", 1, 0))
-                .itemOutputs(
-                        createItemStack(
-                                IndustrialCraft2.ID,
-                                "itemFoamSprayer",
-                                1,
-                                0,
-                                "{Fluid:{FluidName:\"ic2constructionfoam\",Amount:8000}}"))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2constructionfoam", 8000)).duration(6 * SECONDS + 9 * TICKS)
-                .eut(1).addTo(cannerRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemArmorCFPack", 1, 26))
-                .itemOutputs(
-                        createItemStack(
-                                IndustrialCraft2.ID,
-                                "itemArmorCFPack",
-                                1,
-                                24,
-                                "{Fluid:{FluidName:\"ic2constructionfoam\",Amount:8000}}"))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2constructionfoam", 8000)).duration(6 * SECONDS + 9 * TICKS)
-                .eut(1).addTo(cannerRecipes);
         GTValues.RA.stdBuilder().itemInputs(NHItemList.TenKCell.get())
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "reactorCoolantSimple", 1, 1))
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 1000))
