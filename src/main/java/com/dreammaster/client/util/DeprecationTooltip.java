@@ -27,6 +27,7 @@ public final class DeprecationTooltip {
 
     public DeprecationTooltip() {
         addItem(IndustrialCraft2, "blockHeatGenerator", REMOVED);
+        addItem(IndustrialCraft2, "blockGenerator", 8, REMOVED); // stirling generator
         addItem(IndustrialCraft2, "blockElectric", REMOVED); // BatBox, MFE, MFSU, CESU, and the LV to EV transformers
         addItem(IndustrialCraft2, "blockChargepad", REMOVED);
         addItem(IndustrialCraft2, "blockMachine2", 15, REMOVED); // condenser
