@@ -4,7 +4,6 @@ import static com.dreammaster.scripts.IngredientFactory.getModItem;
 import static gregtech.api.enums.Mods.BiblioCraft;
 import static gregtech.api.enums.Mods.EtFuturumRequiem;
 import static gregtech.api.enums.Mods.FloodLights;
-import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.Minecraft;
 import static gregtech.api.enums.Mods.OpenComputers;
 import static gregtech.api.enums.Mods.PamsHarvestCraft;
@@ -40,8 +39,7 @@ public class ScriptBiblioCraft implements IScriptLoader {
 
     @Override
     public List<Mods> getDependencies() {
-        return Arrays
-                .asList(BiblioCraft, EtFuturumRequiem, FloodLights, IndustrialCraft2, OpenComputers, PamsHarvestCraft);
+        return Arrays.asList(BiblioCraft, EtFuturumRequiem, FloodLights, OpenComputers, PamsHarvestCraft);
     }
 
     @Override
@@ -680,7 +678,7 @@ public class ScriptBiblioCraft implements IScriptLoader {
                 "boltIron",
                 "craftingToolScrewdriver",
                 "gearGtSmallIron",
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 3),
+                ItemList.Electric_Motor_LV.get(1L),
                 "gearGtSmallIron",
                 "plateIron",
                 ItemList.Battery_RE_LV_Sodium.get(1),

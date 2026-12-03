@@ -7,7 +7,6 @@ import static gregtech.api.enums.Mods.BiomesOPlenty;
 import static gregtech.api.enums.Mods.BuildCraftFactory;
 import static gregtech.api.enums.Mods.ExtraBees;
 import static gregtech.api.enums.Mods.Forestry;
-import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.MagicBees;
 import static gregtech.api.enums.Mods.Minecraft;
 import static gregtech.api.enums.Mods.Natura;
@@ -76,7 +75,6 @@ public class ScriptForestry implements IScriptLoader {
                 BuildCraftFactory,
                 ExtraBees,
                 Forestry,
-                IndustrialCraft2,
                 MagicBees,
                 Natura,
                 PamsHarvestCraft,
@@ -5212,7 +5210,7 @@ public class ScriptForestry implements IScriptLoader {
                 'e',
                 MaterialLibAPI.getStack(Materials.Steel, Shapes.stick, 1),
                 'i',
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 3));
+                ItemList.Electric_Motor_LV.get(1L));
         RecipeManagers.carpenterManager.addRecipe(
                 10,
                 MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 100),
