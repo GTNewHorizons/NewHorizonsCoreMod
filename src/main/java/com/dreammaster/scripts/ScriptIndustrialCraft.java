@@ -87,9 +87,6 @@ public class ScriptIndustrialCraft implements IScriptLoader {
     public void loadRecipes() {
         OreDictHelper.removeOreDict("plateSteel", getModItem(IndustrialCraft2.ID, "itemPlates", 1, 5));
 
-        addShapelessRecipe(
-                getModItem(IndustrialCraft2.ID, "blockMiningPipe", 1, 0),
-                getModItem(IndustrialCraft2.ID, "blockMiningTip", 1, 0));
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "blockHeatGenerator", 1, 3),
                 "cableGt01AnyCopper",
@@ -1333,56 +1330,49 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeTiny, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 1, 0)).duration(1)
-                .eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(1)).duration(1).eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeSmall, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 2, 0)).duration(4)
-                .eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(2)).duration(4).eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeMedium, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 4, 0)).duration(8)
-                .eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(4)).duration(8).eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeLarge, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 8, 0)).duration(16)
-                .eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(8)).duration(16).eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeHuge, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 16, 0))
-                .duration(1 * SECONDS + 12 * TICKS).eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(16)).duration(1 * SECONDS + 12 * TICKS).eut(TierEU.RECIPE_MV / 2)
+                .addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.StainlessSteel, TEBlockShapes.pipeTiny, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 8, 0)).duration(4).eut(TierEU.RECIPE_MV)
-                .addTo(extruderRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(8)).duration(4).eut(TierEU.RECIPE_MV).addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.StainlessSteel, TEBlockShapes.pipeSmall, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 16, 0)).duration(8)
-                .eut(TierEU.RECIPE_MV).addTo(extruderRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(16)).duration(8).eut(TierEU.RECIPE_MV).addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.StainlessSteel, TEBlockShapes.pipeMedium, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 32, 0)).duration(16)
-                .eut(TierEU.RECIPE_MV).addTo(extruderRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(32)).duration(16).eut(TierEU.RECIPE_MV).addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.StainlessSteel, TEBlockShapes.pipeLarge, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 64, 0))
-                .duration(1 * SECONDS + 12 * TICKS).eut(TierEU.RECIPE_MV).addTo(extruderRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(64)).duration(1 * SECONDS + 12 * TICKS).eut(TierEU.RECIPE_MV)
+                .addTo(extruderRecipes);
         GTValues.RA.stdBuilder().itemInputs(NHItemList.TenKCell.get())
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "reactorCoolantSimple", 1, 1))
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 1000))
@@ -1420,33 +1410,33 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "itemStaticBoots", 1, 0)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_LV).addTo(polarizerRecipes);
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeSmall, 1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 2, 0))
-                .duration(7 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_ULV).addTo(wiremillRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(2)).duration(7 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_ULV)
+                .addTo(wiremillRecipes);
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeMedium, 1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 4, 0)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_LV / 2).addTo(wiremillRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(4)).duration(10 * SECONDS).eut(TierEU.RECIPE_LV / 2)
+                .addTo(wiremillRecipes);
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeLarge, 1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 8, 0))
-                .duration(12 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_LV).addTo(wiremillRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(8)).duration(12 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_LV)
+                .addTo(wiremillRecipes);
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeHuge, 1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 16, 0)).duration(15 * SECONDS)
-                .eut(TierEU.RECIPE_MV / 2).addTo(wiremillRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(16)).duration(15 * SECONDS).eut(TierEU.RECIPE_MV / 2)
+                .addTo(wiremillRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(MaterialLibAPI.getStack(Materials.StainlessSteel, TEBlockShapes.pipeTiny, 1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 8, 0)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_MV / 2).addTo(wiremillRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(8)).duration(10 * SECONDS).eut(TierEU.RECIPE_MV / 2)
+                .addTo(wiremillRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(MaterialLibAPI.getStack(Materials.StainlessSteel, TEBlockShapes.pipeSmall, 1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 16, 0))
-                .duration(12 * SECONDS + 10 * TICKS).eut(96).addTo(wiremillRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(16)).duration(12 * SECONDS + 10 * TICKS).eut(96)
+                .addTo(wiremillRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(MaterialLibAPI.getStack(Materials.StainlessSteel, TEBlockShapes.pipeMedium, 1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 32, 0)).duration(15 * SECONDS)
-                .eut(TierEU.RECIPE_MV).addTo(wiremillRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(32)).duration(15 * SECONDS).eut(TierEU.RECIPE_MV)
+                .addTo(wiremillRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(MaterialLibAPI.getStack(Materials.StainlessSteel, TEBlockShapes.pipeLarge, 1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 64, 0))
-                .duration(17 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_HV / 2).addTo(wiremillRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(64)).duration(17 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_HV / 2)
+                .addTo(wiremillRecipes);
         GTValues.RA.stdBuilder()
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.HotCoolant, FluidShapes.fluidLiquid, 1000))
                 .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 1000))

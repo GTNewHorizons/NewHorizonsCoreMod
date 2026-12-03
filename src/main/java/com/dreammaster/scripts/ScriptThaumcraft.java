@@ -5758,9 +5758,7 @@ public class ScriptThaumcraft implements IScriptLoader {
         ThaumcraftApi.registerObjectTag(
                 getModItem(IndustrialCraft2.ID, "itemHarz", 1, 0),
                 new AspectList().add(Aspect.SLIME, 2).add(Aspect.MOTION, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "blockMiningPipe", 1, 0),
-                new AspectList().add(Aspect.METAL, 4));
+        ThaumcraftApi.registerObjectTag(ItemList.MiningPipe.get(1), new AspectList().add(Aspect.METAL, 4));
         ThaumcraftApi.registerObjectTag(
                 getModItem(IndustrialCraft2.ID, "blockLuminatorDark", 1, 0),
                 new AspectList().add(Aspect.LIGHT, 4).add(Aspect.FIRE, 2).add(Aspect.DARKNESS, 2));
