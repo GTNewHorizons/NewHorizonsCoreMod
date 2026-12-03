@@ -144,7 +144,7 @@ public class ScriptNuclearControl implements IScriptLoader {
                 ItemList.Cover_Screen.get(1L),
                 "plateSteel",
                 "cableGt01Platinum",
-                getModItem(IndustrialCraft2.ID, "blockMachine", 1, 12),
+                ItemList.Casing_MV.get(1L),
                 "cableGt01Platinum",
                 "circuitAdvanced",
                 getModItem(IndustrialCraft2.ID, "itemFreq", 1, 0),

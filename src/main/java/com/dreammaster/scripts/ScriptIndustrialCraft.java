@@ -1266,14 +1266,6 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Steel, Shapes.plate, 4),
-                        ItemList.CarbonFiberPlate.get(2),
-                        ItemList.MixedAlloyPlate.get(2),
-                        ItemList.Casing_LV.get(1L))
-                .circuit(1).itemOutputs(getModItem(IndustrialCraft2.ID, "blockMachine", 1, 12))
-                .duration(1 * SECONDS + 5 * TICKS).eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
                         MaterialLibAPI.getStack(Materials.Rubber, Shapes.plate, 4),
                         MaterialLibAPI.getStack(Materials.Copper, Shapes.plate, 4),
                         MaterialLibAPI.getStack(Materials.Silver, Shapes.plate, 1))

@@ -1091,7 +1091,7 @@ public class AssemblerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Lead, Shapes.plateDense, 4),
                         MaterialLibAPI.getStack(Materials.Titanium, Shapes.plateDense, 2),
                         ItemList.MixedAlloyPlate.get(2),
-                        getModItem(IndustrialCraft2.ID, "blockMachine", 1, 12))
+                        ItemList.Casing_EV.get(1L))
                 .circuit(21).itemOutputs(getModItem(IndustrialCraft2.ID, "blockReactorChamber", 1))
                 .duration(60 * SECONDS).eut(TierEU.RECIPE_HV).addTo(assemblerRecipes);
 
