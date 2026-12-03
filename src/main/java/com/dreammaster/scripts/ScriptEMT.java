@@ -2353,11 +2353,11 @@ public class ScriptEMT implements IScriptLoader {
                 ItemList.Emitter_MV.get(1L),
                 getModItem(Minecraft.ID, "hopper", 1, 0),
                 ItemList.Electric_Motor_MV.get(1L),
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 7),
+                ItemList.Battery_Buffer_2by2_MV.get(1L),
                 ItemList.Transformer_HV_MV.get(1L),
                 getModItem(Thaumcraft.ID, "blockJar", 1, 0),
                 ItemList.Casing_MV.get(1L),
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 7),
+                ItemList.Battery_Buffer_2by2_MV.get(1L),
                 ItemList.Electric_Motor_MV.get(1L),
                 getModItem(Minecraft.ID, "hopper", 1, 0),
                 ItemList.Emitter_MV.get(1L));

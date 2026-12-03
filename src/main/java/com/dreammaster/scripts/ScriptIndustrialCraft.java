@@ -121,50 +121,6 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 "plateCopper",
                 "plateAnyRubber");
         addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 0),
-                "cableGt01Tin",
-                "plateSteel",
-                "cableGt01Tin",
-                ItemList.Battery_RE_LV_Sodium.get(1),
-                ItemList.Hull_LV.get(1L),
-                ItemList.Battery_RE_LV_Sodium.get(1),
-                "plateSteel",
-                ItemList.Battery_RE_LV_Sodium.get(1),
-                "plateSteel");
-        addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 7),
-                "cableGt01AnyCopper",
-                "plateBronze",
-                "cableGt01AnyCopper",
-                ItemList.Battery_RE_MV_Sodium.get(1),
-                ItemList.Hull_MV.get(1L),
-                ItemList.Battery_RE_MV_Sodium.get(1),
-                "plateBronze",
-                ItemList.Battery_RE_MV_Sodium.get(1),
-                "plateBronze");
-        addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 1),
-                "cableGt01Gold",
-                "batteryAdvanced",
-                "cableGt01Gold",
-                "batteryAdvanced",
-                ItemList.Hull_HV.get(1L),
-                "batteryAdvanced",
-                "plateStainlessSteel",
-                "batteryAdvanced",
-                "plateStainlessSteel");
-        addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 2),
-                "cableGt01TungstenSteel",
-                "batteryData",
-                "cableGt01TungstenSteel",
-                "batteryData",
-                ItemList.Hull_EV.get(1L),
-                "batteryData",
-                "circuitData",
-                "batteryData",
-                "circuitData");
-        addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "blockScaffold", 1, 0),
                 "screwIron",
                 MaterialLibAPI.getStack(Materials.Wood, Shapes.plate, 1),
@@ -731,55 +687,11 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 ItemList.LV_Coil.get(1),
                 ItemList.LV_Coil.get(1),
                 ItemList.LV_Coil.get(1),
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 4),
+                ItemList.Transformer_HV_MV.get(1L),
                 ItemList.LV_Coil.get(1),
                 "circuitAdvanced",
                 "cableGt04Gold",
                 "circuitAdvanced");
-        addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockChargepad", 1, 3),
-                "screwStainlessSteel",
-                getModItem(Minecraft.ID, "light_weighted_pressure_plate", 1, 0),
-                "screwStainlessSteel",
-                "circuitData",
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 2),
-                "circuitData",
-                "itemCasingStainlessSteel",
-                "craftingToolScrewdriver",
-                "itemCasingStainlessSteel");
-        addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockChargepad", 1, 2),
-                "screwAluminium",
-                getModItem(Minecraft.ID, "heavy_weighted_pressure_plate", 1, 0),
-                "screwAluminium",
-                "circuitAdvanced",
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 1),
-                "circuitAdvanced",
-                "itemCasingAluminium",
-                "craftingToolScrewdriver",
-                "itemCasingAluminium");
-        addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockChargepad", 1, 1),
-                "screwSteel",
-                getModItem(Minecraft.ID, "stone_pressure_plate", 1, 0),
-                "screwSteel",
-                "circuitGood",
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 7),
-                "circuitGood",
-                "itemCasingSteel",
-                "craftingToolScrewdriver",
-                "itemCasingSteel");
-        addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockChargepad", 1, 0),
-                "screwIron",
-                getModItem(Minecraft.ID, "wooden_pressure_plate", 1, 0),
-                "screwIron",
-                "circuitBasic",
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 0),
-                "circuitBasic",
-                "itemCasingAnyIron",
-                "craftingToolScrewdriver",
-                "itemCasingAnyIron");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "blockHeatGenerator", 1, 1),
                 "itemCasingSteel",
@@ -1043,30 +955,6 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "blockGenerator", 1, 6))
                 .fluidInputs(FluidRegistry.getFluidStack("molten.lead", 576)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Transformer_MV_LV.get(1L),
-                        MaterialLibAPI.getStack(Materials.Tin, TEBlockShapes.cableGt01, 2))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockElectric", 1, 3)).duration(15 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Transformer_HV_MV.get(1L),
-                        MaterialLibAPI.getStack(Materials.Copper, TEBlockShapes.cableGt02, 2))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockElectric", 1, 4)).duration(12 * SECONDS + 10 * TICKS)
-                .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Transformer_EV_HV.get(1L),
-                        MaterialLibAPI.getStack(Materials.Gold, TEBlockShapes.cableGt04, 2))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockElectric", 1, 5)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_HV).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Transformer_IV_EV.get(1L),
-                        MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.cableGt08, 2))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockElectric", 1, 6)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_EV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         getModItem(Minecraft.ID, "coal_block", 1, 0),

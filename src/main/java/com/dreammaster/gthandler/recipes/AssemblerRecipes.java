@@ -5580,7 +5580,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         ItemList.Casing_LV.get(2L),
-                        getModItem(IndustrialCraft2.ID, "blockElectric", 1, 7),
+                        ItemList.Battery_Buffer_2by2_MV.get(1L),
                         ItemList.Circuit_Board_Plastic_Advanced.get(2L),
                         ItemList.Circuit_Parts_Transistor.get(1L),
                         getModItem(OpenComputers.ID, "cable", 2))
@@ -5717,7 +5717,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         ItemList.Casing_MV.get(1L),
-                        getModItem(IndustrialCraft2.ID, "blockElectric", 1, 7),
+                        ItemList.Battery_Buffer_2by2_MV.get(1L),
                         ItemList.Circuit_Board_Plastic_Advanced.get(1L),
                         MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 2),
                         getModItem(OpenComputers.ID, "cable", 2, 0),

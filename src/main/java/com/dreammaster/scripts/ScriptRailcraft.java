@@ -2025,24 +2025,6 @@ public class ScriptRailcraft implements IScriptLoader {
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(Minecraft.ID, "minecart", 1, 0),
-                        getModItem(IndustrialCraft2.ID, "blockElectric", 1, 0))
-                .circuit(1).itemOutputs(getModItem(Railcraft.ID, "cart.energy.batbox", 1, 0)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        getModItem(Minecraft.ID, "minecart", 1, 0),
-                        getModItem(IndustrialCraft2.ID, "blockElectric", 1, 7))
-                .circuit(1).itemOutputs(getModItem(Railcraft.ID, "cart.energy.cesu", 1, 0)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        getModItem(Minecraft.ID, "minecart", 1, 0),
-                        getModItem(IndustrialCraft2.ID, "blockElectric", 1, 1))
-                .circuit(1).itemOutputs(getModItem(Railcraft.ID, "cart.energy.mfe", 1, 0)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
                         getModItem(IndustrialCraft2.ID, "itemToolMEter", 1, 0),
                         getModItem(Railcraft.ID, "part.circuit", 1, 1))
                 .circuit(1).itemOutputs(getModItem(Railcraft.ID, "tool.electric.meter", 1, 0)).duration(15 * SECONDS)

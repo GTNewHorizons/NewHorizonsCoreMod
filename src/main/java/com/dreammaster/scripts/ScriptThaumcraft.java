@@ -5733,19 +5733,6 @@ public class ScriptThaumcraft implements IScriptLoader {
                 new AspectList().add(Aspect.METAL, 5).add(Aspect.CRAFT, 3).add(Aspect.SENSES, 2)
                         .add(Aspect.MECHANISM, 1));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 3),
-                new AspectList().add(Aspect.METAL, 11).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.MOTION, 3));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 4),
-                new AspectList().add(Aspect.METAL, 11).add(Aspect.CRAFT, 4).add(Aspect.FLIGHT, 3));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 5),
-                new AspectList().add(Aspect.CRAFT, 5).add(Aspect.MECHANISM, 4).add(Aspect.METAL, 4)
-                        .add(Aspect.FIRE, 4));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 6),
-                new AspectList().add(Aspect.METAL, 7).add(Aspect.CRAFT, 4).add(Aspect.ARMOR, 3).add(Aspect.MOTION, 2));
-        ThaumcraftApi.registerObjectTag(
                 getModItem(IndustrialCraft2.ID, "blockMachine", 1, 6),
                 new AspectList().add(Aspect.METAL, 64).add(Aspect.CRAFT, 64).add(Aspect.ORDER, 64)
                         .add(Aspect.TOOL, 50));
