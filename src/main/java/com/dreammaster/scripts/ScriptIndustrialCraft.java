@@ -682,17 +682,6 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 "circuitBasic",
                 getModItem(BuildCraftFactory.ID, "tankBlock", 1, 0));
         addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 1),
-                ItemList.LV_Coil.get(1),
-                ItemList.LV_Coil.get(1),
-                ItemList.LV_Coil.get(1),
-                ItemList.LV_Coil.get(1),
-                ItemList.Transformer_HV_MV.get(1L),
-                ItemList.LV_Coil.get(1),
-                "circuitAdvanced",
-                "cableGt04Gold",
-                "circuitAdvanced");
-        addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "blockHeatGenerator", 1, 1),
                 "itemCasingSteel",
                 getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 5),

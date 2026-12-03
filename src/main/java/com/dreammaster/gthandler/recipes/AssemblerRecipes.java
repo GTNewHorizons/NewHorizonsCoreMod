@@ -1861,15 +1861,6 @@ public class AssemblerRecipes implements Runnable {
                 .addTo(assemblerRecipes);
 
         if (GraviSuite.isModLoaded() && GalacticraftMars.isModLoaded()) {
-            // Gravitational Engine
-            GTValues.RA.stdBuilder()
-                    .itemInputs(
-                            MaterialLibAPI.getStack(Materials.SuperconductorLuV, TEBlockShapes.wireGt12, 2),
-                            getModItem(IndustrialCraft2.ID, "blockMachine2", 4, 1),
-                            ItemList.Transformer_LuV_IV.get(1),
-                            getModItem(GraviSuite.ID, "itemSimpleItem", 2, 2))
-                    .itemOutputs(getModItem(GraviSuite.ID, "itemSimpleItem", 1, 3)).duration(5 * SECONDS)
-                    .eut(TierEU.RECIPE_HV).addTo(assemblerRecipes);
             // Fluid Manipulator
             GTValues.RA.stdBuilder()
                     .itemInputs(
@@ -2363,16 +2354,6 @@ public class AssemblerRecipes implements Runnable {
                                 32_000))
                 .itemOutputs(ItemList.WetTransformer_MAX_UXV.get(1)).duration(5 * SECONDS).eut(TierEU.RECIPE_UMV)
                 .addTo(assemblerRecipes);
-
-        // Tesla Coil
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Gold, TEBlockShapes.cableGt04, 1),
-                        Circuits.HV.get(2),
-                        ItemList.LV_Coil.get(5),
-                        ItemList.Transformer_HV_MV.get(1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 1)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_HV).addTo(assemblerRecipes);
 
         // Super Tank I
         GTValues.RA.stdBuilder()

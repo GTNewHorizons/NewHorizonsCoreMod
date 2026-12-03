@@ -43,6 +43,7 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList;
+import tectech.thing.CustomItemList;
 import thaumcraft.api.ThaumcraftApi;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
@@ -2207,7 +2208,7 @@ public class ScriptEMT implements IScriptLoader {
                 6,
                 new AspectList().add(Aspect.ENERGY, 24).add(Aspect.MAGIC, 30).add(Aspect.LIFE, 12).add(Aspect.MIND, 6),
                 getModItem(Thaumcraft.ID, "FocusShock", 1, 0),
-                getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 1),
+                CustomItemList.TeslaCoil.get(1),
                 OrePrefixes.wireGt02.ingredient(Materials.Silver),
                 ItemList.EnergyCrystal.get(1),
                 OrePrefixes.wireGt02.ingredient(Materials.Silver),

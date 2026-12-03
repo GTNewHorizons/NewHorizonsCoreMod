@@ -1448,13 +1448,6 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
                             getModItem(Mods.GraviSuite.ID, "itemSimpleItem", 1, 6) });
 
             GTModHandler.removeRecipeByOutput(getModItem(Mods.GraviSuite.ID, "itemSimpleItem", 1, 3));
-            GTModHandler.addCraftingRecipe(
-                    getModItem(Mods.GraviSuite.ID, "itemSimpleItem", 1, 3),
-                    new Object[] { "OCO", "XWX", "OCO", 'C',
-                            OrePrefixes.wireGt12.namedIngredient(Materials.SuperconductorLuV), 'X',
-                            getModItem(Mods.GraviSuite.ID, "itemSimpleItem", 1, 2), 'O',
-                            getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 1), 'W',
-                            ItemList.Transformer_LuV_IV.get(1, o) });
         }
 
         if (Railcraft.isModLoaded()) {
