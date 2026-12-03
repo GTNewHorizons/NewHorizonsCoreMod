@@ -589,17 +589,6 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 "plateDenseLead",
                 "craftingToolScrewdriver");
         addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0),
-                "blockWool",
-                "blockWool",
-                "blockWool",
-                null,
-                "stickSteel",
-                null,
-                null,
-                "stickSteel",
-                null);
-        addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemBatChargeRE", 1, 0),
                 "batteryBasic",
                 "cableGt01Tin",

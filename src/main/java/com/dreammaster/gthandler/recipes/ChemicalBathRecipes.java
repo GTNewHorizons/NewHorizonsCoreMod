@@ -6,7 +6,6 @@ import static gregtech.api.enums.Mods.BiomesOPlenty;
 import static gregtech.api.enums.Mods.EnderIO;
 import static gregtech.api.enums.Mods.Forestry;
 import static gregtech.api.enums.Mods.HardcoreEnderExpansion;
-import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.LogisticsPipes;
 import static gregtech.api.enums.Mods.Minecraft;
 import static gregtech.api.enums.Mods.OpenBlocks;
@@ -140,71 +139,6 @@ public class ChemicalBathRecipes implements Runnable {
                 .itemOutputs(MaterialLibAPI.getStack(Materials.EpoxidFiberReinforced, Shapes.plate, 1))
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Epoxid, FluidShapes.fluidMolten, 144))
                 .duration(12 * SECONDS).eut(TierEU.RECIPE_LV / 2).addTo(chemicalBathRecipes);
-
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterBlack", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyeblack", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterRed", 1, 0)).outputChances(10000)
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyered", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterGreen", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyegreen", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterBrown", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyebrown", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterBlue", 1, 0)).outputChances(10000)
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyeblue", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterPurple", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyepurple", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterCyan", 1, 0)).outputChances(10000)
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyecyan", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterLightGrey", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyelightgray", 144)).duration(10 * SECONDS)
-                .eut(2).addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterDarkGrey", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyegray", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterPink", 1, 0)).outputChances(10000)
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyepink", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterLime", 1, 0)).outputChances(10000)
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyelime", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterYellow", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyeyellow", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterCloud", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyelightblue", 144)).duration(10 * SECONDS)
-                .eut(2).addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterMagenta", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyemagenta", 144)).duration(10 * SECONDS)
-                .eut(2).addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterOrange", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyeorange", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterWhite", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyewhite", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
 
         // Laser Resistant Plate
         GTValues.RA.stdBuilder().itemInputs(ItemList.Block_ReinforcedConcrete.get(1L))
