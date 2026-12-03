@@ -8,7 +8,6 @@ import static gregtech.api.enums.Mods.EtFuturumRequiem;
 import static gregtech.api.enums.Mods.EternalSingularity;
 import static gregtech.api.enums.Mods.GalacticraftAmunRa;
 import static gregtech.api.enums.Mods.GraviSuite;
-import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.Minecraft;
 import static gregtech.api.enums.Mods.OpenComputers;
 import static gregtech.api.enums.Mods.SGCraft;
@@ -2006,8 +2005,7 @@ public class AssemblingLineRecipes implements Runnable {
                 8_192,
                 (int) TierEU.RECIPE_UMV,
                 64,
-                new Object[] { ItemList.Hull_UIV.get(1),
-                        GTModHandler.getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 0),
+                new Object[] { ItemList.Hull_UIV.get(1), ItemList.WormholeGenerator.get(1),
                         GTModHandler.getModItem(StevesAddons.ID, "cable_rf", 1, 0),
                         GTModHandler.getModItem(AppliedEnergistics2.ID, "tile.BlockController", 1, WILDCARD),
                         ItemList.Hatch_DegasifierControl.get(1) },
@@ -2122,13 +2120,13 @@ public class AssemblingLineRecipes implements Runnable {
 
         // Observation Array Teleportation Node (BEC IO Node multi)
         TTRecipeAdder.addResearchableAssemblylineRecipe(
-                GTModHandler.getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 0),
+                ItemList.WormholeGenerator.get(1),
                 48_000_000,
                 8_192,
                 (int) TierEU.RECIPE_UMV,
                 64,
-                new Object[] { GTModHandler.getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 0),
-                        ItemList.CoherencePreservingPlasmaConduit.get(4), ItemList.Casing_Dim_Bridge.get(16),
+                new Object[] { ItemList.WormholeGenerator.get(1), ItemList.CoherencePreservingPlasmaConduit.get(4),
+                        ItemList.Casing_Dim_Bridge.get(16),
                         MaterialLibAPI.getStack(Materials.SuperconductorUIV, TEBlockShapes.wireGt16, 16),
                         new Object[] { Circuits.UIV.getIngredient(), 16L },
                         MaterialLibAPI.getStack(Materials.Tairitsu, Shapes.plateDense, 8),

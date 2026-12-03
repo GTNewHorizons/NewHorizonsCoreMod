@@ -5,7 +5,6 @@ import static gregtech.api.enums.Mods.AE2FluidCraft;
 import static gregtech.api.enums.Mods.AppliedEnergistics2;
 import static gregtech.api.enums.Mods.EnderIO;
 import static gregtech.api.enums.Mods.GraviSuite;
-import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.MatterManipulator;
 import static gregtech.api.enums.Mods.Thaumcraft;
 import static gregtech.api.enums.Mods.ThaumicTinkerer;
@@ -182,7 +181,7 @@ public class ScriptMatterManipulator implements IScriptLoader {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Enderium, TEBlockShapes.frameGt, 1),
-                        getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 0), // teleporter
+                        ItemList.Field_Generator_IV.get(1),
                         ItemList.Emitter_IV.get(2),
                         MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.itemCasing, 8),
                         MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.screw, 16))

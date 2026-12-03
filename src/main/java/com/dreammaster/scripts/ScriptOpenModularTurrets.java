@@ -276,7 +276,7 @@ public class ScriptOpenModularTurrets implements IScriptLoader {
         addShapedRecipe(
                 getModItem(OpenModularTurrets.ID, "teleporterTurret", 1, 0),
                 "craftingToolWrench",
-                getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 0),
+                ItemList.Field_Generator_HV.get(1L),
                 "craftingToolHardHammer",
                 getModItem(EnderIO.ID, "itemMaterial", 1, 8),
                 getModItem(OpenModularTurrets.ID, "sensorTierFourItem", 1, 0),
