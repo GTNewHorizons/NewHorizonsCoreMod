@@ -27,6 +27,7 @@ import com.dreammaster.bartworksHandler.BacteriaRegistry;
 import com.dreammaster.bartworksHandler.BioItemLoader;
 import com.dreammaster.berriespp.BPPConverter;
 import com.dreammaster.block.BlockList;
+import com.dreammaster.client.util.DeprecationTooltip;
 import com.dreammaster.client.util.GTNHPauseScreen;
 import com.dreammaster.command.CustomDropsCommand;
 import com.dreammaster.command.CustomFuelsCommand;
@@ -280,6 +281,10 @@ public class MainRegistry {
 
         if (CoreModConfig.Modules.gtnhPauseMenuButtons && event.getSide().isClient()) {
             MinecraftForge.EVENT_BUS.register(new GTNHPauseScreen());
+        }
+
+        if (event.getSide().isClient()) {
+            MinecraftForge.EVENT_BUS.register(new DeprecationTooltip());
         }
 
         VillagerRegistry.instance().registerVillageTradeHandler(2, new NHTradeHandler());
