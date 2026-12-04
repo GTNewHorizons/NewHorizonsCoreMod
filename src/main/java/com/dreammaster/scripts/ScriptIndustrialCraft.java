@@ -534,17 +534,6 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 null,
                 "screwSteel");
         addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "itemDoorAlloy", 1, 0),
-                ItemList.MixedAlloyPlate.get(1),
-                ItemList.ReinforcedGlass.get(1L),
-                "craftingToolHardHammer",
-                ItemList.MixedAlloyPlate.get(1),
-                "ringLead",
-                "screwLead",
-                ItemList.MixedAlloyPlate.get(1),
-                "plateDenseLead",
-                "craftingToolScrewdriver");
-        addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemBatChargeRE", 1, 0),
                 "batteryBasic",
                 "cableGt01Tin",
@@ -978,10 +967,6 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolMEter", 1, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("molten.glowstone", 288)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder().itemInputs(ItemList.MixedAlloyPlate.get(3), ItemList.ReinforcedGlass.get(1L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemDoorAlloy", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("molten.lead", 720)).duration(30 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         getModItem(IndustrialCraft2.ID, "itemFreq", 1, 0),
