@@ -292,7 +292,7 @@ public class BioItemLoader {
                 .fluidInputs(
                         Materials.GrowthMediumRaw.getFluid(4000),
                         new FluidStack(BIOFLUIDS[9], 50),
-                        new FluidStack(FluidLoader.BioLabFluidMaterials[2], 50))
+                        new FluidStack(FluidLoader.BioLabFluidMaterials[0], 50))
                 .fluidOutputs(Materials.BioGrowthMediumBase.getFluid(4000)).duration(20 * SECONDS).eut(TierEU.RECIPE_IV)
                 .addTo(mixerNonCellRecipes);
 
