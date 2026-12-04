@@ -2419,7 +2419,7 @@ public class ScriptAppliedEnergistics2 implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.CertusQuartz, Shapes.dust, 4))
                 .itemOutputs(getModItem(AppliedEnergistics2.ID, "tile.BlockQuartzGlass", 4, 0)).duration(20 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(alloySmelterRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "blockITNT", 1, 0))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.Block_IndustrialExplosives.get(1))
                 .itemOutputs(
                         getModItem(AppliedEnergistics2.ID, "tile.BlockTinyTNT", 1, 0),
                         getModItem(AppliedEnergistics2.ID, "tile.BlockTinyTNT", 1, 0))

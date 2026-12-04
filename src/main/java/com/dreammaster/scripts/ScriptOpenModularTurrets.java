@@ -4,7 +4,6 @@ import static com.dreammaster.scripts.IngredientFactory.*;
 import static com.dreammaster.scripts.IngredientFactory.getModItem;
 import static gregtech.api.enums.Mods.EnderIO;
 import static gregtech.api.enums.Mods.EnderStorage;
-import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.IronChests;
 import static gregtech.api.enums.Mods.Minecraft;
 import static gregtech.api.enums.Mods.OpenComputers;
@@ -41,14 +40,7 @@ public class ScriptOpenModularTurrets implements IScriptLoader {
 
     @Override
     public List<Mods> getDependencies() {
-        return Arrays.asList(
-                EnderIO,
-                EnderStorage,
-                IndustrialCraft2,
-                IronChests,
-                OpenComputers,
-                OpenModularTurrets,
-                Thaumcraft);
+        return Arrays.asList(EnderIO, EnderStorage, IronChests, OpenComputers, OpenModularTurrets, Thaumcraft);
     }
 
     @Override
@@ -551,7 +543,7 @@ public class ScriptOpenModularTurrets implements IScriptLoader {
         GTValues.RA.stdBuilder().circuit(19)
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.ElectricalSteel, Shapes.plate, 4),
-                        getModItem(IndustrialCraft2.ID, "blockITNT", 3, 0))
+                        ItemList.Block_IndustrialExplosives.get(3))
                 .itemOutputs(getModItem(OpenModularTurrets.ID, "rocketCraftable", 24, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("molten.stainlesssteel", 144)).duration(10 * SECONDS)
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);

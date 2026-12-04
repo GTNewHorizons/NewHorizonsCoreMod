@@ -5183,7 +5183,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         getModItem(TinkerConstruct.ID, "slime.gel", 1, 1),
-                        getModItem(IndustrialCraft2.ID, "blockITNT", 1, 0))
+                        ItemList.Block_IndustrialExplosives.get(1))
                 .circuit(1).itemOutputs(getModItem(TinkerConstruct.ID, "explosive.slime", 1, 0)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
 
@@ -9070,7 +9070,7 @@ public class AssemblerRecipes implements Runnable {
                             getModItem(OpenComputers.ID, "item", 1, 66),
                             getModItem(OpenComputers.ID, "item", 2, 24),
                             getModItem(OpenComputers.ID, "item", 1, 28),
-                            getModItem(IndustrialCraft2.ID, "blockITNT", 2, 0))
+                            ItemList.Block_IndustrialExplosives.get(2))
                     .circuit(1).itemOutputs(getModItem(Computronics.ID, "computronics.ocParts", 1, 6))
                     .fluidInputs(SubstituteFluidStack.soldering(1 * HALF_INGOTS)).duration(12 * SECONDS + 10 * TICKS)
                     .eut(TierEU.RECIPE_HV / 2).addTo(assemblerRecipes);
@@ -9129,7 +9129,7 @@ public class AssemblerRecipes implements Runnable {
                             getModItem(Computronics.ID, "computronics.ocParts", 2, 6),
                             getModItem(OpenComputers.ID, "item", 2, 24),
                             ItemList.Dye_SquidInk.get(4L),
-                            getModItem(IndustrialCraft2.ID, "blockITNT", 2, 0))
+                            ItemList.Block_IndustrialExplosives.get(2))
                     .circuit(1).itemOutputs(getModItem(Computronics.ID, "computronics.ocParts", 1, 11))
                     .fluidInputs(SubstituteFluidStack.soldering(1 * HALF_INGOTS)).duration(12 * SECONDS + 10 * TICKS)
                     .eut(TierEU.RECIPE_HV / 2).addTo(assemblerRecipes);
