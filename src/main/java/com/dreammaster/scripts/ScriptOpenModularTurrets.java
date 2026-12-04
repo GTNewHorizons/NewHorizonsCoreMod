@@ -4,7 +4,6 @@ import static com.dreammaster.scripts.IngredientFactory.*;
 import static com.dreammaster.scripts.IngredientFactory.getModItem;
 import static gregtech.api.enums.Mods.EnderIO;
 import static gregtech.api.enums.Mods.EnderStorage;
-import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.IronChests;
 import static gregtech.api.enums.Mods.Minecraft;
 import static gregtech.api.enums.Mods.OpenComputers;
@@ -41,14 +40,7 @@ public class ScriptOpenModularTurrets implements IScriptLoader {
 
     @Override
     public List<Mods> getDependencies() {
-        return Arrays.asList(
-                EnderIO,
-                EnderStorage,
-                IndustrialCraft2,
-                IronChests,
-                OpenComputers,
-                OpenModularTurrets,
-                Thaumcraft);
+        return Arrays.asList(EnderIO, EnderStorage, IronChests, OpenComputers, OpenModularTurrets, Thaumcraft);
     }
 
     @Override
@@ -245,9 +237,9 @@ public class ScriptOpenModularTurrets implements IScriptLoader {
                 "plateDarkSteel",
                 getModItem(EnderIO.ID, "itemMaterial", 1, 6),
                 "plateDarkSteel",
-                getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard),
+                ItemList.EnergyCrystal.get(1),
                 getModItem(OpenModularTurrets.ID, "sensorTierThreeItem", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard),
+                ItemList.EnergyCrystal.get(1),
                 "plateDarkSteel",
                 "plateEnderiumBase",
                 "plateDarkSteel");
@@ -276,7 +268,7 @@ public class ScriptOpenModularTurrets implements IScriptLoader {
         addShapedRecipe(
                 getModItem(OpenModularTurrets.ID, "teleporterTurret", 1, 0),
                 "craftingToolWrench",
-                getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 0),
+                ItemList.Field_Generator_HV.get(1L),
                 "craftingToolHardHammer",
                 getModItem(EnderIO.ID, "itemMaterial", 1, 8),
                 getModItem(OpenModularTurrets.ID, "sensorTierFourItem", 1, 0),
@@ -551,7 +543,7 @@ public class ScriptOpenModularTurrets implements IScriptLoader {
         GTValues.RA.stdBuilder().circuit(19)
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.ElectricalSteel, Shapes.plate, 4),
-                        getModItem(IndustrialCraft2.ID, "blockITNT", 3, 0))
+                        ItemList.Block_IndustrialExplosives.get(3))
                 .itemOutputs(getModItem(OpenModularTurrets.ID, "rocketCraftable", 24, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("molten.stainlesssteel", 144)).duration(10 * SECONDS)
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);

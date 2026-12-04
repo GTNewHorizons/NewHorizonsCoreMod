@@ -37,7 +37,6 @@ import gregtech.api.material.MaterialUtils;
 import gregtech.api.util.GTUtility;
 import gregtech.common.items.CombType;
 import gregtech.loaders.misc.GTBees;
-import ic2.core.Ic2Items;
 
 public class ChemicalReactorRecipes implements Runnable {
 
@@ -278,8 +277,7 @@ public class ChemicalReactorRecipes implements Runnable {
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.InfinityCatalyst, FluidShapes.fluidMolten, 576))
                 .requiresCleanRoom().duration(60 * SECONDS).eut(TierEU.RECIPE_UHV).addTo(UniversalChemical);
 
-        GTValues.RA.stdBuilder()
-                .itemInputs(ItemList.Circuit_Wafer_CPU.get(1L), GTUtility.copyAmount(16, Ic2Items.carbonFiber))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.Circuit_Wafer_CPU.get(1L), ItemList.RawCarbonFiber.get(16))
                 .itemOutputs(ItemList.Circuit_Wafer_NanoCPU.get(1L))
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Glowstone, FluidShapes.fluidMolten, 576))
                 .requiresCleanRoom().duration(60 * SECONDS).eut(TierEU.RECIPE_EV).addTo(UniversalChemical);

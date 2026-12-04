@@ -75,7 +75,6 @@ import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.objects.OreDictItemStack;
-import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTUtility;
 import gregtech.common.items.MetaGeneratedItem98;
 import gregtech.common.items.MetaGeneratedTool01;
@@ -178,8 +177,8 @@ public class ScriptThaumcraft implements IScriptLoader {
                 .addTo(autoclaveRecipes);
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Amber, Shapes.dust, 1))
                 .itemOutputs(getModItem(Thaumcraft.ID, "ItemResource", 1, 6)).outputChances(9000)
-                .fluidInputs(GTModHandler.getDistilledWater(100)).duration(1 * MINUTES + 15 * SECONDS).eut(24)
-                .addTo(autoclaveRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 100))
+                .duration(1 * MINUTES + 15 * SECONDS).eut(24).addTo(autoclaveRecipes);
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Amber, Shapes.dust, 1))
                 .itemOutputs(getModItem(Thaumcraft.ID, "ItemResource", 1, 6)).outputChances(10000)
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Void, FluidShapes.fluidMolten, 36))
@@ -2342,8 +2341,8 @@ public class ScriptThaumcraft implements IScriptLoader {
 
         GTValues.RA.stdBuilder().itemInputs(getModItem(Thaumcraft.ID, "blockCosmeticSolid", 1, 7))
                 .itemOutputs(getModItem(Thaumcraft.ID, "blockCosmeticSlabStone", 4, 0))
-                .fluidInputs(GTModHandler.getDistilledWater(20)).duration(20 * SECONDS).eut(TierEU.RECIPE_LV)
-                .addTo(cutterRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 20))
+                .duration(20 * SECONDS).eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Thaumcraft.ID, "blockCosmeticSolid", 1, 7))
                 .itemOutputs(getModItem(Thaumcraft.ID, "blockCosmeticSlabStone", 4, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 8)).duration(10 * SECONDS).eut(TierEU.RECIPE_LV)
@@ -5679,15 +5678,13 @@ public class ScriptThaumcraft implements IScriptLoader {
                 getModItem(IndustrialCraft2.ID, "blockMetal", 1, 5),
                 new AspectList().add(Aspect.METAL, 18).add(Aspect.ORDER, 5));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemPartCircuitAdv", 1, 0),
+                ItemList.Circuit_Integrated_Advanced.get(1),
                 new AspectList().add(Aspect.CRAFT, 9).add(Aspect.ORDER, 7).add(Aspect.MECHANISM, 6).add(Aspect.TOOL, 5)
                         .add(Aspect.METAL, 5).add(Aspect.LIGHT, 4));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
+                ItemList.MixedAlloyPlate.get(1),
                 new AspectList().add(Aspect.METAL, 4).add(Aspect.VOID, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemIngot", 1, 4),
-                new AspectList().add(Aspect.METAL, 3));
+        ThaumcraftApi.registerObjectTag(ItemList.MixedAlloyIngot.get(1), new AspectList().add(Aspect.METAL, 3));
         ThaumcraftApi.registerObjectTag(
                 NHItemList.ReinforcedGlassPlate.get(),
                 new AspectList().add(Aspect.METAL, 1).add(Aspect.COLD, 1));
@@ -5736,39 +5733,21 @@ public class ScriptThaumcraft implements IScriptLoader {
                 new AspectList().add(Aspect.METAL, 5).add(Aspect.CRAFT, 3).add(Aspect.SENSES, 2)
                         .add(Aspect.MECHANISM, 1));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 3),
-                new AspectList().add(Aspect.METAL, 11).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.MOTION, 3));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 4),
-                new AspectList().add(Aspect.METAL, 11).add(Aspect.CRAFT, 4).add(Aspect.FLIGHT, 3));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 5),
-                new AspectList().add(Aspect.CRAFT, 5).add(Aspect.MECHANISM, 4).add(Aspect.METAL, 4)
-                        .add(Aspect.FIRE, 4));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 6),
-                new AspectList().add(Aspect.METAL, 7).add(Aspect.CRAFT, 4).add(Aspect.ARMOR, 3).add(Aspect.MOTION, 2));
-        ThaumcraftApi.registerObjectTag(
                 getModItem(IndustrialCraft2.ID, "blockMachine", 1, 6),
                 new AspectList().add(Aspect.METAL, 64).add(Aspect.CRAFT, 64).add(Aspect.ORDER, 64)
                         .add(Aspect.TOOL, 50));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
+                ItemList.CarbonFiberPlate.get(1),
                 new AspectList().add(Aspect.METAL, 4).add(Aspect.FIRE, 4).add(Aspect.CRYSTAL, 4));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "blockMachine", 1, 12),
-                new AspectList().add(Aspect.METAL, 32).add(Aspect.CRAFT, 8).add(Aspect.VOID, 4).add(Aspect.FIRE, 2));
         ThaumcraftApi.registerObjectTag(
                 getModItem(IndustrialCraft2.ID, "itemHarz", 1, 0),
                 new AspectList().add(Aspect.SLIME, 2).add(Aspect.MOTION, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "blockMiningPipe", 1, 0),
-                new AspectList().add(Aspect.METAL, 4));
+        ThaumcraftApi.registerObjectTag(ItemList.MiningPipe.get(1), new AspectList().add(Aspect.METAL, 4));
         ThaumcraftApi.registerObjectTag(
                 getModItem(IndustrialCraft2.ID, "blockLuminatorDark", 1, 0),
                 new AspectList().add(Aspect.LIGHT, 4).add(Aspect.FIRE, 2).add(Aspect.DARKNESS, 2));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "blockITNT", 1, 0),
+                ItemList.Block_IndustrialExplosives.get(1),
                 new AspectList().add(Aspect.FIRE, 4).add(Aspect.ENTROPY, 8).add(Aspect.ENERGY, 2));
         ThaumcraftApi.registerObjectTag(
                 getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 11),
@@ -5777,7 +5756,7 @@ public class ScriptThaumcraft implements IScriptLoader {
                 getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 12),
                 new AspectList().add(Aspect.METAL, 18).add(Aspect.ORDER, 5));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 0),
+                ItemList.LV_Coil.get(1),
                 new AspectList().add(Aspect.METAL, 17).add(Aspect.CRAFT, 3).add(Aspect.TOOL, 2)
                         .add(TCAspects.MAGNETO.getAspect(), 1));
         ThaumcraftApi.registerObjectTag(
@@ -5798,7 +5777,7 @@ public class ScriptThaumcraft implements IScriptLoader {
                 new AspectList().add(TCAspects.RADIO.getAspect(), 3).add(Aspect.METAL, 3).add(Aspect.EXCHANGE, 6)
                         .add(Aspect.CRYSTAL, 10));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemDust2", 1, 2),
+                MaterialLibAPI.getStack(Materials.Energium, Shapes.dust, 1),
                 new AspectList().add(Aspect.GREED, 4).add(Aspect.ENERGY, 3).add(Aspect.MECHANISM, 2)
                         .add(Aspect.CRYSTAL, 3));
         ThaumcraftApi.registerObjectTag(
@@ -5814,10 +5793,10 @@ public class ScriptThaumcraft implements IScriptLoader {
                 getModItem(IndustrialCraft2.ID, "itemFuelRod", 1, 0),
                 new AspectList().add(Aspect.METAL, 4).add(Aspect.CRAFT, 4).add(Aspect.TOOL, 2).add(Aspect.ORDER, 2));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonFibre", 1, 0),
+                ItemList.RawCarbonFiber.get(1),
                 new AspectList().add(Aspect.METAL, 3).add(Aspect.FIRE, 3).add(Aspect.CRYSTAL, 3));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonMesh", 1, 0),
+                ItemList.CarbonFiberMesh.get(1),
                 new AspectList().add(Aspect.METAL, 2).add(Aspect.FIRE, 2).add(Aspect.CRYSTAL, 2));
         ThaumcraftApi.registerObjectTag(
                 ItemList.ToolBox.get(1L),
@@ -5826,7 +5805,7 @@ public class ScriptThaumcraft implements IScriptLoader {
                 getModItem(IndustrialCraft2.ID, "itemShardIridium", 1, 0),
                 new AspectList().add(Aspect.METAL, 1));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 new AspectList().add(Aspect.METAL, 8).add(Aspect.CRAFT, 4).add(Aspect.MECHANISM, 4)
                         .add(Aspect.CRYSTAL, 4));
         ThaumcraftApi.registerObjectTag(
@@ -5847,18 +5826,11 @@ public class ScriptThaumcraft implements IScriptLoader {
                 new AspectList().add(Aspect.METAL, 6).add(Aspect.TOOL, 4).add(Aspect.SENSES, 4)
                         .add(TCAspects.ELECTRUM.getAspect(), 2));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0),
-                new AspectList().add(Aspect.METAL, 1).add(TCAspects.ELECTRUM.getAspect(), 1).add(Aspect.VOID, 1));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, 0),
+                ItemList.EnergyCrystal.get(1),
                 new AspectList().add(Aspect.GREED, 6).add(Aspect.ENERGY, 9).add(Aspect.CRYSTAL, 4));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, 0),
+                ItemList.LapotronCrystal.get(1),
                 new AspectList().add(Aspect.GREED, 8).add(Aspect.ENERGY, 11).add(Aspect.SENSES, 5));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, 0),
-                new AspectList().add(TCAspects.ELECTRUM.getAspect(), 2).add(Aspect.METAL, 2).add(Aspect.VOID, 2)
-                        .add(Aspect.ENERGY, 1));
         ThaumcraftApi.registerObjectTag(
                 getModItem(IndustrialCraft2.ID, "itemBatChargeRE", 1, 0),
                 new AspectList().add(Aspect.METAL, 2).add(TCAspects.ELECTRUM.getAspect(), 2).add(Aspect.VOID, 2));
@@ -5893,54 +5865,6 @@ public class ScriptThaumcraft implements IScriptLoader {
         ThaumcraftApi.registerObjectTag(
                 getModItem(IndustrialCraft2.ID, "itemScrapbox", 1, 0),
                 new AspectList().add(TCAspects.STRONTIO.getAspect(), 4));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemToolPainterBlack", 1, 0),
-                new AspectList().add(Aspect.CLOTH, 10).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.TOOL, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemToolPainterCloud", 1, 0),
-                new AspectList().add(Aspect.CLOTH, 10).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.TOOL, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemToolPainterMagenta", 1, 0),
-                new AspectList().add(Aspect.CLOTH, 10).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.TOOL, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemToolPainterOrange", 1, 0),
-                new AspectList().add(Aspect.CLOTH, 10).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.TOOL, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemToolPainterWhite", 1, 0),
-                new AspectList().add(Aspect.CLOTH, 10).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.TOOL, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemToolPainterRed", 1, 0),
-                new AspectList().add(Aspect.CLOTH, 10).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.TOOL, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemToolPainterGreen", 1, 0),
-                new AspectList().add(Aspect.CLOTH, 10).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.TOOL, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemToolPainterBrown", 1, 0),
-                new AspectList().add(Aspect.CLOTH, 10).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.TOOL, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemToolPainterBlue", 1, 0),
-                new AspectList().add(Aspect.CLOTH, 10).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.TOOL, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemToolPainterLime", 1, 0),
-                new AspectList().add(Aspect.CLOTH, 10).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.TOOL, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemToolPainterYellow", 1, 0),
-                new AspectList().add(Aspect.CLOTH, 10).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.TOOL, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemToolPainterPink", 1, 0),
-                new AspectList().add(Aspect.CLOTH, 10).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.TOOL, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemToolPainterDarkGrey", 1, 0),
-                new AspectList().add(Aspect.CLOTH, 10).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.TOOL, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemToolPainterLightGrey", 1, 0),
-                new AspectList().add(Aspect.CLOTH, 10).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.TOOL, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemToolPainterCyan", 1, 0),
-                new AspectList().add(Aspect.CLOTH, 10).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.TOOL, 2));
-        ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemToolPainterPurple", 1, 0),
-                new AspectList().add(Aspect.CLOTH, 10).add(Aspect.CRAFT, 4).add(Aspect.ORDER, 4).add(Aspect.TOOL, 2));
         ThaumcraftApi.registerObjectTag(
                 getModItem(IndustrialCraft2.ID, "reactorVent", 1, 1),
                 new AspectList().add(Aspect.METAL, 12).add(Aspect.CRAFT, 4).add(Aspect.FLIGHT, 4).add(Aspect.COLD, 2));
@@ -6040,7 +5964,7 @@ public class ScriptThaumcraft implements IScriptLoader {
                 getModItem(IndustrialCraft2.ID, "itemRemote", 1, 0),
                 new AspectList().add(Aspect.METAL, 6).add(Aspect.TOOL, 4).add(Aspect.SENSES, 4).add(Aspect.ENTROPY, 2));
         ThaumcraftApi.registerObjectTag(
-                getModItem(IndustrialCraft2.ID, "itemCellEmpty", 1, 0),
+                ItemList.Cell_Empty.get(1),
                 new AspectList().add(Aspect.CRAFT, 2).add(Aspect.METAL, 2).add(Aspect.CRYSTAL, 2));
         ThaumcraftApi.registerObjectTag(
                 getModItem(IndustrialCraft2.ID, "itemTinCan", 1, 0),

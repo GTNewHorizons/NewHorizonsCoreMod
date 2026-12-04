@@ -932,12 +932,12 @@ public class ScriptRailcraft implements IScriptLoader {
                 getModItem(Railcraft.ID, "detector", 1, 10),
                 "plateRedAlloy",
                 "plateSteel",
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, wildcard),
+                ItemList.Battery_RE_MV_Sodium.get(1),
                 "plateSteel");
         addShapedRecipe(
                 getModItem(Railcraft.ID, "machine.gamma", 2, 7),
                 "plateSteel",
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, wildcard),
+                ItemList.Battery_RE_MV_Sodium.get(1),
                 "plateSteel",
                 "plateRedAlloy",
                 getModItem(Railcraft.ID, "detector", 1, 10),
@@ -1423,7 +1423,7 @@ public class ScriptRailcraft implements IScriptLoader {
                 "circuitAdvanced",
                 "itemCasingAluminium",
                 "cableGt02Platinum",
-                getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard),
+                ItemList.LapotronCrystal.get(1),
                 "cableGt02Platinum",
                 "itemCasingAluminium",
                 "circuitAdvanced",
@@ -1562,7 +1562,7 @@ public class ScriptRailcraft implements IScriptLoader {
                         "{display:{Lore:[0:\"§7§oDesigned by Railcraft, Inc.\"]}}"));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Railcraft.ID, "backpack.trackman.t1", 1, 0),
                 getModItem(Railcraft.ID, "backpack.trackman.t2", 1, 0),
                 "abc",
@@ -1588,7 +1588,7 @@ public class ScriptRailcraft implements IScriptLoader {
                 getModItem(Forestry.ID, "craftingMaterial", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Railcraft.ID, "backpack.iceman.t1", 1, 0),
                 getModItem(Railcraft.ID, "backpack.iceman.t2", 1, 0),
                 "abc",
@@ -1614,7 +1614,7 @@ public class ScriptRailcraft implements IScriptLoader {
                 getModItem(Forestry.ID, "craftingMaterial", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Railcraft.ID, "backpack.apothecary.t1", 1, 0),
                 getModItem(Railcraft.ID, "backpack.apothecary.t2", 1, 0),
                 "abc",
@@ -2025,24 +2025,6 @@ public class ScriptRailcraft implements IScriptLoader {
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(Minecraft.ID, "minecart", 1, 0),
-                        getModItem(IndustrialCraft2.ID, "blockElectric", 1, 0))
-                .circuit(1).itemOutputs(getModItem(Railcraft.ID, "cart.energy.batbox", 1, 0)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        getModItem(Minecraft.ID, "minecart", 1, 0),
-                        getModItem(IndustrialCraft2.ID, "blockElectric", 1, 7))
-                .circuit(1).itemOutputs(getModItem(Railcraft.ID, "cart.energy.cesu", 1, 0)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        getModItem(Minecraft.ID, "minecart", 1, 0),
-                        getModItem(IndustrialCraft2.ID, "blockElectric", 1, 1))
-                .circuit(1).itemOutputs(getModItem(Railcraft.ID, "cart.energy.mfe", 1, 0)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
                         getModItem(IndustrialCraft2.ID, "itemToolMEter", 1, 0),
                         getModItem(Railcraft.ID, "part.circuit", 1, 1))
                 .circuit(1).itemOutputs(getModItem(Railcraft.ID, "tool.electric.meter", 1, 0)).duration(15 * SECONDS)
@@ -2134,7 +2116,8 @@ public class ScriptRailcraft implements IScriptLoader {
                 .fluidInputs(FluidRegistry.getFluidStack("water", 4)).duration(10 * SECONDS).eut(TierEU.RECIPE_LV)
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Railcraft.ID, "cube", 1, 8))
-                .itemOutputs(getModItem(Railcraft.ID, "slab", 2, 38)).fluidInputs(GTModHandler.getDistilledWater(3))
+                .itemOutputs(getModItem(Railcraft.ID, "slab", 2, 38))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 3))
                 .duration(10 * SECONDS).eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Railcraft.ID, "cube", 1, 8))
                 .itemOutputs(getModItem(Railcraft.ID, "slab", 2, 38))

@@ -143,7 +143,6 @@ public class AssemblerRecipes implements Runnable {
         makeCoinRecipes();
         makeCoilRecipes();
         makeAirFilterRecipes();
-        makeMixedMetalIngotRecipes();
         makeReinforcedIronPlateRecipes();
         makeNEIPlanetRecipes();
         makeSolderingAlloyRecipes();
@@ -278,7 +277,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Polybenzimidazole, Shapes.plate, 1),
-                        GTModHandler.getIC2Item("carbonMesh", 1L))
+                        ItemList.CarbonFiberMesh.get(1))
                 .circuit(4).itemOutputs(ItemList.Duct_Tape.get(2L))
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.GlueAdvanced, FluidShapes.fluidLiquid, 200))
                 .duration(6 * SECONDS).eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
@@ -408,20 +407,19 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(BlockList.NeutroniumBars.get(4)).duration(20 * SECONDS).eut(TierEU.RECIPE_IV / 2)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().itemInputs(GTModHandler.getIC2Item("carbonPlate", 4L), NHItemList.MoldBoots.get(0))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.CarbonFiberPlate.get(4), NHItemList.MoldBoots.get(0))
                 .itemOutputs(NHItemList.CarbonPartBoots.get()).duration(20 * SECONDS).eut(TierEU.RECIPE_MV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder()
-                .itemInputs(GTModHandler.getIC2Item("carbonPlate", 8L), NHItemList.MoldChestplate.get(0))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.CarbonFiberPlate.get(8), NHItemList.MoldChestplate.get(0))
                 .itemOutputs(NHItemList.CarbonPartChestplate.get()).duration(20 * SECONDS).eut(TierEU.RECIPE_MV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().itemInputs(GTModHandler.getIC2Item("carbonPlate", 5L), NHItemList.MoldHelmet.get(0))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.CarbonFiberPlate.get(5), NHItemList.MoldHelmet.get(0))
                 .itemOutputs(NHItemList.CarbonPartHelmet.get()).duration(20 * SECONDS).eut(TierEU.RECIPE_MV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().itemInputs(GTModHandler.getIC2Item("carbonPlate", 7L), NHItemList.MoldLeggings.get(0))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.CarbonFiberPlate.get(7), NHItemList.MoldLeggings.get(0))
                 .itemOutputs(NHItemList.CarbonPartLeggings.get()).duration(20 * SECONDS).eut(TierEU.RECIPE_MV)
                 .addTo(assemblerRecipes);
 
@@ -446,18 +444,18 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(NHItemList.NanoScubaHelmet.get()).duration(40 * SECONDS).eut(TierEU.RECIPE_EV / 2)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().itemInputs(NHItemList.NanoRubberBoots.get(), NHItemList.IridiumAlloyItemCasing.get(4))
+        GTValues.RA.stdBuilder().itemInputs(NHItemList.NanoRubberBoots.get(), ItemList.IridiumAlloyItemCasing.get(4))
                 .itemOutputs(NHItemList.QuantumPartBoots.get()).duration(60 * SECONDS).eut(TierEU.RECIPE_EV)
                 .addTo(assemblerRecipes);
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         getModItem(GraviSuite.ID, "advNanoChestPlate", 1, WILDCARD),
-                        NHItemList.IridiumAlloyItemCasing.get(8))
+                        ItemList.IridiumAlloyItemCasing.get(8))
                 .itemOutputs(NHItemList.QuantumPartChestplate.get()).duration(60 * SECONDS).eut(TierEU.RECIPE_EV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().itemInputs(NHItemList.NanoScubaHelmet.get(), NHItemList.IridiumAlloyItemCasing.get(5))
+        GTValues.RA.stdBuilder().itemInputs(NHItemList.NanoScubaHelmet.get(), ItemList.IridiumAlloyItemCasing.get(5))
                 .itemOutputs(NHItemList.QuantumPartHelmetEmpty.get()).duration(60 * SECONDS).eut(TierEU.RECIPE_EV)
                 .addTo(assemblerRecipes);
 
@@ -466,8 +464,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(NHItemList.QuantumPartHelmet.get()).duration(60 * SECONDS).eut(TierEU.RECIPE_EV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder()
-                .itemInputs(NHItemList.NanoPlatedLeggings.get(), NHItemList.IridiumAlloyItemCasing.get(7))
+        GTValues.RA.stdBuilder().itemInputs(NHItemList.NanoPlatedLeggings.get(), ItemList.IridiumAlloyItemCasing.get(7))
                 .itemOutputs(NHItemList.QuantumPartLeggings.get()).duration(60 * SECONDS).eut(TierEU.RECIPE_EV)
                 .addTo(assemblerRecipes);
 
@@ -619,7 +616,7 @@ public class AssemblerRecipes implements Runnable {
         // IC2 Charging Batteries
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 4, WILDCARD),
+                        ItemList.Battery_RE_LV_Sodium.get(4),
                         Circuits.LV.get(1),
                         MaterialLibAPI.getStack(Materials.Tin, TEBlockShapes.cableGt01, 1))
                 .circuit(1).itemOutputs(getModItem(IndustrialCraft2.ID, "itemBatChargeRE", 1, 0))
@@ -628,10 +625,7 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, WILDCARD),
+                        ItemList.Battery_RE_MV_Sodium.get(4),
                         getModItem(IndustrialCraft2.ID, "reactorHeatSwitchSpread", 1, 1),
                         getModItem(IndustrialCraft2.ID, "reactorHeatSwitch", 1, 1),
                         MaterialLibAPI.getStack(Materials.Copper, TEBlockShapes.cableGt02, 1))
@@ -641,10 +635,10 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, WILDCARD),
+                        ItemList.EnergyCrystal.get(1),
+                        ItemList.EnergyCrystal.get(1),
+                        ItemList.EnergyCrystal.get(1),
+                        ItemList.EnergyCrystal.get(1),
                         getModItem(IndustrialCraft2.ID, "reactorHeatSwitchSpread", 1, 1),
                         getModItem(IndustrialCraft2.ID, "reactorHeatSwitchSpread", 1, 1),
                         MaterialLibAPI.getStack(Materials.Gold, TEBlockShapes.cableGt04, 1))
@@ -654,10 +648,10 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, WILDCARD),
-                        getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, WILDCARD),
+                        ItemList.LapotronCrystal.get(1),
+                        ItemList.LapotronCrystal.get(1),
+                        ItemList.LapotronCrystal.get(1),
+                        ItemList.LapotronCrystal.get(1),
                         getModItem(IndustrialCraft2.ID, "reactorHeatSwitchDiamond", 1, 1),
                         getModItem(IndustrialCraft2.ID, "reactorHeatSwitchDiamond", 1, 1),
                         MaterialLibAPI.getStack(Materials.Aluminium, TEBlockShapes.cableGt08, 1))
@@ -802,8 +796,8 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
                 .itemInputs(NHItemList.LedoxCompressedPlate.get(), NHItemList.CallistoIceCompressedPlate.get())
                 .itemOutputs(NHItemList.IceCompressedPlate.get(2))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 1000)).duration(15 * SECONDS)
-                .eut(TierEU.RECIPE_IV).addTo(assemblerRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 1000))
+                .duration(15 * SECONDS).eut(TierEU.RECIPE_IV).addTo(assemblerRecipes);
 
         // UEV-UXV casings+hulls
 
@@ -945,9 +939,9 @@ public class AssemblerRecipes implements Runnable {
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Glass, FluidShapes.fluidMolten, 72))
                 .duration(30 * SECONDS).eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().itemInputs(NHItemList.RawLapotronCrystal.get(), Circuits.HV.get(2))
-                .itemOutputs(GTModHandler.getIC2Item("lapotronCrystal", 1L, 26)).duration(16 * SECONDS)
-                .eut(TierEU.RECIPE_EV).addTo(assemblerRecipes);
+        GTValues.RA.stdBuilder().itemInputs(ItemList.RawLapotronCrystal.get(1), Circuits.HV.get(2))
+                .itemOutputs(ItemList.LapotronCrystal.get(1)).duration(16 * SECONDS).eut(TierEU.RECIPE_EV)
+                .addTo(assemblerRecipes);
 
         GTValues.RA.stdBuilder()
                 .itemInputs(ItemList.Firebrick.get(24), MaterialLibAPI.getStack(Materials.Gypsum, Shapes.dust, 8))
@@ -1096,8 +1090,8 @@ public class AssemblerRecipes implements Runnable {
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Lead, Shapes.plateDense, 4),
                         MaterialLibAPI.getStack(Materials.Titanium, Shapes.plateDense, 2),
-                        getModItem(IndustrialCraft2.ID, "itemPartAlloy", 2),
-                        getModItem(IndustrialCraft2.ID, "blockMachine", 1, 12))
+                        ItemList.MixedAlloyPlate.get(2),
+                        ItemList.Casing_EV.get(1L))
                 .circuit(21).itemOutputs(getModItem(IndustrialCraft2.ID, "blockReactorChamber", 1))
                 .duration(60 * SECONDS).eut(TierEU.RECIPE_HV).addTo(assemblerRecipes);
 
@@ -1277,7 +1271,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Lead, Shapes.plateDense, 1),
-                        getModItem(IndustrialCraft2.ID, "itemPartAlloy", 4))
+                        ItemList.MixedAlloyPlate.get(4))
                 .circuit(22).itemOutputs(getModItem(IndustrialCraft2.ID, "reactorPlating", 1)).duration(20 * SECONDS)
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
 
@@ -1293,7 +1287,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Lead, Shapes.plateDense, 2),
-                        getModItem(IndustrialCraft2.ID, "itemPartAlloy", 2),
+                        ItemList.MixedAlloyPlate.get(2),
                         getModItem(IndustrialCraft2.ID, "reactorPlating", 1))
                 .circuit(23).itemOutputs(getModItem(IndustrialCraft2.ID, "reactorPlatingExplosive", 1))
                 .duration(30 * SECONDS).eut(TierEU.RECIPE_HV / 2).addTo(assemblerRecipes);
@@ -1373,7 +1367,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Copper, Shapes.plateDouble, 1),
                         MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 4),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 2, 0),
+                        ItemList.CarbonFiberPlate.get(2),
                         MaterialLibAPI.getStack(Materials.Graphite, Shapes.dust, 16))
                 .circuit(1).itemOutputs(getModItem(IndustrialCraft2.ID, "reactorReflector", 1, 1)).requiresCleanRoom()
                 .duration(60 * SECONDS).eut(TierEU.RECIPE_HV).addTo(assemblerRecipes);
@@ -1382,7 +1376,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Beryllium, Shapes.plateDouble, 1),
                         MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 4),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 2, 0),
+                        ItemList.CarbonFiberPlate.get(2),
                         MaterialLibAPI.getStack(Materials.Graphite, Shapes.dust, 8))
                 .circuit(1).itemOutputs(getModItem(IndustrialCraft2.ID, "reactorReflector", 1, 1)).requiresCleanRoom()
                 .duration(45 * SECONDS).eut(TierEU.RECIPE_HV).addTo(assemblerRecipes);
@@ -1391,7 +1385,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.TungstenCarbide, Shapes.plateDouble, 1),
                         MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 4),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 2, 0),
+                        ItemList.CarbonFiberPlate.get(2),
                         MaterialLibAPI.getStack(Materials.Graphite, Shapes.dust, 4))
                 .circuit(1).itemOutputs(getModItem(IndustrialCraft2.ID, "reactorReflector", 1, 1)).requiresCleanRoom()
                 .duration(20 * SECONDS).eut(TierEU.RECIPE_HV).addTo(assemblerRecipes);
@@ -1418,7 +1412,7 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemPartIridium", 2, 0),
+                        ItemList.IridiumAlloyPlate.get(2),
                         getModItem(IndustrialCraft2.ID, "reactorReflectorThick", 1, 0),
                         getModItem(IndustrialCraft2.ID, "reactorReflectorThick", 1, 0),
                         getModItem(IndustrialCraft2.ID, "reactorReflectorThick", 1, 0),
@@ -1430,11 +1424,11 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemPartIridium", 2, 0),
+                        ItemList.IridiumAlloyPlate.get(2),
                         MaterialLibAPI.getStack(Materials.TungstenCarbide, Shapes.plateDouble, 36),
                         MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 64),
                         MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 32),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 48, 0),
+                        ItemList.CarbonFiberPlate.get(48),
                         MaterialLibAPI.getStack(Materials.Graphite, Shapes.dust, 64),
                         MaterialLibAPI.getStack(Materials.Graphite, Shapes.dust, 32))
                 .circuit(2).itemOutputs(ItemList.Neutron_Reflector.get(1L)).requiresCleanRoom()
@@ -1442,11 +1436,11 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemPartIridium", 2, 0),
+                        ItemList.IridiumAlloyPlate.get(2),
                         MaterialLibAPI.getStack(Materials.Beryllium, Shapes.plateDouble, 36),
                         MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 64),
                         MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 32),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 48, 0),
+                        ItemList.CarbonFiberPlate.get(48),
                         MaterialLibAPI.getStack(Materials.Graphite, Shapes.dust, 64),
                         MaterialLibAPI.getStack(Materials.Graphite, Shapes.dust, 64),
                         MaterialLibAPI.getStack(Materials.Graphite, Shapes.dust, 64))
@@ -1867,15 +1861,6 @@ public class AssemblerRecipes implements Runnable {
                 .addTo(assemblerRecipes);
 
         if (GraviSuite.isModLoaded() && GalacticraftMars.isModLoaded()) {
-            // Gravitational Engine
-            GTValues.RA.stdBuilder()
-                    .itemInputs(
-                            MaterialLibAPI.getStack(Materials.SuperconductorLuV, TEBlockShapes.wireGt12, 2),
-                            getModItem(IndustrialCraft2.ID, "blockMachine2", 4, 1),
-                            ItemList.Transformer_LuV_IV.get(1),
-                            getModItem(GraviSuite.ID, "itemSimpleItem", 2, 2))
-                    .itemOutputs(getModItem(GraviSuite.ID, "itemSimpleItem", 1, 3)).duration(5 * SECONDS)
-                    .eut(TierEU.RECIPE_HV).addTo(assemblerRecipes);
             // Fluid Manipulator
             GTValues.RA.stdBuilder()
                     .itemInputs(
@@ -2370,16 +2355,6 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.WetTransformer_MAX_UXV.get(1)).duration(5 * SECONDS).eut(TierEU.RECIPE_UMV)
                 .addTo(assemblerRecipes);
 
-        // Tesla Coil
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Gold, TEBlockShapes.cableGt04, 1),
-                        Circuits.HV.get(2),
-                        getModItem(IndustrialCraft2.ID, "itemRecipePart", 5, 0),
-                        ItemList.Transformer_HV_MV.get(1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 1)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_HV).addTo(assemblerRecipes);
-
         // Super Tank I
         GTValues.RA.stdBuilder()
                 .itemInputs(
@@ -2649,7 +2624,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Grisium, Shapes.gearGt, 2),
                         ItemList.Casing_RobustTungstenSteel.get(1),
-                        getModItem(IndustrialCraft2.ID, "itemPartIridium", 2, 0),
+                        ItemList.IridiumAlloyPlate.get(2),
                         GregtechItemList.Gregtech_Computer_Cube.get(1),
                         Circuits.LuV.get(1),
                         ItemList.Robot_Arm_IV.get(1),
@@ -5208,7 +5183,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         getModItem(TinkerConstruct.ID, "slime.gel", 1, 1),
-                        getModItem(IndustrialCraft2.ID, "blockITNT", 1, 0))
+                        ItemList.Block_IndustrialExplosives.get(1))
                 .circuit(1).itemOutputs(getModItem(TinkerConstruct.ID, "explosive.slime", 1, 0)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
 
@@ -5301,7 +5276,7 @@ public class AssemblerRecipes implements Runnable {
                         alveary,
                         getModItem(Forestry.ID, "thermionicTubes", 4, 7),
                         BlockList.SteelBars.get(),
-                        getModItem(IndustrialCraft2.ID, "itemRecipePart", 3),
+                        ItemList.LV_Coil.get(3),
                         ItemList.Electric_Motor_MV.get(1L))
                 .itemOutputs(getModItem(Forestry.ID, "alveary", 1, 4))
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Honey, FluidShapes.fluidLiquid, 5000))
@@ -5586,7 +5561,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         ItemList.Casing_LV.get(2L),
-                        getModItem(IndustrialCraft2.ID, "blockElectric", 1, 7),
+                        ItemList.Battery_Buffer_2by2_MV.get(1L),
                         ItemList.Circuit_Board_Plastic_Advanced.get(2L),
                         ItemList.Circuit_Parts_Transistor.get(1L),
                         getModItem(OpenComputers.ID, "cable", 2))
@@ -5723,7 +5698,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         ItemList.Casing_MV.get(1L),
-                        getModItem(IndustrialCraft2.ID, "blockElectric", 1, 7),
+                        ItemList.Battery_Buffer_2by2_MV.get(1L),
                         ItemList.Circuit_Board_Plastic_Advanced.get(1L),
                         MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 2),
                         getModItem(OpenComputers.ID, "cable", 2, 0),
@@ -6503,8 +6478,8 @@ public class AssemblerRecipes implements Runnable {
                         getModItem(GalaxySpace.ID, "item.CompressedPlates", 1, 7),
                         getModItem(GalaxySpace.ID, "item.CompressedPlates", 1, 3))
                 .itemOutputs(NHItemList.LeadOriharukonPlate.get(2))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 1000)).duration(15 * SECONDS)
-                .eut(TierEU.RECIPE_UV).addTo(assemblerRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 1000))
+                .duration(15 * SECONDS).eut(TierEU.RECIPE_UV).addTo(assemblerRecipes);
 
         // rocket parts
 
@@ -7136,15 +7111,15 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemPartAlloy", 4),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 4),
+                        ItemList.MixedAlloyPlate.get(4),
+                        ItemList.CarbonFiberPlate.get(4),
                         NHItemList.AluminiumIronPlate.get())
                 .circuit(3).itemOutputs(NHItemList.ReinforcedAluminiumIronPlate.get()).duration(5 * SECONDS)
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemPartAlloy", 4),
+                        ItemList.MixedAlloyPlate.get(4),
                         MaterialLibAPI.getStack(Materials.SiliconSG, Shapes.plate, 4),
                         NHItemList.TitaniumIronPlate.get())
                 .circuit(3).itemOutputs(NHItemList.ReinforcedTitaniumIronPlate.get()).duration(5 * SECONDS)
@@ -7152,7 +7127,7 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemPartAlloy", 4),
+                        ItemList.MixedAlloyPlate.get(4),
                         MaterialLibAPI.getStack(Materials.Tungsten, Shapes.plate, 4),
                         NHItemList.TungstenIronPlate.get())
                 .circuit(3).itemOutputs(NHItemList.ReinforcedTungstenIronPlate.get()).duration(5 * SECONDS)
@@ -7160,7 +7135,7 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemPartAlloy", 4),
+                        ItemList.MixedAlloyPlate.get(4),
                         MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.plate, 4),
                         NHItemList.TungstenSteelIronPlate.get())
                 .circuit(3).itemOutputs(NHItemList.ReinforcedTungstenSteelIronPlate.get()).duration(5 * SECONDS)
@@ -7168,7 +7143,7 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemPartAlloy", 4),
+                        ItemList.MixedAlloyPlate.get(4),
                         MaterialLibAPI.getStack(Materials.Diamond, Shapes.plate, 4),
                         NHItemList.ChromeIronPlate.get())
                 .circuit(3).itemOutputs(NHItemList.ReinforcedChromeIronPlate.get()).duration(5 * SECONDS)
@@ -7176,15 +7151,15 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemPartAlloy", 4),
-                        getModItem(IndustrialCraft2.ID, "itemPartIridium", 4),
+                        ItemList.MixedAlloyPlate.get(4),
+                        ItemList.IridiumAlloyPlate.get(4),
                         getModItem(AdvancedSolarPanel.ID, "asp_crafting_items", 1, 6))
                 .circuit(3).itemOutputs(getModItem(AdvancedSolarPanel.ID, "asp_crafting_items", 1, 7))
                 .duration(5 * SECONDS).eut(TierEU.RECIPE_ZPM).addTo(assemblerRecipes);
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemPartAlloy", 4),
+                        ItemList.MixedAlloyPlate.get(4),
                         MaterialLibAPI.getStack(Materials.MysteriousCrystal, Shapes.plate, 4),
                         NHItemList.NaquadriaIronPlate.get())
                 .circuit(3).itemOutputs(NHItemList.ReinforcedNaquadriaIronPlate.get()).duration(5 * SECONDS)
@@ -7192,7 +7167,7 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemPartAlloy", 4),
+                        ItemList.MixedAlloyPlate.get(4),
                         MaterialLibAPI.getStack(Materials.BlackPlutonium, Shapes.plate, 4),
                         NHItemList.NeutroniumIronPlate.get())
                 .circuit(3).itemOutputs(NHItemList.ReinforcedNeutroniumIronPlate.get()).duration(5 * SECONDS)
@@ -7200,695 +7175,11 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemPartAlloy", 4),
+                        ItemList.MixedAlloyPlate.get(4),
                         MaterialLibAPI.getStack(Materials.DraconiumAwakened, Shapes.plate, 4),
                         NHItemList.BedrockiumIronPlate.get())
                 .circuit(3).itemOutputs(NHItemList.ReinforcedBedrockiumIronPlate.get()).duration(5 * SECONDS)
                 .eut(TierEU.RECIPE_UEV).addTo(assemblerRecipes);
-
-    }
-
-    private void makeMixedMetalIngotRecipes() {
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Iron, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 1, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Iron, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 1, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Iron, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 1, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Iron, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 1, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Iron, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 1, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Iron, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 1, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Nickel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 1, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Nickel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 1, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Nickel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 1, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Nickel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 1, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Nickel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 1, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Nickel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 1, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Invar, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 2, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Invar, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 2, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Invar, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 2, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Invar, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 2, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Steel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 2, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Steel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 2, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Steel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 2, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Steel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 2, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Invar, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 3, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Invar, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 3, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Steel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 3, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Steel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 3, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 3, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 3, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 3, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 3, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Titanium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 3, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Titanium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 3, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Titanium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 3, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Titanium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 3, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Tungsten, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 3, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Tungsten, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 3, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Tungsten, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 3, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Tungsten, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 3, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 4, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 4, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Titanium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 4, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Titanium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 4, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Tungsten, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 4, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Tungsten, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 4, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 5, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 5, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 5, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 5, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Bronze, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 6, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Brass, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 6, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Chrome, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 8, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Chrome, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 8, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Chrome, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 8, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Zinc, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 10, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Tin, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 10, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Aluminium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 10, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Iridium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Chrome, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.AnnealedCopper, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 12, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Iridium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Chrome, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.RoseGold, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 12, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Iridium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Chrome, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.AstralSilver, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 12, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Iridium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.AnnealedCopper, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 14, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Iridium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.RoseGold, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 14, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Iridium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.AstralSilver, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 14, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.HSSG, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.AnnealedCopper, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 16, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.HSSG, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.RoseGold, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 16, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.HSSG, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.AstralSilver, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 16, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.HSSE, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Chrome, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.AnnealedCopper, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 18, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.HSSE, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Chrome, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.RoseGold, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 18, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.HSSE, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Chrome, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.AstralSilver, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 18, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.HSSS, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.AnnealedCopper, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 20, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.HSSS, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.RoseGold, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 20, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.HSSS, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.AstralSilver, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 20, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Naquadah, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Iridium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.HSSG, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 22, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Naquadah, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Iridium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.HSSE, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 24, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Naquadah, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Iridium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.HSSS, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 26, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.NaquadahAlloy, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Osmiridium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.HSSG, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 28, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.NaquadahAlloy, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Osmiridium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.HSSE, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 30, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.NaquadahAlloy, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Osmiridium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.HSSS, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 32, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Neutronium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.EnergeticAlloy, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Naquadah, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 34, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Neutronium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.EnergeticAlloy, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.NaquadahAlloy, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 36, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Neutronium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.EnergeticAlloy, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Draconium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 38, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.BlackPlutonium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Sunnarium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Naquadah, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 40, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.BlackPlutonium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Sunnarium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.NaquadahAlloy, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 42, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.BlackPlutonium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Sunnarium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Draconium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 44, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.DraconiumAwakened, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Neutronium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.HSSS, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 48, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.DraconiumAwakened, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Neutronium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Naquadah, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 52, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.DraconiumAwakened, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Neutronium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.NaquadahAlloy, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 56, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.DraconiumAwakened, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.Neutronium, Shapes.plate, 1),
-                        MaterialLibAPI.getStack(Materials.BlackPlutonium, Shapes.plate, 1))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemIngot", 64, 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
 
     }
 
@@ -8924,7 +8215,8 @@ public class AssemblerRecipes implements Runnable {
                             getModItem(GalaxySpace.ID, "tcetieblocks", 64, 0),
                             getModItem(GalaxySpace.ID, "tcetieblocks", 64, 2),
                             getModItem(GalaxySpace.ID, "tcetiedandelions", 64, 4))
-                    .circuit(17).fluidInputs(GTModHandler.getDistilledWater(10000))
+                    .circuit(17)
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 10000))
                     .itemOutputs(new ItemStack(ModBlocks.blocks.get("TE"), 1, 0)).duration(15 * SECONDS)
                     .eut(TierEU.RECIPE_UEV).addTo(assemblerRecipes);
             // Alpha Centauri Bb
@@ -9184,7 +8476,7 @@ public class AssemblerRecipes implements Runnable {
                         ItemList.Circuit_Silicon_Wafer.get(2),
                         Circuits.LV.get(2),
                         ItemList.ReinforcedGlass.get(1L),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
+                        ItemList.CarbonFiberPlate.get(1),
                         MaterialLibAPI.getStack(Materials.RedAlloy, TEBlockShapes.wireGt01, 2),
                         NHItemList.AluminiumIronPlate.get())
                 .itemOutputs(ItemList.Cover_SolarPanel.get(1L))
@@ -9778,7 +9070,7 @@ public class AssemblerRecipes implements Runnable {
                             getModItem(OpenComputers.ID, "item", 1, 66),
                             getModItem(OpenComputers.ID, "item", 2, 24),
                             getModItem(OpenComputers.ID, "item", 1, 28),
-                            getModItem(IndustrialCraft2.ID, "blockITNT", 2, 0))
+                            ItemList.Block_IndustrialExplosives.get(2))
                     .circuit(1).itemOutputs(getModItem(Computronics.ID, "computronics.ocParts", 1, 6))
                     .fluidInputs(SubstituteFluidStack.soldering(1 * HALF_INGOTS)).duration(12 * SECONDS + 10 * TICKS)
                     .eut(TierEU.RECIPE_HV / 2).addTo(assemblerRecipes);
@@ -9837,7 +9129,7 @@ public class AssemblerRecipes implements Runnable {
                             getModItem(Computronics.ID, "computronics.ocParts", 2, 6),
                             getModItem(OpenComputers.ID, "item", 2, 24),
                             ItemList.Dye_SquidInk.get(4L),
-                            getModItem(IndustrialCraft2.ID, "blockITNT", 2, 0))
+                            ItemList.Block_IndustrialExplosives.get(2))
                     .circuit(1).itemOutputs(getModItem(Computronics.ID, "computronics.ocParts", 1, 11))
                     .fluidInputs(SubstituteFluidStack.soldering(1 * HALF_INGOTS)).duration(12 * SECONDS + 10 * TICKS)
                     .eut(TierEU.RECIPE_HV / 2).addTo(assemblerRecipes);

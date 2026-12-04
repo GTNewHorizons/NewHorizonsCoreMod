@@ -42,7 +42,6 @@ import gregtech.api.enums.materials.BlockShapes;
 import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
-import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTUtility;
 import gtPlusPlus.core.fluids.GTPPFluids;
 
@@ -55,7 +54,7 @@ public class MixerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.CallistoIce, Shapes.dust, 1),
                         MaterialLibAPI.getStack(Materials.Ledox, Shapes.dust, 1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Ice, Shapes.dust, 2))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 2000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 2000))
                 .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 2000))
                 .duration(10 * SECONDS).eut(TierEU.RECIPE_HV).addTo(mixerRecipes);
 
@@ -599,10 +598,10 @@ public class MixerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        ItemList.IC2_Energium_Dust.get(9L),
+                        MaterialLibAPI.getStack(Materials.Energium, Shapes.dust, 9),
                         MaterialLibAPI.getStack(Materials.Lapis, Shapes.dust, 6))
-                .circuit(2).itemOutputs(NHItemList.LapotronDust.get(15)).duration(30 * SECONDS).eut(TierEU.RECIPE_HV)
-                .addTo(mixerRecipes);
+                .circuit(2).itemOutputs(MaterialLibAPI.getStack(Materials.Lapotron, Shapes.dust, 15))
+                .duration(30 * SECONDS).eut(TierEU.RECIPE_HV).addTo(mixerRecipes);
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
@@ -907,7 +906,8 @@ public class MixerRecipes implements Runnable {
                     .eut(2).addTo(mixerRecipes);
 
             GTValues.RA.stdBuilder().itemInputs(getModItem(PamsHarvestCraft.ID, "soybeanItem", 1, 0))
-                    .itemOutputs(NHItemList.WetTofu.get()).fluidInputs(GTModHandler.getDistilledWater(50L))
+                    .itemOutputs(NHItemList.WetTofu.get())
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 50))
                     .duration(20 * SECONDS).eut(2).addTo(mixerRecipes);
         }
         if (Botania.isModLoaded()) {
@@ -1030,8 +1030,8 @@ public class MixerRecipes implements Runnable {
                             ItemList.FR_Mulch.get(1L),
                             getModItem(Witchery.ID, "ingredient", 1, 18))
                     .circuit(3).itemOutputs(getModItem(Genetics.ID, "misc", 1, 4))
-                    .fluidInputs(GTModHandler.getDistilledWater(800L)).duration(20 * SECONDS).eut(TierEU.RECIPE_LV / 2)
-                    .addTo(mixerRecipes);
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 800))
+                    .duration(20 * SECONDS).eut(TierEU.RECIPE_LV / 2).addTo(mixerRecipes);
 
         }
 
@@ -1066,8 +1066,8 @@ public class MixerRecipes implements Runnable {
                             MaterialLibAPI.getStack(Materials.Redstone, Shapes.dust, 1),
                             MaterialLibAPI.getStack(Materials.NetherQuartz, Shapes.dust, 1))
                     .circuit(4).itemOutputs(getModItem(AppliedEnergistics2.ID, "item.ItemMultiMaterial", 2, 8))
-                    .fluidInputs(GTModHandler.getDistilledWater(500L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV / 2)
-                    .addTo(mixerRecipes);
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 500))
+                    .duration(20 * TICKS).eut(TierEU.RECIPE_LV / 2).addTo(mixerRecipes);
 
         }
 

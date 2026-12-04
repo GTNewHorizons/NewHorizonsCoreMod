@@ -7,8 +7,6 @@ import static gregtech.api.enums.Mods.IndustrialCraft2;
 import java.util.Arrays;
 import java.util.List;
 
-import com.dreammaster.item.NHItemList;
-
 import fox.spiteful.avaritia.crafting.ExtremeCraftingManager;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Mods;
@@ -30,15 +28,15 @@ public class ScriptCompactKineticGenerators implements IScriptLoader {
     public void loadRecipes() {
         addShapedRecipe(
                 getModItem(CompactKineticGenerators.ID, "IridiumBlade", 1, 0),
-                "plateAlloyIridium",
-                "plateAlloyIridium",
-                "plateAlloyIridium",
-                "plateAlloyIridium",
+                "plateIridiumAlloy",
+                "plateIridiumAlloy",
+                "plateIridiumAlloy",
+                "plateIridiumAlloy",
                 "ringOsmium",
-                "plateAlloyIridium",
-                "plateAlloyIridium",
-                "plateAlloyIridium",
-                "plateAlloyIridium");
+                "plateIridiumAlloy",
+                "plateIridiumAlloy",
+                "plateIridiumAlloy",
+                "plateIridiumAlloy");
         addShapedRecipe(
                 getModItem(CompactKineticGenerators.ID, "IridiumRotor", 1, 0),
                 GregtechItemList.IridiumShaft.get(1),
@@ -121,7 +119,7 @@ public class ScriptCompactKineticGenerators implements IScriptLoader {
                 'b',
                 getModItem(CompactKineticGenerators.ID, "BlockCkg", 1, 1),
                 'c',
-                NHItemList.IridiumAlloyItemCasing.get(),
+                ItemList.IridiumAlloyItemCasing.get(1),
                 'd',
                 "gearGtSmallDraconium",
                 'e',
@@ -229,7 +227,7 @@ public class ScriptCompactKineticGenerators implements IScriptLoader {
                 'b',
                 getModItem(CompactKineticGenerators.ID, "BlockCkg", 1, 5),
                 'c',
-                NHItemList.IridiumAlloyItemCasing.get(),
+                ItemList.IridiumAlloyItemCasing.get(1),
                 'd',
                 ItemList.Electric_Pump_LuV.get(1L),
                 'e',

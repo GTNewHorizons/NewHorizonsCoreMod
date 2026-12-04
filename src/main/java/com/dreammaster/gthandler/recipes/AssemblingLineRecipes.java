@@ -8,7 +8,6 @@ import static gregtech.api.enums.Mods.EtFuturumRequiem;
 import static gregtech.api.enums.Mods.EternalSingularity;
 import static gregtech.api.enums.Mods.GalacticraftAmunRa;
 import static gregtech.api.enums.Mods.GraviSuite;
-import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.Minecraft;
 import static gregtech.api.enums.Mods.OpenComputers;
 import static gregtech.api.enums.Mods.SGCraft;
@@ -147,7 +146,7 @@ public class AssemblingLineRecipes implements Runnable {
                 .fluidInputs(
                         MaterialLibAPI.getFluidStack(Materials.GrowthMediumSterilized, FluidShapes.fluidLiquid, 250),
                         MaterialUtils.fluid(Materials.UUMatter, 250L),
-                        FluidRegistry.getFluidStack("ic2coolant", 1000))
+                        MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 1000))
                 .itemOutputs(ItemList.Circuit_Chip_NeuroCPU.get(1L)).eut(TierEU.RECIPE_ZPM).duration(30 * SECONDS)
                 .addTo(AssemblyLine);
 
@@ -165,7 +164,7 @@ public class AssemblingLineRecipes implements Runnable {
                 .fluidInputs(
                         MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidLiquid, 500),
                         MaterialUtils.fluid(Materials.UUMatter, 500L),
-                        FluidRegistry.getFluidStack("ic2coolant", 2000))
+                        MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 2000))
                 .itemOutputs(ItemList.Circuit_Chip_BioCPU.get(1L)).eut(TierEU.RECIPE_UHV / 2).duration(30 * SECONDS)
                 .addTo(AssemblyLine);
 
@@ -616,7 +615,7 @@ public class AssemblingLineRecipes implements Runnable {
                     new FluidStack[] {
                             MaterialLibAPI.getFluidStack(Materials.SolderingAlloy, FluidShapes.fluidMolten, 3_744),
                             MaterialLibAPI.getFluidStack(Materials.Naquadria, FluidShapes.fluidMolten, 4_032),
-                            new FluidStack(FluidRegistry.getFluid("ic2coolant"), 20_000) },
+                            MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 20_000) },
                     NHItemList.NanoCircuitOrigin.get(1),
                     400 * SECONDS,
                     (int) TierEU.RECIPE_UEV);
@@ -822,7 +821,7 @@ public class AssemblingLineRecipes implements Runnable {
                             MaterialLibAPI.getStack(Materials.Polybenzimidazole, Shapes.foil, 64) },
                     new FluidStack[] { new FluidStack(FluidRegistry.getFluid("molten.mutatedlivingsolder"), 3_744),
                             MaterialLibAPI.getFluidStack(Materials.Naquadria, FluidShapes.fluidMolten, 4_032),
-                            new FluidStack(FluidRegistry.getFluid("ic2coolant"), 20_000) },
+                            MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 20_000) },
                     NHItemList.NanoCircuit.get(1),
                     400 * SECONDS,
                     (int) TierEU.RECIPE_UIV);
@@ -1163,7 +1162,7 @@ public class AssemblingLineRecipes implements Runnable {
                             ItemList.Field_Generator_LuV.get(2))
                     .itemOutputs(ItemList.Electromagnet_Steel.get(1))
                     .fluidInputs(
-                            new FluidStack(FluidRegistry.getFluid("ic2coolant"), 8000),
+                            MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 8000),
                             MaterialLibAPI.getFluidStack(Materials.Cobalt, FluidShapes.fluidMolten, 2304),
                             MaterialLibAPI.getFluidStack(Materials.VanadiumGallium, FluidShapes.fluidMolten, 2304))
                     .duration(60 * SECONDS).eut((int) TierEU.RECIPE_LuV).addTo(AssemblyLine);
@@ -1179,7 +1178,7 @@ public class AssemblingLineRecipes implements Runnable {
                             ItemList.Field_Generator_ZPM.get(2))
                     .itemOutputs(ItemList.Electromagnet_Neodymium.get(1))
                     .fluidInputs(
-                            new FluidStack(FluidRegistry.getFluid("ic2coolant"), 16000),
+                            MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 16000),
                             MaterialLibAPI.getFluidStack(Materials.Cobalt, FluidShapes.fluidMolten, 4608),
                             MaterialLibAPI.getFluidStack(Materials.Osmiridium, FluidShapes.fluidMolten, 2304))
                     .duration(60 * SECONDS).eut(TierEU.RECIPE_ZPM).addTo(AssemblyLine);
@@ -2006,8 +2005,7 @@ public class AssemblingLineRecipes implements Runnable {
                 8_192,
                 (int) TierEU.RECIPE_UMV,
                 64,
-                new Object[] { ItemList.Hull_UIV.get(1),
-                        GTModHandler.getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 0),
+                new Object[] { ItemList.Hull_UIV.get(1), ItemList.WormholeGenerator.get(1),
                         GTModHandler.getModItem(StevesAddons.ID, "cable_rf", 1, 0),
                         GTModHandler.getModItem(AppliedEnergistics2.ID, "tile.BlockController", 1, WILDCARD),
                         ItemList.Hatch_DegasifierControl.get(1) },
@@ -2122,13 +2120,13 @@ public class AssemblingLineRecipes implements Runnable {
 
         // Observation Array Teleportation Node (BEC IO Node multi)
         TTRecipeAdder.addResearchableAssemblylineRecipe(
-                GTModHandler.getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 0),
+                ItemList.WormholeGenerator.get(1),
                 48_000_000,
                 8_192,
                 (int) TierEU.RECIPE_UMV,
                 64,
-                new Object[] { GTModHandler.getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 0),
-                        ItemList.CoherencePreservingPlasmaConduit.get(4), ItemList.Casing_Dim_Bridge.get(16),
+                new Object[] { ItemList.WormholeGenerator.get(1), ItemList.CoherencePreservingPlasmaConduit.get(4),
+                        ItemList.Casing_Dim_Bridge.get(16),
                         MaterialLibAPI.getStack(Materials.SuperconductorUIV, TEBlockShapes.wireGt16, 16),
                         new Object[] { Circuits.UIV.getIngredient(), 16L },
                         MaterialLibAPI.getStack(Materials.Tairitsu, Shapes.plateDense, 8),

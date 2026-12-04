@@ -57,6 +57,7 @@ import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Mods;
 import gregtech.api.enums.TierEU;
 import gregtech.api.enums.materials.CellShapes;
+import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.enums.materials.TEBlockShapes;
@@ -113,9 +114,9 @@ public class ScriptGalacticraft implements IScriptLoader {
                 "compressedIron",
                 "compressedIron",
                 "compressedIron",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
                 "blockIron",
                 "blockIron",
                 "blockIron");
@@ -124,9 +125,9 @@ public class ScriptGalacticraft implements IScriptLoader {
                 "compressedSteel",
                 "compressedSteel",
                 "compressedSteel",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
                 "blockSteel",
                 "blockSteel",
                 "blockSteel");
@@ -1808,7 +1809,8 @@ public class ScriptGalacticraft implements IScriptLoader {
                 .addTo(cannerRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(GalacticraftCore.ID, "item.fuelCanisterPartial", 1, 1001))
                 .itemOutputs(getModItem(GalacticraftCore.ID, "item.fuelCanisterPartial", 1, 1))
-                .fluidInputs(FluidRegistry.getFluidStack("fuel", 1000)).duration(16).eut(1).addTo(cannerRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Diesel, FluidShapes.fluidLiquid, 1000)).duration(16)
+                .eut(1).addTo(cannerRecipes);
     }
 
     private void extruderRecipes() {

@@ -848,7 +848,7 @@ public class ScriptForbiddenMagic implements IScriptLoader {
         ThaumcraftApi.addCrucibleRecipe(
                 "WRATHCAGE",
                 getModItem(ForbiddenMagic.ID, "MobCrystal", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard),
+                ItemList.EnergyCrystal.get(1),
                 new AspectList().add(Aspect.MIND, 10).add(Aspect.ENERGY, 10).add(Aspect.MAGIC, 10)
                         .add(Aspect.CRYSTAL, 10));
         TCHelper.setResearchAspects(

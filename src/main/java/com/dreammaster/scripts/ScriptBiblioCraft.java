@@ -4,7 +4,6 @@ import static com.dreammaster.scripts.IngredientFactory.getModItem;
 import static gregtech.api.enums.Mods.BiblioCraft;
 import static gregtech.api.enums.Mods.EtFuturumRequiem;
 import static gregtech.api.enums.Mods.FloodLights;
-import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.Minecraft;
 import static gregtech.api.enums.Mods.OpenComputers;
 import static gregtech.api.enums.Mods.PamsHarvestCraft;
@@ -22,13 +21,13 @@ import net.minecraft.item.ItemStack;
 import com.ruling_0.materiallib.api.MaterialLibAPI;
 
 import gregtech.api.enums.GTValues;
+import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Mods;
 import gregtech.api.enums.TierEU;
 import gregtech.api.enums.ToolDictNames;
 import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
-import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTUtility;
 
 public class ScriptBiblioCraft implements IScriptLoader {
@@ -40,8 +39,7 @@ public class ScriptBiblioCraft implements IScriptLoader {
 
     @Override
     public List<Mods> getDependencies() {
-        return Arrays
-                .asList(BiblioCraft, EtFuturumRequiem, FloodLights, IndustrialCraft2, OpenComputers, PamsHarvestCraft);
+        return Arrays.asList(BiblioCraft, EtFuturumRequiem, FloodLights, OpenComputers, PamsHarvestCraft);
     }
 
     @Override
@@ -680,10 +678,10 @@ public class ScriptBiblioCraft implements IScriptLoader {
                 "boltIron",
                 "craftingToolScrewdriver",
                 "gearGtSmallIron",
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 3),
+                ItemList.Electric_Motor_LV.get(1L),
                 "gearGtSmallIron",
                 "plateIron",
-                getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1),
+                ItemList.Battery_RE_LV_Sodium.get(1),
                 "plateIron");
 
         addShapedRecipe(
@@ -897,8 +895,8 @@ public class ScriptBiblioCraft implements IScriptLoader {
 
         GTValues.RA.stdBuilder().itemInputs(getMeta02(32470))
                 .itemOutputs(getModItem(BiblioCraft.ID, "item.FramingSheet", 4))
-                .fluidInputs(GTModHandler.getDistilledWater(2)).duration(2 * SECONDS + 10 * TICKS).eut(4)
-                .addTo(cutterRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 2))
+                .duration(2 * SECONDS + 10 * TICKS).eut(4).addTo(cutterRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(getMeta02(32470))
                 .itemOutputs(getModItem(BiblioCraft.ID, "item.FramingSheet", 4))
@@ -919,8 +917,8 @@ public class ScriptBiblioCraft implements IScriptLoader {
 
         GTValues.RA.stdBuilder().itemInputs(getModItem(BiblioCraft.ID, "item.FramingSheet", 1))
                 .itemOutputs(getModItem(BiblioCraft.ID, "item.FramingBoard", 4))
-                .fluidInputs(GTModHandler.getDistilledWater(2)).duration(2 * SECONDS + 10 * TICKS).eut(4)
-                .addTo(cutterRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 2))
+                .duration(2 * SECONDS + 10 * TICKS).eut(4).addTo(cutterRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(getModItem(BiblioCraft.ID, "item.FramingSheet", 1))
                 .itemOutputs(getModItem(BiblioCraft.ID, "item.FramingBoard", 4))

@@ -13,7 +13,6 @@ import static gregtech.api.enums.Mods.Forestry;
 import static gregtech.api.enums.Mods.GalacticraftAmunRa;
 import static gregtech.api.enums.Mods.Gendustry;
 import static gregtech.api.enums.Mods.GregTech;
-import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.MCFrames;
 import static gregtech.api.enums.Mods.Minecraft;
 import static gregtech.api.enums.Mods.Natura;
@@ -90,7 +89,6 @@ public class ScriptProjectRed implements IScriptLoader {
                 Forestry,
                 GalacticraftAmunRa,
                 Gendustry,
-                IndustrialCraft2,
                 MCFrames,
                 Natura,
                 OpenBlocks,
@@ -181,7 +179,7 @@ public class ScriptProjectRed implements IScriptLoader {
                 ItemList.Electric_Motor_LV.get(1L),
                 "itemCasingSteel",
                 NHItemList.DiamondDrillTip.get(1),
-                getModItem(IndustrialCraft2.ID, "blockMiningPipe", 1, 0),
+                ItemList.MiningPipe.get(1),
                 "circuitBasic",
                 "itemCasingSteel",
                 "gearSteel",

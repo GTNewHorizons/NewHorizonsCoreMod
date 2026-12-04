@@ -273,8 +273,8 @@ public class ScriptEFR implements IScriptLoader {
                         .addTo(cutterRecipes);
                 GTValues.RA.stdBuilder().itemInputs(getModItem(Minecraft.ID, inName, 1, inMeta))
                         .itemOutputs(getModItem(EtFuturumRequiem.ID, outName, 2, outMeta))
-                        .fluidInputs(GTModHandler.getDistilledWater(3)).duration(50 * TICKS).eut(4)
-                        .addTo(cutterRecipes);
+                        .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 3))
+                        .duration(50 * TICKS).eut(4).addTo(cutterRecipes);
             } else {
                 if (!ignoreShapeless.contains(slabInputs[i])) {
                     if (inName.equals("wood_planks")) {
@@ -307,8 +307,8 @@ public class ScriptEFR implements IScriptLoader {
                         .addTo(cutterRecipes);
                 GTValues.RA.stdBuilder().itemInputs(getModItem(EtFuturumRequiem.ID, inName, 1, inMeta))
                         .itemOutputs(getModItem(EtFuturumRequiem.ID, outName, 2, outMeta))
-                        .fluidInputs(GTModHandler.getDistilledWater(3)).duration(50 * TICKS).eut(4)
-                        .addTo(cutterRecipes);
+                        .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 3))
+                        .duration(50 * TICKS).eut(4).addTo(cutterRecipes);
             }
         }
 
@@ -471,7 +471,8 @@ public class ScriptEFR implements IScriptLoader {
                     .addTo(cutterRecipes);
             GTValues.RA.stdBuilder().itemInputs(getModItem(EtFuturumRequiem.ID, inParts, 1))
                     .itemOutputs(getModItem(EtFuturumRequiem.ID, outParts, 2))
-                    .fluidInputs(GTModHandler.getDistilledWater(3)).duration(50 * TICKS).eut(4).addTo(cutterRecipes);
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 3))
+                    .duration(50 * TICKS).eut(4).addTo(cutterRecipes);
         }
 
         // Boats & Boats w/ Chests
@@ -1216,7 +1217,7 @@ public class ScriptEFR implements IScriptLoader {
                 .itemInputs(
                         getModItem(EtFuturumRequiem.ID, "old_gravel", 4),
                         getModItem(BiomesOPlenty.ID, "driedDirt", 4))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("steam"), 400))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Steam, FluidShapes.fluidGas, 400))
                 .itemOutputs(getModItem(EtFuturumRequiem.ID, "coarse_dirt", 8, 0)).duration(8 * SECONDS).eut(2)
                 .addTo(mixerRecipes);
 
@@ -1224,7 +1225,7 @@ public class ScriptEFR implements IScriptLoader {
                 .itemInputs(
                         getModItem(TinkerConstruct.ID, "slime.gel", 4, 1),
                         getModItem(TinkerConstruct.ID, "GlueBlock", 4, 0))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("steam"), 4000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Steam, FluidShapes.fluidGas, 4000))
                 .itemOutputs(getModItem(EtFuturumRequiem.ID, "slime", 16, 0)).duration(40 * SECONDS).eut(2)
                 .addTo(mixerRecipes);
 
@@ -1232,7 +1233,7 @@ public class ScriptEFR implements IScriptLoader {
                 .itemInputs(
                         getModItem(HardcoreEnderExpansion.ID, "laboratory_obsidian", 16),
                         getModItem(HardcoreEnderExpansion.ID, "spectral_tear", 1, 0))
-                .fluidInputs(GTModHandler.getDistilledWater(4000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 4000))
                 .itemOutputs(getModItem(EtFuturumRequiem.ID, "crying_obsidian", 16)).duration(5 * SECONDS)
                 .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
 

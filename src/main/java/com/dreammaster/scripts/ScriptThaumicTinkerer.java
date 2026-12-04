@@ -104,8 +104,8 @@ public class ScriptThaumicTinkerer implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(ThaumicTinkerer.ID, "darkQuartz", 1, 0))
                 .itemOutputs(getModItem(ThaumicTinkerer.ID, "darkQuartzSlab", 2, 0))
-                .fluidInputs(GTModHandler.getDistilledWater(4)).duration(5 * SECONDS).eut(TierEU.RECIPE_ULV)
-                .addTo(cutterRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DistilledWater, FluidShapes.fluidLiquid, 4))
+                .duration(5 * SECONDS).eut(TierEU.RECIPE_ULV).addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(ThaumicTinkerer.ID, "darkQuartz", 1, 0))
                 .itemOutputs(getModItem(ThaumicTinkerer.ID, "darkQuartzSlab", 2, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 1)).duration(2 * SECONDS + 10 * TICKS)
@@ -2117,7 +2117,7 @@ public class ScriptThaumicTinkerer implements IScriptLoader {
                 OrePrefixes.gemExquisite.ingredient(Materials.Emerald),
                 OrePrefixes.ingot.ingredient(Materials.Ichorium),
                 OrePrefixes.gemExquisite.ingredient(Materials.Diamond),
-                getModItem(IndustrialCraft2.ID, "blockITNT", 1, 0),
+                ItemList.Block_IndustrialExplosives.get(1),
                 getModItem(StevesCarts2.ID, "CartModule", 1, 9),
                 getModItem(Thaumcraft.ID, "FocusFire", 1, 0),
                 getModItem(Thaumcraft.ID, "ItemPickaxeElemental", 1, 0));
@@ -2143,7 +2143,7 @@ public class ScriptThaumicTinkerer implements IScriptLoader {
                 OrePrefixes.gemExquisite.ingredient(Materials.Emerald),
                 OrePrefixes.ingot.ingredient(Materials.Ichorium),
                 OrePrefixes.gemExquisite.ingredient(Materials.Diamond),
-                getModItem(IndustrialCraft2.ID, "blockITNT", 1, 0),
+                ItemList.Block_IndustrialExplosives.get(1),
                 ItemList.Electric_Piston_HV.get(1L),
                 getModItem(Thaumcraft.ID, "FocusExcavation", 1, 0),
                 getModItem(Thaumcraft.ID, "ItemShovelElemental", 1, 0));
@@ -2168,7 +2168,7 @@ public class ScriptThaumicTinkerer implements IScriptLoader {
                 OrePrefixes.gemExquisite.ingredient(Materials.Emerald),
                 OrePrefixes.ingot.ingredient(Materials.Ichorium),
                 OrePrefixes.gemExquisite.ingredient(Materials.Diamond),
-                getModItem(IndustrialCraft2.ID, "blockITNT", 1, 0),
+                ItemList.Block_IndustrialExplosives.get(1),
                 ItemList.Component_Sawblade_Diamond.get(1L),
                 getModItem(Thaumcraft.ID, "FocusExcavation", 1, 0),
                 getModItem(Thaumcraft.ID, "ItemAxeElemental", 1, 0));
@@ -2193,7 +2193,7 @@ public class ScriptThaumicTinkerer implements IScriptLoader {
                 OrePrefixes.gemExquisite.ingredient(Materials.Emerald),
                 OrePrefixes.ingot.ingredient(Materials.Ichorium),
                 OrePrefixes.gemExquisite.ingredient(Materials.Diamond),
-                getModItem(IndustrialCraft2.ID, "blockITNT", 1, 0),
+                ItemList.Block_IndustrialExplosives.get(1),
                 getModItem(ExtraUtilities.ID, "spike_base_diamond", 1, 0),
                 getModItem(Thaumcraft.ID, "FocusFrost", 1, 0),
                 getModItem(Thaumcraft.ID, "ItemSwordElemental", 1, 0));

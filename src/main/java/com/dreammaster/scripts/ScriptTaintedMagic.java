@@ -4,7 +4,6 @@ import static com.dreammaster.scripts.IngredientFactory.createItemStack;
 import static com.dreammaster.scripts.IngredientFactory.getModItem;
 import static gregtech.api.enums.Mods.ForbiddenMagic;
 import static gregtech.api.enums.Mods.Forestry;
-import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.MagicBees;
 import static gregtech.api.enums.Mods.Minecraft;
 import static gregtech.api.enums.Mods.TaintedMagic;
@@ -21,6 +20,7 @@ import com.dreammaster.thaumcraft.TCHelper;
 import com.ruling_0.materiallib.api.MaterialLibAPI;
 
 import fox.spiteful.forbidden.DarkAspects;
+import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.StoneType;
@@ -44,14 +44,7 @@ public class ScriptTaintedMagic implements IScriptLoader {
 
     @Override
     public List<Mods> getDependencies() {
-        return Arrays.asList(
-                ForbiddenMagic,
-                Forestry,
-                IndustrialCraft2,
-                MagicBees,
-                TaintedMagic,
-                Thaumcraft,
-                TinkersGregworks);
+        return Arrays.asList(ForbiddenMagic, Forestry, MagicBees, TaintedMagic, Thaumcraft, TinkersGregworks);
     }
 
     @Override
@@ -1142,16 +1135,16 @@ public class ScriptTaintedMagic implements IScriptLoader {
                 new AspectList().add(Aspect.MOTION, 64).add(Aspect.MAGIC, 80).add(Aspect.WEAPON, 72)
                         .add(Aspect.TAINT, 84).add(Aspect.MIND, 32).add(Aspect.AIR, 48),
                 getModItem(TaintedMagic.ID, "ItemFocusTaint", 1, 0),
-                getModItem(IndustrialCraft2.ID, "blockITNT", 1, 0),
+                ItemList.Block_IndustrialExplosives.get(1),
                 getModItem(Thaumcraft.ID, "ItemBottleTaint", 1, 0),
                 getModItem(Thaumcraft.ID, "ItemResource", 1, 11),
-                getModItem(IndustrialCraft2.ID, "blockITNT", 1, 0),
+                ItemList.Block_IndustrialExplosives.get(1),
                 getModItem(Thaumcraft.ID, "ItemResource", 1, 15),
                 getModItem(Thaumcraft.ID, "ItemBottleTaint", 1, 0),
-                getModItem(IndustrialCraft2.ID, "blockITNT", 1, 0),
+                ItemList.Block_IndustrialExplosives.get(1),
                 getModItem(Thaumcraft.ID, "ItemBottleTaint", 1, 0),
                 getModItem(Thaumcraft.ID, "ItemResource", 1, 15),
-                getModItem(IndustrialCraft2.ID, "blockITNT", 1, 0),
+                ItemList.Block_IndustrialExplosives.get(1),
                 getModItem(Thaumcraft.ID, "ItemResource", 1, 11),
                 getModItem(Thaumcraft.ID, "ItemBottleTaint", 1, 0));
         TCHelper.addResearchPage(

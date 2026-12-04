@@ -169,8 +169,6 @@ public class OreDictHandler {
 
         OreDictionary.registerOre("dustRawNeutronium", NHItemList.RawNeutronium.get());
 
-        OreDictionary.registerOre("dustLapotron", NHItemList.LapotronDust.get());
-
         OreDictionary.registerOre("ingotHotBrickNether", NHItemList.HotNetherrackBrick.get());
 
         OreDictionary.registerOre("oreZinc", BlockList.ZincGravelOre.get());

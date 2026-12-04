@@ -34,15 +34,15 @@ public class ScriptGraviSuite implements IScriptLoader {
     public void loadRecipes() {
         addShapedRecipe(
                 getModItem(GraviSuite.ID, "itemSimpleItem", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
+                ItemList.MixedAlloyPlate.get(1),
+                ItemList.IridiumAlloyPlate.get(1),
+                ItemList.MixedAlloyPlate.get(1),
                 MaterialLibAPI.getStack(Materials.SuperconductorIV, TEBlockShapes.wireGt01, 1),
                 MaterialLibAPI.getStack(Materials.SuperconductorIV, TEBlockShapes.wireGt01, 1),
                 MaterialLibAPI.getStack(Materials.SuperconductorIV, TEBlockShapes.wireGt01, 1),
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0));
+                ItemList.MixedAlloyPlate.get(1),
+                ItemList.IridiumAlloyPlate.get(1),
+                ItemList.MixedAlloyPlate.get(1));
         addShapedRecipe(
                 getModItem(GraviSuite.ID, "itemSimpleItem", 1, 1),
                 getModItem(GraviSuite.ID, "itemSimpleItem", 1, 0),
@@ -79,7 +79,7 @@ public class ScriptGraviSuite implements IScriptLoader {
         addShapedRecipe(
                 getModItem(GraviSuite.ID, "itemSimpleItem", 1, 6),
                 "itemCasingAluminium",
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
+                ItemList.MixedAlloyPlate.get(1),
                 "itemCasingAluminium",
                 "circuitAdvanced",
                 getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 0),
@@ -100,9 +100,9 @@ public class ScriptGraviSuite implements IScriptLoader {
                 "circuitMaster");
         addShapedRecipe(
                 getModItem(GraviSuiteNEO.ID, "epicLappack", 1, 27),
-                NHItemList.IridiumAlloyItemCasing.get(),
+                ItemList.IridiumAlloyItemCasing.get(1),
                 ItemList.Energy_LapotronicOrb2.get(1L),
-                NHItemList.IridiumAlloyItemCasing.get(),
+                ItemList.IridiumAlloyItemCasing.get(1),
                 ItemList.Energy_LapotronicOrb2.get(1L),
                 getModItem(GraviSuite.ID, "ultimateLappack", 1, wildcard),
                 ItemList.Energy_LapotronicOrb2.get(1L),
@@ -128,9 +128,9 @@ public class ScriptGraviSuite implements IScriptLoader {
                 "gearGtSmallIridium",
                 ItemList.Electric_Motor_EV.get(1L),
                 "gearGtSmallIridium",
-                "plateAlloyIridium",
+                "plateIridiumAlloy",
                 "batteryData",
-                "plateAlloyIridium");
+                "plateIridiumAlloy");
 
     }
 }

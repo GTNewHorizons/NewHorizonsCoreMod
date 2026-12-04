@@ -315,13 +315,7 @@ public class ScriptLogisticPipes implements IScriptLoader {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         getModItem(LogisticsPipes.ID, "item.itemModule", 1, 1),
-                        getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0))
-                .itemOutputs(getModItem(LogisticsPipes.ID, "item.itemModule", 1, 300)).duration(30 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(formingPressRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        getModItem(LogisticsPipes.ID, "item.itemModule", 1, 1),
-                        getModItem(IndustrialCraft2.ID, "itemBatRE", 1, wildcard))
+                        ItemList.Battery_RE_LV_Sodium.get(1))
                 .itemOutputs(getModItem(LogisticsPipes.ID, "item.itemModule", 1, 300)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_LV).addTo(formingPressRecipes);
 

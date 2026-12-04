@@ -3922,7 +3922,7 @@ public class ScriptBloodMagic implements IScriptLoader {
                         'a',
                         getModItem(BloodMagic.ID, "bloodMagicBaseAlchemyItems", 1, 6),
                         'b',
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard),
+                        ItemList.EnergyCrystal.get(1),
                         'c',
                         getModItem(BloodMagic.ID, "bloodMagicBaseAlchemyItems", 1, 6),
                         'd',
@@ -4298,7 +4298,7 @@ public class ScriptBloodMagic implements IScriptLoader {
                 false);
         AltarRecipeRegistry.registerAltarRecipe(
                 getModItem(BloodMagic.ID, "blankSpell", 1, 0),
-                createItemStack(IndustrialCraft2.ID, "itemBatCrystal", 1, 1, "{charge:1000000.0d}"),
+                ItemList.EnergyCrystal.getWithCharge(1, 1000000),
                 2,
                 5000,
                 20,
@@ -4782,8 +4782,8 @@ public class ScriptBloodMagic implements IScriptLoader {
                 getModItem(BloodMagic.ID, "bloodMagicBaseAlchemyItems", 1, 8),
                 40,
                 new ItemStack[] { getModItem(BloodMagic.ID, "bloodMagicBaseAlchemyItems", 1, 3),
-                        getModItem(IndustrialCraft2.ID, "itemDust2", 1, 2),
-                        getModItem(IndustrialCraft2.ID, "itemDust2", 1, 2),
+                        MaterialLibAPI.getStack(Materials.Energium, Shapes.dust, 1),
+                        MaterialLibAPI.getStack(Materials.Energium, Shapes.dust, 1),
                         MaterialLibAPI.getStack(Materials.VibrantAlloy, Shapes.dust, 1),
                         MaterialLibAPI.getStack(Materials.VibrantAlloy, Shapes.dust, 1) },
                 3);

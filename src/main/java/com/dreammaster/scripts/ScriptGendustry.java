@@ -115,9 +115,9 @@ public class ScriptGendustry implements IScriptLoader {
                 "screwHSSS",
                 GTBees.combs.getStackForType(CombType.PLUTONIUM),
                 "screwHSSS",
-                NHItemList.IridiumAlloyItemCasing.get(),
+                ItemList.IridiumAlloyItemCasing.get(1),
                 BlockList.OsmiumBars.get(),
-                NHItemList.IridiumAlloyItemCasing.get(),
+                ItemList.IridiumAlloyItemCasing.get(1),
                 "screwHSSS",
                 "craftingToolScrewdriver",
                 "screwHSSS");
@@ -126,9 +126,9 @@ public class ScriptGendustry implements IScriptLoader {
                 "cableGt01VanadiumGallium",
                 GTBees.combs.getStackForType(CombType.NAQUADAH),
                 "cableGt01VanadiumGallium",
-                NHItemList.IridiumAlloyItemCasing.get(),
+                ItemList.IridiumAlloyItemCasing.get(1),
                 "circuitMaster",
-                NHItemList.IridiumAlloyItemCasing.get(),
+                ItemList.IridiumAlloyItemCasing.get(1),
                 "gearGtSmallOsmium",
                 ItemList.Electric_Motor_LuV.get(1L),
                 "gearGtSmallOsmium");
@@ -157,14 +157,14 @@ public class ScriptGendustry implements IScriptLoader {
         addShapedRecipe(
                 getModItem(Gendustry.ID, "ClimateModule", 1, 0),
                 GTBees.combs.getStackForType(CombType.IRIDIUM),
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 0),
+                ItemList.LV_Coil.get(1),
                 GTBees.combs.getStackForType(CombType.URANIUM),
                 "stickPalladium",
                 "rotorOsmium",
                 "stickPalladium",
-                NHItemList.IridiumAlloyItemCasing.get(),
+                ItemList.IridiumAlloyItemCasing.get(1),
                 ItemList.Electric_Motor_LuV.get(1L),
-                NHItemList.IridiumAlloyItemCasing.get());
+                ItemList.IridiumAlloyItemCasing.get(1));
 
         ExtremeCraftingManager.getInstance().addExtremeShapedOreRecipe(
                 getModItem(Gendustry.ID, "MutagenProducer", 1, 0),

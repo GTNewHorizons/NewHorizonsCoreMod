@@ -40,10 +40,10 @@ import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TCAspects;
 import gregtech.api.enums.TierEU;
-import gregtech.api.enums.materials.CellShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList;
+import tectech.thing.CustomItemList;
 import thaumcraft.api.ThaumcraftApi;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
@@ -184,14 +184,7 @@ public class ScriptEMT implements IScriptLoader {
         TCHelper.removeInfusionRecipe(
                 createItemStack(ElectroMagicTools.ID, "SuperchargedMjolnir", 1, 26, "{charge:10.0d}"));
         TCHelper.removeArcaneRecipe(MaterialLibAPI.getStack(Materials.Uranium235, Shapes.nugget, 7));
-        TCHelper.removeCrucibleRecipe(getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15));
-        TCHelper.removeInfusionRecipe(getModItem(Minecraft.ID, "coal", 16, 0));
-        TCHelper.removeInfusionRecipe(getModItem(Minecraft.ID, "glowstone", 1, 0));
-        TCHelper.removeInfusionRecipe(getModItem(IndustrialCraft2.ID, "itemOreIridium", 2, 0));
-        TCHelper.removeInfusionRecipe(getModItem(Minecraft.ID, "gold_ingot", 2, 0));
-        TCHelper.removeInfusionRecipe(getModItem(Minecraft.ID, "diamond", 1, 0));
         TCHelper.removeInfusionRecipe(getModItem(ElectroMagicTools.ID, "ShieldFocus", 1, 0));
-        TCHelper.removeInfusionRecipe(MaterialLibAPI.getStack(Materials.Uranium, Shapes.ingot, 2));
         TCHelper.removeArcaneRecipe(getModItem(ElectroMagicTools.ID, "ShieldBlock", 6, 0));
         TCHelper.removeArcaneRecipe(getModItem(ElectroMagicTools.ID, "ChristmasFocus", 1, 0));
         TCHelper.removeInfusionRecipe(getModItem(ElectroMagicTools.ID, "EnergyBallFocus", 1, 0));
@@ -490,13 +483,13 @@ public class ScriptEMT implements IScriptLoader {
                 getModItem(ElectroMagicTools.ID, "ThaumiumWing", 1, 0),
                 getModItem(IndustrialCraft2.ID, "itemArmorNanoChestplate", 1, wildcard),
                 OrePrefixes.wireFine.ingredient(Materials.Titanium),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
+                ItemList.CarbonFiberPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Titanium),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
+                ItemList.CarbonFiberPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Titanium),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
+                ItemList.CarbonFiberPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Titanium),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
+                ItemList.CarbonFiberPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Titanium));
         TCHelper.addResearchPage(
                 "NanosuitWings",
@@ -525,13 +518,13 @@ public class ScriptEMT implements IScriptLoader {
                 getModItem(ElectroMagicTools.ID, "NanosuitWing", 1, wildcard),
                 getModItem(IndustrialCraft2.ID, "itemArmorQuantumChestplate", 1, wildcard),
                 OrePrefixes.wireFine.ingredient(Materials.Osmium),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Osmium),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Osmium),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Osmium),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Osmium));
         TCHelper.addResearchPage(
                 "QuantumWings",
@@ -561,15 +554,15 @@ public class ScriptEMT implements IScriptLoader {
                 getModItem(IndustrialCraft2.ID, "itemArmorQuantumChestplate", 1, wildcard),
                 getModItem(ElectroMagicTools.ID, "ShieldBlock", 1, 0),
                 OrePrefixes.wireFine.ingredient(Materials.Naquadah),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
+                ItemList.IridiumAlloyPlate.get(1),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Naquadah),
                 getModItem(ElectroMagicTools.ID, "ShieldBlock", 1, 0),
                 OrePrefixes.wireFine.ingredient(Materials.Naquadah),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
+                ItemList.IridiumAlloyPlate.get(1),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.wireFine.ingredient(Materials.Naquadah));
         TCHelper.addResearchPage(
                 "InfusedQuantumArmor",
@@ -716,7 +709,7 @@ public class ScriptEMT implements IScriptLoader {
                 OrePrefixes.plate.ingredient(Materials.Diamond),
                 ItemList.Electric_Motor_MV.get(1L),
                 OrePrefixes.wireGt02.ingredient(Materials.Copper),
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, wildcard),
+                ItemList.Battery_RE_MV_Sodium.get(1),
                 OrePrefixes.wireGt02.ingredient(Materials.Copper),
                 ItemList.Electric_Motor_MV.get(1L),
                 OrePrefixes.plate.ingredient(Materials.Diamond));
@@ -749,7 +742,7 @@ public class ScriptEMT implements IScriptLoader {
                 OrePrefixes.plate.ingredient(Materials.Thaumium),
                 ItemList.Electric_Motor_HV.get(1L),
                 OrePrefixes.wireGt04.ingredient(Materials.Electrum),
-                getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard),
+                ItemList.EnergyCrystal.get(1),
                 OrePrefixes.wireGt04.ingredient(Materials.Electrum),
                 ItemList.Electric_Motor_HV.get(1L),
                 OrePrefixes.plate.ingredient(Materials.Thaumium));
@@ -783,9 +776,9 @@ public class ScriptEMT implements IScriptLoader {
                 OrePrefixes.plate.ingredient(Materials.Void),
                 ItemList.Electric_Motor_EV.get(1L),
                 OrePrefixes.wireGt08.ingredient(Materials.Titanium),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
+                ItemList.LapotronCrystal.get(1),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.wireGt08.ingredient(Materials.Titanium),
                 ItemList.Electric_Motor_EV.get(1L),
                 OrePrefixes.plate.ingredient(Materials.Void));
@@ -852,7 +845,7 @@ public class ScriptEMT implements IScriptLoader {
                         .add(Aspect.MAGIC, 16).add(Aspect.FIRE, 8),
                 getModItem(ElectroMagicTools.ID, "ThaumiumDrill", 1, wildcard),
                 getModItem(Thaumcraft.ID, "ItemShovelElemental", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 Circuits.LuV.getIngredient(),
                 getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 0),
                 OrePrefixes.plate.ingredient(Materials.Void),
@@ -860,7 +853,7 @@ public class ScriptEMT implements IScriptLoader {
                 OrePrefixes.plate.ingredient(Materials.Void),
                 getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 0),
                 Circuits.LuV.getIngredient(),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0));
+                ItemList.IridiumAlloyPlate.get(1));
         TCHelper.addResearchPage(
                 "DrilloftheRockbreaker",
                 new ResearchPage(
@@ -920,7 +913,7 @@ public class ScriptEMT implements IScriptLoader {
                         .add(Aspect.GREED, 24).add(Aspect.MAGIC, 16).add(Aspect.AIR, 8),
                 getModItem(ElectroMagicTools.ID, "ThaumiumChainsaw", 1, wildcard),
                 getModItem(Thaumcraft.ID, "ItemAxeElemental", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 Circuits.LuV.getIngredient(),
                 getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 0),
                 OrePrefixes.plate.ingredient(Materials.Void),
@@ -928,7 +921,7 @@ public class ScriptEMT implements IScriptLoader {
                 OrePrefixes.plate.ingredient(Materials.Void),
                 getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 0),
                 Circuits.LuV.getIngredient(),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0));
+                ItemList.IridiumAlloyPlate.get(1));
         TCHelper.addResearchPage(
                 "ChainsawoftheStream",
                 new ResearchPage(
@@ -954,7 +947,7 @@ public class ScriptEMT implements IScriptLoader {
                 new AspectList().add(Aspect.ENERGY, 64).add(Aspect.CRYSTAL, 32).add(Aspect.MAGIC, 48)
                         .add(TCAspects.ELECTRUM.getAspect(), 16).add(Aspect.AURA, 8),
                 getModItem(Thaumcraft.ID, "ItemBaubleBlanks", 1, 1),
-                ItemList.IC2_EnergyCrystal.get(1),
+                ItemList.EnergyCrystal.get(1),
                 ItemList.MagicEnergyAbsorber_LV.get(1),
                 OrePrefixes.wireGt04.ingredient(Materials.Silver),
                 ItemList.Generator_Steam_Turbine_LV.get(1),
@@ -988,7 +981,7 @@ public class ScriptEMT implements IScriptLoader {
                 new AspectList().add(Aspect.ENERGY, 64).add(Aspect.ARMOR, 32).add(Aspect.MAGIC, 48)
                         .add(TCAspects.ELECTRUM.getAspect(), 16).add(Aspect.AURA, 8),
                 getModItem(Thaumcraft.ID, "ItemBaubleBlanks", 1, 1),
-                ItemList.IC2_EnergyCrystal.get(1),
+                ItemList.EnergyCrystal.get(1),
                 ItemList.MagicEnergyAbsorber_LV.get(1),
                 OrePrefixes.wireGt04.ingredient(Materials.BlueAlloy),
                 ItemList.Generator_Steam_Turbine_LV.get(1),
@@ -1043,7 +1036,7 @@ public class ScriptEMT implements IScriptLoader {
                 'g',
                 getModItem(ProjectRedIntegration.ID, "projectred.integration.gate", 1, 10),
                 'h',
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, wildcard),
+                ItemList.Battery_RE_MV_Sodium.get(1),
                 'i',
                 getModItem(ProjectRedIntegration.ID, "projectred.integration.gate", 1, 10));
         TCHelper.addResearchPage(
@@ -1075,7 +1068,7 @@ public class ScriptEMT implements IScriptLoader {
                 OrePrefixes.plate.ingredient(Materials.Thaumium),
                 Circuits.HV.getIngredient(),
                 ItemList.Sensor_HV.get(1L),
-                getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard),
+                ItemList.EnergyCrystal.get(1),
                 ItemList.Sensor_HV.get(1L),
                 Circuits.HV.getIngredient(),
                 OrePrefixes.plate.ingredient(Materials.Thaumium),
@@ -1112,9 +1105,9 @@ public class ScriptEMT implements IScriptLoader {
                 OrePrefixes.plate.ingredient(Materials.Void),
                 Circuits.IV.getIngredient(),
                 ItemList.Sensor_EV.get(1L),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
+                ItemList.LapotronCrystal.get(1),
+                ItemList.IridiumAlloyPlate.get(1),
                 ItemList.Sensor_EV.get(1L),
                 Circuits.IV.getIngredient(),
                 OrePrefixes.plate.ingredient(Materials.Void),
@@ -1152,7 +1145,7 @@ public class ScriptEMT implements IScriptLoader {
                 OrePrefixes.plate.ingredient(Materials.Naquadah),
                 ItemList.Sensor_IV.get(1L),
                 NHItemList.MysteriousCrystal.get(),
-                getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard),
+                ItemList.LapotronCrystal.get(1),
                 NHItemList.MysteriousCrystal.get(),
                 ItemList.Sensor_IV.get(1L),
                 OrePrefixes.plate.ingredient(Materials.Naquadah),
@@ -1878,15 +1871,15 @@ public class ScriptEMT implements IScriptLoader {
                         .add(TCAspects.ELECTRUM.getAspect(), 8),
                 getModItem(Thaumcraft.ID, "ItemHoeElemental", 1, 0),
                 getModItem(IndustrialCraft2.ID, "itemToolHoe", 1, wildcard),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 Circuits.LuV.getIngredient(),
                 getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 0),
                 OrePrefixes.plate.ingredient(Materials.Void),
-                getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard),
+                ItemList.LapotronCrystal.get(1),
                 OrePrefixes.plate.ingredient(Materials.Void),
                 getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 0),
                 Circuits.LuV.getIngredient(),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0));
+                ItemList.IridiumAlloyPlate.get(1));
         TCHelper.addResearchPage(
                 "ElectricHoeofGrowth",
                 new ResearchPage(
@@ -1920,7 +1913,7 @@ public class ScriptEMT implements IScriptLoader {
                 'd',
                 getModItem(Thaumcraft.ID, "ItemInkwell", 1, 0),
                 'e',
-                getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard),
+                ItemList.EnergyCrystal.get(1),
                 'f',
                 getModItem(Thaumcraft.ID, "ItemInkwell", 1, 0),
                 'g',
@@ -1963,9 +1956,9 @@ public class ScriptEMT implements IScriptLoader {
                 getModItem(ElectroMagicTools.ID, "EMTItems", 1, 6),
                 getModItem(Thaumcraft.ID, "ItemResource", 1, 1),
                 OrePrefixes.plate.ingredient(Materials.Rubber),
-                getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard),
+                ItemList.EnergyCrystal.get(1),
                 getModItem(Thaumcraft.ID, "FocusShock", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard),
+                ItemList.EnergyCrystal.get(1),
                 OrePrefixes.plate.ingredient(Materials.Rubber),
                 getModItem(Thaumcraft.ID, "ItemResource", 1, 1),
                 getModItem(ElectroMagicTools.ID, "EMTItems", 1, 6),
@@ -1994,17 +1987,17 @@ public class ScriptEMT implements IScriptLoader {
                         .add(DarkAspects.WRATH, 32).add(Aspect.AIR, 24).add(Aspect.FIRE, 24).add(Aspect.BEAST, 16),
                 getModItem(ElectroMagicTools.ID, "Mjolnir", 1, 0),
                 getModItem(IndustrialCraft2.ID, "itemNanoSaber", 1, wildcard),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 getModItem(Thaumcraft.ID, "ItemResource", 1, 1),
                 getModItem(Thaumcraft.ID, "ItemResource", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard),
+                ItemList.IridiumAlloyPlate.get(1),
+                ItemList.LapotronCrystal.get(1),
                 getModItem(Thaumcraft.ID, "FocusHellbat", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.LapotronCrystal.get(1),
+                ItemList.IridiumAlloyPlate.get(1),
                 getModItem(Thaumcraft.ID, "ItemResource", 1, 0),
                 getModItem(Thaumcraft.ID, "ItemResource", 1, 1),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0));
+                ItemList.IridiumAlloyPlate.get(1));
         TCHelper.addResearchPage(
                 "SuperchargedMjolnir",
                 new ResearchPage(
@@ -2064,237 +2057,6 @@ public class ScriptEMT implements IScriptLoader {
                 "TinyUranium",
                 new ResearchPage(
                         TCHelper.findArcaneRecipe(MaterialLibAPI.getStack(Materials.Uranium235, Shapes.nugget, 1))));
-        TCHelper.orphanResearch("UU-Matter Infusion");
-        TCHelper.removeResearch("UU-Matter Infusion");
-        new ResearchItem(
-                "UUMatterInfusion",
-                "EMT",
-                new AspectList().add(Aspect.CRAFT, 15).add(Aspect.ELDRITCH, 12).add(Aspect.EXCHANGE, 9)
-                        .add(Aspect.MAGIC, 6).add(Aspect.CRYSTAL, 3),
-                5,
-                -3,
-                3,
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15)).setParentsHidden("ElectricMagicTools").setRound()
-                        .setPages(new ResearchPage("tc.research_page.UUMatterInfusion")).registerResearchItem();
-        ThaumcraftApi.addCrucibleRecipe(
-                "UUMatterInfusion",
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                MaterialLibAPI.getStack(Materials.UUMatter, CellShapes.cell, 1),
-                new AspectList().add(Aspect.CRYSTAL, 16).add(Aspect.COLD, 8).add(Aspect.MAGIC, 8)
-                        .add(Aspect.EXCHANGE, 8));
-        TCHelper.addResearchPage(
-                "UUMatterInfusion",
-                new ResearchPage(TCHelper.findCrucibleRecipe(getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15))));
-        TCHelper.addInfusionCraftingRecipe(
-                "UUMatterInfusion",
-                getModItem(Minecraft.ID, "coal", 16, 0),
-                6,
-                new AspectList().add(Aspect.AIR, 8).add(Aspect.WATER, 8).add(Aspect.EARTH, 16).add(Aspect.FIRE, 8)
-                        .add(Aspect.ENTROPY, 8).add(Aspect.ORDER, 16),
-                getModItem(Minecraft.ID, "coal", 1, 1),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15));
-        TCHelper.addResearchPage(
-                "UUMatterInfusion",
-                new ResearchPage(TCHelper.findInfusionRecipe(getModItem(Minecraft.ID, "coal", 1, 0))));
-        TCHelper.addInfusionCraftingRecipe(
-                "UUMatterInfusion",
-                getModItem(Minecraft.ID, "glowstone", 1, 0),
-                3,
-                new AspectList().add(Aspect.AIR, 4).add(Aspect.WATER, 4).add(Aspect.EARTH, 4).add(Aspect.FIRE, 4)
-                        .add(Aspect.ENTROPY, 4).add(Aspect.ORDER, 8),
-                getModItem(Minecraft.ID, "glowstone_dust", 1, 0),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15));
-        TCHelper.addResearchPage(
-                "UUMatterInfusion",
-                new ResearchPage(TCHelper.findInfusionRecipe(getModItem(Minecraft.ID, "glowstone", 1, 0))));
-        TCHelper.addInfusionCraftingRecipe(
-                "UUMatterInfusion",
-                MaterialLibAPI.getStack(Materials.Iron, Shapes.crushed, 32),
-                6,
-                new AspectList().add(Aspect.AIR, 8).add(Aspect.WATER, 8).add(Aspect.EARTH, 16).add(Aspect.FIRE, 8)
-                        .add(Aspect.ENTROPY, 8).add(Aspect.ORDER, 16),
-                getModItem(Minecraft.ID, "iron_ingot", 1, 0),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15));
-        TCHelper.addResearchPage(
-                "UUMatterInfusion",
-                new ResearchPage(
-                        TCHelper.findInfusionRecipe(MaterialLibAPI.getStack(Materials.Iron, Shapes.crushed, 1))));
-        TCHelper.addInfusionCraftingRecipe(
-                "UUMatterInfusion",
-                MaterialLibAPI.getStack(Materials.Copper, Shapes.crushed, 32),
-                6,
-                new AspectList().add(Aspect.AIR, 8).add(Aspect.WATER, 8).add(Aspect.EARTH, 16).add(Aspect.FIRE, 8)
-                        .add(Aspect.ENTROPY, 8).add(Aspect.ORDER, 16),
-                OrePrefixes.ingot.ingredient(Materials.Copper),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15));
-        TCHelper.addResearchPage(
-                "UUMatterInfusion",
-                new ResearchPage(
-                        TCHelper.findInfusionRecipe(MaterialLibAPI.getStack(Materials.Copper, Shapes.crushed, 1))));
-        TCHelper.addInfusionCraftingRecipe(
-                "UUMatterInfusion",
-                MaterialLibAPI.getStack(Materials.Tin, Shapes.crushed, 32),
-                6,
-                new AspectList().add(Aspect.AIR, 8).add(Aspect.WATER, 8).add(Aspect.EARTH, 16).add(Aspect.FIRE, 8)
-                        .add(Aspect.ENTROPY, 8).add(Aspect.ORDER, 16),
-                OrePrefixes.ingot.ingredient(Materials.Tin),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15));
-        TCHelper.addResearchPage(
-                "UUMatterInfusion",
-                new ResearchPage(
-                        TCHelper.findInfusionRecipe(MaterialLibAPI.getStack(Materials.Tin, Shapes.crushed, 1))));
-        TCHelper.addInfusionCraftingRecipe(
-                "UUMatterInfusion",
-                MaterialLibAPI.getStack(Materials.Gold, Shapes.crushed, 32),
-                6,
-                new AspectList().add(Aspect.AIR, 8).add(Aspect.WATER, 8).add(Aspect.EARTH, 16).add(Aspect.FIRE, 8)
-                        .add(Aspect.ENTROPY, 8).add(Aspect.ORDER, 16),
-                getModItem(Minecraft.ID, "gold_ingot", 1, 0),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15));
-        TCHelper.addResearchPage(
-                "UUMatterInfusion",
-                new ResearchPage(
-                        TCHelper.findInfusionRecipe(MaterialLibAPI.getStack(Materials.Gold, Shapes.crushed, 1))));
-        TCHelper.addInfusionCraftingRecipe(
-                "UUMatterInfusion",
-                MaterialLibAPI.getStack(Materials.Uranium, Shapes.crushed, 32),
-                6,
-                new AspectList().add(Aspect.AIR, 8).add(Aspect.WATER, 8).add(Aspect.EARTH, 16).add(Aspect.FIRE, 8)
-                        .add(Aspect.ENTROPY, 8).add(Aspect.ORDER, 16),
-                MaterialLibAPI.getStack(Materials.Uranium, Shapes.ingot, 1),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15));
-        TCHelper.addResearchPage(
-                "UUMatterInfusion",
-                new ResearchPage(
-                        TCHelper.findInfusionRecipe(MaterialLibAPI.getStack(Materials.Uranium, Shapes.crushed, 1))));
-        TCHelper.addInfusionCraftingRecipe(
-                "UUMatterInfusion",
-                MaterialLibAPI.getStack(Materials.Silver, Shapes.crushed, 32),
-                6,
-                new AspectList().add(Aspect.AIR, 8).add(Aspect.WATER, 8).add(Aspect.EARTH, 16).add(Aspect.FIRE, 8)
-                        .add(Aspect.ENTROPY, 8).add(Aspect.ORDER, 16),
-                OrePrefixes.ingot.ingredient(Materials.Silver),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15));
-        TCHelper.addResearchPage(
-                "UUMatterInfusion",
-                new ResearchPage(
-                        TCHelper.findInfusionRecipe(MaterialLibAPI.getStack(Materials.Silver, Shapes.crushed, 1))));
-        TCHelper.addInfusionCraftingRecipe(
-                "UUMatterInfusion",
-                MaterialLibAPI.getStack(Materials.Lead, Shapes.crushed, 32),
-                6,
-                new AspectList().add(Aspect.AIR, 8).add(Aspect.WATER, 8).add(Aspect.EARTH, 16).add(Aspect.FIRE, 8)
-                        .add(Aspect.ENTROPY, 8).add(Aspect.ORDER, 16),
-                OrePrefixes.ingot.ingredient(Materials.Lead),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15));
-        TCHelper.addResearchPage(
-                "UUMatterInfusion",
-                new ResearchPage(
-                        TCHelper.findInfusionRecipe(MaterialLibAPI.getStack(Materials.Lead, Shapes.crushed, 1))));
-        TCHelper.addInfusionCraftingRecipe(
-                "UUMatterInfusion",
-                MaterialLibAPI.getStack(Materials.Redstone, Shapes.crushed, 24),
-                9,
-                new AspectList().add(Aspect.AIR, 12).add(Aspect.WATER, 12).add(Aspect.EARTH, 24).add(Aspect.FIRE, 12)
-                        .add(Aspect.ENTROPY, 12).add(Aspect.ORDER, 24),
-                getModItem(Minecraft.ID, "redstone", 1, 0),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15));
-        TCHelper.addResearchPage(
-                "UUMatterInfusion",
-                new ResearchPage(
-                        TCHelper.findInfusionRecipe(MaterialLibAPI.getStack(Materials.Redstone, Shapes.crushed, 1))));
-        TCHelper.addInfusionCraftingRecipe(
-                "UUMatterInfusion",
-                MaterialLibAPI.getStack(Materials.Lapis, Shapes.crushed, 24),
-                9,
-                new AspectList().add(Aspect.AIR, 12).add(Aspect.WATER, 12).add(Aspect.EARTH, 24).add(Aspect.FIRE, 12)
-                        .add(Aspect.ENTROPY, 12).add(Aspect.ORDER, 24),
-                getModItem(Minecraft.ID, "dye", 1, 4),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15));
-        TCHelper.addResearchPage(
-                "UUMatterInfusion",
-                new ResearchPage(
-                        TCHelper.findInfusionRecipe(MaterialLibAPI.getStack(Materials.Lapis, Shapes.crushed, 1))));
-        TCHelper.addInfusionCraftingRecipe(
-                "UUMatterInfusion",
-                getModItem(Minecraft.ID, "gold_ingot", 2, 0),
-                9,
-                new AspectList().add(Aspect.AIR, 8).add(Aspect.WATER, 8).add(Aspect.EARTH, 16).add(Aspect.FIRE, 8)
-                        .add(Aspect.ENTROPY, 8).add(Aspect.ORDER, 16),
-                getModItem(Minecraft.ID, "iron_ingot", 1, 0),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15));
-        TCHelper.addResearchPage(
-                "UUMatterInfusion",
-                new ResearchPage(TCHelper.findInfusionRecipe(getModItem(Minecraft.ID, "gold_ingot", 1, 0))));
-        TCHelper.addInfusionCraftingRecipe(
-                "UUMatterInfusion",
-                getModItem(Minecraft.ID, "diamond", 1, 0),
-                12,
-                new AspectList().add(Aspect.AIR, 16).add(Aspect.WATER, 16).add(Aspect.EARTH, 32).add(Aspect.FIRE, 16)
-                        .add(Aspect.ENTROPY, 16).add(Aspect.ORDER, 32),
-                getModItem(Minecraft.ID, "gold_ingot", 1, 0),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15));
-        TCHelper.addResearchPage(
-                "UUMatterInfusion",
-                new ResearchPage(TCHelper.findInfusionRecipe(getModItem(Minecraft.ID, "diamond", 1, 0))));
-        TCHelper.addInfusionCraftingRecipe(
-                "UUMatterInfusion",
-                MaterialLibAPI.getStack(Materials.Uranium, Shapes.ingot, 2),
-                15,
-                new AspectList().add(Aspect.AIR, 24).add(Aspect.WATER, 24).add(Aspect.EARTH, 48).add(Aspect.FIRE, 24)
-                        .add(Aspect.ENTROPY, 24).add(Aspect.ORDER, 48),
-                getModItem(Minecraft.ID, "diamond", 1, 0),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15));
-        TCHelper.addResearchPage(
-                "UUMatterInfusion",
-                new ResearchPage(
-                        TCHelper.findInfusionRecipe(MaterialLibAPI.getStack(Materials.Uranium, Shapes.ingot, 1))));
-        TCHelper.addInfusionCraftingRecipe(
-                "UUMatterInfusion",
-                getModItem(IndustrialCraft2.ID, "itemOreIridium", 2, 0),
-                18,
-                new AspectList().add(Aspect.AIR, 32).add(Aspect.WATER, 32).add(Aspect.EARTH, 64).add(Aspect.FIRE, 32)
-                        .add(Aspect.ENTROPY, 32).add(Aspect.ORDER, 64),
-                MaterialLibAPI.getStack(Materials.Uranium, Shapes.ingot, 1),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15),
-                getModItem(ElectroMagicTools.ID, "EMTItems", 1, 15));
-        TCHelper.addResearchPage(
-                "UUMatterInfusion",
-                new ResearchPage(TCHelper.findInfusionRecipe(getModItem(IndustrialCraft2.ID, "itemOreIridium", 1, 0))));
         TCHelper.orphanResearch("Portable Node");
         TCHelper.removeResearch("Portable Node");
         new ResearchItem(
@@ -2335,13 +2097,13 @@ public class ScriptEMT implements IScriptLoader {
                 getModItem(Thaumcraft.ID, "FocusPortableHole", 1, 0),
                 OrePrefixes.plate.ingredient(Materials.ReinforcedGlass),
                 ItemList.Block_TungstenSteelReinforced.get(1L),
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
+                ItemList.MixedAlloyPlate.get(1),
                 OrePrefixes.plate.ingredient(Materials.Reinforced),
                 ItemList.Block_TungstenSteelReinforced.get(1L),
                 OrePrefixes.plate.ingredient(Materials.ReinforcedGlass),
                 ItemList.Block_TungstenSteelReinforced.get(1L),
                 OrePrefixes.plate.ingredient(Materials.Reinforced),
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
+                ItemList.MixedAlloyPlate.get(1),
                 ItemList.Block_TungstenSteelReinforced.get(1L));
         TCHelper.addResearchPage(
                 "ShieldFocus",
@@ -2369,7 +2131,7 @@ public class ScriptEMT implements IScriptLoader {
                 'a',
                 getModItem(Thaumcraft.ID, "blockCosmeticSolid", 1, 1),
                 'b',
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
+                ItemList.MixedAlloyPlate.get(1),
                 'c',
                 getModItem(Thaumcraft.ID, "blockCosmeticSolid", 1, 1),
                 'd',
@@ -2381,7 +2143,7 @@ public class ScriptEMT implements IScriptLoader {
                 'g',
                 getModItem(Thaumcraft.ID, "blockCosmeticSolid", 1, 1),
                 'h',
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
+                ItemList.MixedAlloyPlate.get(1),
                 'i',
                 getModItem(Thaumcraft.ID, "blockCosmeticSolid", 1, 1));
         TCHelper.addResearchPage(
@@ -2446,13 +2208,13 @@ public class ScriptEMT implements IScriptLoader {
                 6,
                 new AspectList().add(Aspect.ENERGY, 24).add(Aspect.MAGIC, 30).add(Aspect.LIFE, 12).add(Aspect.MIND, 6),
                 getModItem(Thaumcraft.ID, "FocusShock", 1, 0),
-                getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 1),
+                CustomItemList.TeslaCoil.get(1),
                 OrePrefixes.wireGt02.ingredient(Materials.Silver),
-                getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard),
+                ItemList.EnergyCrystal.get(1),
                 OrePrefixes.wireGt02.ingredient(Materials.Silver),
-                getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard),
+                ItemList.EnergyCrystal.get(1),
                 OrePrefixes.wireGt02.ingredient(Materials.Silver),
-                getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard),
+                ItemList.EnergyCrystal.get(1),
                 OrePrefixes.wireGt02.ingredient(Materials.Silver));
         TCHelper.addResearchPage(
                 "EnergyBallFocus",
@@ -2513,7 +2275,7 @@ public class ScriptEMT implements IScriptLoader {
                 9,
                 new AspectList().add(Aspect.EXCHANGE, 48).add(Aspect.ENERGY, 24).add(Aspect.MECHANISM, 32)
                         .add(Aspect.MAGIC, 16).add(Aspect.MIND, 8),
-                getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, wildcard),
+                ItemList.EnergyCrystal.get(1),
                 ItemList.Transformer_HV_MV.get(1L),
                 OrePrefixes.rotor.ingredient(Materials.Thaumium),
                 ItemList.Electric_Motor_MV.get(1L),
@@ -2550,15 +2312,15 @@ public class ScriptEMT implements IScriptLoader {
                         .add(Aspect.EXCHANGE, 48).add(Aspect.MAGIC, 16).add(Aspect.MIND, 8).add(Aspect.AURA, 32),
                 getModItem(ElectroMagicTools.ID, "ChargingFocus", 1, 0),
                 getModItem(ElectroMagicTools.ID, "EMTMachines", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.gearGtSmall.ingredient(Materials.Void),
                 OrePrefixes.plate.ingredient(Materials.Void),
                 OrePrefixes.wireGt01.ingredient(Materials.TungstenSteel),
-                getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard),
+                ItemList.LapotronCrystal.get(1),
                 OrePrefixes.wireGt01.ingredient(Materials.TungstenSteel),
                 OrePrefixes.plate.ingredient(Materials.Void),
                 OrePrefixes.gearGtSmall.ingredient(Materials.Void),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0));
+                ItemList.IridiumAlloyPlate.get(1));
         TCHelper.addResearchPage(
                 "WandFocusWandCharging",
                 new ResearchPage(
@@ -2592,11 +2354,11 @@ public class ScriptEMT implements IScriptLoader {
                 ItemList.Emitter_MV.get(1L),
                 getModItem(Minecraft.ID, "hopper", 1, 0),
                 ItemList.Electric_Motor_MV.get(1L),
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 7),
+                ItemList.Battery_Buffer_2by2_MV.get(1L),
                 ItemList.Transformer_HV_MV.get(1L),
                 getModItem(Thaumcraft.ID, "blockJar", 1, 0),
-                getModItem(IndustrialCraft2.ID, "blockMachine", 1, 12),
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 7),
+                ItemList.Casing_MV.get(1L),
+                ItemList.Battery_Buffer_2by2_MV.get(1L),
                 ItemList.Electric_Motor_MV.get(1L),
                 getModItem(Minecraft.ID, "hopper", 1, 0),
                 ItemList.Emitter_MV.get(1L));
@@ -2752,13 +2514,13 @@ public class ScriptEMT implements IScriptLoader {
                         .add(Aspect.MAGIC, 32).add(Aspect.GREED, 64).add(Aspect.MIND, 16),
                 getModItem(Thaumcraft.ID, "blockStoneDevice", 1, 5),
                 ItemList.Machine_IV_Replicator.get(1L),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0),
+                ItemList.IridiumAlloyPlate.get(1),
                 OrePrefixes.gemExquisite.ingredient(Materials.Diamond),
                 getModItem(Thaumcraft.ID, "blockCrystal", 1, 6),
                 getModItem(Thaumcraft.ID, "blockJar", 1, 0),
                 getModItem(Thaumcraft.ID, "blockCrystal", 1, 6),
                 OrePrefixes.gemExquisite.ingredient(Materials.Diamond),
-                getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0));
+                ItemList.IridiumAlloyPlate.get(1));
         TCHelper.addResearchPage(
                 "IndustrialWandChargingStation",
                 new ResearchPage(TCHelper.findInfusionRecipe(getModItem(ElectroMagicTools.ID, "EMTMachines", 1, 0))));

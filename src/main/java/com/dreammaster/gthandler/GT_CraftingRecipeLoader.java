@@ -70,7 +70,6 @@ import gregtech.common.items.ItemGTToolbox;
 import gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList;
 import gtneioreplugin.plugin.block.ModBlocks;
 import gtneioreplugin.util.DimensionHelper;
-import ic2.core.Ic2Items;
 
 public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingRecipeLoader implements Runnable {
 
@@ -396,8 +395,8 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
                 ItemList.Cover_SolarPanel.get(1L, o),
                 GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.REVERSIBLE,
                 new Object[] { "SGS", "CPC", "TRT", 'C', Circuits.LV.getIngredient(), 'G',
-                        ItemList.ReinforcedGlass.get(1L), 'P', OrePrefixes.plateAlloy.ingredient(Materials.Carbon), 'S',
-                        ItemList.Circuit_Silicon_Wafer, 'T', OrePrefixes.wireGt01.ingredient(Materials.RedAlloy), 'R',
+                        ItemList.ReinforcedGlass.get(1L), 'P', "plateCarbonFiber", 'S', ItemList.Circuit_Silicon_Wafer,
+                        'T', OrePrefixes.wireGt01.ingredient(Materials.RedAlloy), 'R',
                         NHItemList.AluminiumIronPlate.get() });
         GTModHandler.addCraftingRecipe(
                 ItemList.Cover_SolarPanel_8V.get(1L, o),
@@ -532,8 +531,9 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
         GTModHandler.addCraftingRecipe(
                 ItemList.Circuit_Good.get(1, o),
                 new Object[] { "PAP", "CBC", "DCD", 'D', ItemList.Circuit_Parts_Diode.get(1, o), 'C',
-                        Ic2Items.electronicCircuit, 'A', MaterialLibAPI.getStack(Materials.Steel, Shapes.itemCasing, 1),
-                        'P', MaterialLibAPI.getStack(Materials.Copper, TEBlockShapes.wireGt01, 1), 'B',
+                        ItemList.Circuit_BasicElectronic.get(1, o), 'A',
+                        MaterialLibAPI.getStack(Materials.Steel, Shapes.itemCasing, 1), 'P',
+                        MaterialLibAPI.getStack(Materials.Copper, TEBlockShapes.wireGt01, 1), 'B',
                         ItemList.Circuit_Board_Phenolic_Good.get(1, o) });
         GTModHandler.addCraftingRecipe(
                 ItemList.Circuit_Board_Phenolic_Good.get(1, o),
@@ -1155,30 +1155,24 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
         GTModHandler.addCraftingRecipe(
                 getModItem(IndustrialCraft2.ID, "itemArmorBatpack", 1, WILDCARD),
                 GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "RCR", "RAR", "RTR", 'R', getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0),
-                        'C', Circuits.LV.getIngredient(), 'A', OrePrefixes.itemCasing.ingredient(Materials.Aluminium),
-                        'T', OrePrefixes.wireGt02.ingredient(Materials.Tin) });
+                new Object[] { "RCR", "RAR", "RTR", 'R', ItemList.Battery_RE_LV_Sodium.get(1), 'C',
+                        Circuits.LV.getIngredient(), 'A', OrePrefixes.itemCasing.ingredient(Materials.Aluminium), 'T',
+                        OrePrefixes.wireGt02.ingredient(Materials.Tin) });
         GTModHandler.addCraftingRecipe(
                 getModItem(IndustrialCraft2.ID, "itemArmorAdvBatpack", 1, WILDCARD),
                 GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "RCR", "RAR", "RTR", 'R', getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, WILDCARD),
-                        'C', Circuits.MV.getIngredient(), 'A',
+                new Object[] { "RCR", "RAR", "RTR", 'R', ItemList.Battery_RE_MV_Sodium.get(1), 'C',
+                        Circuits.MV.getIngredient(), 'A',
                         getModItem(IndustrialCraft2.ID, "itemArmorBatpack", 1, WILDCARD), 'T',
                         OrePrefixes.wireGt04.ingredient(Materials.AnnealedCopper) });
         GTModHandler.addCraftingRecipe(
                 getModItem(IndustrialCraft2.ID, "itemArmorEnergypack", 1, WILDCARD),
                 GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "CSC", "EXE", "STS", 'E', getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, WILDCARD),
-                        'C', Circuits.HV.getIngredient(), 'X',
+                new Object[] { "CSC", "EXE", "STS", 'E', ItemList.EnergyCrystal.get(1), 'C',
+                        Circuits.HV.getIngredient(), 'X',
                         getModItem(IndustrialCraft2.ID, "itemArmorAdvBatpack", 1, WILDCARD), 'T',
                         OrePrefixes.wireGt08.ingredient(Materials.Gold), 'S',
                         OrePrefixes.itemCasing.ingredient(Materials.StainlessSteel) });
-        GTModHandler.addCraftingRecipe(
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, WILDCARD),
-                GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "WdW", "HBH", "HXH", 'W', OrePrefixes.wireGt02.ingredient(Materials.Copper), 'H',
-                        OrePrefixes.itemCasing.ingredient(Materials.Copper), 'X',
-                        OrePrefixes.itemCasing.ingredient(Materials.Lead), 'B', ItemList.Battery_Hull_MV });
         if (GalacticraftCore.isModLoaded()) GTModHandler.addCraftingRecipe(
                 getModItem(IndustrialCraft2.ID, "itemNightvisionGoggles", 1, WILDCARD),
                 GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
@@ -1454,13 +1448,6 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
                             getModItem(Mods.GraviSuite.ID, "itemSimpleItem", 1, 6) });
 
             GTModHandler.removeRecipeByOutput(getModItem(Mods.GraviSuite.ID, "itemSimpleItem", 1, 3));
-            GTModHandler.addCraftingRecipe(
-                    getModItem(Mods.GraviSuite.ID, "itemSimpleItem", 1, 3),
-                    new Object[] { "OCO", "XWX", "OCO", 'C',
-                            OrePrefixes.wireGt12.namedIngredient(Materials.SuperconductorLuV), 'X',
-                            getModItem(Mods.GraviSuite.ID, "itemSimpleItem", 1, 2), 'O',
-                            getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 1), 'W',
-                            ItemList.Transformer_LuV_IV.get(1, o) });
         }
 
         if (Railcraft.isModLoaded()) {
@@ -1715,7 +1702,7 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
                     new Object[] { "LFB", "MCM", "WTW", 'L',
                             getModItem(Computronics.ID, "computronics.colorfulLamp", 1, 0), 'F',
                             getModItem(Railcraft.ID, "machine.epsilon", 1, 0), 'B', ItemList.Casing_SolidSteel, 'M',
-                            ItemList.Electric_Motor_MV, 'C', GTModHandler.getIC2Item("coil", 1L), 'W',
+                            ItemList.Electric_Motor_MV, 'C', ItemList.LV_Coil.get(1L), 'W',
                             ItemList.Component_Minecart_Wheels_Steel, 'T', new ItemStack(Items.minecart, 1, 0) });
             GTModHandler.addCraftingRecipe(
                     getModItem(Railcraft.ID, "cart.bore", 1, 0),

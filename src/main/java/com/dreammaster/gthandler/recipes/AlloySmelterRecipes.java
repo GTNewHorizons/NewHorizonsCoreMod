@@ -4,7 +4,6 @@ import static com.dreammaster.scripts.IScriptLoader.wildcard;
 import static com.dreammaster.scripts.IngredientFactory.getModItem;
 import static gregtech.api.enums.Mods.AdvancedSolarPanel;
 import static gregtech.api.enums.Mods.EnderIO;
-import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.recipe.RecipeMaps.alloySmelterRecipes;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
 import static gregtech.api.util.GTRecipeBuilder.TICKS;
@@ -145,10 +144,9 @@ public class AlloySmelterRecipes implements Runnable {
                 .itemOutputs(ItemList.Circuit_Parts_Glass_Tube.get(1L)).duration(6 * SECONDS).eut(TierEU.RECIPE_LV / 2)
                 .addTo(alloySmelterRecipes);
 
-        GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(IndustrialCraft2.ID, "itemPartIridium", 2), ItemList.Shape_Mold_Casing.get(0))
-                .itemOutputs(NHItemList.IridiumAlloyItemCasing.get().splitStack(3)).duration(60 * SECONDS)
-                .eut(TierEU.RECIPE_HV / 2).addTo(alloySmelterRecipes);
+        GTValues.RA.stdBuilder().itemInputs(ItemList.IridiumAlloyPlate.get(2), ItemList.Shape_Mold_Casing.get(0))
+                .itemOutputs(ItemList.IridiumAlloyItemCasing.get(3)).duration(60 * SECONDS).eut(TierEU.RECIPE_HV / 2)
+                .addTo(alloySmelterRecipes);
 
         // GT++ Recipes
         ItemStack[] tumbagaInputs = { MaterialLibAPI.getStack(Materials.Gold, Shapes.dust, 7), // 0
@@ -246,7 +244,7 @@ public class AlloySmelterRecipes implements Runnable {
         GTValues.RA.stdBuilder().requireMods(AdvancedSolarPanel)
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Sunnarium, Shapes.plate, 4),
-                        getModItem(IndustrialCraft2.ID, "itemPartIridium", 8, 0))
+                        ItemList.IridiumAlloyPlate.get(8))
                 .itemOutputs(getModItem(AdvancedSolarPanel.ID, "asp_crafting_items", 1, 1))
                 .duration(7 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_LuV).addTo(alloySmelterRecipes);
         GTValues.RA.stdBuilder().requireMods(AdvancedSolarPanel)

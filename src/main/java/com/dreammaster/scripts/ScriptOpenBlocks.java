@@ -8,7 +8,6 @@ import static gregtech.api.enums.Mods.BuildCraftCore;
 import static gregtech.api.enums.Mods.ExtraUtilities;
 import static gregtech.api.enums.Mods.Forestry;
 import static gregtech.api.enums.Mods.GalacticraftCore;
-import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.Minecraft;
 import static gregtech.api.enums.Mods.OpenBlocks;
 import static gregtech.api.enums.Mods.OpenComputers;
@@ -67,7 +66,6 @@ public class ScriptOpenBlocks implements IScriptLoader {
                 ExtraUtilities,
                 Forestry,
                 GalacticraftCore,
-                IndustrialCraft2,
                 OpenBlocks,
                 OpenComputers,
                 ProjectBlue,
@@ -215,13 +213,13 @@ public class ScriptOpenBlocks implements IScriptLoader {
         addShapedRecipe(
                 getModItem(OpenBlocks.ID, "guide", 1, 0),
                 "stoneObsidian",
-                getModItem(IndustrialCraft2.ID, "blockLuminatorDark", 1, 0),
+                "dustGlowstone",
                 "stoneObsidian",
-                getModItem(IndustrialCraft2.ID, "blockLuminatorDark", 1, 0),
+                "dustGlowstone",
                 "lensDiamond",
-                getModItem(IndustrialCraft2.ID, "blockLuminatorDark", 1, 0),
+                "dustGlowstone",
                 "stoneObsidian",
-                getModItem(IndustrialCraft2.ID, "blockLuminatorDark", 1, 0),
+                "dustGlowstone",
                 "stoneObsidian");
         addShapelessRecipe(
                 getModItem(OpenBlocks.ID, "blockPlacer", 1, 0),

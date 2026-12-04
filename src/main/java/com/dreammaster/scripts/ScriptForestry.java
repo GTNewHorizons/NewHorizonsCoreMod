@@ -7,7 +7,6 @@ import static gregtech.api.enums.Mods.BiomesOPlenty;
 import static gregtech.api.enums.Mods.BuildCraftFactory;
 import static gregtech.api.enums.Mods.ExtraBees;
 import static gregtech.api.enums.Mods.Forestry;
-import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.MagicBees;
 import static gregtech.api.enums.Mods.Minecraft;
 import static gregtech.api.enums.Mods.Natura;
@@ -76,7 +75,6 @@ public class ScriptForestry implements IScriptLoader {
                 BuildCraftFactory,
                 ExtraBees,
                 Forestry,
-                IndustrialCraft2,
                 MagicBees,
                 Natura,
                 PamsHarvestCraft,
@@ -419,7 +417,7 @@ public class ScriptForestry implements IScriptLoader {
         addShapedRecipe(
                 getModItem(Forestry.ID, "factory", 1, 6),
                 "plateCupronickel",
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 0),
+                ItemList.LV_Coil.get(1),
                 "plateCupronickel",
                 getModItem(BuildCraftFactory.ID, "tankBlock", 1, 0),
                 getModItem(Forestry.ID, "sturdyMachine", 1, 0),
@@ -2624,11 +2622,11 @@ public class ScriptForestry implements IScriptLoader {
                 'c',
                 MaterialLibAPI.getStack(Materials.Steel, Shapes.screw, 1),
                 'd',
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 0),
+                ItemList.LV_Coil.get(1),
                 'e',
                 getModItem(Forestry.ID, "sturdyMachine", 1, 0),
                 'f',
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 0),
+                ItemList.LV_Coil.get(1),
                 'g',
                 MaterialLibAPI.getStack(Materials.Steel, Shapes.screw, 1),
                 'h',
@@ -2637,7 +2635,7 @@ public class ScriptForestry implements IScriptLoader {
                 MaterialLibAPI.getStack(Materials.Steel, Shapes.screw, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 1000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 1000),
                 null,
                 getModItem(Forestry.ID, "core", 1, 1),
                 "abc",
@@ -2661,7 +2659,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Minecraft.ID, "fence", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 1000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 1000),
                 getModItem(Forestry.ID, "frameImpregnated", 1, 0),
                 getModItem(Forestry.ID, "apiculture", 1, 0),
                 "abc",
@@ -2713,7 +2711,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "crate", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 1000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 1000),
                 getModItem(Minecraft.ID, "chest", 1, 0),
                 getModItem(Forestry.ID, "arboriculture", 1, 0),
                 "abc",
@@ -2739,7 +2737,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "crate", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 1000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 1000),
                 getModItem(Minecraft.ID, "chest", 1, 0),
                 getModItem(Forestry.ID, "lepidopterology", 1, 0),
                 "abc",
@@ -2830,11 +2828,11 @@ public class ScriptForestry implements IScriptLoader {
                 'c',
                 getModItem(Forestry.ID, "thermionicTubes", 1, 7),
                 'd',
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 0),
+                ItemList.LV_Coil.get(1),
                 'e',
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 0),
+                ItemList.LV_Coil.get(1),
                 'f',
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 0),
+                ItemList.LV_Coil.get(1),
                 'g',
                 getModItem(Forestry.ID, "thermionicTubes", 1, 7),
                 'h',
@@ -2999,7 +2997,7 @@ public class ScriptForestry implements IScriptLoader {
                 MaterialLibAPI.getStack(Materials.Diamond, Shapes.screw, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("creosote", 500),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 500),
                 getModItem(Minecraft.ID, "stonebrick", 1, 0),
                 createItemStack(Forestry.ID, "ffarm", 4, 0, "{FarmBlock:0}"),
                 "abc",
@@ -3025,7 +3023,7 @@ public class ScriptForestry implements IScriptLoader {
                 MaterialLibAPI.getStack(Materials.Steel, Shapes.screw, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("creosote", 500),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 500),
                 getModItem(Minecraft.ID, "stonebrick", 4, 1),
                 createItemStack(Forestry.ID, "ffarm", 4, 0, "{FarmBlock:1}"),
                 "abc",
@@ -3051,7 +3049,7 @@ public class ScriptForestry implements IScriptLoader {
                 MaterialLibAPI.getStack(Materials.Steel, Shapes.screw, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("creosote", 500),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 500),
                 getModItem(Minecraft.ID, "stonebrick", 1, 2),
                 createItemStack(Forestry.ID, "ffarm", 4, 0, "{FarmBlock:2}"),
                 "abc",
@@ -3077,7 +3075,7 @@ public class ScriptForestry implements IScriptLoader {
                 MaterialLibAPI.getStack(Materials.Steel, Shapes.screw, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("creosote", 500),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 500),
                 getModItem(Minecraft.ID, "brick_block", 1, 0),
                 createItemStack(Forestry.ID, "ffarm", 4, 0, "{FarmBlock:3}"),
                 "abc",
@@ -3103,7 +3101,7 @@ public class ScriptForestry implements IScriptLoader {
                 MaterialLibAPI.getStack(Materials.Steel, Shapes.screw, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("creosote", 500),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 500),
                 getModItem(Minecraft.ID, "sandstone", 1, 2),
                 createItemStack(Forestry.ID, "ffarm", 4, 0, "{FarmBlock:4}"),
                 "abc",
@@ -3129,7 +3127,7 @@ public class ScriptForestry implements IScriptLoader {
                 MaterialLibAPI.getStack(Materials.Steel, Shapes.screw, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("creosote", 500),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 500),
                 getModItem(Minecraft.ID, "sandstone", 1, 1),
                 createItemStack(Forestry.ID, "ffarm", 4, 0, "{FarmBlock:5}"),
                 "abc",
@@ -3155,7 +3153,7 @@ public class ScriptForestry implements IScriptLoader {
                 MaterialLibAPI.getStack(Materials.Steel, Shapes.screw, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("creosote", 500),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 500),
                 getModItem(Minecraft.ID, "nether_brick", 1, 0),
                 createItemStack(Forestry.ID, "ffarm", 4, 0, "{FarmBlock:6}"),
                 "abc",
@@ -3181,7 +3179,7 @@ public class ScriptForestry implements IScriptLoader {
                 MaterialLibAPI.getStack(Materials.Steel, Shapes.screw, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("creosote", 500),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 500),
                 getModItem(Minecraft.ID, "stonebrick", 1, 3),
                 createItemStack(Forestry.ID, "ffarm", 4, 0, "{FarmBlock:7}"),
                 "abc",
@@ -3207,7 +3205,7 @@ public class ScriptForestry implements IScriptLoader {
                 MaterialLibAPI.getStack(Materials.Steel, Shapes.screw, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("creosote", 500),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 500),
                 getModItem(Minecraft.ID, "quartz_block", 1, 0),
                 createItemStack(Forestry.ID, "ffarm", 4, 0, "{FarmBlock:8}"),
                 "abc",
@@ -3233,7 +3231,7 @@ public class ScriptForestry implements IScriptLoader {
                 MaterialLibAPI.getStack(Materials.Steel, Shapes.screw, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("creosote", 500),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 500),
                 getModItem(Minecraft.ID, "quartz_block", 1, 1),
                 createItemStack(Forestry.ID, "ffarm", 4, 0, "{FarmBlock:9}"),
                 "abc",
@@ -3259,7 +3257,7 @@ public class ScriptForestry implements IScriptLoader {
                 MaterialLibAPI.getStack(Materials.Steel, Shapes.screw, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("creosote", 500),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 500),
                 getModItem(Minecraft.ID, "quartz_block", 1, 2),
                 createItemStack(Forestry.ID, "ffarm", 4, 0, "{FarmBlock:10}"),
                 "abc",
@@ -3285,7 +3283,7 @@ public class ScriptForestry implements IScriptLoader {
                 MaterialLibAPI.getStack(Materials.Steel, Shapes.screw, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:0}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 2, "{FarmBlock:0}"),
                 "abc",
@@ -3311,7 +3309,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 2));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:1}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 2, "{FarmBlock:1}"),
                 "abc",
@@ -3337,7 +3335,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 2));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:2}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 2, "{FarmBlock:2}"),
                 "abc",
@@ -3363,7 +3361,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 2));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:3}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 2, "{FarmBlock:3}"),
                 "abc",
@@ -3389,7 +3387,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 2));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:4}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 2, "{FarmBlock:4}"),
                 "abc",
@@ -3415,7 +3413,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 2));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:5}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 2, "{FarmBlock:5}"),
                 "abc",
@@ -3441,7 +3439,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 2));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:6}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 2, "{FarmBlock:6}"),
                 "abc",
@@ -3467,7 +3465,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 2));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:7}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 2, "{FarmBlock:7}"),
                 "abc",
@@ -3493,7 +3491,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 2));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:8}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 2, "{FarmBlock:8}"),
                 "abc",
@@ -3519,7 +3517,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 2));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:9}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 2, "{FarmBlock:9}"),
                 "abc",
@@ -3545,7 +3543,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 2));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:10}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 2, "{FarmBlock:10}"),
                 "abc",
@@ -3571,7 +3569,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 2));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:0}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 3, "{FarmBlock:0}"),
                 "abc",
@@ -3597,7 +3595,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:1}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 3, "{FarmBlock:1}"),
                 "abc",
@@ -3623,7 +3621,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:2}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 3, "{FarmBlock:2}"),
                 "abc",
@@ -3649,7 +3647,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:3}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 3, "{FarmBlock:3}"),
                 "abc",
@@ -3675,7 +3673,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:4}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 3, "{FarmBlock:4}"),
                 "abc",
@@ -3701,7 +3699,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:5}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 3, "{FarmBlock:5}"),
                 "abc",
@@ -3727,7 +3725,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:6}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 3, "{FarmBlock:6}"),
                 "abc",
@@ -3753,7 +3751,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:7}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 3, "{FarmBlock:7}"),
                 "abc",
@@ -3779,7 +3777,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:8}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 3, "{FarmBlock:8}"),
                 "abc",
@@ -3805,7 +3803,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:9}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 3, "{FarmBlock:9}"),
                 "abc",
@@ -3831,7 +3829,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:10}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 3, "{FarmBlock:10}"),
                 "abc",
@@ -3857,7 +3855,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:0}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 4, "{FarmBlock:0}"),
                 "abc",
@@ -3883,7 +3881,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 11));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:1}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 4, "{FarmBlock:1}"),
                 "abc",
@@ -3909,7 +3907,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 11));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:2}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 4, "{FarmBlock:2}"),
                 "abc",
@@ -3935,7 +3933,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 11));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:3}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 4, "{FarmBlock:3}"),
                 "abc",
@@ -3961,7 +3959,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 11));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:4}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 4, "{FarmBlock:4}"),
                 "abc",
@@ -3987,7 +3985,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 11));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:5}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 4, "{FarmBlock:5}"),
                 "abc",
@@ -4013,7 +4011,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 11));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:6}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 4, "{FarmBlock:6}"),
                 "abc",
@@ -4039,7 +4037,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 11));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:7}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 4, "{FarmBlock:7}"),
                 "abc",
@@ -4065,7 +4063,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 11));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:8}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 4, "{FarmBlock:8}"),
                 "abc",
@@ -4091,7 +4089,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 11));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:9}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 4, "{FarmBlock:9}"),
                 "abc",
@@ -4117,7 +4115,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 11));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 1, 0, "{FarmBlock:10}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 4, "{FarmBlock:10}"),
                 "abc",
@@ -4143,7 +4141,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 11));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 2, 0, "{FarmBlock:0}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 5, "{FarmBlock:0}"),
                 "abc",
@@ -4169,7 +4167,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 4));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 2, 0, "{FarmBlock:1}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 5, "{FarmBlock:1}"),
                 "abc",
@@ -4195,7 +4193,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 4));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 2, 0, "{FarmBlock:2}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 5, "{FarmBlock:2}"),
                 "abc",
@@ -4221,7 +4219,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 4));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 2, 0, "{FarmBlock:3}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 5, "{FarmBlock:3}"),
                 "abc",
@@ -4247,7 +4245,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 4));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 2, 0, "{FarmBlock:4}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 5, "{FarmBlock:4}"),
                 "abc",
@@ -4273,7 +4271,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 4));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 2, 0, "{FarmBlock:5}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 5, "{FarmBlock:5}"),
                 "abc",
@@ -4299,7 +4297,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 4));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 2, 0, "{FarmBlock:6}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 5, "{FarmBlock:6}"),
                 "abc",
@@ -4325,7 +4323,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 4));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 2, 0, "{FarmBlock:7}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 5, "{FarmBlock:7}"),
                 "abc",
@@ -4351,7 +4349,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 4));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 2, 0, "{FarmBlock:8}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 5, "{FarmBlock:8}"),
                 "abc",
@@ -4377,7 +4375,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 4));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 2, 0, "{FarmBlock:9}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 5, "{FarmBlock:9}"),
                 "abc",
@@ -4403,7 +4401,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "thermionicTubes", 1, 4));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("creosote", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
                 createItemStack(Forestry.ID, "ffarm", 2, 0, "{FarmBlock:10}"),
                 createItemStack(Forestry.ID, "ffarm", 2, 5, "{FarmBlock:10}"),
                 "abc",
@@ -4838,7 +4836,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "beeswax", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 10,
-                FluidRegistry.getFluidStack("creosote", 200),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 200),
                 null,
                 getModItem(Forestry.ID, "bituminousPeat", 1, 0),
                 "abc",
@@ -5212,10 +5210,10 @@ public class ScriptForestry implements IScriptLoader {
                 'e',
                 MaterialLibAPI.getStack(Materials.Steel, Shapes.stick, 1),
                 'i',
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 3));
+                ItemList.Electric_Motor_LV.get(1L));
         RecipeManagers.carpenterManager.addRecipe(
                 10,
-                FluidRegistry.getFluidStack("seedoil", 100),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 100),
                 null,
                 getModItem(Forestry.ID, "oakStick", 1, 0),
                 "abc",
@@ -5225,7 +5223,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Minecraft.ID, "stick", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 10,
-                FluidRegistry.getFluidStack("seedoil", 100),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 100),
                 null,
                 getModItem(Forestry.ID, "oakStick", 1, 0),
                 "abc",
@@ -5235,7 +5233,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Natura.ID, "natura.stick", 1, wildcard));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("seedoil", 250),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 250),
                 null,
                 getModItem(Forestry.ID, "frameImpregnated", 1, 0),
                 "abc",
@@ -5435,7 +5433,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "honeyDrop", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("seedoil", 200),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 200),
                 getModItem(Minecraft.ID, "paper", 1, 0),
                 getModItem(Forestry.ID, "letters", 4, 0),
                 "abc",
@@ -5453,7 +5451,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Minecraft.ID, "paper", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("seedoil", 200),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 200),
                 getModItem(Minecraft.ID, "paper", 1, 0),
                 getModItem(Forestry.ID, "letters", 4, 0),
                 "abc",
@@ -5471,7 +5469,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Minecraft.ID, "paper", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 20,
-                FluidRegistry.getFluidStack("seedoil", 200),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 200),
                 getModItem(Minecraft.ID, "paper", 1, 0),
                 getModItem(Forestry.ID, "letters", 4, 0),
                 "abc",
@@ -5489,7 +5487,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Minecraft.ID, "paper", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 40,
-                FluidRegistry.getFluidStack("seedoil", 400),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 400),
                 getModItem(Minecraft.ID, "book", 1, 0),
                 getModItem(Forestry.ID, "catalogue", 1, 0),
                 "abc",
@@ -5499,7 +5497,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "stamps", 1, 0));
         RecipeManagers.carpenterManager.addRecipe(
                 40,
-                FluidRegistry.getFluidStack("seedoil", 400),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 400),
                 getModItem(Minecraft.ID, "book", 1, 0),
                 getModItem(Forestry.ID, "catalogue", 1, 0),
                 "abc",
@@ -5509,7 +5507,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "stamps", 1, 1));
         RecipeManagers.carpenterManager.addRecipe(
                 40,
-                FluidRegistry.getFluidStack("seedoil", 400),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 400),
                 getModItem(Minecraft.ID, "book", 1, 0),
                 getModItem(Forestry.ID, "catalogue", 1, 0),
                 "abc",
@@ -5519,7 +5517,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "stamps", 1, 2));
         RecipeManagers.carpenterManager.addRecipe(
                 40,
-                FluidRegistry.getFluidStack("seedoil", 400),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 400),
                 getModItem(Minecraft.ID, "book", 1, 0),
                 getModItem(Forestry.ID, "catalogue", 1, 0),
                 "abc",
@@ -5529,7 +5527,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "stamps", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 40,
-                FluidRegistry.getFluidStack("seedoil", 400),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 400),
                 getModItem(Minecraft.ID, "book", 1, 0),
                 getModItem(Forestry.ID, "catalogue", 1, 0),
                 "abc",
@@ -5539,7 +5537,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "stamps", 1, 4));
         RecipeManagers.carpenterManager.addRecipe(
                 40,
-                FluidRegistry.getFluidStack("seedoil", 400),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 400),
                 getModItem(Minecraft.ID, "book", 1, 0),
                 getModItem(Forestry.ID, "catalogue", 1, 0),
                 "abc",
@@ -5549,7 +5547,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "stamps", 1, 5));
         RecipeManagers.carpenterManager.addRecipe(
                 40,
-                FluidRegistry.getFluidStack("seedoil", 400),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 400),
                 getModItem(Minecraft.ID, "book", 1, 0),
                 getModItem(Forestry.ID, "catalogue", 1, 0),
                 "abc",
@@ -5559,7 +5557,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "stamps", 1, 6));
         RecipeManagers.carpenterManager.addRecipe(
                 10,
-                FluidRegistry.getFluidStack("creosote", 400),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 400),
                 null,
                 getModItem(Forestry.ID, "crate", 4, 0),
                 "abc",
@@ -5577,7 +5575,7 @@ public class ScriptForestry implements IScriptLoader {
                 ItemList.Plank_Oak.get(1L));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Forestry.ID, "minerBag", 1, 0),
                 getModItem(Forestry.ID, "minerBagT2", 1, 0),
                 "abc",
@@ -5603,7 +5601,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "craftingMaterial", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Forestry.ID, "diggerBag", 1, 0),
                 getModItem(Forestry.ID, "diggerBagT2", 1, 0),
                 "abc",
@@ -5629,7 +5627,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "craftingMaterial", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Forestry.ID, "foresterBag", 1, 0),
                 getModItem(Forestry.ID, "foresterBagT2", 1, 0),
                 "abc",
@@ -5655,7 +5653,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "craftingMaterial", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Forestry.ID, "hunterBag", 1, 0),
                 getModItem(Forestry.ID, "hunterBagT2", 1, 0),
                 "abc",
@@ -5681,7 +5679,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "craftingMaterial", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Forestry.ID, "builderBag", 1, 0),
                 getModItem(Forestry.ID, "builderBagT2", 1, 0),
                 "abc",
@@ -5707,7 +5705,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "craftingMaterial", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 60,
-                FluidRegistry.getFluidStack("seedoil", 5000),
+                MaterialLibAPI.getFluidStack(Materials.SeedOil, FluidShapes.fluidLiquid, 5000),
                 getModItem(Forestry.ID, "coinBag", 1, 0),
                 getModItem(Forestry.ID, "coinBagT2", 1, 0),
                 "abc",
@@ -5733,7 +5731,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Forestry.ID, "craftingMaterial", 1, 3));
         RecipeManagers.carpenterManager.addRecipe(
                 10,
-                FluidRegistry.getFluidStack("creosote", 500),
+                MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 500),
                 null,
                 getModItem(Minecraft.ID, "torch", 5, 0),
                 "abc",
@@ -5747,25 +5745,25 @@ public class ScriptForestry implements IScriptLoader {
                 new ItemStack(BOPBlockRegistrator.sapling_Rainforest, 1, 0),
                 75,
                 1.f,
-                FluidRegistry.getFluidStack("biomass", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Biomass, FluidShapes.fluidLiquid, 1000),
                 FluidRegistry.getFluidStack("juice", 1));
         RecipeManagers.fermenterManager.addRecipe(
                 new ItemStack(BOPBlockRegistrator.sapling_Rainforest, 1, 0),
                 75,
                 1.f,
-                FluidRegistry.getFluidStack("biomass", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Biomass, FluidShapes.fluidLiquid, 1000),
                 FluidRegistry.getFluidStack("for.honey", 1));
         RecipeManagers.fermenterManager.addRecipe(
                 new ItemStack(BOPBlockRegistrator.sapling_Rainforest, 1, 0),
                 75,
                 1.f,
-                FluidRegistry.getFluidStack("biomass", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Biomass, FluidShapes.fluidLiquid, 1000),
                 FluidRegistry.getFluidStack("honey", 1));
         RecipeManagers.fermenterManager.addRecipe(
                 new ItemStack(BOPBlockRegistrator.sapling_Rainforest, 1, 0),
                 50,
                 1.f,
-                FluidRegistry.getFluidStack("biomass", 1000),
+                MaterialLibAPI.getFluidStack(Materials.Biomass, FluidShapes.fluidLiquid, 1000),
                 FluidRegistry.getFluidStack("water", 1));
         GTValues.RA.stdBuilder().itemInputs(getModItem(Forestry.ID, "mulch", 1, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("short.mead", 1000))

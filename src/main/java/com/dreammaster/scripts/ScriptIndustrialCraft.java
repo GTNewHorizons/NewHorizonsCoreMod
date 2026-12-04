@@ -52,6 +52,7 @@ import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.enums.ToolDictNames;
 import gregtech.api.enums.materials.CellShapes;
+import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.enums.materials.TEBlockShapes;
@@ -86,9 +87,6 @@ public class ScriptIndustrialCraft implements IScriptLoader {
     public void loadRecipes() {
         OreDictHelper.removeOreDict("plateSteel", getModItem(IndustrialCraft2.ID, "itemPlates", 1, 5));
 
-        addShapelessRecipe(
-                getModItem(IndustrialCraft2.ID, "blockMiningPipe", 1, 0),
-                getModItem(IndustrialCraft2.ID, "blockMiningTip", 1, 0));
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "blockHeatGenerator", 1, 3),
                 "cableGt01AnyCopper",
@@ -103,11 +101,11 @@ public class ScriptIndustrialCraft implements IScriptLoader {
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "blockGenerator", 1, 8),
                 "itemCasingSteel",
-                getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0),
+                ItemList.Battery_RE_LV_Sodium.get(1),
                 "itemCasingSteel",
-                getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0),
+                ItemList.Battery_RE_LV_Sodium.get(1),
                 ItemList.Hull_MV.get(1L),
-                getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0),
+                ItemList.Battery_RE_LV_Sodium.get(1),
                 "circuitBasic",
                 getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 5),
                 ItemList.Electric_Motor_MV.get(1L));
@@ -122,50 +120,6 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 "plateAnyRubber",
                 "plateCopper",
                 "plateAnyRubber");
-        addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 0),
-                "cableGt01Tin",
-                "plateSteel",
-                "cableGt01Tin",
-                getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0),
-                ItemList.Hull_LV.get(1L),
-                getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0),
-                "plateSteel",
-                getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0),
-                "plateSteel");
-        addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 7),
-                "cableGt01AnyCopper",
-                "plateBronze",
-                "cableGt01AnyCopper",
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, wildcard),
-                ItemList.Hull_MV.get(1L),
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, wildcard),
-                "plateBronze",
-                getModItem(IndustrialCraft2.ID, "itemAdvBat", 1, wildcard),
-                "plateBronze");
-        addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 1),
-                "cableGt01Gold",
-                "batteryAdvanced",
-                "cableGt01Gold",
-                "batteryAdvanced",
-                ItemList.Hull_HV.get(1L),
-                "batteryAdvanced",
-                "plateStainlessSteel",
-                "batteryAdvanced",
-                "plateStainlessSteel");
-        addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 2),
-                "cableGt01TungstenSteel",
-                "batteryData",
-                "cableGt01TungstenSteel",
-                "batteryData",
-                ItemList.Hull_EV.get(1L),
-                "batteryData",
-                "circuitData",
-                "batteryData",
-                "circuitData");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "blockScaffold", 1, 0),
                 "screwIron",
@@ -195,15 +149,15 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 "craftingToolHardHammer");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "reactorPlating", 1, 0),
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
                 "plateDenseLead",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced");
+                "plateMixedAlloy",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
+                "plateMixedAlloy");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "reactorPlatingHeat", 1, 0),
                 "plateDenseCopper",
@@ -218,13 +172,13 @@ public class ScriptIndustrialCraft implements IScriptLoader {
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "reactorPlatingExplosive", 1, 0),
                 "plateDenseLead",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
                 "plateDenseLead",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
                 getModItem(IndustrialCraft2.ID, "reactorPlating", 1, 0),
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
                 "plateDenseLead",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
                 "plateDenseLead");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 7),
@@ -297,15 +251,15 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 12));
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 9),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
+                ItemList.CarbonFiberPlate.get(1),
+                ItemList.CarbonFiberPlate.get(1),
+                ItemList.CarbonFiberPlate.get(1),
+                ItemList.CarbonFiberPlate.get(1),
                 "ringIridium",
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0));
+                ItemList.CarbonFiberPlate.get(1),
+                ItemList.CarbonFiberPlate.get(1),
+                ItemList.CarbonFiberPlate.get(1),
+                ItemList.CarbonFiberPlate.get(1));
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemwcarbonrotor", 1, 1),
                 GregtechItemList.TungstenSteelShaft.get(1),
@@ -580,28 +534,6 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 null,
                 "screwSteel");
         addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "itemDoorAlloy", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
-                ItemList.ReinforcedGlass.get(1L),
-                "craftingToolHardHammer",
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
-                "ringLead",
-                "screwLead",
-                getModItem(IndustrialCraft2.ID, "itemPartAlloy", 1, 0),
-                "plateDenseLead",
-                "craftingToolScrewdriver");
-        addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0),
-                "blockWool",
-                "blockWool",
-                "blockWool",
-                null,
-                "stickSteel",
-                null,
-                null,
-                "stickSteel",
-                null);
-        addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemBatChargeRE", 1, 0),
                 "batteryBasic",
                 "cableGt01Tin",
@@ -636,26 +568,26 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 "circuitBasic");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemArmorAlloyChestplate", 1, 0),
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
                 "craftingToolHardHammer",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
                 getModItem(Railcraft.ID, "armor.steel.plate", 1, 0),
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
                 getModItem(Minecraft.ID, "leather_chestplate", 1, 0),
-                "plateAlloyAdvanced");
+                "plateMixedAlloy");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemArmorAlloyChestplate", 1, 0),
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
                 "craftingToolHardHammer",
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
                 getModItem(Minecraft.ID, "leather_chestplate", 1, 0),
-                "plateAlloyAdvanced",
-                "plateAlloyAdvanced",
+                "plateMixedAlloy",
+                "plateMixedAlloy",
                 getModItem(Railcraft.ID, "armor.steel.plate", 1, 0),
-                "plateAlloyAdvanced");
+                "plateMixedAlloy");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemArmorCFPack", 1, 26),
                 "itemCasingSteel",
@@ -669,14 +601,14 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 "itemCasingSteel");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "itemNanoSaber", 1, 0),
-                "plateAlloyIridium",
+                "plateIridiumAlloy",
                 createItemStack(
                         TinkersGregworks.ID,
                         "tGregToolPartLargeSwordBlade",
                         1,
                         1529,
                         "{material:\"TungstenSteel\"}"),
-                "plateAlloyIridium",
+                "plateIridiumAlloy",
                 "circuitMaster",
                 "batteryData",
                 "circuitMaster",
@@ -730,7 +662,7 @@ public class ScriptIndustrialCraft implements IScriptLoader {
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 15),
                 getModItem(IndustrialCraft2.ID, "reactorCoolantSimple", 1, 1),
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 0),
+                ItemList.LV_Coil.get(1),
                 getModItem(IndustrialCraft2.ID, "reactorCoolantSimple", 1, 1),
                 "pipeMediumSteel",
                 getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 6),
@@ -738,61 +670,6 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 getModItem(BuildCraftFactory.ID, "tankBlock", 1, 0),
                 "circuitBasic",
                 getModItem(BuildCraftFactory.ID, "tankBlock", 1, 0));
-        addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 1),
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 0),
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 0),
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 4),
-                getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 0),
-                "circuitAdvanced",
-                "cableGt04Gold",
-                "circuitAdvanced");
-        addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockChargepad", 1, 3),
-                "screwStainlessSteel",
-                getModItem(Minecraft.ID, "light_weighted_pressure_plate", 1, 0),
-                "screwStainlessSteel",
-                "circuitData",
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 2),
-                "circuitData",
-                "itemCasingStainlessSteel",
-                "craftingToolScrewdriver",
-                "itemCasingStainlessSteel");
-        addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockChargepad", 1, 2),
-                "screwAluminium",
-                getModItem(Minecraft.ID, "heavy_weighted_pressure_plate", 1, 0),
-                "screwAluminium",
-                "circuitAdvanced",
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 1),
-                "circuitAdvanced",
-                "itemCasingAluminium",
-                "craftingToolScrewdriver",
-                "itemCasingAluminium");
-        addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockChargepad", 1, 1),
-                "screwSteel",
-                getModItem(Minecraft.ID, "stone_pressure_plate", 1, 0),
-                "screwSteel",
-                "circuitGood",
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 7),
-                "circuitGood",
-                "itemCasingSteel",
-                "craftingToolScrewdriver",
-                "itemCasingSteel");
-        addShapedRecipe(
-                getModItem(IndustrialCraft2.ID, "blockChargepad", 1, 0),
-                "screwIron",
-                getModItem(Minecraft.ID, "wooden_pressure_plate", 1, 0),
-                "screwIron",
-                "circuitBasic",
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 0),
-                "circuitBasic",
-                "itemCasingAnyIron",
-                "craftingToolScrewdriver",
-                "itemCasingAnyIron");
         addShapedRecipe(
                 getModItem(IndustrialCraft2.ID, "blockHeatGenerator", 1, 1),
                 "itemCasingSteel",
@@ -989,31 +866,6 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 'j',
                 ItemList.Battery_RE_HV_Lithium.get(1L));
         ExtremeCraftingManager.getInstance().addExtremeShapedOreRecipe(
-                getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 0),
-                "---------",
-                "---------",
-                "---------",
-                "--abcba--",
-                "--defed--",
-                "--agaga--",
-                "---------",
-                "---------",
-                "---------",
-                'a',
-                "plateTitanium",
-                'b',
-                "lensNetherStar",
-                'c',
-                ItemList.Field_Generator_HV.get(1L),
-                'd',
-                getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard),
-                'e',
-                ItemList.Electric_Motor_EV.get(1L),
-                'f',
-                getModItem(IndustrialCraft2.ID, "blockElectric", 1, 5),
-                'g',
-                "cableGt04Aluminium");
-        ExtremeCraftingManager.getInstance().addExtremeShapedOreRecipe(
                 getModItem(IndustrialCraft2.ID, "blockKineticGenerator", 1, 0),
                 "---------",
                 "---------",
@@ -1083,36 +935,6 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        ItemList.Transformer_MV_LV.get(1L),
-                        MaterialLibAPI.getStack(Materials.Tin, TEBlockShapes.cableGt01, 2))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockElectric", 1, 3)).duration(15 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Transformer_HV_MV.get(1L),
-                        MaterialLibAPI.getStack(Materials.Copper, TEBlockShapes.cableGt02, 2))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockElectric", 1, 4)).duration(12 * SECONDS + 10 * TICKS)
-                .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Transformer_EV_HV.get(1L),
-                        MaterialLibAPI.getStack(Materials.Gold, TEBlockShapes.cableGt04, 2))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockElectric", 1, 5)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_HV).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Transformer_IV_EV.get(1L),
-                        MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.cableGt08, 2))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockElectric", 1, 6)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_EV).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.SteelMagnetic, Shapes.stick, 1),
-                        MaterialLibAPI.getStack(Materials.Copper, TEBlockShapes.wireGt01, 16))
-                .circuit(3).itemOutputs(getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 0)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
                         getModItem(Minecraft.ID, "coal_block", 1, 0),
                         getModItem(IndustrialCraft2.ID, "itemPartCoalBlock", 8, 0))
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "itemPartCoalChunk", 1, 0)).duration(1 * MINUTES)
@@ -1146,11 +968,6 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 .fluidInputs(FluidRegistry.getFluidStack("molten.glowstone", 288)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(IndustrialCraft2.ID, "itemPartAlloy", 3, 0), ItemList.ReinforcedGlass.get(1L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemDoorAlloy", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("molten.lead", 720)).duration(30 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
                 .itemInputs(
                         getModItem(IndustrialCraft2.ID, "itemFreq", 1, 0),
                         getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 0))
@@ -1166,12 +983,11 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("molten.copper", 144)).duration(1 * MINUTES)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder().itemInputs(Circuits.LV.get(1), getModItem(IndustrialCraft2.ID, "itemRecipePart", 2, 0))
+        GTValues.RA.stdBuilder().itemInputs(Circuits.LV.get(1), ItemList.LV_Coil.get(2))
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 1))
                 .fluidInputs(FluidRegistry.getFluidStack("molten.gold", 288)).duration(1 * MINUTES)
                 .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(Circuits.LV.get(1), getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 1, 0))
+        GTValues.RA.stdBuilder().itemInputs(Circuits.LV.get(1), ItemList.Battery_RE_LV_Sodium.get(1))
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "upgradeModule", 1, 2))
                 .fluidInputs(FluidRegistry.getFluidStack("molten.copper", 144)).duration(1 * MINUTES)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
@@ -1303,21 +1119,13 @@ public class ScriptIndustrialCraft implements IScriptLoader {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Steel, Shapes.itemCasing, 2),
-                        getModItem(IndustrialCraft2.ID, "itemBatREDischarged", 3, 0),
+                        ItemList.Battery_RE_LV_Sodium.get(3),
                         ItemList.Hull_MV.get(1L),
                         Circuits.LV.get(1),
                         getModItem(IndustrialCraft2.ID, "itemRecipePart", 1, 5),
                         ItemList.Electric_Motor_MV.get(1L))
                 .circuit(1).itemOutputs(getModItem(IndustrialCraft2.ID, "blockGenerator", 1, 8)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        MaterialLibAPI.getStack(Materials.Steel, Shapes.plate, 4),
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 2, 0),
-                        getModItem(IndustrialCraft2.ID, "itemPartAlloy", 2, 0),
-                        ItemList.Casing_LV.get(1L))
-                .circuit(1).itemOutputs(getModItem(IndustrialCraft2.ID, "blockMachine", 1, 12))
-                .duration(1 * SECONDS + 5 * TICKS).eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Rubber, Shapes.plate, 4),
@@ -1343,15 +1151,12 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "itemPartCoalChunk", 1, 0)).duration(1 * MINUTES)
                 .eut(TierEU.RECIPE_MV).specialValue(1000).addTo(blastFurnaceRecipes);
         GTValues.RA.stdBuilder().itemInputs(NHItemList.BioOrganicMesh.get(1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemPartCarbonMesh", 1, 0)).duration(30 * SECONDS)
-                .eut(TierEU.RECIPE_MV).specialValue(1000).addTo(blastFurnaceRecipes);
+                .itemOutputs(ItemList.CarbonFiberMesh.get(1)).duration(30 * SECONDS).eut(TierEU.RECIPE_MV)
+                .specialValue(1000).addTo(blastFurnaceRecipes);
         GTValues.RA.stdBuilder().itemInputs(NHItemList.BioCarbonPlate.get(1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemPartCarbonPlate", 1, 0)).duration(30 * SECONDS)
-                .eut(TierEU.RECIPE_MV).specialValue(1000).addTo(blastFurnaceRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        getModItem(IndustrialCraft2.ID, "itemPartCarbonMesh", 8, 0),
-                        NHItemList.ExtruderShapeBoat.get(0))
+                .itemOutputs(ItemList.CarbonFiberPlate.get(1)).duration(30 * SECONDS).eut(TierEU.RECIPE_MV)
+                .specialValue(1000).addTo(blastFurnaceRecipes);
+        GTValues.RA.stdBuilder().itemInputs(ItemList.CarbonFiberMesh.get(8), NHItemList.ExtruderShapeBoat.get(0))
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "itemBoat", 1, 0)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_LV).addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
@@ -1368,87 +1173,61 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeTiny, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 1, 0)).duration(1)
-                .eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(1)).duration(1).eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeSmall, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 2, 0)).duration(4)
-                .eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(2)).duration(4).eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeMedium, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 4, 0)).duration(8)
-                .eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(4)).duration(8).eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeLarge, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 8, 0)).duration(16)
-                .eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(8)).duration(16).eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeHuge, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 16, 0))
-                .duration(1 * SECONDS + 12 * TICKS).eut(TierEU.RECIPE_MV / 2).addTo(extruderRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(16)).duration(1 * SECONDS + 12 * TICKS).eut(TierEU.RECIPE_MV / 2)
+                .addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.StainlessSteel, TEBlockShapes.pipeTiny, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 8, 0)).duration(4).eut(TierEU.RECIPE_MV)
-                .addTo(extruderRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(8)).duration(4).eut(TierEU.RECIPE_MV).addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.StainlessSteel, TEBlockShapes.pipeSmall, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 16, 0)).duration(8)
-                .eut(TierEU.RECIPE_MV).addTo(extruderRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(16)).duration(8).eut(TierEU.RECIPE_MV).addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.StainlessSteel, TEBlockShapes.pipeMedium, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 32, 0)).duration(16)
-                .eut(TierEU.RECIPE_MV).addTo(extruderRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(32)).duration(16).eut(TierEU.RECIPE_MV).addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.StainlessSteel, TEBlockShapes.pipeLarge, 1),
                         ItemList.Shape_Extruder_Pipe_Tiny.get(0L))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 64, 0))
-                .duration(1 * SECONDS + 12 * TICKS).eut(TierEU.RECIPE_MV).addTo(extruderRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemFoamSprayer", 1, 0))
-                .itemOutputs(
-                        createItemStack(
-                                IndustrialCraft2.ID,
-                                "itemFoamSprayer",
-                                1,
-                                0,
-                                "{Fluid:{FluidName:\"ic2constructionfoam\",Amount:8000}}"))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2constructionfoam", 8000)).duration(6 * SECONDS + 9 * TICKS)
-                .eut(1).addTo(cannerRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemArmorCFPack", 1, 26))
-                .itemOutputs(
-                        createItemStack(
-                                IndustrialCraft2.ID,
-                                "itemArmorCFPack",
-                                1,
-                                24,
-                                "{Fluid:{FluidName:\"ic2constructionfoam\",Amount:8000}}"))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2constructionfoam", 8000)).duration(6 * SECONDS + 9 * TICKS)
-                .eut(1).addTo(cannerRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(64)).duration(1 * SECONDS + 12 * TICKS).eut(TierEU.RECIPE_MV)
+                .addTo(extruderRecipes);
         GTValues.RA.stdBuilder().itemInputs(NHItemList.TenKCell.get())
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "reactorCoolantSimple", 1, 1))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2coolant", 1000)).duration(16).eut(1).addTo(cannerRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 1000))
+                .duration(16).eut(1).addTo(cannerRecipes);
         GTValues.RA.stdBuilder().itemInputs(NHItemList.ThirtyKCell.get())
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "reactorCoolantTriple", 1, 1))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2coolant", 3000)).duration(2 * SECONDS + 8 * TICKS).eut(1)
-                .addTo(cannerRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 3000))
+                .duration(2 * SECONDS + 8 * TICKS).eut(1).addTo(cannerRecipes);
         GTValues.RA.stdBuilder().itemInputs(NHItemList.SixtyKCell.get())
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "reactorCoolantSix", 1, 1))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2coolant", 6000)).duration(4 * SECONDS + 16 * TICKS).eut(1)
-                .addTo(cannerRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 6000))
+                .duration(4 * SECONDS + 16 * TICKS).eut(1).addTo(cannerRecipes);
         GTValues.RA.stdBuilder().itemInputs(NHItemList.MoldBoots.get(0))
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "itemArmorRubBoots", 1, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("molten.rubber", 720)).duration(15 * SECONDS)
@@ -1461,9 +1240,9 @@ public class ScriptIndustrialCraft implements IScriptLoader {
         GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "blockBasalt", 1, 0))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Basalt, Shapes.dust, 1)).outputChances(10000)
                 .duration(15 * SECONDS).eut(2).addTo(maceratorRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, wildcard))
-                .itemOutputs(NHItemList.LapotronDust.get(30)).outputChances(10000).duration(15 * SECONDS).eut(2)
-                .addTo(maceratorRecipes);
+        GTValues.RA.stdBuilder().itemInputs(ItemList.LapotronCrystal.get(1))
+                .itemOutputs(MaterialLibAPI.getStack(Materials.Lapotron, Shapes.dust, 30)).outputChances(10000)
+                .duration(15 * SECONDS).eut(2).addTo(maceratorRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Coal, Shapes.dust, 8),
@@ -1474,36 +1253,37 @@ public class ScriptIndustrialCraft implements IScriptLoader {
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "itemStaticBoots", 1, 0)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_LV).addTo(polarizerRecipes);
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeSmall, 1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 2, 0))
-                .duration(7 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_ULV).addTo(wiremillRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(2)).duration(7 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_ULV)
+                .addTo(wiremillRecipes);
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeMedium, 1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 4, 0)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_LV / 2).addTo(wiremillRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(4)).duration(10 * SECONDS).eut(TierEU.RECIPE_LV / 2)
+                .addTo(wiremillRecipes);
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeLarge, 1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 8, 0))
-                .duration(12 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_LV).addTo(wiremillRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(8)).duration(12 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_LV)
+                .addTo(wiremillRecipes);
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Steel, TEBlockShapes.pipeHuge, 1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 16, 0)).duration(15 * SECONDS)
-                .eut(TierEU.RECIPE_MV / 2).addTo(wiremillRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(16)).duration(15 * SECONDS).eut(TierEU.RECIPE_MV / 2)
+                .addTo(wiremillRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(MaterialLibAPI.getStack(Materials.StainlessSteel, TEBlockShapes.pipeTiny, 1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 8, 0)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_MV / 2).addTo(wiremillRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(8)).duration(10 * SECONDS).eut(TierEU.RECIPE_MV / 2)
+                .addTo(wiremillRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(MaterialLibAPI.getStack(Materials.StainlessSteel, TEBlockShapes.pipeSmall, 1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 16, 0))
-                .duration(12 * SECONDS + 10 * TICKS).eut(96).addTo(wiremillRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(16)).duration(12 * SECONDS + 10 * TICKS).eut(96)
+                .addTo(wiremillRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(MaterialLibAPI.getStack(Materials.StainlessSteel, TEBlockShapes.pipeMedium, 1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 32, 0)).duration(15 * SECONDS)
-                .eut(TierEU.RECIPE_MV).addTo(wiremillRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(32)).duration(15 * SECONDS).eut(TierEU.RECIPE_MV)
+                .addTo(wiremillRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(MaterialLibAPI.getStack(Materials.StainlessSteel, TEBlockShapes.pipeLarge, 1))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 64, 0))
-                .duration(17 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_HV / 2).addTo(wiremillRecipes);
-        GTValues.RA.stdBuilder().fluidInputs(FluidRegistry.getFluidStack("ic2hotcoolant", 1000))
-                .fluidOutputs(FluidRegistry.getFluidStack("ic2coolant", 1000)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_MV).addTo(vacuumFreezerRecipes);
+                .itemOutputs(ItemList.MiningPipe.get(64)).duration(17 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_HV / 2)
+                .addTo(wiremillRecipes);
+        GTValues.RA.stdBuilder()
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.HotCoolant, FluidShapes.fluidLiquid, 1000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 1000))
+                .duration(10 * SECONDS).eut(TierEU.RECIPE_MV).addTo(vacuumFreezerRecipes);
     }
 
     private static class ArmorRepairRecipe extends ShapedOreRecipe {

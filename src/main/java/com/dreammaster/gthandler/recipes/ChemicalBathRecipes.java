@@ -6,7 +6,6 @@ import static gregtech.api.enums.Mods.BiomesOPlenty;
 import static gregtech.api.enums.Mods.EnderIO;
 import static gregtech.api.enums.Mods.Forestry;
 import static gregtech.api.enums.Mods.HardcoreEnderExpansion;
-import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.LogisticsPipes;
 import static gregtech.api.enums.Mods.Minecraft;
 import static gregtech.api.enums.Mods.OpenBlocks;
@@ -40,7 +39,6 @@ import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.enums.materials.TEBlockShapes;
 import gregtech.api.material.MaterialUtils;
-import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTUtility;
 
 public class ChemicalBathRecipes implements Runnable {
@@ -100,33 +98,33 @@ public class ChemicalBathRecipes implements Runnable {
         // Cooling Hot Netherrack Bricks
         GTValues.RA.stdBuilder().itemInputs(NHItemList.HotNetherrackBrick.get())
                 .itemOutputs(NHItemList.InfernalBrick.get())
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 250))
-                .fluidOutputs(new FluidStack(FluidRegistry.getFluid("ic2hotcoolant"), 250)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(chemicalBathRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 250))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.HotCoolant, FluidShapes.fluidLiquid, 250))
+                .duration(10 * SECONDS).eut(TierEU.RECIPE_LV).addTo(chemicalBathRecipes);
         // Cooling Hot Kanthal MV
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Kanthal, Shapes.ingotHot, 1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Kanthal, Shapes.ingot, 1))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 250))
-                .fluidOutputs(new FluidStack(FluidRegistry.getFluid("ic2hotcoolant"), 250)).duration(40 * SECONDS)
-                .eut(TierEU.RECIPE_MV).addTo(chemicalBathRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 250))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.HotCoolant, FluidShapes.fluidLiquid, 250))
+                .duration(40 * SECONDS).eut(TierEU.RECIPE_MV).addTo(chemicalBathRecipes);
         // Cooling Hot Tantalum MV
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Tantalum, Shapes.ingotHot, 1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Tantalum, Shapes.ingot, 1))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 250))
-                .fluidOutputs(new FluidStack(FluidRegistry.getFluid("ic2hotcoolant"), 250)).duration(1 * MINUTES)
-                .eut(TierEU.RECIPE_MV).addTo(chemicalBathRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 250))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.HotCoolant, FluidShapes.fluidLiquid, 250))
+                .duration(1 * MINUTES).eut(TierEU.RECIPE_MV).addTo(chemicalBathRecipes);
         // Cooling Hot Silicon MV
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Silicon, Shapes.ingotHot, 1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Silicon, Shapes.ingot, 1))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 250))
-                .fluidOutputs(new FluidStack(FluidRegistry.getFluid("ic2hotcoolant"), 250)).duration(20 * SECONDS)
-                .eut(TierEU.RECIPE_MV).addTo(chemicalBathRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 250))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.HotCoolant, FluidShapes.fluidLiquid, 250))
+                .duration(20 * SECONDS).eut(TierEU.RECIPE_MV).addTo(chemicalBathRecipes);
         // Cooling Hot SiliconSG MV
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.SiliconSG, Shapes.ingotHot, 1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.SiliconSG, Shapes.ingot, 1))
-                .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 250))
-                .fluidOutputs(new FluidStack(FluidRegistry.getFluid("ic2hotcoolant"), 250)).duration(30 * SECONDS)
-                .eut(TierEU.RECIPE_MV).addTo(chemicalBathRecipes);
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 250))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.HotCoolant, FluidShapes.fluidLiquid, 250))
+                .duration(30 * SECONDS).eut(TierEU.RECIPE_MV).addTo(chemicalBathRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(NHItemList.MysteriousCrystalGemExquisite.get())
                 .itemOutputs(NHItemList.MysteriousCrystalLens.get())
@@ -137,75 +135,10 @@ public class ChemicalBathRecipes implements Runnable {
                 .itemOutputs(MaterialLibAPI.getStack(Materials.EpoxidFiberReinforced, Shapes.plate, 1))
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Epoxid, FluidShapes.fluidMolten, 144))
                 .duration(12 * SECONDS).eut(TierEU.RECIPE_LV / 2).addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(GTModHandler.getIC2Item("carbonFiber", 1))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.RawCarbonFiber.get(1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.EpoxidFiberReinforced, Shapes.plate, 1))
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Epoxid, FluidShapes.fluidMolten, 144))
                 .duration(12 * SECONDS).eut(TierEU.RECIPE_LV / 2).addTo(chemicalBathRecipes);
-
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterBlack", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyeblack", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterRed", 1, 0)).outputChances(10000)
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyered", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterGreen", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyegreen", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterBrown", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyebrown", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterBlue", 1, 0)).outputChances(10000)
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyeblue", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterPurple", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyepurple", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterCyan", 1, 0)).outputChances(10000)
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyecyan", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterLightGrey", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyelightgray", 144)).duration(10 * SECONDS)
-                .eut(2).addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterDarkGrey", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyegray", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterPink", 1, 0)).outputChances(10000)
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyepink", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterLime", 1, 0)).outputChances(10000)
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyelime", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterYellow", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyeyellow", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterCloud", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyelightblue", 144)).duration(10 * SECONDS)
-                .eut(2).addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterMagenta", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyemagenta", 144)).duration(10 * SECONDS)
-                .eut(2).addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterOrange", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyeorange", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemToolPainter", 1, 0))
-                .itemOutputs(getModItem(IndustrialCraft2.ID, "itemToolPainterWhite", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("dye.watermixed.dyewhite", 144)).duration(10 * SECONDS).eut(2)
-                .addTo(chemicalBathRecipes);
 
         // Laser Resistant Plate
         GTValues.RA.stdBuilder().itemInputs(ItemList.Block_ReinforcedConcrete.get(1L))

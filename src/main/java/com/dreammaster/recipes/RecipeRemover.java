@@ -1439,7 +1439,6 @@ public class RecipeRemover {
         removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "itemwcarbonrotor", 1, 0));
         removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "itemToolWrench", 1, 0));
         removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "itemupgradekit", 1, 0));
-        removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "itemFluidCell", 1, 0));
         removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "blockMachine", 1, 1));
         removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "reactorReflector", 1, wildcard));
         removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "reactorReflectorThick", 1, wildcard));
@@ -1589,8 +1588,6 @@ public class RecipeRemover {
         removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "blockGenerator", 1, 5));
         removeRecipeByOutputDelayed(MaterialLibAPI.getStack(Materials.Iridium, Shapes.plate, 1));
         removeRecipeByOutputDelayed(MaterialLibAPI.getStack(Materials.Iridium, Shapes.toolHeadSaw, 1));
-        removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "itemBatLamaCrystal", 1, 0));
-        removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "itemDust2", 1, 2));
         removeRecipeByOutputDelayed(getModItem(IndustrialCraft2.ID, "itemPartCFPowder", 1, 0));
         removeRecipeByOutputDelayed(getModItem(MagicBees.ID, "backpack.thaumaturgeT1", 1, 0));
         removeRecipeByOutputDelayed(getModItem(MagicBees.ID, "capsule.magic", 1, 0));

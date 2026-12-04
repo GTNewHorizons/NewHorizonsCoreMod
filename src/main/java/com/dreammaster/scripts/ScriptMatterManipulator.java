@@ -5,14 +5,12 @@ import static gregtech.api.enums.Mods.AE2FluidCraft;
 import static gregtech.api.enums.Mods.AppliedEnergistics2;
 import static gregtech.api.enums.Mods.EnderIO;
 import static gregtech.api.enums.Mods.GraviSuite;
-import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.MatterManipulator;
 import static gregtech.api.enums.Mods.Thaumcraft;
 import static gregtech.api.enums.Mods.ThaumicTinkerer;
 import static gregtech.api.util.GTRecipeBuilder.INGOTS;
 import static gregtech.api.util.GTRecipeBuilder.MINUTES;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
-import static gregtech.api.util.GTRecipeBuilder.WILDCARD;
 import static gregtech.api.util.GTRecipeConstants.AssemblyLine;
 import static gregtech.api.util.GTRecipeConstants.RESEARCH_ITEM;
 import static gregtech.api.util.GTRecipeConstants.SCANNING;
@@ -79,7 +77,7 @@ public class ScriptMatterManipulator implements IScriptLoader {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.itemCasing, 8),
-                        getModItem(IndustrialCraft2.ID, "itemBatCrystal", 1, WILDCARD), // energy crystal
+                        ItemList.EnergyCrystal.get(1), // energy crystal
                         MaterialLibAPI.getStack(Materials.SuperconductorHV, TEBlockShapes.wireGt01, 12),
                         Circuits.HV.get(2),
                         MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.screw, 16))
@@ -183,7 +181,7 @@ public class ScriptMatterManipulator implements IScriptLoader {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Enderium, TEBlockShapes.frameGt, 1),
-                        getModItem(IndustrialCraft2.ID, "blockMachine2", 1, 0), // teleporter
+                        ItemList.Field_Generator_IV.get(1),
                         ItemList.Emitter_IV.get(2),
                         MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.itemCasing, 8),
                         MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.screw, 16))
@@ -238,7 +236,7 @@ public class ScriptMatterManipulator implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.HSSS, Shapes.screw, 16))
                 .fluidInputs(
                         MaterialLibAPI.getFluidStack(Materials.Indalloy140, FluidShapes.fluidMolten, INGOTS * 8),
-                        new FluidStack(FluidRegistry.getFluid("ic2coolant"), 16000))
+                        MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 16000))
                 .itemOutputs(MMItemList.PowerCore2.get(1)).duration(1 * MINUTES).eut((int) TierEU.RECIPE_LuV)
                 .addTo(AssemblyLine);
 
@@ -254,7 +252,7 @@ public class ScriptMatterManipulator implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.HSSS, Shapes.screw, 16))
                 .fluidInputs(
                         MaterialLibAPI.getFluidStack(Materials.Indalloy140, FluidShapes.fluidMolten, INGOTS * 16),
-                        new FluidStack(FluidRegistry.getFluid("ic2coolant"), 32000))
+                        MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 32000))
                 .itemOutputs(MMItemList.ComputerCore2.get(1)).duration(1 * MINUTES).eut((int) TierEU.RECIPE_LuV)
                 .addTo(AssemblyLine);
 
@@ -274,7 +272,7 @@ public class ScriptMatterManipulator implements IScriptLoader {
                         MaterialLibAPI.getFluidStack(Materials.Indalloy140, FluidShapes.fluidMolten, INGOTS * 16),
                         MaterialLibAPI.getFluidStack(Materials.Quantium, FluidShapes.fluidMolten, INGOTS * 16),
                         MaterialLibAPI.getFluidStack(Materials.Duranium, FluidShapes.fluidMolten, INGOTS * 8),
-                        new FluidStack(FluidRegistry.getFluid("ic2coolant"), 32000))
+                        MaterialLibAPI.getFluidStack(Materials.Coolant, FluidShapes.fluidLiquid, 32000))
                 .itemOutputs(MMItemList.TeleporterCore2.get(1)).duration(1 * MINUTES).eut((int) TierEU.RECIPE_LuV)
                 .addTo(AssemblyLine);
 
