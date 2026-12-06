@@ -1956,6 +1956,17 @@ public class ScriptAppliedEnergistics2 implements IScriptLoader {
                 getModItem(AppliedEnergistics2.ID, "tile.BlockEnergyCell", 1, 0),
                 "craftingToolWrench");
         addShapedRecipe(
+                getModItem(AppliedEnergistics2.ID, "item.ToolPortableCellWorkbench", 1, 0),
+                null,
+                AE2_HOUSING,
+                null,
+                "screwTitanium",
+                getModItem(AppliedEnergistics2.ID, "tile.BlockCellWorkbench", 1, 0),
+                "screwTitanium",
+                "craftingToolScrewdriver",
+                getModItem(AppliedEnergistics2.ID, "item.ItemMultiMaterial", 1, 47),
+                "craftingToolWrench");
+        addShapedRecipe(
                 getModItem(AppliedEnergistics2.ID, "tile.BlockInscriber", 1, 0),
                 "plateTitanium",
                 "gemFluix",
