@@ -1841,6 +1841,9 @@ dreamcraft.pausemenu.sharetolan.tooltip=§cOpen to LAN is buggy in GTNH§r\nInst
 
 dreamcraft.gui.sharetolan.message=§cOpen To LAN can break the GTNH questbook.§r Consider setting up a dedicated server
 
+dreamcraft.tooltip.deprecated=§cDEPRECATED - Will be removed in next major update.
+dreamcraft.tooltip.deprecated.mechanical_armor=§cDEPRECATED - Will be removed in next major update. Look at GT Mechanical Armor.
+
 tile.sacredoakFence.name=Sacred Oak Fence
 tile.cherryFence.name=Cherry Fence
 tile.darkFence.name=Dark Fence
