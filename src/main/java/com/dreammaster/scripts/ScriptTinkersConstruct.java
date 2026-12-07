@@ -75,6 +75,7 @@ import tconstruct.library.TConstructRegistry;
 import tconstruct.library.crafting.DryingRackRecipes;
 import tconstruct.library.crafting.FluidType;
 import tconstruct.library.crafting.Smeltery;
+import tconstruct.smeltery.TinkerSmeltery;
 
 public class ScriptTinkersConstruct implements IScriptLoader {
 
@@ -1609,15 +1610,7 @@ public class ScriptTinkersConstruct implements IScriptLoader {
         TConstructHelper.removeMeltingRecipe(getModItem(ExtraUtilities.ID, "cobblestone_compressed", 1, 15));
         TConstructHelper.removeBasinRecipe(getModItem(IndustrialCraft2.ID, "blockMetal", 1, 5));
         TConstructHelper.removeMeltingRecipe(getModItem(Thaumcraft.ID, "ItemNugget", 1, 19));
-        TConstructHelper.getMeltingAdder(FluidType.getFluidType("Aluminum"), 150, 144)
-                .add(
-                        GTOreDictUnificator.get(OrePrefixes.dust, Materials.Aluminium, 1L),
-                        GTOreDictUnificator.get(OrePrefixes.ingot, Materials.Aluminium, 1))
-                .withAmount(16)
-                .add(
-                        GTOreDictUnificator.get(OrePrefixes.dustTiny, Materials.Aluminium, 1L),
-                        getModItem(TinkerConstruct.ID, "oreBerries", 1, 4))
-                .withAmount(36).add(GTOreDictUnificator.get(OrePrefixes.dustSmall, Materials.Aluminium, 1L));
+        TConstructHelper.removeMeltingRecipesProducing(TinkerSmeltery.moltenAluminumFluid);
         Smeltery.addMelting(
                 GTOreDictUnificator.get(OrePrefixes.dust, Materials.Glass, 1L),
                 Blocks.sand,
@@ -1710,7 +1703,6 @@ public class ScriptTinkersConstruct implements IScriptLoader {
         addDirectSmeltingMelting(FluidType.getFluidType("Copper"), Materials.Copper, 50);
         addDirectSmeltingMelting(FluidType.getFluidType("Tin"), Materials.Tin, 0);
         addDirectSmeltingMelting(FluidType.getFluidType("Gold"), Materials.Gold, 200);
-        addDirectSmeltingMelting(FluidType.getFluidType("Aluminum"), Materials.Aluminium, 50);
 
         TConstructHelper.getMeltingAdder(FluidType.getFluidType("Emerald"), 225, 640)
                 .smelteryGroup(OrePrefixes.ore, Materials.Emerald).add(oreForms(Materials.Emerald));
@@ -1788,18 +1780,6 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.Rubber, 1L))
                 .withAmount(576).add(getModItem(ElectroMagicTools.ID, "EMTItems", 1, 10)).withAmount(288)
                 .add(getModItem(ElectroMagicTools.ID, "EMTItems", 1, 8));
-        TConstructRegistry.getTableCasting().addCastingRecipe(
-                getModItem(TinkerConstruct.ID, "materials", 1, 12),
-                FluidRegistry.getFluidStack("aluminum.molten", 144),
-                getModItem(TinkerConstruct.ID, "metalPattern", 1, 0),
-                false,
-                200);
-        Smeltery.addMelting(
-                getModItem(TinkerConstruct.ID, "materials", 1, 12),
-                GameRegistry.findBlock(TinkerConstruct.ID, "MetalBlock"),
-                6,
-                500,
-                FluidRegistry.getFluidStack("aluminum.molten", 144));
         TConstructRegistry.getTableCasting().addCastingRecipe(
                 GTOreDictUnificator.get(OrePrefixes.ingot, Materials.Steel, 1L),
                 FluidRegistry.getFluidStack("steel.molten", 144),
