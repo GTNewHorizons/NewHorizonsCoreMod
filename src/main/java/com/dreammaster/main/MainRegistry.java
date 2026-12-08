@@ -34,7 +34,6 @@ import com.dreammaster.command.CustomFuelsCommand;
 import com.dreammaster.command.CustomToolTipsCommand;
 import com.dreammaster.command.HazardousItemsCommand;
 import com.dreammaster.config.CoreModConfig;
-import com.dreammaster.coremod.DreamCoreMod;
 import com.dreammaster.creativetab.ModTabList;
 import com.dreammaster.detrav.ScannerTools;
 import com.dreammaster.fluids.FluidList;
@@ -78,11 +77,9 @@ import com.gtnewhorizon.gtnhlib.config.ConfigException;
 import com.gtnewhorizon.gtnhlib.config.ConfigurationManager;
 
 import bartworks.system.material.WerkstoffLoader;
-import betterquesting.api.storage.BQ_Settings;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
-import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
@@ -101,7 +98,6 @@ import eu.usrv.yamcore.fluids.ModFluidManager;
 import gregtech.api.GregTechAPI;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.Materials;
-import gregtech.api.enums.Mods;
 import gregtech.api.util.GTModHandler;
 import gregtech.common.items.MetaGeneratedItem01;
 import gregtech.loaders.postload.recipes.FakeCuttingRecipes;
@@ -475,14 +471,6 @@ public class MainRegistry {
         if (CoreModConfig.Modules.CustomDrops) {
             event.registerServerCommand(new CustomDropsCommand());
         }
-        if (Mods.BetterQuesting.isModLoaded()) {
-            if (!bqConfig$ReloadOnStartup() && DreamCoreMod.modpackHasUpdated()) {
-                LOGGER.info("Modpack has been updated, loading default quest database");
-                final long l = System.currentTimeMillis();
-                event.getServer().getCommandManager().executeCommand(event.getServer(), "/bq_admin default load");
-                LOGGER.info("Loading quest data base took {}ms", System.currentTimeMillis() - l);
-            }
-        }
     }
 
     @Mod.EventHandler
@@ -504,8 +492,4 @@ public class MainRegistry {
         }
     }
 
-    @Optional.Method(modid = Mods.ModIDs.BETTER_QUESTING)
-    private static boolean bqConfig$ReloadOnStartup() {
-        return BQ_Settings.loadDefaultsOnStartup;
-    }
 }
