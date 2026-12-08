@@ -2,6 +2,7 @@ package com.dreammaster.tinkersConstruct;
 
 import java.lang.reflect.Field;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
@@ -31,11 +32,20 @@ public class TConstructHelper {
     }
 
     public static void removeMeltingRecipe(ItemStack input) {
-        ItemMetaWrapper wrap = new ItemMetaWrapper(input);
-        Smeltery.getSmeltingList().remove(wrap);
-        Smeltery.getTemperatureList().remove(wrap);
-        Smeltery.getRenderIndex().remove(wrap);
-        Smeltery.removeFromSmeltingGroup(wrap);
+        removeMeltingRecipe(new ItemMetaWrapper(input));
+    }
+
+    public static void removeMeltingRecipesProducing(Fluid output) {
+        Smeltery.getSmeltingList().entrySet().stream()
+                .filter(recipe -> recipe.getValue() != null && recipe.getValue().getFluid() == output)
+                .map(Map.Entry::getKey).collect(Collectors.toList()).forEach(TConstructHelper::removeMeltingRecipe);
+    }
+
+    private static void removeMeltingRecipe(ItemMetaWrapper input) {
+        Smeltery.getSmeltingList().remove(input);
+        Smeltery.getTemperatureList().remove(input);
+        Smeltery.getRenderIndex().remove(input);
+        Smeltery.removeFromSmeltingGroup(input);
     }
 
     public static MeltingRecipeAdder getMeltingAdder(Block renderBlock, int renderBlockMeta, int meltingTemperature,
