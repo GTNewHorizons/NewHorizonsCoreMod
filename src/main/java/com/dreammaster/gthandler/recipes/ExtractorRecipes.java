@@ -10,7 +10,6 @@ import static gregtech.api.enums.Mods.PamsHarvestCraft;
 import static gregtech.api.enums.Mods.SGCraft;
 import static gregtech.api.enums.Mods.TinkerConstruct;
 import static gregtech.api.recipe.RecipeMaps.extractorRecipes;
-import static gregtech.api.util.GTRecipeBuilder.MINUTES;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
 import static gregtech.api.util.GTRecipeBuilder.WILDCARD;
 
@@ -39,7 +38,7 @@ public class ExtractorRecipes implements Runnable {
             for (int i = 0; i < 6; ++i) {
 
                 GTValues.RA.stdBuilder().itemInputs(getModItem(GalaxySpace.ID, "tcetiedandelions", 64, i))
-                        .itemOutputs(NHItemList.TCetiESeaweedExtract.get()).duration(3 * MINUTES).eut(262144)
+                        .itemOutputs(NHItemList.TCetiESeaweedExtract.get()).duration(60 * SECONDS).eut(262144)
                         .addTo(extractorRecipes);
 
             }

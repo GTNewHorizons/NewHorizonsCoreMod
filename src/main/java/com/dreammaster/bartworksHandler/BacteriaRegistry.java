@@ -5,25 +5,19 @@ import static bartworks.API.recipe.BartWorksRecipeMaps.bacterialVatRecipes;
 import static bartworks.API.recipe.BartWorksRecipeMaps.bioLabRecipes;
 import static com.dreammaster.scripts.IngredientFactory.getModItem;
 import static gregtech.api.enums.Materials.Aluminium;
-import static gregtech.api.enums.Materials.AntimonyTrioxide;
 import static gregtech.api.enums.Materials.Ash;
-import static gregtech.api.enums.Materials.BioMediumRaw;
 import static gregtech.api.enums.Materials.Bismuth;
 import static gregtech.api.enums.Materials.Boron;
 import static gregtech.api.enums.Materials.Creosote;
 import static gregtech.api.enums.Materials.FermentedBacterialSludge;
 import static gregtech.api.enums.Materials.FermentedBiomass;
 import static gregtech.api.enums.Materials.Fluorine;
-import static gregtech.api.enums.Materials.GrowthMediumRaw;
 import static gregtech.api.enums.Materials.Helium;
 import static gregtech.api.enums.Materials.InfinityCatalyst;
 import static gregtech.api.enums.Materials.Lithium;
 import static gregtech.api.enums.Materials.MysteriousCrystal;
-import static gregtech.api.enums.Materials.NaquadahEnriched;
-import static gregtech.api.enums.Materials.Naquadria;
 import static gregtech.api.enums.Materials.Oil;
 import static gregtech.api.enums.Materials.OilHeavy;
-import static gregtech.api.enums.Materials.Osmium;
 import static gregtech.api.enums.Materials.Oxygen;
 import static gregtech.api.enums.Materials.Plutonium;
 import static gregtech.api.enums.Materials.RadoxCracked;
@@ -36,7 +30,6 @@ import static gregtech.api.enums.Materials.Redstone;
 import static gregtech.api.enums.Materials.Saltpeter;
 import static gregtech.api.enums.Materials.Silver;
 import static gregtech.api.enums.Materials.Titanium;
-import static gregtech.api.enums.Materials.Tritanium;
 import static gregtech.api.enums.Materials.Uranium;
 import static gregtech.api.enums.Materials.Water;
 import static gregtech.api.enums.Materials.Xenoxene;
@@ -46,9 +39,7 @@ import static gregtech.api.enums.Mods.EnderIO;
 import static gregtech.api.enums.Mods.GalaxySpace;
 import static gregtech.api.enums.Mods.Genetics;
 import static gregtech.api.enums.Mods.Thaumcraft;
-import static gregtech.api.recipe.RecipeMaps.BEAMCRAFTER_METADATA;
 import static gregtech.api.recipe.RecipeMaps.autoclaveRecipes;
-import static gregtech.api.recipe.RecipeMaps.beamcrafterRecipes;
 import static gregtech.api.recipe.RecipeMaps.centrifugeRecipes;
 import static gregtech.api.recipe.RecipeMaps.crackingRecipes;
 import static gregtech.api.recipe.RecipeMaps.distillationTowerRecipes;
@@ -62,8 +53,6 @@ import static gregtech.api.util.GTRecipeBuilder.TICKS;
 import static gregtech.api.util.GTRecipeConstants.FUSION_THRESHOLD;
 import static gregtech.api.util.GTRecipeConstants.GLASS;
 import static gregtech.api.util.GTRecipeConstants.SIEVERT;
-import static gtnhlanth.common.beamline.Particle.TAU;
-import static gtnhlanth.common.beamline.Particle.TAUNEUTRINO;
 
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -82,7 +71,6 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.objects.OreDictItemStack;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.recipe.Sievert;
-import gregtech.loaders.postload.recipes.beamcrafter.BeamCrafterMetadata;
 
 public class BacteriaRegistry {
 
@@ -170,45 +158,6 @@ public class BacteriaRegistry {
     }
 
     private void bacterialVatRecipes() {
-        GTValues.RA.stdBuilder().itemInputs(AntimonyTrioxide.getDust(16), Osmium.getDust(16))
-                .special(BioCultureEnum.getPetriDish(BioCultureEnum.XenoxeneXenoxsis.bioCulture))
-                .fluidInputs(Oil.getFluid(20)).fluidOutputs(Xenoxene.getFluid(20)).duration(3 * MINUTES)
-                .eut(TierEU.RECIPE_UEV).metadata(GLASS, 8)
-                .metadata(SIEVERT, new Sievert(BWUtil.calculateSv(NaquadahEnriched), false)).addTo(bacterialVatRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Circuit_Chip_Stemcell.get(64L),
-                        getModItem(GalaxySpace.ID, "item.UnknowCrystal", 16),
-                        NHItemList.TCetiESeaweedExtract.get(4),
-                        Tritanium.getDust(4))
-                .special(BioCultureEnum.getPetriDish(BioCultureEnum.DerivanturCellulaEvolutionis.bioCulture))
-                .fluidInputs(GrowthMediumRaw.getFluid(8)).fluidOutputs(BioMediumRaw.getFluid(2)).duration(3 * MINUTES)
-                .eut(TierEU.RECIPE_LuV).metadata(GLASS, 6)
-                .metadata(SIEVERT, new Sievert(BWUtil.calculateSv(Plutonium), true)).addTo(bacterialVatRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Circuit_Chip_Stemcell.get(16L),
-                        getModItem(GalaxySpace.ID, "item.UnknowCrystal", 16),
-                        NHItemList.TCetiESeaweedExtract.get(8),
-                        InfinityCatalyst.getDustTiny(4))
-                .special(BioCultureEnum.getPetriDish(BioCultureEnum.CellulaBiologicumEvolutione.bioCulture))
-                .fluidInputs(GrowthMediumRaw.getFluid(5)).fluidOutputs(BioMediumRaw.getFluid(5)).duration(3 * MINUTES)
-                .eut(TierEU.RECIPE_ZPM).metadata(GLASS, 7)
-                .metadata(SIEVERT, new Sievert(BWUtil.calculateSv(NaquadahEnriched), true)).addTo(bacterialVatRecipes);
-
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Circuit_Chip_Biocell.get(8L),
-                        NHItemList.TCetiESeaweedExtract.get(16),
-                        InfinityCatalyst.getDust(4))
-                .special(BioCultureEnum.getPetriDish(BioCultureEnum.CellulaBiologicumEvolutione.bioCulture))
-                .fluidInputs(GrowthMediumRaw.getFluid(5)).fluidOutputs(BioMediumRaw.getFluid(10)).duration(3 * MINUTES)
-                .eut(TierEU.RECIPE_UV).metadata(GLASS, 8)
-                .metadata(SIEVERT, new Sievert(BWUtil.calculateSv(Naquadria), true)).requiresCleanRoom()
-                .addTo(bacterialVatRecipes);
-
         GTValues.RA.stdBuilder().itemInputs(getModItem(Genetics.ID, "misc", 2, 4))
                 .special(BioCultureEnum.getPetriDish(BioCultureEnum.BinniGrowthMedium.bioCulture))
                 .fluidInputs(GTModHandler.getDistilledWater(4L))
@@ -391,21 +340,6 @@ public class BacteriaRegistry {
                     .duration(25 * SECONDS).eut(TierEU.RECIPE_UV).addTo(bioLabRecipes);
         }
 
-        GTValues.RA.stdBuilder().itemInputs(ItemList.EmptyPetriDish.get(1), new ItemStack(Items.egg, 1, 0))
-                .itemOutputs(BioCultureEnum.getPetriDish(BioCultureEnum.OvaEvolutionis.bioCulture)).outputChances(15_00)
-                .fluidInputs(FluidRegistry.getFluidStack("binnie.bacteria", 1000)).duration(1 * MINUTES)
-                .eut(TierEU.RECIPE_IV).requiresCleanRoom().addTo(bioLabRecipes);
-
-        GTValues.RA.stdBuilder().itemInputs(ItemList.EmptyPetriDish.get(1), ItemList.Circuit_Chip_Stemcell.get(1L))
-                .itemOutputs(BioCultureEnum.getPetriDish(BioCultureEnum.DerivanturCellulaEvolutionis.bioCulture))
-                .outputChances(7_50).fluidInputs(GrowthMediumRaw.getFluid(1000)).duration(2 * MINUTES)
-                .eut(TierEU.RECIPE_ZPM).requiresCleanRoom().addTo(bioLabRecipes);
-
-        GTValues.RA.stdBuilder().itemInputs(ItemList.EmptyPetriDish.get(1), ItemList.Circuit_Chip_Biocell.get(1L))
-                .itemOutputs(BioCultureEnum.getPetriDish(BioCultureEnum.CellulaBiologicumEvolutione.bioCulture))
-                .outputChances(7_50).fluidInputs(Materials.BioMediumRaw.getFluid(1000)).duration(3 * MINUTES)
-                .eut(TierEU.RECIPE_UV).requiresCleanRoom().addTo(bioLabRecipes);
-
         GTValues.RA.stdBuilder().itemInputs(ItemList.EmptyPetriDish.get(1), getModItem(Genetics.ID, "misc", 1, 4))
                 .itemOutputs(BioCultureEnum.getPetriDish(BioCultureEnum.BinniGrowthMedium.bioCulture))
                 .outputChances(50_00).fluidInputs(Water.getFluid(4000)).duration(7 * SECONDS + 10 * TICKS)
@@ -467,22 +401,9 @@ public class BacteriaRegistry {
                 .eut(TierEU.RECIPE_ZPM).requiresCleanRoom().addTo(bioLabRecipes);
     }
 
-    private void beamCrafterRecipes() {
-        GTValues.RA.stdBuilder()
-                .itemInputs(BioCultureEnum.getPetriDish(BioCultureEnum.BarnadafisArboriatoris.bioCulture))
-                .fluidInputs(Materials.Xenoxene.getFluid(250L))
-                .itemOutputs(BioCultureEnum.getPetriDish(BioCultureEnum.XenoxeneXenoxsis.bioCulture))
-                .metadata(
-                        BEAMCRAFTER_METADATA,
-                        BeamCrafterMetadata.builder().particleID_A(TAU.getId()).particleID_B(TAUNEUTRINO.getId())
-                                .amount_A(300).amount_B(200).build())
-                .outputChances(5000).eut(TierEU.RECIPE_UHV).duration(2 * SECONDS).addTo(beamcrafterRecipes);
-    }
-
     private void runBWRecipes() {
         bioLabRecipes();
         bacterialVatRecipes();
-        beamCrafterRecipes();
 
         BioItemLoader.registerRecipes();
     }

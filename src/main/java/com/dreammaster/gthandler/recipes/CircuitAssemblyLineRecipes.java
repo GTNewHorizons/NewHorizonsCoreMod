@@ -878,9 +878,9 @@ public class CircuitAssemblyLineRecipes implements Runnable {
         // Bioware Processor
         RA.stdBuilder()
                 .itemInputs(
-                        ItemList.Wrap_BioProcessingUnits.get(1),
-                        ItemList.Wrap_RawAdvancedCrystalChips.get(1),
-                        ItemList.Wrap_NanocomponentCentralProcessingUnits.get(2),
+                        ItemList.Wrap_BioComputingCores.get(1),
+                        ItemList.Wrap_ArtificialHearts.get(1),
+                        ItemList.Wrap_AxonBuses.get(1),
                         ItemList.Wrap_AdvancedSMDCapacitors.get(12),
                         ItemList.Wrap_AdvancedSMDTransistors.get(12),
                         GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 16))
@@ -906,9 +906,9 @@ public class CircuitAssemblyLineRecipes implements Runnable {
         // Bioware Processor
         RA.stdBuilder()
                 .itemInputs(
-                        ItemList.Wrap_BioProcessingUnits.get(1),
-                        ItemList.Wrap_RawAdvancedCrystalChips.get(1),
-                        ItemList.Wrap_NanocomponentCentralProcessingUnits.get(2),
+                        ItemList.Wrap_BioComputingCores.get(1),
+                        ItemList.Wrap_ArtificialHearts.get(1),
+                        ItemList.Wrap_AxonBuses.get(1),
                         ItemList.Wrap_OpticalSMDCapacitors.get(3),
                         ItemList.Wrap_OpticalSMDTransistors.get(3),
                         GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 16))

@@ -318,7 +318,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         ItemList.Electric_Pump_UEV.get(1),
                         ItemList.PCBBioChamber.get(1),
                         GTUtility.copyAmount(1, ItemRegistry.vat),
-                        ItemList.Circuit_Chip_BioCPU.get(16),
+                        ItemList.Bio_Computing_Core.get(16),
                         ItemList.Circuit_Chip_NeuroCPU.get(16))
                 .fluidInputs(
                         MaterialMisc.MUTATED_LIVING_SOLDER.getFluidStack(32 * INGOTS),
@@ -555,33 +555,51 @@ public class ScriptNanochipRecipes implements IScriptLoader {
         // Living Crystal Chip
         addSimpleProcessingRecipe(
                 CircuitComponent.ChipLivingCrystal,
-                Materials.BioMediumSterilized.getFluid(5),
+                Materials.PsycofluxSubstrate.getFluid(16),
                 CircuitComponent.ProcessedChipLivingCrystal,
                 TierEU.RECIPE_UHV,
                 16 * SECONDS,
                 RecipeMaps.nanochipBiologicalCoordinator);
 
-        // Bio Processing Unit
-        addSimpleProcessingRecipe(
-                CircuitComponent.BioProcessingUnit,
-                Materials.BioMediumSterilized.getFluid(50),
-                CircuitComponent.ProcessedBioProcessingUnit,
-                TierEU.RECIPE_UEV,
-                32 * SECONDS,
-                RecipeMaps.nanochipBiologicalCoordinator);
-
         // Living Bio Chip
         addSimpleProcessingRecipe(
                 CircuitComponent.LivingBioChip,
-                Materials.BioMediumSterilized.getFluid(50),
+                Materials.PsycofluxSubstrate.getFluid(50),
                 CircuitComponent.ProcessedLivingBioChip,
                 TierEU.RECIPE_UEV,
                 32 * SECONDS,
                 RecipeMaps.nanochipBiologicalCoordinator);
 
+        // Bio Computing Core
+        addSimpleProcessingRecipe(
+                CircuitComponent.BioComputingCore,
+                Materials.PsycofluxSubstrate.getFluid(50),
+                CircuitComponent.ProcessedBioComputingCore,
+                TierEU.RECIPE_UEV,
+                16 * SECONDS,
+                RecipeMaps.nanochipBiologicalCoordinator);
+
+        // Artificial Heart
+        addSimpleProcessingRecipe(
+                CircuitComponent.ArtificialHeart,
+                Materials.PsycofluxSubstrate.getFluid(50),
+                CircuitComponent.ProcessedArtificialHeart,
+                TierEU.RECIPE_UEV,
+                16 * SECONDS,
+                RecipeMaps.nanochipBiologicalCoordinator);
+
+        // Axon Bus
+        addSimpleProcessingRecipe(
+                CircuitComponent.AxonBus,
+                Materials.PsycofluxSubstrate.getFluid(50),
+                CircuitComponent.ProcessedAxonBus,
+                TierEU.RECIPE_UEV,
+                16 * SECONDS,
+                RecipeMaps.nanochipBiologicalCoordinator);
+
         addSimpleProcessingRecipe(
                 CircuitComponent.ProcessedBoardMultifiberglassElite,
-                Materials.BioMediumSterilized.getFluid(20),
+                Materials.PsycofluxSubstrate.getFluid(64),
                 CircuitComponent.UnattunedCircuitry,
                 TierEU.RECIPE_UHV,
                 1 * SECONDS,
@@ -623,7 +641,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
         // Bio Board fake recipe
         GTValues.RA.stdBuilder().fake().itemInputs(CircuitComponent.BoardBioMutated.getFakeStack(1))
-                .fluidInputs(Materials.BioMediumSterilized.getFluid(0)).fluidOutputs(Materials.BioMediumRaw.getFluid(0))
+                .fluidInputs(Materials.PsycofluxSubstrate.getFluid(0))
+                .fluidOutputs(Materials.BioGrowthMediumBase.getFluid(0))
                 .itemOutputs(CircuitComponent.ProcessedBoardBioMutated.getFakeStack(1)).duration(16 * SECONDS)
                 .eut(TierEU.RECIPE_UEV).addTo(RecipeMaps.nanochipBoardProcessorRecipes);
 
@@ -1927,11 +1946,12 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
         // Non-matrix (Normal):
         // ~570.5s UHV per (2x for bio and superconductor)
-        // - Bio board:      8      -> 16s UEV
-        // - Bio unit:       8      -> 32s UEV
-        // - Crystal chip    8      -> 16s UEV
-        // - Adv encasement: 4      -> 32s UEV
-        // - Superconductor: 64 uhv -> 4s UEV
+        // - Bio board:        8      -> 16s UEV
+        // - Bio computing:    8      -> 16s UEV
+        // - Artificial heart: 8      -> 16s UEV
+        // - Axon bus:         8      -> 16s UEV
+        // - Adv encasement:   4      -> 32s UEV
+        // - Superconductor:   64 uhv -> 4s UEV
 
         // Non-matrix (SoC):
         // ~570.5s UHV per (2x for bio, superconductor, and board)
@@ -1951,9 +1971,9 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
-                        new CircuitComponentStack(CircuitComponent.ProcessedBioProcessingUnit, 1),
-                        new CircuitComponentStack(CircuitComponent.ProcessedChipRawAdvancedCrystal, 1),
-                        new CircuitComponentStack(CircuitComponent.ProcessedChipNanoCPU, 2),
+                        new CircuitComponentStack(CircuitComponent.ProcessedBioComputingCore, 1),
+                        new CircuitComponentStack(CircuitComponent.ProcessedArtificialHeart, 1),
+                        new CircuitComponentStack(CircuitComponent.ProcessedAxonBus, 1),
                         new CircuitComponentStack(CircuitComponent.ProcessedOpticalSMDCapacitor, 3),
                         new CircuitComponentStack(CircuitComponent.ProcessedOpticalSMDTransistor, 3),
                         new CircuitComponentStack(CircuitComponent.ProcessedWireNiobiumTitanium, 16)),
@@ -2007,7 +2027,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         }),
                 Arrays.asList(
                         MaterialMisc.MUTATED_LIVING_SOLDER.getFluidStack(10 * INGOTS),
-                        Materials.BioMediumSterilized.getFluid(5 * INGOTS),
+                        Materials.PsycofluxSubstrate.getFluid(16 * INGOTS),
                         Materials.SuperCoolant.getFluid(10000)),
                 CircuitComponent.BiowareComputer,
                 45 * SECONDS,
@@ -2032,7 +2052,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         }),
                 Arrays.asList(
                         MaterialMisc.MUTATED_LIVING_SOLDER.getFluidStack(20 * INGOTS),
-                        Materials.BioMediumSterilized.getFluid(10 * INGOTS),
+                        Materials.PsycofluxSubstrate.getFluid(32 * INGOTS),
                         Materials.SuperCoolant.getFluid(20000)),
                 CircuitComponent.BiowareMainframe,
                 90 * SECONDS,
