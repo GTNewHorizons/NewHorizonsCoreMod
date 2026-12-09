@@ -99,7 +99,7 @@ public class CuttingMachineRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(ItemList.Circuit_Wafer_Bioware.get(1L))
                 .itemOutputs(ItemList.Circuit_Parts_Chip_Bioware.get(16L), ItemList.Glial_Cell.get(8L))
-                .fluidInputs(Materials.UUMatter.getFluid(8_000L)).duration(15 * SECONDS).eut(TierEU.RECIPE_UEV)
+                .fluidInputs(Materials.UUMatter.getFluid(8_000L)).duration(5 * SECONDS).eut(TierEU.RECIPE_UEV)
                 .addTo(cutterRecipes);
         if (IndustrialCraft2.isModLoaded()) {
 
