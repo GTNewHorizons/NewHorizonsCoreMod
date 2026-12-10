@@ -3015,9 +3015,11 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         ItemList.Casing_RadiationProof.get(1),
-                        new ItemStack(advancedRadiationProtectionPlate, 8),
-                        GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.PrismaticNaquadah, 1))
-                .circuit(16).fluidInputs(Materials.UUMatter.getFluid(64000L))
+                        new ItemStack(advancedRadiationProtectionPlate, 16),
+                        GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.PrismaticNaquadah, 2),
+                        GTOreDictUnificator.get(OrePrefixes.plateDense, Materials.TranscendentMetal, 4),
+                        ItemList.Sensor_UEV.get(1))
+                .circuit(16).fluidInputs(Materials.UUMatter.getFluid(128000L))
                 .itemOutputs(ItemList.Background_Radiation_Casing.get(1)).duration(10).eut(TierEU.RECIPE_UIV)
                 .addTo(assemblerRecipes);
 
@@ -3027,7 +3029,8 @@ public class AssemblerRecipes implements Runnable {
                         BlockList.NeutroniumPlatedReinforcedStone.get(),
                         GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.Steel, 64),
                         GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.Iron, 64),
-                        GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.Bedrockium, 64))
+                        GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.Bedrockium, 64),
+                        GTOreDictUnificator.get(OrePrefixes.plateDense, Materials.CosmicNeutronium, 4))
                 .circuit(16).fluidInputs(FluidRegistry.getFluidStack("wet.concrete", 16000))
                 .itemOutputs(ItemList.Extreme_Density_Casing.get(1)).duration(5).eut(TierEU.RECIPE_UHV)
                 .addTo(assemblerRecipes);
@@ -3112,9 +3115,11 @@ public class AssemblerRecipes implements Runnable {
                 .itemInputs(
                         ItemList.Hull_UIV.get(1),
                         getModItem(Avaritia.ID, "Singularity", 1, 3),
-                        ItemList.Sensor_UIV.get(2),
+                        ItemList.Sensor_UIV.get(4),
+                        ItemList.Emitter_UIV.get(4),
+                        ItemList.Field_Generator_UIV.get(2),
                         GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.RedstoneAlloy, 16))
-                .fluidInputs(Materials.DimensionallyShiftedSuperfluid.getFluid(16000))
+                .fluidInputs(Materials.DimensionallyShiftedSuperfluid.getFluid(64000))
                 .itemOutputs(ItemList.Hatch_BlackHoleUtility.get(1)).duration(15 * SECONDS).eut(TierEU.RECIPE_UIV)
                 .addTo(assemblerRecipes);
 

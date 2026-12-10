@@ -1158,6 +1158,8 @@ public class AssemblingLineRecipes implements Runnable {
 
             if (UniversalSingularities.isModLoaded()) {
                 // Steel singularity
+
+                // Black Hole Compressor
                 GTValues.RA.stdBuilder()
                         .metadata(
                                 RESEARCH_ITEM,
@@ -1166,27 +1168,27 @@ public class AssemblingLineRecipes implements Runnable {
                         .itemInputs(
                                 ItemList.Machine_Multi_HIPCompressor.get(1),
                                 ItemList.Machine_Multi_NeutroniumCompressor.get(1),
-                                ItemList.AdvancedImplosionCompressor.get(16),
-                                ItemList.CompressorUIV.get(8L),
-                                ItemList.ElectricImplosionCompressor.get(4),
-                                ItemList.Field_Generator_UEV.get(4),
-                                ItemList.ZPM3.get(2),
-                                new Object[] { OrePrefixes.circuit.get(Materials.UIV), 4 },
+                                ItemList.AdvancedImplosionCompressor.get(4),
+                                ItemList.ElectricImplosionCompressor.get(2),
+                                ItemList.CompressorUIV.get(16),
+                                ItemList.Electric_Piston_UIV.get(64),
+                                ItemList.Field_Generator_UIV.get(32),
+                                ItemList.Emitter_UIV.get(32),
+                                new Object[] { OrePrefixes.circuit.get(Materials.UIV), 64L },
+                                GTOreDictUnificator.get(OrePrefixes.wireGt16, Materials.SuperconductorUIV, 64),
+                                GTOreDictUnificator.get(OrePrefixes.ring, Materials.ProtoHalkonite, 64),
+                                GTOreDictUnificator.get(OrePrefixes.rotor, Materials.ProtoHalkonite, 32),
+                                GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.ProtoHalkonite, 16),
+                                ItemList.ZPM3.get(8),
                                 GregtechItemList.Laser_Lens_Special.get(64),
-                                GTOreDictUnificator.get(OrePrefixes.ring, Materials.ProtoHalkonite, 32),
-                                GTOreDictUnificator.get(OrePrefixes.rotor, Materials.ProtoHalkonite, 16),
-                                GTOreDictUnificator.get(OrePrefixes.gear, Materials.ProtoHalkonite, 8),
-                                GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.Neutronium, 16),
-                                GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.Naquadria, 16),
-                                GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.CosmicNeutronium, 8),
-                                GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.Kevlar, 4))
-                        .itemOutputs(ItemList.Machine_Multi_BlackHoleCompressor.get(1))
+                                Materials.TranscendentMetal.getNanite(32))
                         .fluidInputs(
-                                Materials.SpaceTime.getMolten(1440),
-                                new FluidStack(FluidRegistry.getFluid("oganesson"), 256000),
-                                Materials.SuperconductorUIVBase.getMolten(144 * 300),
-                                Materials.Infinity.getMolten(144 * 100))
-                        .duration(120 * SECONDS).eut(TierEU.RECIPE_UIV).addTo(AssemblyLine);
+                                Materials.SpaceTime.getMolten(4 * STACKS),
+                                new FluidStack(FluidRegistry.getFluid("oganesson"), 1_024_000),
+                                Materials.SuperconductorUIVBase.getMolten(16 * STACKS),
+                                Materials.Infinity.getMolten(16 * STACKS))
+                        .itemOutputs(ItemList.Machine_Multi_BlackHoleCompressor.get(1)).duration(120 * SECONDS)
+                        .eut(TierEU.RECIPE_UIV).addTo(AssemblyLine);
             }
         }
 
