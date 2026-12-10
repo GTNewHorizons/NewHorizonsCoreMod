@@ -3115,9 +3115,9 @@ public class AssemblerRecipes implements Runnable {
                 .itemInputs(
                         ItemList.Hull_UIV.get(1),
                         getModItem(Avaritia.ID, "Singularity", 1, 3),
-                        ItemList.Sensor_UIV.get(4),
+                        ItemList.Electric_Piston_UIV.get(4),
                         ItemList.Emitter_UIV.get(4),
-                        ItemList.Field_Generator_UIV.get(2),
+                        ItemList.Sensor_UIV.get(4),
                         GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.RedstoneAlloy, 16))
                 .fluidInputs(Materials.DimensionallyShiftedSuperfluid.getFluid(64000))
                 .itemOutputs(ItemList.Hatch_BlackHoleUtility.get(1)).duration(15 * SECONDS).eut(TierEU.RECIPE_UIV)
