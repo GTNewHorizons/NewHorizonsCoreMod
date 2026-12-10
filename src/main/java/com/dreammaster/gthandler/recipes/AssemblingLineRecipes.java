@@ -1174,13 +1174,13 @@ public class AssemblingLineRecipes implements Runnable {
                                 ItemList.Electric_Piston_UIV.get(64),
                                 ItemList.Emitter_UIV.get(32),
                                 ItemList.Sensor_UIV.get(32),
+                                ItemList.ZPM3.get(8),
+                                GregtechItemList.Laser_Lens_Special.get(64),
                                 new Object[] { OrePrefixes.circuit.get(Materials.UIV), 64L },
                                 GTOreDictUnificator.get(OrePrefixes.wireGt16, Materials.SuperconductorUIV, 64),
                                 GTOreDictUnificator.get(OrePrefixes.ring, Materials.ProtoHalkonite, 64),
                                 GTOreDictUnificator.get(OrePrefixes.rotor, Materials.ProtoHalkonite, 32),
-                                GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.ProtoHalkonite, 16),
-                                ItemList.ZPM3.get(8),
-                                GregtechItemList.Laser_Lens_Special.get(64),
+                                GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.TranscendentMetal, 32),
                                 Materials.TranscendentMetal.getNanite(32))
                         .fluidInputs(
                                 Materials.SpaceTime.getMolten(4 * STACKS),
