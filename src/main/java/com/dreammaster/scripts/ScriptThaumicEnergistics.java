@@ -1,9 +1,9 @@
 package com.dreammaster.scripts;
 
-import static com.dreammaster.scripts.IngredientFactory.createItemStack;
 import static com.dreammaster.scripts.IngredientFactory.getModItem;
 import static gregtech.api.enums.Mods.AppliedEnergistics2;
 import static gregtech.api.enums.Mods.EternalSingularity;
+import static gregtech.api.enums.Mods.GTNHTCWands;
 import static gregtech.api.enums.Mods.Gadomancy;
 import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.TaintedMagic;
@@ -51,6 +51,7 @@ public class ScriptThaumicEnergistics implements IScriptLoader {
                 AppliedEnergistics2,
                 EternalSingularity,
                 Gadomancy,
+                GTNHTCWands,
                 IndustrialCraft2,
                 TaintedMagic,
                 Thaumcraft,
@@ -1216,10 +1217,7 @@ public class ScriptThaumicEnergistics implements IScriptLoader {
                 new AspectList().add(Aspect.EARTH, 15).add(Aspect.MECHANISM, 12).add(Aspect.METAL, 9)
                         .add(Aspect.MAGIC, 6).add(Aspect.EXCHANGE, 3));
         TCHelper.setResearchComplexity("thaumicenergistics.TETHAUMGBOX", 3);
-        // Match the metadata produced by Thaumcraft's ArcaneSceptreRecipe.
-        int sceptreMetadata = (int) (ConfigItems.WAND_CAP_THAUMIUM.getCraftCost()
-                * ConfigItems.WAND_ROD_SILVERWOOD.getCraftCost()
-                * 1.5F);
+
         TCHelper.addInfusionCraftingRecipe(
                 "thaumicenergistics.TEARCANEASSEMBLER",
                 getModItem(ThaumicEnergistics.ID, "thaumicenergistics.block.arcane.assembler", 1, 0),
@@ -1227,11 +1225,10 @@ public class ScriptThaumicEnergistics implements IScriptLoader {
                 new AspectList().add(Aspect.AURA, 16).add(Aspect.CRAFT, 64).add(Aspect.METAL, 8)
                         .add(Aspect.EXCHANGE, 32).add(Aspect.GREED, 16).add(Aspect.MAGIC, 48).add(Aspect.CRYSTAL, 16),
                 getModItem(AppliedEnergistics2.ID, "tile.BlockMolecularAssembler", 1, 0),
-                createItemStack(
-                        Thaumcraft.ID,
-                        "WandCasting",
-                        1,
-                        sceptreMetadata,
+                TCHelper.getWand(
+                        ConfigItems.WAND_ROD_SILVERWOOD,
+                        ConfigItems.WAND_CAP_THAUMIUM,
+                        true,
                         "{aqua:15000,ignis:15000,terra:15000,cap:\"thaumium\",rod:\"silverwood\",ordo:15000,sceptre:1b,perditio:15000,aer:15000}"),
                 getModItem(Thaumcraft.ID, "blockCrystal", 1, 0),
                 getModItem(Thaumcraft.ID, "blockCrystal", 1, 1),
@@ -1240,6 +1237,7 @@ public class ScriptThaumicEnergistics implements IScriptLoader {
                 getModItem(Thaumcraft.ID, "blockCrystal", 1, 4),
                 getModItem(Thaumcraft.ID, "blockCrystal", 1, 5),
                 getModItem(Thaumcraft.ID, "blockCrystal", 1, 6));
+
         TCHelper.setResearchAspects(
                 "thaumicenergistics.TEARCANEASSEMBLER",
                 new AspectList().add(Aspect.GREED, 24).add(Aspect.CRAFT, 21).add(Aspect.MECHANISM, 18)
