@@ -406,7 +406,7 @@ public class FluidSolidifierRecipes implements Runnable {
                     .duration(20 * TICKS).eut(TierEU.RECIPE_MV).addTo(fluidSolidifierRecipes);
 
             GTValues.RA.stdBuilder().itemInputs(NHItemList.ShapeBoat.get(1))
-                    .itemOutputs(NHItemList.ExtruderShapeBoat.get(1))
+                    .itemOutputs(ItemList.Shape_Extruder_Boat.get(1))
                     .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Steel, FluidShapes.fluidMolten, 576))
                     .duration(20 * TICKS).eut(TierEU.RECIPE_MV).addTo(fluidSolidifierRecipes);
 

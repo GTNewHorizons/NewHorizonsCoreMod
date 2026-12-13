@@ -96,12 +96,11 @@ public class ScriptMoldRecycling implements IScriptLoader {
                 ItemList.Shape_Extruder_Saw,
                 ItemList.Shape_Extruder_Rotor,
                 ItemList.Shape_Extruder_Turbine_Blade,
-                ItemList.Shape_Extruder_Drill)
+                ItemList.Shape_Extruder_Drill,
+                ItemList.Shape_Extruder_Boat,
+                ItemList.Shape_Extruder_Pellet,
+                ItemList.Shape_Extruder_Shaft)
                 .forEach(item -> MaterialData.add(item.get(1L), new ItemData(Materials.Steel, 4 * GTValues.M)));
-        // Pellet Shape
-        MaterialData.add(ItemList.Shape_Extruder_Pellet.get(1L), new ItemData(Materials.Steel, 4 * GTValues.M));
-        // Boat Shape
-        MaterialData.add(NHItemList.ExtruderShapeBoat.get(1), new ItemData(Materials.Steel, 4 * GTValues.M));
         // GGfab Single use molds
         Stream.of(
                 GGItemList.SingleUseFileMold,

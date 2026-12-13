@@ -138,9 +138,9 @@ public class ScriptCoreMod implements IScriptLoader {
                 "itemCasingTitanium",
                 "lensRuby",
                 "itemCasingTitanium",
-                getModItem(IndustrialCraft2.ID, "reactorCoolantSix", 1, 1),
+                ItemList.Reactor_Coolant_He_1.get(1),
                 ItemList.Emitter_HV.get(1L),
-                getModItem(IndustrialCraft2.ID, "reactorCoolantSix", 1, 1),
+                ItemList.Reactor_Coolant_He_1.get(1),
                 "plateAlloyAdvanced",
                 "plateAlloyAdvanced",
                 "plateAlloyAdvanced");
@@ -655,7 +655,7 @@ public class ScriptCoreMod implements IScriptLoader {
                 'e',
                 getModItem(Minecraft.ID, "piston", 1, 0));
         TConstructRegistry.getTableCasting().addCastingRecipe(
-                NHItemList.ExtruderShapeBoat.get(),
+                ItemList.Shape_Extruder_Boat.get(1),
                 FluidRegistry.getFluidStack("steel.molten", 576),
                 NHItemList.ShapeBoat.get(),
                 true,

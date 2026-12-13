@@ -130,7 +130,6 @@ item.ShapeRotor.name=Casting Form (Rotor Shape)
 item.ShapeSmallGear.name=Casting Form (Small Gear Shape)
 item.ShapeTurbineBlade.name=Casting Form (Turbine Blade Shape)
 item.ShapeDrillHead.name=Casting Form (Drill Head Shape)
-item.ExtruderShapeBoat.name=Extruder Shape (Boat)
 item.ElectricBoatHull.name=Electric Boat Hull
 item.Nothing.name=You Got Nothing
 item.HeavyDutyAlloyIngotT4.name=Heavy Duty Alloy Ingot T4
@@ -1841,6 +1840,9 @@ dreamcraft.pausemenu.wiki=Open the Wiki
 dreamcraft.pausemenu.sharetolan.tooltip=§cOpen to LAN is buggy in GTNH§r\nInstead, set up a dedicated server for multiplayer\nCheck the wiki for instructions\nYou can run the server in parallel with the\ngame client on the same computer
 
 dreamcraft.gui.sharetolan.message=§cOpen To LAN can break the GTNH questbook.§r Consider setting up a dedicated server
+
+dreamcraft.tooltip.deprecated=§cDEPRECATED - Will be removed in next major update.
+dreamcraft.tooltip.deprecated.mechanical_armor=§cDEPRECATED - Will be removed in next major update. Look at GT Mechanical Armor.
 
 tile.sacredoakFence.name=Sacred Oak Fence
 tile.cherryFence.name=Cherry Fence
