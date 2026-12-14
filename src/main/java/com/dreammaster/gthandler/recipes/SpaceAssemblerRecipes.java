@@ -370,7 +370,7 @@ public class SpaceAssemblerRecipes implements Runnable {
                     .itemInputs(
                             ItemList.Hatch_Input_Multi_2x2_UHV.get(4L),
                             getModItem(AE2FluidCraft.ID, "fluid_interface", 1),
-                            ItemList.Circuit_Chip_BioCPU.get(1),
+                            ItemList.Bio_Computing_Core.get(1),
                             ItemList.Electric_Pump_UHV.get(1L),
                             // 16384k Me Fluid Storage Component
                             getModItem(AE2FluidCraft.ID, "fluid_part", 4, 7),

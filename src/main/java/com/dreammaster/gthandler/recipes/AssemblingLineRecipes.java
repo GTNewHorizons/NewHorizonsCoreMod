@@ -154,24 +154,6 @@ public class AssemblingLineRecipes implements Runnable {
                 .itemOutputs(ItemList.Circuit_Chip_NeuroCPU.get(1L)).eut(TierEU.RECIPE_ZPM).duration(30 * SECONDS)
                 .addTo(AssemblyLine);
 
-        // Bio CPU
-        GTValues.RA.stdBuilder().metadata(RESEARCH_ITEM, ItemList.Circuit_Chip_NeuroCPU.get(1L))
-                .metadata(SCANNING, new Scanning(1 * MINUTES + 30 * SECONDS, TierEU.RECIPE_ZPM))
-                .itemInputs(
-                        ItemList.Circuit_Board_Bio_Ultra.get(1L),
-                        ItemList.Circuit_Chip_Biocell.get(16L),
-                        ItemList.Circuit_Parts_Reinforced_Glass_Tube.get(16L),
-                        GTOreDictUnificator.get(OrePrefixes.pipeTiny, Materials.Polybenzimidazole, 16),
-                        GTOreDictUnificator.get(OrePrefixes.itemCasing, Materials.ElectrumFlux, 16L),
-                        new Object[] { OrePrefixes.foil.get(Materials.AnySyntheticRubber), 64L },
-                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.HSSS, 32L))
-                .fluidInputs(
-                        Materials.BioMediumSterilized.getFluid(500L),
-                        Materials.UUMatter.getFluid(500L),
-                        FluidRegistry.getFluidStack("ic2coolant", 2000))
-                .itemOutputs(ItemList.Circuit_Chip_BioCPU.get(1L)).eut(TierEU.RECIPE_UHV / 2).duration(30 * SECONDS)
-                .addTo(AssemblyLine);
-
         // Lapotronic Energy Orb Cluster
         GTValues.RA.stdBuilder().metadata(RESEARCH_ITEM, ItemList.Energy_LapotronicOrb.get(1L))
                 .metadata(SCANNING, new Scanning(40 * SECONDS, TierEU.RECIPE_IV))

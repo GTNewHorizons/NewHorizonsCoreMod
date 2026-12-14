@@ -192,9 +192,9 @@ public class LaserEngraverRecipes implements Runnable {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTUtility.copyAmount(0, GTOreDictUnificator.get(OrePrefixes.lens, Materials.Diamond, 1)),
-                        ItemList.Circuit_Chip_CrystalSoC2.get(1L))
-                .itemOutputs(ItemList.Circuit_Parts_Crystal_Chip_Wetware.get(1))
-                .fluidInputs(Materials.BioMediumSterilized.getFluid(50L)).duration(60 * SECONDS).eut(160_000)
+                        ItemList.Circuit_Chip_CrystalSoC2.get(1L),
+                        ItemList.Glial_Cell.get(1))
+                .itemOutputs(ItemList.Circuit_Parts_Crystal_Chip_Wetware.get(1)).duration(60 * SECONDS).eut(160_000)
                 .requiresCleanRoom().addTo(laserEngraverRecipes);
 
         // GC/GS Wafer

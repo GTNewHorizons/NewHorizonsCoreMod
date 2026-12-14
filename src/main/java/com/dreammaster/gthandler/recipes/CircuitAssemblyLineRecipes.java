@@ -14,7 +14,6 @@ import static gregtech.api.util.GTRecipeBuilder.SECONDS;
 import static gregtech.api.util.GTRecipeBuilder.TICKS;
 import static gtPlusPlus.core.material.MaterialMisc.MUTATED_LIVING_SOLDER;
 import static gtPlusPlus.core.material.MaterialsAlloy.INDALLOY_140;
-import static gtPlusPlus.core.material.MaterialsElements.STANDALONE.CHRONOMATIC_GLASS;
 
 import com.dreammaster.item.NHItemList;
 
@@ -878,9 +877,9 @@ public class CircuitAssemblyLineRecipes implements Runnable {
         // Bioware Processor
         RA.stdBuilder()
                 .itemInputs(
-                        ItemList.Wrap_BioProcessingUnits.get(1),
-                        ItemList.Wrap_RawAdvancedCrystalChips.get(1),
-                        ItemList.Wrap_NanocomponentCentralProcessingUnits.get(2),
+                        ItemList.Wrap_BioComputingCores.get(1),
+                        ItemList.Wrap_ArtificialHearts.get(1),
+                        ItemList.Wrap_AxonBuses.get(1),
                         ItemList.Wrap_AdvancedSMDCapacitors.get(12),
                         ItemList.Wrap_AdvancedSMDTransistors.get(12),
                         GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 16))
@@ -906,9 +905,9 @@ public class CircuitAssemblyLineRecipes implements Runnable {
         // Bioware Processor
         RA.stdBuilder()
                 .itemInputs(
-                        ItemList.Wrap_BioProcessingUnits.get(1),
-                        ItemList.Wrap_RawAdvancedCrystalChips.get(1),
-                        ItemList.Wrap_NanocomponentCentralProcessingUnits.get(2),
+                        ItemList.Wrap_BioComputingCores.get(1),
+                        ItemList.Wrap_ArtificialHearts.get(1),
+                        ItemList.Wrap_AxonBuses.get(1),
                         ItemList.Wrap_OpticalSMDCapacitors.get(3),
                         ItemList.Wrap_OpticalSMDTransistors.get(3),
                         GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 16))
@@ -963,7 +962,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                         ItemList.Wrap_UltraBioMutatedCircuitBoards.get(1),
                         ItemList.Wrap_LivingBioChips.get(1),
                         GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 16),
-                        CHRONOMATIC_GLASS.getBolt(64))
+                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.DraconiumAwakened, 64))
                 .itemOutputs(ItemList.Circuit_Bioprocessor.get(16))
                 .fluidInputs(MUTATED_LIVING_SOLDER.getFluidStack(1 * INGOTS))
                 .special(ItemList.CircuitImprint_BiowareProcessor.get(0)).eut(2_457_600).duration(45 * SECONDS)
