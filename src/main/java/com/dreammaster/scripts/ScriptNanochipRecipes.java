@@ -809,11 +809,11 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                     1 * SECONDS,
                     RecipeMaps.nanochipCuttingChamber);
 
-            // Chromatic Glass
+            // Awakened Draconium
             addSimpleProcessingRecipe(
-                    CircuitComponent.BoltChromaticGlass,
+                    CircuitComponent.BoltDraconiumAwakened,
                     Materials.Lubricant.getFluid(20),
-                    CircuitComponent.ProcessedBoltChromaticGlass,
+                    CircuitComponent.ProcessedBoltDraconiumAwakened,
                     TierEU.RECIPE_ZPM,
                     1 * SECONDS,
                     RecipeMaps.nanochipCuttingChamber);
@@ -1989,7 +1989,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         new CircuitComponentStack(CircuitComponent.ProcessedBoardBioMutated, 1),
                         new CircuitComponentStack(CircuitComponent.ProcessedLivingBioChip, 1),
                         new CircuitComponentStack(CircuitComponent.ProcessedWireNiobiumTitanium, 16),
-                        new CircuitComponentStack(CircuitComponent.ProcessedBoltChromaticGlass, 4)),
+                        new CircuitComponentStack(CircuitComponent.ProcessedBoltDraconiumAwakened, 4)),
                 Arrays.asList(MaterialMisc.MUTATED_LIVING_SOLDER.getFluidStack(9)),
                 CircuitComponent.BiowareProcessor,
                 11 * SECONDS + 5 * TICKS,

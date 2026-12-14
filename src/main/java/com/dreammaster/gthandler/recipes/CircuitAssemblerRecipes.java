@@ -36,7 +36,6 @@ import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTUtility;
 import gtPlusPlus.core.material.MaterialMisc;
-import gtPlusPlus.core.material.MaterialsElements;
 
 public class CircuitAssemblerRecipes implements Runnable {
 
@@ -767,7 +766,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                         ItemList.Circuit_Board_Bio_Ultra.get(6),
                         ItemList.Circuit_Parts_Chip_Bioware.get(6),
                         GTOreDictUnificator.get(OrePrefixes.wireFine, Materials.NiobiumTitanium, 64),
-                        MaterialsElements.STANDALONE.CHRONOMATIC_GLASS.getBolt(48))
+                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.DraconiumAwakened, 48))
                 .itemOutputs(ItemList.Circuit_Bioprocessor.get(1)).fluidInputs(new FluidStack(solderUEV, 4 * INGOTS))
                 .requiresCleanRoom().duration(15 * SECONDS).eut(2457600).addTo(circuitAssemblerRecipes);
 
