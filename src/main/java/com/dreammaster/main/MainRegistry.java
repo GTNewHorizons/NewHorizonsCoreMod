@@ -40,6 +40,7 @@ import com.dreammaster.fluids.FluidList;
 import com.dreammaster.gthandler.GT_CustomLoader;
 import com.dreammaster.gthandler.recipes.AssemblingLineRecipes;
 import com.dreammaster.gthandler.recipes.BECRecipes;
+import com.dreammaster.gthandler.recipes.CentrifugeRecipes;
 import com.dreammaster.gthandler.recipes.CircuitAssemblyLineRecipes;
 import com.dreammaster.gthandler.recipes.DTPFRecipes;
 import com.dreammaster.gthandler.recipes.SpaceAssemblerRecipes;
@@ -408,6 +409,7 @@ public class MainRegistry {
         new DTPFRecipes().run();
         new AssemblingLineRecipes().runLate();
         new BECRecipes().runLate();
+        new CentrifugeRecipes().runLate();
 
         BW_RadHatchMaterial.runRadHatchAdder();
 
