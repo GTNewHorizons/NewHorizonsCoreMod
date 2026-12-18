@@ -43,8 +43,14 @@ public class ScriptExtraBees implements IScriptLoader {
 
     @Override
     public List<Mods> getDependencies() {
-        return Arrays
-                .asList(ExtraBees, UtilitiesInExcess, Forestry, IndustrialCraft2, MagicBees, PamsHarvestCraft, Thaumcraft);
+        return Arrays.asList(
+                ExtraBees,
+                UtilitiesInExcess,
+                Forestry,
+                IndustrialCraft2,
+                MagicBees,
+                PamsHarvestCraft,
+                Thaumcraft);
     }
 
     @Override

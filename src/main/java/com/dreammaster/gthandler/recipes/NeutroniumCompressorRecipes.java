@@ -364,12 +364,11 @@ public class NeutroniumCompressorRecipes implements Runnable {
                         .itemOutputs(getModItem(UniversalSingularities.ID, "universal.enderIO.singularity", 1, 7))
                         .duration(3 * SECONDS).eut(TierEU.RECIPE_HV).addTo(neutroniumCompressorRecipes);
             }
-            // TODO: figure out what we're doing with singularity
             if (UtilitiesInExcess.isModLoaded()) {
                 GTValues.RA.stdBuilder().itemInputsUnsafe(
                         GTUtility.copyAmountUnsafe(66, getModItem(UtilitiesInExcess.ID, "inverted_block", 1, 0)))
                         .itemOutputs(
-                                getModItem(UniversalSingularities.ID, "universal.extraUtilities.singularity", 1, 0))
+                                getModItem(UniversalSingularities.ID, "universal.utilitiesinexcess.singularity", 1, 0))
                         .duration(3 * SECONDS).eut(TierEU.RECIPE_HV).addTo(neutroniumCompressorRecipes);
             }
             if (ProjectRedCore.isModLoaded()) {

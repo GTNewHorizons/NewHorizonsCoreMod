@@ -1,23 +1,23 @@
 package com.dreammaster.scripts;
 
-import static com.dreammaster.item.NHItemList.EngravedGoldChip;
-import static com.dreammaster.scripts.IngredientFactory.createItemStack;
 import static com.dreammaster.scripts.IngredientFactory.getModItem;
-import static gregtech.api.enums.Materials.Iridium;
-import static gregtech.api.enums.Materials.Tritanium;
-import static gregtech.api.enums.Mods.Avaritia;
+import static gregtech.api.enums.Materials.ElvenElementium;
+import static gregtech.api.enums.Materials.Ichorium;
+import static gregtech.api.enums.Mods.BloodMagic;
 import static gregtech.api.enums.Mods.Botania;
 import static gregtech.api.enums.Mods.BuildCraftFactory;
 import static gregtech.api.enums.Mods.BuildCraftTransport;
+import static gregtech.api.enums.Mods.ElectroMagicTools;
 import static gregtech.api.enums.Mods.ForbiddenMagic;
 import static gregtech.api.enums.Mods.HardcoreEnderExpansion;
 import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.IronChests;
 import static gregtech.api.enums.Mods.PamsHarvestCraft;
-import static gregtech.api.enums.Mods.ProjectRedIllumination;
 import static gregtech.api.enums.Mods.Railcraft;
 import static gregtech.api.enums.Mods.RandomThings;
 import static gregtech.api.enums.Mods.Thaumcraft;
+import static gregtech.api.enums.Mods.ThaumicBoots;
+import static gregtech.api.enums.Mods.ThaumicTinkerer;
 import static gregtech.api.enums.Mods.TinkerConstruct;
 import static gregtech.api.enums.Mods.TwilightForest;
 import static gregtech.api.enums.Mods.UtilitiesInExcess;
@@ -31,39 +31,35 @@ import static gregtech.api.recipe.RecipeMaps.extractorRecipes;
 import static gregtech.api.util.GTRecipeBuilder.MINUTES;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
 import static gregtech.api.util.GTRecipeBuilder.TICKS;
-import static gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.MagicFeather;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
-import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTBase;
 import net.minecraftforge.fluids.FluidRegistry;
-import net.minecraftforge.oredict.ShapelessOreRecipe;
 
+import com.dreammaster.block.BlockList;
 import com.dreammaster.thaumcraft.TCHelper;
 import com.dreammaster.tinkersConstruct.TConstructHelper;
 import com.fouristhenumber.utilitiesinexcess.api.EnderLocusRegistry;
 
-import fox.spiteful.avaritia.compat.thaumcraft.Lucrum;
-import fox.spiteful.forbidden.DarkAspects;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
-import gregtech.api.enums.TCAspects;
 import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTOreDictUnificator;
 import gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList;
 import thaumcraft.api.ThaumcraftApi;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
+import thaumcraft.api.crafting.InfusionRecipe;
 import thaumcraft.api.research.ResearchItem;
 import thaumcraft.api.research.ResearchPage;
+import thaumicboots.api.TB_Aspect;
 
 public class ScriptUtilitiesInExcess implements IScriptLoader {
 
@@ -73,26 +69,28 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
     }
 
     @Override
-    public List<String> getDependencies() {
+    public List<Mods> getDependencies() {
         return Arrays.asList(
-                Avaritia.ID,
-                Botania.ID,
-                BuildCraftFactory.ID,
-                BuildCraftTransport.ID,
-                UtilitiesInExcess.ID,
-                ForbiddenMagic.ID,
-                HardcoreEnderExpansion.ID,
-                IndustrialCraft2.ID,
-                IronChests.ID,
-                PamsHarvestCraft.ID,
-                ProjectRedIllumination.ID,
-                Railcraft.ID,
-                RandomThings.ID,
-                Thaumcraft.ID,
-                TinkerConstruct.ID,
-                TwilightForest.ID,
-                WirelessRedstoneCBECore.ID,
-                WirelessRedstoneCBELogic.ID);
+                BloodMagic,
+                Botania,
+                BuildCraftFactory,
+                BuildCraftTransport,
+                ElectroMagicTools,
+                UtilitiesInExcess,
+                ForbiddenMagic,
+                HardcoreEnderExpansion,
+                IndustrialCraft2,
+                IronChests,
+                PamsHarvestCraft,
+                Railcraft,
+                RandomThings,
+                Thaumcraft,
+                ThaumicBoots,
+                ThaumicTinkerer,
+                TinkerConstruct,
+                TwilightForest,
+                WirelessRedstoneCBECore,
+                WirelessRedstoneCBELogic);
     }
 
     @Override
@@ -189,21 +187,19 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 "plateChrome",
                 getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 5),
                 "plateChrome",
-                getModItem(UtilitiesInExcess.ID, "enderQuarryUpgrade", 1, 7),
+                getModItem(UtilitiesInExcess.ID, "void_quarry_upgrade", 1, 7),
                 "plateChrome",
                 getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 5),
                 "plateChrome",
                 getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 5));
-        // TODO: Void Quarry Upgrade: Speed 1 - Waiting on Transfer Node merge (Replace decorative block with speed
-        // upgrade)
         addShapedRecipe(
                 getModItem(UtilitiesInExcess.ID, "void_quarry_upgrade", 1, 3),
                 ItemList.AcceleratorHV.get(1),
                 "gearTitanium",
                 ItemList.AcceleratorHV.get(1),
-                getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 0),
                 "gearDiamond",
-                getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 0),
                 ItemList.AcceleratorHV.get(1),
                 "gearTitanium",
                 ItemList.AcceleratorHV.get(1));
@@ -243,53 +239,136 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 5),
                 getModItem(UtilitiesInExcess.ID, "smart_pump", 1, 0),
                 getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 5));
-        // TODO: transfer node upgrades - Waiting on transfer node merge
-        /*
-         * addShapedRecipe( getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 0), "plateRedAlloy", "plateDiamond",
-         * "plateRedAlloy", "plateDiamond", "gearStainlessSteel", "plateDiamond", "plateRedAlloy", "plateDiamond",
-         * "plateRedAlloy"); addShapedRecipe( getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 1), "plateRedAlloy",
-         * getModItem(Minecraft.ID, "iron_bars", 1, 0), "plateRedAlloy", getModItem(Minecraft.ID, "iron_bars", 1, 0),
-         * "gearStainlessSteel", getModItem(Minecraft.ID, "iron_bars", 1, 0), "plateRedAlloy", getModItem(Minecraft.ID,
-         * "iron_bars", 1, 0), "plateRedAlloy"); addShapelessRecipe( getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1,
-         * 1), getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 1)); GameRegistry.addRecipe( new FilterRecipe(
-         * getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 1), Collections.singletonMap("Inverted", new
-         * NBTTagByte((byte) 1)), "craftingRedstoneTorch")); GameRegistry.addRecipe( new FilterRecipe(
-         * getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 1), Collections.singletonMap("FuzzyNBT", new
-         * NBTTagByte((byte) 1)), "blockWool")); GameRegistry.addRecipe( new FilterRecipe(
-         * getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 1), Collections.singletonMap("FuzzyMeta", new
-         * NBTTagByte((byte) 1)), "stickWood")); addShapedRecipe( getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1,
-         * 10), "plateLapis", BlockList.SteelBars.get(), "plateLapis", BlockList.SteelBars.get(),
-         * getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 1), BlockList.SteelBars.get(), "plateLapis",
-         * BlockList.SteelBars.get(), "plateLapis"); addShapelessRecipe( getModItem(UtilitiesInExcess.ID, "nodeUpgrade",
-         * 1, 10), getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 10)); GameRegistry.addRecipe( new FilterRecipe(
-         * getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 10), Collections.singletonMap("Inverted", new
-         * NBTTagByte((byte) 1)), "craftingRedstoneTorch")); addShapedRecipe( getModItem(UtilitiesInExcess.ID,
-         * "nodeUpgrade", 1, 2), "plateLapis", getModItem(Minecraft.ID, "diamond_pickaxe", 1, 0), "plateLapis",
-         * getModItem(Minecraft.ID, "iron_pickaxe", 1, 0), "gearDiamond", getModItem(Minecraft.ID, "iron_pickaxe", 1,
-         * 0), "plateLapis", getModItem(Minecraft.ID, "diamond_pickaxe", 1, 0), "plateLapis"); addShapedRecipe(
-         * getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 5), "plateEnderEye", getModItem(UtilitiesInExcess.ID,
-         * "nodeUpgrade", 1, 2), "plateEnderEye", "gearIridium", getModItem(WirelessRedstoneCBELogic.ID,
-         * "wirelessLogic", 1, 0), "gearIridium", "plateEnderEye", "plateNetherStar", "plateEnderEye"); addShapedRecipe(
-         * getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 6), "plateEnderEye", getModItem(UtilitiesInExcess.ID,
-         * "nodeUpgrade", 1, 2), "plateEnderEye", "gearIridium", getModItem(WirelessRedstoneCBECore.ID, "recieverDish",
-         * 1, 0), "gearIridium", "plateEnderEye", "plateNetherStar", "plateEnderEye"); addShapedRecipe(
-         * getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 7), "plateRedAlloy", getModItem(UtilitiesInExcess.ID,
-         * "nodeUpgrade", 1, 0), "plateRedAlloy", "craftingToolWrench", "gearDiamond", getModItem(UtilitiesInExcess.ID,
-         * "nodeUpgrade", 1, 0), "plateRedAlloy", getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 0),
-         * "plateRedAlloy"); addShapedRecipe( getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 8), "plateRedAlloy",
-         * "craftingToolWrench", "plateRedAlloy", getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 0), "gearDiamond",
-         * getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 0), "plateRedAlloy", null, "plateRedAlloy");
-         * addShapedRecipe( getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 8), "plateRedAlloy", null,
-         * "plateRedAlloy", getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 0), "gearDiamond",
-         * getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 0), "plateRedAlloy", "craftingToolWrench",
-         * "plateRedAlloy"); addShapedRecipe( getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 9), "plateRedAlloy",
-         * getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 0), "plateRedAlloy", getModItem(UtilitiesInExcess.ID,
-         * "nodeUpgrade", 1, 0), "gearDiamond", "craftingToolWrench", "plateRedAlloy", getModItem(UtilitiesInExcess.ID,
-         * "nodeUpgrade", 1, 0), "plateRedAlloy"); addShapedRecipe( getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1,
-         * 3), "plateRedAlloy", getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 0), "plateRedAlloy",
-         * "craftingToolWrench", "gearDiamond", ItemList.Electric_Piston_MV.get(1L), "plateRedAlloy",
-         * getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 0), "plateRedAlloy");
-         */
+
+        // Transfer Node Upgrades
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 0),
+                "plateRedAlloy",
+                "plateDiamond",
+                "plateRedAlloy",
+                "plateDiamond",
+                "gearStainlessSteel",
+                "plateDiamond",
+                "plateRedAlloy",
+                "plateDiamond",
+                "plateRedAlloy");
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 1),
+                "plateRedAlloy",
+                Blocks.iron_bars,
+                "plateRedAlloy",
+                Blocks.iron_bars,
+                "gearStainlessSteel",
+                Blocks.iron_bars,
+                "plateRedAlloy",
+                Blocks.iron_bars,
+                "plateRedAlloy");
+        addShapelessRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 1),
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 1));
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 10),
+                "plateLapis",
+                BlockList.SteelBars.get(),
+                "plateLapis",
+                BlockList.SteelBars.get(),
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 1),
+                BlockList.SteelBars.get(),
+                "plateLapis",
+                BlockList.SteelBars.get(),
+                "plateLapis");
+        addShapelessRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 10),
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 10));
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 2),
+                "plateLapis",
+                Items.diamond_pickaxe,
+                "plateLapis",
+                Items.iron_pickaxe,
+                "gearDiamond",
+                Items.iron_pickaxe,
+                "plateLapis",
+                Items.diamond_pickaxe,
+                "plateLapis");
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 5),
+                "plateEnderEye",
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 2),
+                "plateEnderEye",
+                "gearIridium",
+                getModItem(WirelessRedstoneCBELogic.ID, "wirelessLogic", 1, 0),
+                "gearIridium",
+                "plateEnderEye",
+                "plateNetherStar",
+                "plateEnderEye");
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 6),
+                "plateEnderEye",
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 2),
+                "plateEnderEye",
+                "gearIridium",
+                getModItem(WirelessRedstoneCBECore.ID, "recieverDish", 1, 0),
+                "gearIridium",
+                "plateEnderEye",
+                "plateNetherStar",
+                "plateEnderEye");
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 7),
+                "plateRedAlloy",
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 0),
+                "plateRedAlloy",
+                "craftingToolWrench",
+                "gearDiamond",
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 0),
+                "plateRedAlloy",
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 0),
+                "plateRedAlloy");
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 8),
+                "plateRedAlloy",
+                "craftingToolWrench",
+                "plateRedAlloy",
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 0),
+                "gearDiamond",
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 0),
+                "plateRedAlloy",
+                null,
+                "plateRedAlloy");
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 8),
+                "plateRedAlloy",
+                null,
+                "plateRedAlloy",
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 0),
+                "gearDiamond",
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 0),
+                "plateRedAlloy",
+                "craftingToolWrench",
+                "plateRedAlloy");
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 9),
+                "plateRedAlloy",
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 0),
+                "plateRedAlloy",
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 0),
+                "gearDiamond",
+                "craftingToolWrench",
+                "plateRedAlloy",
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 0),
+                "plateRedAlloy");
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 3),
+                "plateRedAlloy",
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 0),
+                "plateRedAlloy",
+                "craftingToolWrench",
+                "gearDiamond",
+                ItemList.Electric_Piston_MV.get(1L),
+                "plateRedAlloy",
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 0),
+                "plateRedAlloy");
+
         // Paint Roller
         addShapedRecipe(
                 getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
@@ -395,30 +474,52 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 .circuit(5).fluidInputs(Materials.Water.getFluid(1000))
                 .itemOutputs(getModItem(UtilitiesInExcess.ID, "watering_can_basic", 1, 0)).duration(4 * SECONDS)
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
-        // TODO: figure out advanced
+        // Advanced Watering Can
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "watering_can_advanced", 1, 0),
+                "craftingToolHardHammer",
+                "ringAluminium",
+                "craftingToolScrewdriver",
+                "plateAluminium",
+                "plateAluminium",
+                "plateAluminium",
+                "plateAluminium",
+                "plateAluminium",
+                "screwAluminium");
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "watering_can_advanced", 1, 0),
+                "craftingToolScrewdriver",
+                "ringAluminium",
+                "craftingToolHardHammer",
+                "plateAluminium",
+                "plateAluminium",
+                "plateAluminium",
+                "plateAluminium",
+                "plateAluminium",
+                "screwAluminium");
         // Elite Watering Can
         addShapedRecipe(
                 getModItem(UtilitiesInExcess.ID, "watering_can_elite", 1, 0),
                 "craftingToolHardHammer",
-                "ringNeutronium",
+                "ringStainlessSteel",
                 "craftingToolScrewdriver",
-                "plateBedrockium",
-                "plateBedrockium",
-                "plateBedrockium",
-                "plateBedrockium",
-                "plateBedrockium",
-                "screwNeutronium");
+                "plateStainlessSteel",
+                "plateStainlessSteel",
+                "plateStainlessSteel",
+                "plateStainlessSteel",
+                "plateStainlessSteel",
+                "screwStainlessSteel");
         addShapedRecipe(
                 getModItem(UtilitiesInExcess.ID, "watering_can_elite", 1, 0),
                 "craftingToolScrewdriver",
-                "ringNeutronium",
+                "ringStainlessSteel",
                 "craftingToolHardHammer",
-                "plateBedrockium",
-                "plateBedrockium",
-                "plateBedrockium",
-                "plateBedrockium",
-                "plateBedrockium",
-                "screwNeutronium");
+                "plateStainlessSteel",
+                "plateStainlessSteel",
+                "plateStainlessSteel",
+                "plateStainlessSteel",
+                "plateStainlessSteel",
+                "screwStainlessSteel");
         // Sound Muffler
         addShapedRecipe(
                 getModItem(UtilitiesInExcess.ID, "sound_muffler", 1, 0),
@@ -443,55 +544,175 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 getModItem(UtilitiesInExcess.ID, "sound_muffler", 1, 0),
                 getModItem(UtilitiesInExcess.ID, "block_update_detector", 1, 0),
                 getModItem(UtilitiesInExcess.ID, "sound_muffler", 1, 0));
-        // TODO: transfer nodes and pipes
-        /*
-         * addShapedRecipe( getModItem(UtilitiesInExcess.ID, "pipes", 1, 0), "foilSteel", "plateSteel", "foilSteel",
-         * "craftingToolWrench", "stickRedAlloy", "craftingToolHardHammer", "foilSteel", "plateSteel", "foilSteel");
-         * addShapedRecipe( getModItem(UtilitiesInExcess.ID, "pipes", 1, 8), "foilSteel", "circuitBasic", "foilSteel",
-         * "craftingToolWrench", getModItem(UtilitiesInExcess.ID, "pipes", 1, 0), "craftingToolHardHammer", "foilSteel",
-         * "circuitBasic", "foilSteel"); addShapedRecipe( getModItem(UtilitiesInExcess.ID, "pipes", 1, 9), "foilSteel",
-         * "circuitGood", "foilSteel", "craftingToolWrench", getModItem(UtilitiesInExcess.ID, "pipes", 1, 0),
-         * "craftingToolHardHammer", "foilSteel", "circuitGood", "foilSteel"); addShapedRecipe(
-         * getModItem(UtilitiesInExcess.ID, "pipes", 1, 10), "foilSteel", "circuitAdvanced", "foilSteel",
-         * "craftingToolWrench", getModItem(UtilitiesInExcess.ID, "pipes", 1, 8), "craftingToolHardHammer", "foilSteel",
-         * "circuitAdvanced", "foilSteel"); addShapedRecipe( getModItem(UtilitiesInExcess.ID, "pipes.1", 1, 0),
-         * "foilSteel", "circuitData", "foilSteel", "craftingToolWrench", getModItem(UtilitiesInExcess.ID, "pipes", 1,
-         * 10), "craftingToolHardHammer", "foilSteel", "circuitData", "foilSteel"); addShapedRecipe(
-         * getModItem(UtilitiesInExcess.ID, "pipes", 1, 11), "foilRedAlloy", "plateRedAlloy", "foilRedAlloy",
-         * "craftingToolWrench", getModItem(UtilitiesInExcess.ID, "pipes", 1, 0), "craftingToolHardHammer",
-         * "foilRedAlloy", "plateRedAlloy", "foilRedAlloy"); addShapedRecipe( getModItem(UtilitiesInExcess.ID, "pipes",
-         * 1, 12), "craftingToolHardHammer", getModItem(UtilitiesInExcess.ID, "pipes", 1, 0), "screwSteel",
-         * getModItem(UtilitiesInExcess.ID, "pipes", 1, 0), getModItem(UtilitiesInExcess.ID, "pipes", 1, 0),
-         * getModItem(UtilitiesInExcess.ID, "pipes", 1, 0), "screwSteel", getModItem(UtilitiesInExcess.ID, "pipes", 1,
-         * 0), "craftingToolScrewdriver"); addShapedRecipe( getModItem(UtilitiesInExcess.ID, "pipes", 1, 12),
-         * "craftingToolScrewdriver", getModItem(UtilitiesInExcess.ID, "pipes", 1, 0), "screwSteel",
-         * getModItem(UtilitiesInExcess.ID, "pipes", 1, 0), getModItem(UtilitiesInExcess.ID, "pipes", 1, 0),
-         * getModItem(UtilitiesInExcess.ID, "pipes", 1, 0), "screwSteel", getModItem(UtilitiesInExcess.ID, "pipes", 1,
-         * 0), "craftingToolHardHammer"); addShapedRecipe( getModItem(UtilitiesInExcess.ID, "pipes", 1, 13),
-         * "foilSteel", "circuitBasic", "foilSteel", "craftingToolWrench", getModItem(UtilitiesInExcess.ID, "pipes", 1,
-         * 8), "craftingToolHardHammer", "foilSteel", "circuitBasic", "foilSteel"); addShapedRecipe(
-         * getModItem(UtilitiesInExcess.ID, "pipes", 1, 14), "foilElectrum", "plateElectrum", "foilElectrum",
-         * "craftingToolWrench", getModItem(UtilitiesInExcess.ID, "pipes", 1, 11), "craftingToolHardHammer",
-         * "foilElectrum", "plateElectrum", "foilElectrum"); addShapedRecipe( getModItem(UtilitiesInExcess.ID,
-         * "extractor_base_remote", 1, 0), "craftingToolWrench", getModItem(UtilitiesInExcess.ID, "pipes", 1, wildcard),
-         * "craftingToolHardHammer", "screwEnderPearl", ItemList.Conveyor_Module_LV.get(1L), "screwEnderPearl",
-         * getModItem(UtilitiesInExcess.ID, "extractor_base", 1, 0), getModItem(UtilitiesInExcess.ID, "extractor_base",
-         * 1, 0), getModItem(UtilitiesInExcess.ID, "extractor_base", 1, 0)); addShapedRecipe(
-         * getModItem(UtilitiesInExcess.ID, "extractor_base_remote", 1, 6), "craftingToolWrench",
-         * getModItem(UtilitiesInExcess.ID, "pipes", 1, wildcard), "craftingToolHardHammer", "screwEnderPearl",
-         * ItemList.Electric_Pump_LV.get(1L), "screwEnderPearl", getModItem(UtilitiesInExcess.ID, "extractor_base", 1,
-         * 6), getModItem(UtilitiesInExcess.ID, "extractor_base", 1, 6), getModItem(UtilitiesInExcess.ID,
-         * "extractor_base", 1, 6)); addShapedRecipe( getModItem(UtilitiesInExcess.ID, "extractor_base", 1, 0),
-         * "craftingToolWrench", getModItem(UtilitiesInExcess.ID, "pipes", 1, wildcard), "craftingToolHardHammer",
-         * "screwEnderPearl", ItemList.Conveyor_Module_LV.get(1L), "screwEnderPearl",
-         * GTOreDictUnificator.get(OrePrefixes.gearGtSmall, Materials.Steel, 1L), "pipeMediumBrass",
-         * GTOreDictUnificator.get(OrePrefixes.gearGtSmall, Materials.Steel, 1L)); addShapedRecipe(
-         * getModItem(UtilitiesInExcess.ID, "extractor_base", 1, 6), "craftingToolWrench",
-         * getModItem(UtilitiesInExcess.ID, "pipes", 1, wildcard), "craftingToolHardHammer", "screwEnderPearl",
-         * ItemList.Electric_Pump_LV.get(1L), "screwEnderPearl", GTOreDictUnificator.get(OrePrefixes.pipeMedium,
-         * Materials.Steel, 1L), ItemList.Electric_Pump_LV.get(1L), GTOreDictUnificator.get(OrePrefixes.pipeMedium,
-         * Materials.Steel, 1L));
-         */
+
+        // Transfer Pipe
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0),
+                "foilSteel",
+                "plateSteel",
+                "foilSteel",
+                "craftingToolWrench",
+                "stickRedAlloy",
+                "craftingToolHardHammer",
+                "foilSteel",
+                "plateSteel",
+                "foilSteel");
+        // Sorting Pipe
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 3),
+                "foilSteel",
+                "circuitBasic",
+                "foilSteel",
+                "craftingToolWrench",
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0),
+                "craftingToolHardHammer",
+                "foilSteel",
+                "circuitBasic",
+                "foilSteel");
+        // Filter Pipe
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 2),
+                "foilSteel",
+                "circuitGood",
+                "foilSteel",
+                "craftingToolWrench",
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0),
+                "craftingToolHardHammer",
+                "foilSteel",
+                "circuitGood",
+                "foilSteel");
+        // Rationing Pipe
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 5),
+                "foilSteel",
+                "circuitAdvanced",
+                "foilSteel",
+                "craftingToolWrench",
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 3),
+                "craftingToolHardHammer",
+                "foilSteel",
+                "circuitAdvanced",
+                "foilSteel");
+        // Hyper-Rationing Pipe
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 6),
+                "foilSteel",
+                "circuitData",
+                "foilSteel",
+                "craftingToolWrench",
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 5),
+                "craftingToolHardHammer",
+                "foilSteel",
+                "circuitData",
+                "foilSteel");
+        // Energy Pipe
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 7),
+                "foilRedAlloy",
+                "plateRedAlloy",
+                "foilRedAlloy",
+                "craftingToolWrench",
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0),
+                "craftingToolHardHammer",
+                "foilRedAlloy",
+                "plateRedAlloy",
+                "foilRedAlloy");
+        // Crossover Pipe
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 1),
+                "craftingToolHardHammer",
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0),
+                "screwSteel",
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0),
+                "screwSteel",
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0),
+                "craftingToolScrewdriver");
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 1),
+                "craftingToolScrewdriver",
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0),
+                "screwSteel",
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0),
+                "screwSteel",
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0),
+                "craftingToolHardHammer");
+        // Mod Sorting Pipe
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 4),
+                "foilSteel",
+                "circuitBasic",
+                "foilSteel",
+                "craftingToolWrench",
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 3),
+                "craftingToolHardHammer",
+                "foilSteel",
+                "circuitBasic",
+                "foilSteel");
+        // Energy Extraction Pipe
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 8),
+                "foilElectrum",
+                "plateElectrum",
+                "foilElectrum",
+                "craftingToolWrench",
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 7),
+                "craftingToolHardHammer",
+                "foilElectrum",
+                "plateElectrum",
+                "foilElectrum");
+        // Retrieval Node (Items)
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "retrieval_node", 1, 0),
+                "craftingToolWrench",
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, wildcard),
+                "craftingToolHardHammer",
+                "screwEnderPearl",
+                ItemList.Conveyor_Module_LV.get(1L),
+                "screwEnderPearl",
+                getModItem(UtilitiesInExcess.ID, "transfer_node", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "transfer_node", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "transfer_node", 1, 0));
+        // Retrieval Node (Fluid)
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "retrieval_node", 1, 1),
+                "craftingToolWrench",
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, wildcard),
+                "craftingToolHardHammer",
+                "screwEnderPearl",
+                ItemList.Electric_Pump_LV.get(1L),
+                "screwEnderPearl",
+                getModItem(UtilitiesInExcess.ID, "transfer_node", 1, 6),
+                getModItem(UtilitiesInExcess.ID, "transfer_node", 1, 6),
+                getModItem(UtilitiesInExcess.ID, "transfer_node", 1, 6));
+        // Transfer Node (Items)
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_node", 1, 0),
+                "craftingToolWrench",
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, wildcard),
+                "craftingToolHardHammer",
+                "screwEnderPearl",
+                ItemList.Conveyor_Module_LV.get(1L),
+                "screwEnderPearl",
+                GTOreDictUnificator.get(OrePrefixes.gearGtSmall, Materials.Steel, 1L),
+                "pipeMediumBrass",
+                GTOreDictUnificator.get(OrePrefixes.gearGtSmall, Materials.Steel, 1L));
+        // Transfer Node (Fluid)
+        addShapedRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_node", 1, 1),
+                "craftingToolWrench",
+                getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, wildcard),
+                "craftingToolHardHammer",
+                "screwEnderPearl",
+                ItemList.Electric_Pump_LV.get(1L),
+                "screwEnderPearl",
+                GTOreDictUnificator.get(OrePrefixes.pipeMedium, Materials.Steel, 1L),
+                ItemList.Electric_Pump_LV.get(1L),
+                GTOreDictUnificator.get(OrePrefixes.pipeMedium, Materials.Steel, 1L));
+
         // Smooth Glass
         addShapelessRecipe(
                 getModItem(UtilitiesInExcess.ID, "decorative_glass", 1, 0),
@@ -512,6 +733,7 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 .itemInputs(new ItemStack(Items.flint), GTOreDictUnificator.get(OrePrefixes.plate, Materials.Wood, 2L))
                 .itemOutputs(getModItem(UtilitiesInExcess.ID, "significantly_shrunk_chest", 1, 0))
                 .duration(2 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
+        // TODO: Radically reduced and marginally maximized chests
         // Collector
         addShapedRecipe(
                 getModItem(UtilitiesInExcess.ID, "collector", 1, 0),
@@ -587,9 +809,9 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 "plateDiamond",
                 "blockDiamond",
                 "plateDiamond");
-        // Architect's Wand
+        // Builder's Wand
         addShapedRecipe(
-                getModItem(UtilitiesInExcess.ID, "architects_wand", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "builders_wand", 1, 0),
                 null,
                 null,
                 "ingotInverted",
@@ -599,9 +821,9 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 "stickObsidian",
                 null,
                 null);
-        // Super Architect's Wand
+        // Super Builder's Wand
         addShapedRecipe(
-                getModItem(UtilitiesInExcess.ID, "super_architects_wand", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "super_builders_wand", 1, 0),
                 null,
                 "ingotInverted",
                 "ingotInverted",
@@ -611,18 +833,18 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 "stickObsidian",
                 null,
                 null);
-        // Precision Shears
+        // Recall Shears
         addShapedRecipe(
-                getModItem(UtilitiesInExcess.ID, "precision_shears", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "recall_shears", 1, 0),
                 "ingotInverted",
                 null,
                 "ingotInverted",
                 getModItem(UtilitiesInExcess.ID, "heavenly_block", 1, 0),
                 new ItemStack(Items.shears),
                 getModItem(UtilitiesInExcess.ID, "heavenly_block", 1, 0));
-        // Etheric Sword
+        // Liminal Sword
         addShapedRecipe(
-                getModItem(UtilitiesInExcess.ID, "etheric_sword", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "liminal_sword", 1, 0),
                 null,
                 "ingotInverted",
                 null,
@@ -656,9 +878,9 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 null,
                 getModItem(RandomThings.ID, "ingredient", 1, 1),
                 null);
-        // Destruction Pickaxe
+        // Erasure Pickaxe
         addShapedRecipe(
-                getModItem(UtilitiesInExcess.ID, "destruction_pickaxe", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "erasure_pickaxe", 1, 0),
                 "ingotInverted",
                 "ingotInverted",
                 "ingotInverted",
@@ -668,9 +890,9 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 null,
                 getModItem(RandomThings.ID, "ingredient", 1, 1),
                 null);
-        // Gourmand's Axe
+        // Sating Axe
         addShapedRecipe(
-                getModItem(UtilitiesInExcess.ID, "gourmands_axe", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "sating_axe", 1, 0),
                 "ingotInverted",
                 "ingotInverted",
                 null,
@@ -680,9 +902,9 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 null,
                 getModItem(RandomThings.ID, "ingredient", 1, 1),
                 null);
-        // Reversing Hoe
+        // Retrograde Hoe
         addShapedRecipe(
-                getModItem(UtilitiesInExcess.ID, "reversing_hoe", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "retrograde_hoe", 1, 0),
                 "ingotInverted",
                 "ingotInverted",
                 null,
@@ -745,30 +967,32 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 getModItem(Thaumcraft.ID, "ItemResource", 1, 1),
                 'h',
                 new ItemStack(Items.potionitem, 1, 8229),
-                'd',
+                'c',
                 getModItem(UtilitiesInExcess.ID, "chandelier", 1, 0),
                 's',
-                GTOreDictUnificator.get(OrePrefixes.stick, Materials.StainlessSteel, 1L),
-                'c');
-        // TODO: Tranfer nodes
-        /*
-         * EnderConstructorRecipesHandler.registerRecipe( new ShapedOreRecipe( getModItem(UtilitiesInExcess.ID,
-         * "extractor_base", 1, 12), "abc", "def", "ghi", 'a', getModItem(UtilitiesInExcess.ID, "extractor_base", 1, 0),
-         * 'b', getModItem(BuildCraftTransport.ID, "item.buildcraftPipe.pipepowerdiamond", 1, 0), 'c',
-         * getModItem(UtilitiesInExcess.ID, "extractor_base", 1, 0), 'd', GTOreDictUnificator.get(OrePrefixes.plate,
-         * Materials.EnderEye, 1L), 'e', getModItem(UtilitiesInExcess.ID, "nodeUpgrade", 1, 8), 'f',
-         * GTOreDictUnificator.get(OrePrefixes.plate, Materials.EnderEye, 1L), 'g', getModItem(UtilitiesInExcess.ID,
-         * "extractor_base", 1, 0), 'h', getModItem(BuildCraftTransport.ID, "item.buildcraftPipe.pipepowerdiamond", 1,
-         * 0), 'i', getModItem(UtilitiesInExcess.ID, "extractor_base", 1, 0)));
-         * EnderConstructorRecipesHandler.registerRecipe( new ShapedOreRecipe( getModItem(UtilitiesInExcess.ID,
-         * "extractor_base", 1, 13), "abc", "def", "ghi", 'a', getModItem(UtilitiesInExcess.ID, "extractor_base", 1,
-         * 12), 'b', GTOreDictUnificator.get(OrePrefixes.plate, Materials.EnderEye, 1L), 'c',
-         * getModItem(UtilitiesInExcess.ID, "extractor_base", 1, 12), 'd', GTOreDictUnificator.get(OrePrefixes.plate,
-         * Materials.EnderEye, 1L), 'e', GTOreDictUnificator.get(OrePrefixes.ingot, Materials.Bedrockium, 1L), 'f',
-         * GTOreDictUnificator.get(OrePrefixes.plate, Materials.EnderEye, 1L), 'g', getModItem(UtilitiesInExcess.ID,
-         * "extractor_base", 1, 12), 'h', getModItem(UtilitiesInExcess.ID, "extractor_base", 1, 12), 'i',
-         * getModItem(UtilitiesInExcess.ID, "extractor_base", 1, 12)));
-         */
+                GTOreDictUnificator.get(OrePrefixes.stick, Materials.StainlessSteel, 1L));
+        // Transfer Node (Energy)
+        EnderLocusRegistry.instance().addRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_node_energy", 1, 0),
+                new String[] { "tpt", "dud", "tpt" },
+                't',
+                getModItem(UtilitiesInExcess.ID, "transfer_node", 1, 0),
+                'p',
+                getModItem(BuildCraftTransport.ID, "item.buildcraftPipe.pipepowerdiamond", 1, 0),
+                'd',
+                GTOreDictUnificator.get(OrePrefixes.plate, Materials.EnderEye, 1L),
+                'u',
+                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 8));
+        // Transfer Node (Hyper Energy)
+        EnderLocusRegistry.instance().addRecipe(
+                getModItem(UtilitiesInExcess.ID, "transfer_node_energy", 1, 1),
+                new String[] { "tdt", "dbd", "ttt" },
+                't',
+                getModItem(UtilitiesInExcess.ID, "transfer_node_energy", 1, 0),
+                'b',
+                getModItem(UtilitiesInExcess.ID, "bedrockium_ingot", 1, 0),
+                'd',
+                GTOreDictUnificator.get(OrePrefixes.plate, Materials.EnderEye, 1L));
         // Inverted Obsidian
         EnderLocusRegistry.instance().addRecipe(
                 GregtechItemList.InvertedObsidian.get(1),
@@ -777,7 +1001,8 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 "dustRedstone",
                 'g',
                 "dustGlowstone",
-                'o');
+                'o',
+                "blockObsidian");
         // Void Marker
         EnderLocusRegistry.instance().addRecipe(
                 getModItem(UtilitiesInExcess.ID, "void_marker", 1, 0),
@@ -990,39 +1215,67 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
         GTValues.RA.stdBuilder().itemInputs(getModItem(Railcraft.ID, "machine.alpha", 1, 6), ItemList.Plank_Oak.get(4L))
                 .itemOutputs(getModItem(UtilitiesInExcess.ID, "trading_post", 1, 0)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-        // TODO: Transfer node
-        /*
-         * GTValues.RA.stdBuilder().itemInputs(GTOreDictUnificator.get(OrePrefixes.plate, Materials.Steel,
-         * 2L)).circuit(2) .itemOutputs(getModItem(UtilitiesInExcess.ID, "pipes", 1, 0))
-         * .fluidInputs(FluidRegistry.getFluidStack("molten.redalloy", 36)).duration(5 * SECONDS) .eut(TierEU.RECIPE_MV
-         * / 2).addTo(assemblerRecipes); GTValues.RA.stdBuilder() .itemInputs( getModItem(UtilitiesInExcess.ID, "pipes",
-         * 1, 0), GTOreDictUnificator.get(OrePrefixes.circuit, Materials.LV, 1))
-         * .itemOutputs(getModItem(UtilitiesInExcess.ID, "pipes", 1, 8)).duration(10 * SECONDS) .eut(TierEU.RECIPE_MV /
-         * 2).addTo(assemblerRecipes); GTValues.RA.stdBuilder().itemInputs(getModItem(UtilitiesInExcess.ID, "pipes", 1,
-         * 0)).circuit(1) .itemOutputs(getModItem(UtilitiesInExcess.ID, "pipes", 1, 11))
-         * .fluidInputs(FluidRegistry.getFluidStack("molten.redalloy", 216)).duration(10 * SECONDS)
-         * .eut(TierEU.RECIPE_MV / 2).addTo(assemblerRecipes);
-         * GTValues.RA.stdBuilder().itemInputs(getModItem(UtilitiesInExcess.ID, "pipes", 4, 0)).circuit(4)
-         * .itemOutputs(getModItem(UtilitiesInExcess.ID, "pipes", 1, 12)).duration(10 * SECONDS) .eut(TierEU.RECIPE_MV /
-         * 2).addTo(assemblerRecipes); GTValues.RA.stdBuilder() .itemInputs( getModItem(UtilitiesInExcess.ID, "pipes",
-         * 1, 8), GTOreDictUnificator.get(OrePrefixes.circuit, Materials.LV, 1))
-         * .itemOutputs(getModItem(UtilitiesInExcess.ID, "pipes", 1, 13)).duration(15 * SECONDS) .eut(TierEU.RECIPE_MV /
-         * 2).addTo(assemblerRecipes); GTValues.RA.stdBuilder() .itemInputs( getModItem(UtilitiesInExcess.ID, "pipes",
-         * 1, 0), GTOreDictUnificator.get(OrePrefixes.circuit, Materials.MV, 1))
-         * .itemOutputs(getModItem(UtilitiesInExcess.ID, "pipes", 1, 9)).duration(10 * SECONDS) .eut(TierEU.RECIPE_MV /
-         * 2).addTo(assemblerRecipes); GTValues.RA.stdBuilder() .itemInputs( getModItem(UtilitiesInExcess.ID, "pipes",
-         * 1, 8), GTOreDictUnificator.get(OrePrefixes.circuit, Materials.HV, 1))
-         * .itemOutputs(getModItem(UtilitiesInExcess.ID, "pipes", 1, 10)).duration(15 * SECONDS) .eut(TierEU.RECIPE_MV /
-         * 2).addTo(assemblerRecipes); GTValues.RA.stdBuilder() .itemInputs( GTOreDictUnificator.get(OrePrefixes.plate,
-         * Materials.Electrum, 2L), getModItem(UtilitiesInExcess.ID, "pipes", 1, 11))
-         * .itemOutputs(getModItem(UtilitiesInExcess.ID, "pipes", 1, 14)).duration(15 * SECONDS) .eut(TierEU.RECIPE_MV /
-         * 2).addTo(assemblerRecipes); GTValues.RA.stdBuilder() .itemInputs(getModItem(UtilitiesInExcess.ID, "pipes", 1,
-         * 10), ItemList.Tool_DataStick.get(1L)) .itemOutputs(getModItem(UtilitiesInExcess.ID, "pipes.1", 1,
-         * 0)).duration(20 * SECONDS) .eut(TierEU.RECIPE_MV / 2).addTo(assemblerRecipes); GTValues.RA.stdBuilder()
-         * .itemInputs( getModItem(UtilitiesInExcess.ID, "pipes", 1, 10), GTOreDictUnificator.get(OrePrefixes.circuit,
-         * Materials.EV, 1)) .itemOutputs(getModItem(UtilitiesInExcess.ID, "pipes.1", 1, 0)).duration(10 * SECONDS)
-         * .eut(TierEU.RECIPE_MV / 2).addTo(assemblerRecipes);
-         */
+        // Transfer Pipe
+        GTValues.RA.stdBuilder().itemInputs(GTOreDictUnificator.get(OrePrefixes.plate, Materials.Steel, 2L)).circuit(2)
+                .itemOutputs(getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0))
+                .fluidInputs(FluidRegistry.getFluidStack("molten.redalloy", 36)).duration(5 * SECONDS)
+                .eut(TierEU.RECIPE_MV / 2).addTo(assemblerRecipes);
+        // Sorting Pipe
+        GTValues.RA.stdBuilder()
+                .itemInputs(
+                        getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0),
+                        GTOreDictUnificator.get(OrePrefixes.circuit, Materials.LV, 1))
+                .itemOutputs(getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 3)).duration(10 * SECONDS)
+                .eut(TierEU.RECIPE_MV / 2).addTo(assemblerRecipes);
+        // Energy Pipe
+        GTValues.RA.stdBuilder().itemInputs(getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0)).circuit(1)
+                .itemOutputs(getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 7))
+                .fluidInputs(FluidRegistry.getFluidStack("molten.redalloy", 216)).duration(10 * SECONDS)
+                .eut(TierEU.RECIPE_MV / 2).addTo(assemblerRecipes);
+        // Crossover Pipe
+        GTValues.RA.stdBuilder().itemInputs(getModItem(UtilitiesInExcess.ID, "transfer_pipe", 4, 0)).circuit(4)
+                .itemOutputs(getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 1)).duration(10 * SECONDS)
+                .eut(TierEU.RECIPE_MV / 2).addTo(assemblerRecipes);
+        // Mod Sorting Pipe
+        GTValues.RA.stdBuilder()
+                .itemInputs(
+                        getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 3),
+                        GTOreDictUnificator.get(OrePrefixes.circuit, Materials.LV, 1))
+                .itemOutputs(getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 4)).duration(15 * SECONDS)
+                .eut(TierEU.RECIPE_MV / 2).addTo(assemblerRecipes);
+        // Filter Pipe
+        GTValues.RA.stdBuilder()
+                .itemInputs(
+                        getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 0),
+                        GTOreDictUnificator.get(OrePrefixes.circuit, Materials.MV, 1))
+                .itemOutputs(getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 2)).duration(10 * SECONDS)
+                .eut(TierEU.RECIPE_MV / 2).addTo(assemblerRecipes);
+        // Rationing Pipe
+        GTValues.RA.stdBuilder()
+                .itemInputs(
+                        getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 3),
+                        GTOreDictUnificator.get(OrePrefixes.circuit, Materials.HV, 1))
+                .itemOutputs(getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 5)).duration(15 * SECONDS)
+                .eut(TierEU.RECIPE_MV / 2).addTo(assemblerRecipes);
+        // Energy Extraction Pipe
+        GTValues.RA.stdBuilder()
+                .itemInputs(
+                        GTOreDictUnificator.get(OrePrefixes.plate, Materials.Electrum, 2L),
+                        getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 7))
+                .itemOutputs(getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 8)).duration(15 * SECONDS)
+                .eut(TierEU.RECIPE_MV / 2).addTo(assemblerRecipes);
+        // Hyper-Rationing Pipe
+        GTValues.RA.stdBuilder()
+                .itemInputs(getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 5), ItemList.Tool_DataStick.get(1L))
+                .itemOutputs(getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 6)).duration(20 * SECONDS)
+                .eut(TierEU.RECIPE_MV / 2).addTo(assemblerRecipes);
+        GTValues.RA.stdBuilder()
+                .itemInputs(
+                        getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 5),
+                        GTOreDictUnificator.get(OrePrefixes.circuit, Materials.EV, 1))
+                .itemOutputs(getModItem(UtilitiesInExcess.ID, "transfer_pipe", 1, 6)).duration(10 * SECONDS)
+                .eut(TierEU.RECIPE_MV / 2).addTo(assemblerRecipes);
+
         // Item Trash Can
         addShapedRecipe(
                 getModItem(UtilitiesInExcess.ID, "trash_can_item", 1, 0),
@@ -1091,156 +1344,156 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 .itemOutputs(getModItem(UtilitiesInExcess.ID, "block_analyzer", 1, 0)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
 
-        // TODO: figure out what we want to do with the many exu recipe pages...
-        // Heavenly Rings
-        TCHelper.addInfusionCraftingRecipe(
+        // Heavenly Ring (Magic)
+        InfusionRecipe heavenlyRecipe = TCHelper.addInfusionCraftingRecipe(
                 "EXURINGS_CRAFTING",
                 getModItem(UtilitiesInExcess.ID, "heavenly_ring_magic", 1, 0),
                 30,
-                new AspectList().add(Aspect.MAGIC, 200).add(Aspect.FLIGHT, 200).add(Aspect.WEATHER, 200)
-                        .add(TCAspects.NEBRISUM.getAspect(), 200).add(Aspect.MOTION, 200).add(Lucrum.ULTRA_DEATH, 200),
-                createItemStack(
-                        TinkerConstruct.ID,
-                        "travelWings",
-                        1,
-                        0,
-                        "{TinkerArmor:{BaseDurability:1035,BaseDefense:2.0d,Built:1b,MaxDefense:8.0d,Damage:0,BonusDurability:0,Modifiers:3,DamageReduction:0.0d,TotalDurability:1035,ModDurability:0.0f,Broken:0b}}"),
-                ring.get(Iridium),
-                screw.get(Tritanium),
-                EngravedGoldChip.get(1),
+                new AspectList().add(Aspect.MAGIC, 256).add(Aspect.FLIGHT, 256).add(Aspect.TOOL, 128)
+                        .add(TB_Aspect.SPACE, 128).add(Aspect.GREED, 64).add(Aspect.AIR, 64),
+                ring.get(Ichorium),
+                getModItem(ElectroMagicTools.ID, "ThaumiumWing"),
+                screw.get(ElvenElementium),
+                getModItem(BloodMagic.ID, "aether", 1, 0),
+                getModItem(ThaumicTinkerer.ID, "kamiResource", 1, 1),
                 getModItem(UtilitiesInExcess.ID, "angelBlock", 1, 0),
-                getModItem(Thaumcraft.ID, "ItemResource", 1, 15),
-                MagicFeather.get(1),
-                new ItemStack(Items.nether_star),
-                getModItem(Avaritia.ID, "big_pearl", 1, 0),
-                new ItemStack(Items.nether_star),
-                MagicFeather.get(1),
-                getModItem(Thaumcraft.ID, "ItemResource", 1, 15),
+                getModItem(ThaumicTinkerer.ID, "kamiResource", 1, 1),
+                getModItem(UtilitiesInExcess.ID, "inverted_ingot", 1, 2),
+                ItemList.QuantumStar.get(1),
+                getModItem(Thaumcraft.ID, "ItemEldritchObject", 1, 3),
+                ItemList.QuantumStar.get(1),
+                getModItem(UtilitiesInExcess.ID, "inverted_ingot", 1, 2),
+                getModItem(ThaumicTinkerer.ID, "kamiResource", 1, 1),
                 getModItem(UtilitiesInExcess.ID, "angelBlock", 1, 0),
-                EngravedGoldChip.get(1),
-                screw.get(Tritanium));
-        TCHelper.addInfusionCraftingRecipe(
-                "EXURINGS_CRAFTING",
+                getModItem(ThaumicTinkerer.ID, "kamiResource", 1, 1),
+                getModItem(BloodMagic.ID, "aether", 1, 0),
+                screw.get(ElvenElementium));
+
+        ItemStack[] heavenlyRingInputs = { getModItem(UtilitiesInExcess.ID, "heavenly_ring_magic", 1, 0),
                 getModItem(UtilitiesInExcess.ID, "heavenly_ring_feather", 1, 0),
-                4,
-                new AspectList().add(Aspect.EXCHANGE, 50).add(Aspect.FLIGHT, 50).add(Aspect.AIR, 50),
-                getModItem(UtilitiesInExcess.ID, "heavenly_ring_magic", 1, 0),
-                getModItem(Thaumcraft.ID, "ItemResource", 1, 14),
-                getModItem(TinkerConstruct.ID, "fletching", 1, 0),
-                getModItem(TinkerConstruct.ID, "fletching", 1, 0));
-        TCHelper.addInfusionCraftingRecipe(
-                "EXURINGS_CRAFTING",
                 getModItem(UtilitiesInExcess.ID, "heavenly_ring_fairy", 1, 0),
-                4,
-                new AspectList().add(Aspect.EXCHANGE, 50).add(Aspect.FLIGHT, 50).add(Aspect.AURA, 50),
-                getModItem(UtilitiesInExcess.ID, "heavenly_ring_magic", 1, 0),
-                getModItem(Thaumcraft.ID, "ItemResource", 1, 14),
-                getModItem(TwilightForest.ID, "item.critter", 1, 0),
-                getModItem(TwilightForest.ID, "item.critter", 1, 1));
-        TCHelper.addInfusionCraftingRecipe(
-                "EXURINGS_CRAFTING",
                 getModItem(UtilitiesInExcess.ID, "heavenly_ring_dragon", 1, 0),
-                4,
-                new AspectList().add(Aspect.EXCHANGE, 50).add(Aspect.BEAST, 50).add(DarkAspects.NETHER, 50),
-                getModItem(UtilitiesInExcess.ID, "heavenly_ring_magic", 1, 0),
-                getModItem(Thaumcraft.ID, "ItemResource", 1, 14),
-                new ItemStack(Blocks.dragon_egg),
-                getModItem(Botania.ID, "manaResource", 1, 9));
-        TCHelper.addInfusionCraftingRecipe(
-                "EXURINGS_CRAFTING",
-                getModItem(UtilitiesInExcess.ID, "heavenly_ring_metal", 1, 0),
-                4,
-                new AspectList().add(Aspect.EXCHANGE, 50).add(Aspect.METAL, 50).add(Aspect.GREED, 50),
-                getModItem(UtilitiesInExcess.ID, "heavenly_ring_magic", 1, 0),
-                getModItem(Thaumcraft.ID, "ItemResource", 1, 14),
-                OrePrefixes.foil.get(Materials.RoseGold),
-                OrePrefixes.foil.get(Materials.RoseGold));
-        // Weird pointless inbetween research
+                getModItem(UtilitiesInExcess.ID, "heavenly_ring_metal", 1, 0) };
+
+        for (ItemStack ringInput : heavenlyRingInputs) {
+            // Feather Ring
+            ThaumcraftApi.addArcaneCraftingRecipe(
+                    "EXURINGS_CRAFTING",
+                    getModItem(UtilitiesInExcess.ID, "heavenly_ring_feather", 1, 0),
+                    new AspectList().add(Aspect.AIR, 100).add(Aspect.ORDER, 100),
+                    " s ",
+                    "frf",
+                    " s ",
+                    'r',
+                    ringInput.copy(),
+                    's',
+                    getModItem(Thaumcraft.ID, "ItemResource", 1, 14),
+                    'f',
+                    getModItem(TwilightForest.ID, "item.tfFeather", 1, 0));
+
+            // Fairy Ring
+            ThaumcraftApi.addArcaneCraftingRecipe(
+                    "EXURINGS_CRAFTING",
+                    getModItem(UtilitiesInExcess.ID, "heavenly_ring_fairy", 1, 0),
+                    new AspectList().add(Aspect.AIR, 100).add(Aspect.WATER, 100),
+                    " s ",
+                    "frp",
+                    " s ",
+                    'r',
+                    ringInput.copy(),
+                    's',
+                    getModItem(Thaumcraft.ID, "ItemResource", 1, 14),
+                    'f',
+                    getModItem(Botania.ID, "flower", 1, 6),
+                    'p',
+                    getModItem(Botania.ID, "flower", 1, 10));
+
+            // Dragon Ring
+            ThaumcraftApi.addArcaneCraftingRecipe(
+                    "EXURINGS_CRAFTING",
+                    getModItem(UtilitiesInExcess.ID, "heavenly_ring_dragon", 1, 0),
+                    new AspectList().add(Aspect.AIR, 100).add(Aspect.FIRE, 100),
+                    " s ",
+                    "frf",
+                    " s ",
+                    'r',
+                    ringInput.copy(),
+                    's',
+                    getModItem(Thaumcraft.ID, "ItemResource", 1, 14),
+                    'f',
+                    getModItem(Botania.ID, "manaResource", 1, 9));
+
+            // Metal Ring
+            ThaumcraftApi.addArcaneCraftingRecipe(
+                    "EXURINGS_CRAFTING",
+                    getModItem(UtilitiesInExcess.ID, "heavenly_ring_metal", 1, 0),
+                    new AspectList().add(Aspect.AIR, 100).add(Aspect.EARTH, 100),
+                    " s ",
+                    "frf",
+                    " s ",
+                    'r',
+                    ringInput.copy(),
+                    's',
+                    getModItem(Thaumcraft.ID, "ItemResource", 1, 14),
+                    'f',
+                    "plateThaumium");
+
+            // Magic Ring
+            ThaumcraftApi.addArcaneCraftingRecipe(
+                    "EXURINGS_CRAFTING",
+                    getModItem(UtilitiesInExcess.ID, "heavenly_ring_magic", 1, 0),
+                    new AspectList().add(Aspect.AIR, 100).add(Aspect.ENTROPY, 100),
+                    " s ",
+                    "arn",
+                    " s ",
+                    'r',
+                    ringInput.copy(),
+                    's',
+                    getModItem(Thaumcraft.ID, "ItemResource", 1, 14),
+                    'n',
+                    getModItem(Thaumcraft.ID, "ItemResource", 1, 1),
+                    'a',
+                    getModItem(Thaumcraft.ID, "ItemResource", 1, 0));
+        }
+
         new ResearchItem(
-                "EXURINGS",
-                "ARTIFICE",
-                new AspectList().add(Aspect.MAGIC, 10).add(Aspect.FLIGHT, 10).add(Aspect.WEATHER, 100)
-                        .add(TCAspects.NEBRISUM.getAspect(), 10).add(Aspect.MOTION, 10).add(Lucrum.ULTRA_DEATH, 10),
-                1,
-                -5,
-                3,
-                getModItem(TinkerConstruct.ID, "travelWings", 1, 0)).setRound().setConcealed()
-                        .setParentsHidden("INFUSION")
-                        .setPages(
-                                new ResearchPage("tc.research_page.EXURINGS.1"),
-                                new ResearchPage("tc.research_page.EXURINGS.2"),
-                                new ResearchPage("tc.research_page.EXURINGS.3"),
-                                new ResearchPage("tc.research_page.EXURINGS.4"),
-                                new ResearchPage("tc.research_page.EXURINGS.5"),
-                                new ResearchPage("tc.research_page.EXURINGS.6"))
-                        .registerResearchItem();
-        new ResearchItem(
                 "EXURINGS_CRAFTING",
-                "ARTIFICE",
-                new AspectList().add(Aspect.MAGIC, 10).add(Aspect.FLIGHT, 10).add(Aspect.WEATHER, 10)
-                        .add(TCAspects.NEBRISUM.getAspect(), 10).add(Aspect.MOTION, 10).add(Lucrum.ULTRA_DEATH, 10),
-                -1,
-                -5,
+                "NEWHORIZONS",
+                new AspectList().add(Aspect.MAGIC, 20).add(Aspect.FLIGHT, 20).add(Aspect.TOOL, 10).add(Aspect.GREED, 5)
+                        .add(Aspect.AIR, 5),
+                0,
+                8,
                 3,
-                getModItem(UtilitiesInExcess.ID, "heavenly_ring_feather", 1, 0)).setParents("EXURINGS").setConcealed()
+                getModItem(UtilitiesInExcess.ID, "heavenly_ring_magic", 1, 0))
+                        .setParents("ICHORIUM", "BH_ALFHEIM", "ANGELBLOCK", "ALCHEMICCHEMSTRYSET").setConcealed()
                         .registerResearchItem();
+
         ThaumcraftApi.addWarpToResearch("EXURINGS_CRAFTING", 16);
+
         TCHelper.addResearchPage("EXURINGS_CRAFTING", new ResearchPage("tc.research_page.EXURINGS_CRAFTING.1"));
-        TCHelper.addResearchPage(
-                "EXURINGS_CRAFTING",
-                new ResearchPage(
-                        TCHelper.findInfusionRecipe(getModItem(UtilitiesInExcess.ID, "heavenly_ring_magic", 1, 0))));
+        TCHelper.addResearchPage("EXURINGS_CRAFTING", new ResearchPage(heavenlyRecipe));
         TCHelper.addResearchPage("EXURINGS_CRAFTING", new ResearchPage("tc.research_page.EXURINGS_CRAFTING.2"));
+
         TCHelper.addResearchPage(
                 "EXURINGS_CRAFTING",
                 new ResearchPage(
-                        TCHelper.findInfusionRecipe(getModItem(UtilitiesInExcess.ID, "heavenly_ring_feather", 1, 0))));
+                        TCHelper.findArcaneRecipe(getModItem(UtilitiesInExcess.ID, "heavenly_ring_feather", 1, 0))));
         TCHelper.addResearchPage(
                 "EXURINGS_CRAFTING",
                 new ResearchPage(
-                        TCHelper.findInfusionRecipe(getModItem(UtilitiesInExcess.ID, "heavenly_ring_fairy", 1, 0))));
+                        TCHelper.findArcaneRecipe(getModItem(UtilitiesInExcess.ID, "heavenly_ring_fairy", 1, 0))));
         TCHelper.addResearchPage(
                 "EXURINGS_CRAFTING",
                 new ResearchPage(
-                        TCHelper.findInfusionRecipe(getModItem(UtilitiesInExcess.ID, "heavenly_ring_dragon", 1, 0))));
+                        TCHelper.findArcaneRecipe(getModItem(UtilitiesInExcess.ID, "heavenly_ring_dragon", 1, 0))));
         TCHelper.addResearchPage(
                 "EXURINGS_CRAFTING",
                 new ResearchPage(
-                        TCHelper.findInfusionRecipe(getModItem(UtilitiesInExcess.ID, "heavenly_ring_metal", 1, 0))));
-    }
+                        TCHelper.findArcaneRecipe(getModItem(UtilitiesInExcess.ID, "heavenly_ring_metal", 1, 0))));
+        TCHelper.addResearchPage(
+                "EXURINGS_CRAFTING",
+                new ResearchPage(
+                        TCHelper.findArcaneRecipe(getModItem(UtilitiesInExcess.ID, "heavenly_ring_magic", 1, 0))));
 
-    private static class FilterRecipe extends ShapelessOreRecipe {
-
-        private final Map<String, NBTBase> NBTToUpdate;
-
-        public FilterRecipe(ItemStack result, Map<String, NBTBase> NBTToUpdate, Object recipeModifier) {
-            super(result, result, recipeModifier);
-            this.NBTToUpdate = NBTToUpdate;
-        }
-
-        @Override
-        public ItemStack getRecipeOutput() {
-            ItemStack stack = super.getRecipeOutput();
-            if (stack.stackTagCompound == null && !NBTToUpdate.isEmpty()) {
-                for (Map.Entry<String, NBTBase> entry : NBTToUpdate.entrySet())
-                    stack.setTagInfo(entry.getKey(), entry.getValue());
-            }
-            return stack;
-        }
-
-        @Override
-        public ItemStack getCraftingResult(InventoryCrafting crafting) {
-            ItemStack result = super.getCraftingResult(crafting);
-            for (int i = 0, imax = crafting.getSizeInventory(); i < imax; i++) {
-                ItemStack stack = crafting.getStackInSlot(i);
-                if (stack != null && stack.isItemEqual(result)) {
-                    result.stackTagCompound = stack.stackTagCompound;
-                    for (Map.Entry<String, NBTBase> entry : NBTToUpdate.entrySet())
-                        result.setTagInfo(entry.getKey(), entry.getValue());
-                    break;
-                }
-            }
-            return result;
-        }
     }
 }

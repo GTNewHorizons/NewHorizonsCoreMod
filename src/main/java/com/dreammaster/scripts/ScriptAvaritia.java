@@ -370,8 +370,7 @@ public class ScriptAvaritia implements IScriptLoader {
                 'b',
                 getModItem(UniversalSingularities.ID, "universal.enderIO.singularity", 1, 7),
                 'c',
-                // TODO: figure out what we're doing with universal singularities
-                getModItem(UniversalSingularities.ID, "universal.extraUtilities.singularity", 1, 0),
+                getModItem(UniversalSingularities.ID, "universal.utilitiesinexcess.singularity", 1, 0),
                 'd',
                 getModItem(UtilitiesInExcess.ID, "bedrockium_block", 1, 0),
                 'e',
