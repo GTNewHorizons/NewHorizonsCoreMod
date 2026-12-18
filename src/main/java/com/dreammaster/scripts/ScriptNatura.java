@@ -31,6 +31,7 @@ import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.objects.OreDictItemStack;
+import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 
 public class ScriptNatura implements IScriptLoader {
@@ -41,8 +42,8 @@ public class ScriptNatura implements IScriptLoader {
     }
 
     @Override
-    public List<String> getDependencies() {
-        return Arrays.asList(Mods.Natura.ID, PamsHarvestCraft.ID);
+    public List<Mods> getDependencies() {
+        return Arrays.asList(Mods.Natura, PamsHarvestCraft);
     }
 
     @Override
@@ -2522,134 +2523,134 @@ public class ScriptNatura implements IScriptLoader {
                 .fluidInputs(FluidRegistry.getFluidStack("molten.blaze", 432)).duration(10 * SECONDS)
                 .eut(TierEU.RECIPE_MV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(Natura.ID, "planks", 6, 0), getModItem(Minecraft.ID, "book", 3, 0))
+                .itemInputs(getModItem(Natura.ID, "planks", 6, 0), getModItem(Minecraft.ID, "book", 3, 0)).circuit(2)
                 .itemOutputs(getModItem(Natura.ID, "Natura.bookshelf", 1, 0)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(Natura.ID, "planks", 6, 1), getModItem(Minecraft.ID, "book", 3, 0))
+                .itemInputs(getModItem(Natura.ID, "planks", 6, 1), getModItem(Minecraft.ID, "book", 3, 0)).circuit(2)
                 .itemOutputs(getModItem(Natura.ID, "Natura.bookshelf", 1, 1)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(Natura.ID, "planks", 6, 2), getModItem(Minecraft.ID, "book", 3, 0))
+                .itemInputs(getModItem(Natura.ID, "planks", 6, 2), getModItem(Minecraft.ID, "book", 3, 0)).circuit(2)
                 .itemOutputs(getModItem(Natura.ID, "Natura.bookshelf", 1, 2)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(Natura.ID, "planks", 6, 3), getModItem(Minecraft.ID, "book", 3, 0))
+                .itemInputs(getModItem(Natura.ID, "planks", 6, 3), getModItem(Minecraft.ID, "book", 3, 0)).circuit(2)
                 .itemOutputs(getModItem(Natura.ID, "Natura.bookshelf", 1, 3)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(Natura.ID, "planks", 6, 4), getModItem(Minecraft.ID, "book", 3, 0))
+                .itemInputs(getModItem(Natura.ID, "planks", 6, 4), getModItem(Minecraft.ID, "book", 3, 0)).circuit(2)
                 .itemOutputs(getModItem(Natura.ID, "Natura.bookshelf", 1, 4)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(Natura.ID, "planks", 6, 5), getModItem(Minecraft.ID, "book", 3, 0))
+                .itemInputs(getModItem(Natura.ID, "planks", 6, 5), getModItem(Minecraft.ID, "book", 3, 0)).circuit(2)
                 .itemOutputs(getModItem(Natura.ID, "Natura.bookshelf", 1, 5)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(Natura.ID, "planks", 6, 6), getModItem(Minecraft.ID, "book", 3, 0))
+                .itemInputs(getModItem(Natura.ID, "planks", 6, 6), getModItem(Minecraft.ID, "book", 3, 0)).circuit(2)
                 .itemOutputs(getModItem(Natura.ID, "Natura.bookshelf", 1, 6)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(Natura.ID, "planks", 6, 7), getModItem(Minecraft.ID, "book", 3, 0))
+                .itemInputs(getModItem(Natura.ID, "planks", 6, 7), getModItem(Minecraft.ID, "book", 3, 0)).circuit(2)
                 .itemOutputs(getModItem(Natura.ID, "Natura.bookshelf", 1, 7)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(Natura.ID, "planks", 6, 8), getModItem(Minecraft.ID, "book", 3, 0))
+                .itemInputs(getModItem(Natura.ID, "planks", 6, 8), getModItem(Minecraft.ID, "book", 3, 0)).circuit(2)
                 .itemOutputs(getModItem(Natura.ID, "Natura.bookshelf", 1, 8)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(Natura.ID, "planks", 6, 9), getModItem(Minecraft.ID, "book", 3, 0))
+                .itemInputs(getModItem(Natura.ID, "planks", 6, 9), getModItem(Minecraft.ID, "book", 3, 0)).circuit(2)
                 .itemOutputs(getModItem(Natura.ID, "Natura.bookshelf", 1, 9)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(Natura.ID, "planks", 6, 10), getModItem(Minecraft.ID, "book", 3, 0))
+                .itemInputs(getModItem(Natura.ID, "planks", 6, 10), getModItem(Minecraft.ID, "book", 3, 0)).circuit(2)
                 .itemOutputs(getModItem(Natura.ID, "Natura.bookshelf", 1, 10)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(Natura.ID, "planks", 6, 11), getModItem(Minecraft.ID, "book", 3, 0))
+                .itemInputs(getModItem(Natura.ID, "planks", 6, 11), getModItem(Minecraft.ID, "book", 3, 0)).circuit(2)
                 .itemOutputs(getModItem(Natura.ID, "Natura.bookshelf", 1, 11)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(Natura.ID, "planks", 6, 12), getModItem(Minecraft.ID, "book", 3, 0))
+                .itemInputs(getModItem(Natura.ID, "planks", 6, 12), getModItem(Minecraft.ID, "book", 3, 0)).circuit(2)
                 .itemOutputs(getModItem(Natura.ID, "Natura.bookshelf", 1, 12)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Wood, 2L),
                         getModItem(Natura.ID, "planks", 2, 0))
-                .itemOutputs(getModItem(Natura.ID, "fenceGate.eucalyptus", 1, 0)).duration(15 * SECONDS)
+                .circuit(1).itemOutputs(getModItem(Natura.ID, "fenceGate.eucalyptus", 1, 0)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_ULV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Wood, 2L),
                         getModItem(Natura.ID, "planks", 2, 1))
-                .itemOutputs(getModItem(Natura.ID, "fenceGate.sakura", 1, 0)).duration(15 * SECONDS)
+                .circuit(1).itemOutputs(getModItem(Natura.ID, "fenceGate.sakura", 1, 0)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_ULV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Wood, 2L),
                         getModItem(Natura.ID, "planks", 2, 2))
-                .itemOutputs(getModItem(Natura.ID, "fenceGate.ghostwood", 1, 0)).duration(15 * SECONDS)
+                .circuit(1).itemOutputs(getModItem(Natura.ID, "fenceGate.ghostwood", 1, 0)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_ULV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Wood, 2L),
                         getModItem(Natura.ID, "planks", 2, 3))
-                .itemOutputs(getModItem(Natura.ID, "fenceGate.redwood", 1, 0)).duration(15 * SECONDS)
+                .circuit(1).itemOutputs(getModItem(Natura.ID, "fenceGate.redwood", 1, 0)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_ULV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Wood, 2L),
                         getModItem(Natura.ID, "planks", 2, 4))
-                .itemOutputs(getModItem(Natura.ID, "fenceGate.bloodwood", 1, 0)).duration(15 * SECONDS)
+                .circuit(1).itemOutputs(getModItem(Natura.ID, "fenceGate.bloodwood", 1, 0)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_ULV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Wood, 2L),
                         getModItem(Natura.ID, "planks", 2, 5))
-                .itemOutputs(getModItem(Natura.ID, "fenceGate.hopseed", 1, 0)).duration(15 * SECONDS)
+                .circuit(1).itemOutputs(getModItem(Natura.ID, "fenceGate.hopseed", 1, 0)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_ULV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Wood, 2L),
                         getModItem(Natura.ID, "planks", 2, 6))
-                .itemOutputs(getModItem(Natura.ID, "fenceGate.maple", 1, 0)).duration(15 * SECONDS)
+                .circuit(1).itemOutputs(getModItem(Natura.ID, "fenceGate.maple", 1, 0)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_ULV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Wood, 2L),
                         getModItem(Natura.ID, "planks", 2, 7))
-                .itemOutputs(getModItem(Natura.ID, "fenceGate.silverbell", 1, 0)).duration(15 * SECONDS)
+                .circuit(1).itemOutputs(getModItem(Natura.ID, "fenceGate.silverbell", 1, 0)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_ULV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Wood, 2L),
                         getModItem(Natura.ID, "planks", 2, 8))
-                .itemOutputs(getModItem(Natura.ID, "fenceGate.amaranth", 1, 0)).duration(15 * SECONDS)
+                .circuit(1).itemOutputs(getModItem(Natura.ID, "fenceGate.amaranth", 1, 0)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_ULV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Wood, 2L),
                         getModItem(Natura.ID, "planks", 2, 9))
-                .itemOutputs(getModItem(Natura.ID, "fenceGate.tiger", 1, 0)).duration(15 * SECONDS)
+                .circuit(1).itemOutputs(getModItem(Natura.ID, "fenceGate.tiger", 1, 0)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_ULV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Wood, 2L),
                         getModItem(Natura.ID, "planks", 2, 10))
-                .itemOutputs(getModItem(Natura.ID, "fenceGate.willow", 1, 0)).duration(15 * SECONDS)
+                .circuit(1).itemOutputs(getModItem(Natura.ID, "fenceGate.willow", 1, 0)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_ULV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Wood, 2L),
                         getModItem(Natura.ID, "planks", 2, 11))
-                .itemOutputs(getModItem(Natura.ID, "fenceGate.darkwood", 1, 0)).duration(15 * SECONDS)
+                .circuit(1).itemOutputs(getModItem(Natura.ID, "fenceGate.darkwood", 1, 0)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_ULV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Wood, 2L),
                         getModItem(Natura.ID, "planks", 2, 12))
-                .itemOutputs(getModItem(Natura.ID, "fenceGate.fusewood", 1, 0)).duration(15 * SECONDS)
+                .circuit(1).itemOutputs(getModItem(Natura.ID, "fenceGate.fusewood", 1, 0)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_ULV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
@@ -2981,8 +2982,8 @@ public class ScriptNatura implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.eucalyptus", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.eucalyptus", 2, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 3)).duration(2 * SECONDS + 10 * TICKS)
-                .eut(4).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(3)).duration(2 * SECONDS + 10 * TICKS).eut(4)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.eucalyptus", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.eucalyptus", 2, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 1)).duration(1 * SECONDS + 5 * TICKS).eut(4)
@@ -2997,8 +2998,8 @@ public class ScriptNatura implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.sakura", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.sakura", 2, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 3)).duration(2 * SECONDS + 10 * TICKS)
-                .eut(4).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(3)).duration(2 * SECONDS + 10 * TICKS).eut(4)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.sakura", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.sakura", 2, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 1)).duration(1 * SECONDS + 5 * TICKS).eut(4)
@@ -3013,8 +3014,8 @@ public class ScriptNatura implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.ghostwood", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.ghostwood", 2, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 3)).duration(2 * SECONDS + 10 * TICKS)
-                .eut(4).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(3)).duration(2 * SECONDS + 10 * TICKS).eut(4)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.ghostwood", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.ghostwood", 2, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 1)).duration(1 * SECONDS + 5 * TICKS).eut(4)
@@ -3029,8 +3030,8 @@ public class ScriptNatura implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.redwood", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.redwood", 2, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 3)).duration(2 * SECONDS + 10 * TICKS)
-                .eut(4).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(3)).duration(2 * SECONDS + 10 * TICKS).eut(4)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.redwood", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.redwood", 2, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 1)).duration(1 * SECONDS + 5 * TICKS).eut(4)
@@ -3045,8 +3046,8 @@ public class ScriptNatura implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.bloodwood", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.bloodwood", 2, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 3)).duration(2 * SECONDS + 10 * TICKS)
-                .eut(4).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(3)).duration(2 * SECONDS + 10 * TICKS).eut(4)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.bloodwood", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.bloodwood", 2, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 1)).duration(1 * SECONDS + 5 * TICKS).eut(4)
@@ -3061,8 +3062,8 @@ public class ScriptNatura implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.hopseed", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.hopseed", 2, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 3)).duration(2 * SECONDS + 10 * TICKS)
-                .eut(4).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(3)).duration(2 * SECONDS + 10 * TICKS).eut(4)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.hopseed", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.hopseed", 2, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 1)).duration(1 * SECONDS + 5 * TICKS).eut(4)
@@ -3076,9 +3077,8 @@ public class ScriptNatura implements IScriptLoader {
                 .fluidInputs(FluidRegistry.getFluidStack("water", 4)).duration(2 * SECONDS + 10 * TICKS).eut(4)
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.maple", 1, 0))
-                .itemOutputs(getModItem(Natura.ID, "button.maple", 2, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 3)).duration(2 * SECONDS + 10 * TICKS)
-                .eut(4).addTo(cutterRecipes);
+                .itemOutputs(getModItem(Natura.ID, "button.maple", 2, 0)).fluidInputs(GTModHandler.getDistilledWater(3))
+                .duration(2 * SECONDS + 10 * TICKS).eut(4).addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.maple", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.maple", 2, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 1)).duration(1 * SECONDS + 5 * TICKS).eut(4)
@@ -3093,8 +3093,8 @@ public class ScriptNatura implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.silverbell", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.silverbell", 2, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 3)).duration(2 * SECONDS + 10 * TICKS)
-                .eut(4).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(3)).duration(2 * SECONDS + 10 * TICKS).eut(4)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.silverbell", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.silverbell", 2, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 1)).duration(1 * SECONDS + 5 * TICKS).eut(4)
@@ -3109,8 +3109,8 @@ public class ScriptNatura implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.amaranth", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.amaranth", 2, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 3)).duration(2 * SECONDS + 10 * TICKS)
-                .eut(4).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(3)).duration(2 * SECONDS + 10 * TICKS).eut(4)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.amaranth", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.amaranth", 2, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 1)).duration(1 * SECONDS + 5 * TICKS).eut(4)
@@ -3124,9 +3124,8 @@ public class ScriptNatura implements IScriptLoader {
                 .fluidInputs(FluidRegistry.getFluidStack("water", 4)).duration(2 * SECONDS + 10 * TICKS).eut(4)
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.tiger", 1, 0))
-                .itemOutputs(getModItem(Natura.ID, "button.tiger", 2, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 3)).duration(2 * SECONDS + 10 * TICKS)
-                .eut(4).addTo(cutterRecipes);
+                .itemOutputs(getModItem(Natura.ID, "button.tiger", 2, 0)).fluidInputs(GTModHandler.getDistilledWater(3))
+                .duration(2 * SECONDS + 10 * TICKS).eut(4).addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.tiger", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.tiger", 2, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 1)).duration(1 * SECONDS + 5 * TICKS).eut(4)
@@ -3141,8 +3140,8 @@ public class ScriptNatura implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.willow", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.willow", 2, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 3)).duration(2 * SECONDS + 10 * TICKS)
-                .eut(4).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(3)).duration(2 * SECONDS + 10 * TICKS).eut(4)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.willow", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.willow", 2, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 1)).duration(1 * SECONDS + 5 * TICKS).eut(4)
@@ -3157,8 +3156,8 @@ public class ScriptNatura implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.darkwood", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.darkwood", 2, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 3)).duration(2 * SECONDS + 10 * TICKS)
-                .eut(4).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(3)).duration(2 * SECONDS + 10 * TICKS).eut(4)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.darkwood", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.darkwood", 2, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 1)).duration(1 * SECONDS + 5 * TICKS).eut(4)
@@ -3173,8 +3172,8 @@ public class ScriptNatura implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.fusewood", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.fusewood", 2, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 3)).duration(2 * SECONDS + 10 * TICKS)
-                .eut(4).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(3)).duration(2 * SECONDS + 10 * TICKS).eut(4)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "pressureplate.fusewood", 1, 0))
                 .itemOutputs(getModItem(Natura.ID, "button.fusewood", 2, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 1)).duration(1 * SECONDS + 5 * TICKS).eut(4)
@@ -3193,8 +3192,7 @@ public class ScriptNatura implements IScriptLoader {
                 .itemOutputs(
                         getModItem(Natura.ID, "planks", 4, 3),
                         GTOreDictUnificator.get(OrePrefixes.dust, Materials.Wood, 2L))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 3)).duration(20 * SECONDS).eut(4)
-                .addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(3)).duration(20 * SECONDS).eut(4).addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "redwood", 1, 0))
                 .itemOutputs(
                         getModItem(Natura.ID, "planks", 6, 3),

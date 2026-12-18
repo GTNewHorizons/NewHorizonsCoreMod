@@ -10,10 +10,15 @@ import net.minecraft.enchantment.Enchantment;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.IRecipe;
+import net.minecraft.nbt.JsonToNBT;
+import net.minecraft.nbt.NBTTagCompound;
 
 import org.apache.commons.lang3.ArrayUtils;
 
 import com.dreammaster.main.MainRegistry;
+import com.gtnewhorizons.tcwands.api.TCWandAPI;
+import com.gtnewhorizons.tcwands.api.wrappers.AbstractWandWrapper;
+import com.gtnewhorizons.tcwands.api.wrappers.CapWrapper;
 
 import gregtech.api.objects.ItemData;
 import gregtech.api.util.GTUtility;
@@ -28,6 +33,8 @@ import thaumcraft.api.research.ResearchCategories;
 import thaumcraft.api.research.ResearchCategoryList;
 import thaumcraft.api.research.ResearchItem;
 import thaumcraft.api.research.ResearchPage;
+import thaumcraft.api.wands.WandCap;
+import thaumcraft.api.wands.WandRod;
 
 public class TCHelper {
 
@@ -187,6 +194,10 @@ public class TCHelper {
     }
 
     public static void refreshResearchPages(final String research) {
+        refreshResearchPages(research, false);
+    }
+
+    public static void refreshResearchPages(final String research, final boolean ignoreNBT) {
         ResearchItem target = ResearchCategories.getResearch(research);
         if (target == null) {
             MainRegistry.LOGGER.warn("Tried to refresh pages for null Thaumcraft research \"{}\"", research);
@@ -199,7 +210,7 @@ public class TCHelper {
                     final ItemStack outputSearched = recipe.getRecipeOutput();
                     for (IRecipe theCraft : CraftingManager.getInstance().getRecipeList()) {
                         final ItemStack output = theCraft.getRecipeOutput();
-                        if (output != null && GTUtility.areStacksEqual(output, outputSearched)) {
+                        if (output != null && GTUtility.areStacksEqual(output, outputSearched, ignoreNBT)) {
                             pages[x] = new ResearchPage(theCraft);
                             break;
                         }
@@ -209,7 +220,7 @@ public class TCHelper {
                     for (Object craft : ThaumcraftApi.getCraftingRecipes()) {
                         if (craft instanceof IArcaneRecipe arcaneRecipe) {
                             final ItemStack output = arcaneRecipe.getRecipeOutput();
-                            if (output != null && GTUtility.areStacksEqual(output, outputSearched)) {
+                            if (output != null && GTUtility.areStacksEqual(output, outputSearched, ignoreNBT)) {
                                 pages[x] = new ResearchPage(arcaneRecipe);
                                 break;
                             }
@@ -220,7 +231,7 @@ public class TCHelper {
                     for (Object craft : ThaumcraftApi.getCraftingRecipes()) {
                         if (craft instanceof CrucibleRecipe crucibleRecipe) {
                             final ItemStack output = crucibleRecipe.getRecipeOutput();
-                            if (output != null && GTUtility.areStacksEqual(output, outputSearched)) {
+                            if (output != null && GTUtility.areStacksEqual(output, outputSearched, ignoreNBT)) {
                                 pages[x] = new ResearchPage(crucibleRecipe);
                                 break;
                             }
@@ -232,7 +243,7 @@ public class TCHelper {
                             if (craft instanceof InfusionRecipe theCraft) {
                                 final Object output = theCraft.getRecipeOutput();
                                 if (output instanceof ItemStack stack
-                                        && GTUtility.areStacksEqual(stack, outputSearched)) {
+                                        && GTUtility.areStacksEqual(stack, outputSearched, ignoreNBT)) {
                                     pages[x] = new ResearchPage(theCraft);
                                     break;
                                 }
@@ -341,12 +352,16 @@ public class TCHelper {
         });
     }
 
-    @SuppressWarnings("unchecked")
     public static void removeInfusionRecipe(final ItemStack output) {
+        removeInfusionRecipe(output, false);
+    }
+
+    @SuppressWarnings("unchecked")
+    public static void removeInfusionRecipe(final ItemStack output, final boolean ignoreNBT) {
         ThaumcraftApi.getCraftingRecipes().removeIf(recipe -> {
             if (recipe instanceof InfusionRecipe infusionRecipe) {
                 final Object object = infusionRecipe.getRecipeOutput();
-                return object instanceof ItemStack stack && GTUtility.areStacksEqual(stack, output);
+                return object instanceof ItemStack stack && GTUtility.areStacksEqual(stack, output, ignoreNBT);
             }
             return false;
         });
@@ -422,5 +437,42 @@ public class TCHelper {
     public static AspectList equalPrimalList(int size) {
         return new AspectList().add(Aspect.AIR, size).add(Aspect.FIRE, size).add(Aspect.WATER, size)
                 .add(Aspect.EARTH, size).add(Aspect.ORDER, size).add(Aspect.ENTROPY, size);
+    }
+
+    /**
+     * Uses TCWandAPI to get wand for recipe purposes.
+     *
+     * @param rod
+     * @param cap
+     * @param isScepter
+     * @return An ItemStack representing the wand
+     */
+    public static ItemStack getWand(WandRod rod, WandCap cap, boolean isScepter) {
+        AbstractWandWrapper wandWrapper = TCWandAPI.getWrapperForRod(rod, isScepter);
+        CapWrapper capWrapper = TCWandAPI.getWrapperForCap(cap);
+        return wandWrapper.getItem(capWrapper);
+    }
+
+    /**
+     * Uses TCWandAPI to get wand for recipe purposes.
+     *
+     * @param rod
+     * @param cap
+     * @param isScepter
+     * @param nbt       Overwrites entire NBT
+     * @return An ItemStack representing the wand
+     */
+    public static ItemStack getWand(WandRod rod, WandCap cap, boolean isScepter, String nbt) {
+        ItemStack stack = getWand(rod, cap, isScepter);
+        if (nbt == null || nbt.isEmpty()) return stack;
+
+        try {
+            NBTTagCompound jsonTag = (NBTTagCompound) JsonToNBT.func_150315_a(nbt);
+            stack.setTagCompound(jsonTag);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
+        return stack;
     }
 }

@@ -13,13 +13,14 @@ import java.util.List;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidRegistry;
 
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
+import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTRecipeBuilder;
 
@@ -31,8 +32,8 @@ public class ScriptFether implements IScriptLoader {
     }
 
     @Override
-    public List<String> getDependencies() {
-        return Collections.singletonList(Fether.ID);
+    public List<Mods> getDependencies() {
+        return Collections.singletonList(Fether);
     }
 
     @Override
@@ -176,9 +177,8 @@ public class ScriptFether implements IScriptLoader {
                 .duration(5 * SECONDS).eut(TierEU.RECIPE_LV / 2).addTo(cutterRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(new ItemStack(Blocks.stone_slab, 1, 7))
-                .itemOutputs(getModItem(Fether.ID, "quartz_ingot", 2, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 3)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV / 2).addTo(cutterRecipes);
+                .itemOutputs(getModItem(Fether.ID, "quartz_ingot", 2, 0)).fluidInputs(GTModHandler.getDistilledWater(3))
+                .duration(5 * SECONDS).eut(TierEU.RECIPE_LV / 2).addTo(cutterRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(new ItemStack(Blocks.stone_slab, 1, 7))
                 .itemOutputs(getModItem(Fether.ID, "quartz_ingot", 2, 0)).fluidInputs(Materials.Lubricant.getFluid(1))
@@ -195,7 +195,7 @@ public class ScriptFether implements IScriptLoader {
                 .itemOutputs(getModItem(Fether.ID, "nether_log", 1, 2)).duration(6 * SECONDS).eut(80)
                 .addTo(extruderRecipes);
         GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(Fether.ID, "nether_log", 1, 0), ItemList.Shape_Extruder_Block.get(0L))
+                .itemInputs(getModItem(Fether.ID, "nether_log", 1, 1), ItemList.Shape_Extruder_Block.get(0L))
                 .itemOutputs(getModItem(Fether.ID, "nether_log", 1, 3)).duration(6 * SECONDS).eut(80)
                 .addTo(extruderRecipes);
 

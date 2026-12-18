@@ -52,6 +52,7 @@ import fox.spiteful.avaritia.crafting.ExtremeCraftingManager;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.objects.OreDictItemStack;
@@ -66,26 +67,26 @@ public class ScriptEnderIO implements IScriptLoader {
     }
 
     @Override
-    public List<String> getDependencies() {
+    public List<Mods> getDependencies() {
         return Arrays.asList(
-                AppliedEnergistics2.ID,
-                Avaritia.ID,
-                Backpack.ID,
-                Botania.ID,
-                BuildCraftFactory.ID,
-                DraconicEvolution.ID,
-                EnderIO.ID,
-                UtilitiesInExcess.ID,
-                FloodLights.ID,
-                GraviSuite.ID,
-                HardcoreEnderExpansion.ID,
-                IndustrialCraft2.ID,
-                MagicBees.ID,
-                OpenBlocks.ID,
-                ProjectRedIllumination.ID,
-                ProjectRedIntegration.ID,
-                Thaumcraft.ID,
-                ThaumicExploration.ID);
+                AppliedEnergistics2,
+                Avaritia,
+                Backpack,
+                Botania,
+                BuildCraftFactory,
+                DraconicEvolution,
+                EnderIO,
+                UtilitiesInExcess,
+                FloodLights,
+                GraviSuite,
+                HardcoreEnderExpansion,
+                IndustrialCraft2,
+                MagicBees,
+                OpenBlocks,
+                ProjectRedIllumination,
+                ProjectRedIntegration,
+                Thaumcraft,
+                ThaumicExploration);
     }
 
     @Override
@@ -1610,6 +1611,38 @@ public class ScriptEnderIO implements IScriptLoader {
                 .eut(TierEU.RECIPE_LuV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
+                        GTOreDictUnificator.get(OrePrefixes.pipeMedium, Materials.NiobiumTitanium, 8L),
+                        GTOreDictUnificator.get(OrePrefixes.plate, Materials.PrismaticNaquadah, 8L),
+                        ItemList.FluidRegulator_ZPM.get(1L))
+                .itemOutputs(getModItem(EnderIO.ID, "itemLiquidConduit", 8, 7))
+                .fluidInputs(FluidRegistry.getFluidStack("molten.polybenzimidazole", 2304)).duration(40 * SECONDS)
+                .eut(TierEU.RECIPE_UV).addTo(assemblerRecipes);
+        GTValues.RA.stdBuilder()
+                .itemInputs(
+                        GTOreDictUnificator.get(OrePrefixes.pipeMedium, Materials.Infinity, 16L),
+                        GTOreDictUnificator.get(OrePrefixes.plate, Materials.ElectrumFlux, 16L),
+                        ItemList.FluidRegulator_UHV.get(1L))
+                .itemOutputs(getModItem(EnderIO.ID, "itemLiquidConduit", 16, 8))
+                .fluidInputs(FluidRegistry.getFluidStack("molten.polybenzimidazole", 9216)).duration(80 * SECONDS)
+                .eut(TierEU.RECIPE_UEV).addTo(assemblerRecipes);
+        GTValues.RA.stdBuilder()
+                .itemInputs(
+                        GTOreDictUnificator.get(OrePrefixes.pipeMedium, Materials.DraconiumAwakened, 32L),
+                        GTOreDictUnificator.get(OrePrefixes.plate, Materials.TranscendentMetal, 32L),
+                        ItemList.FluidRegulator_UIV.get(1L))
+                .itemOutputs(getModItem(EnderIO.ID, "itemLiquidConduit", 32, 9))
+                .fluidInputs(Materials.RadoxPolymer.getMolten(18432)).duration(160 * SECONDS).eut(TierEU.RECIPE_UMV)
+                .addTo(assemblerRecipes);
+        GTValues.RA.stdBuilder()
+                .itemInputs(
+                        GTOreDictUnificator.get(OrePrefixes.pipeLarge, Materials.SpaceTime, 64L),
+                        GTOreDictUnificator.get(OrePrefixes.plate, Materials.MHDCSM, 64L),
+                        ItemList.FluidRegulator_UXV.get(1L))
+                .itemOutputs(getModItem(EnderIO.ID, "itemLiquidConduit", 64, 10))
+                .fluidInputs(Materials.RadoxPolymer.getMolten(147456)).duration(320 * SECONDS).eut(TierEU.RECIPE_UXV)
+                .addTo(assemblerRecipes);
+        GTValues.RA.stdBuilder()
+                .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.pipeSmall, Materials.Electrum, 1L),
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.PulsatingIron, 1L))
                 .itemOutputs(getModItem(EnderIO.ID, "itemItemConduit", 1, 0))
@@ -1807,7 +1840,6 @@ public class ScriptEnderIO implements IScriptLoader {
                 .fluidInputs(
                         FluidRegistry.getFluidStack("xpjuice", 1728),
                         FluidRegistry.getFluidStack("hell_blood", 100),
-                        FluidRegistry.getFluidStack("putrescine", 250),
                         FluidRegistry.getFluidStack("binnie.growthmedium", 100),
                         FluidRegistry.getFluidStack("vapor_of_levity", 500),
                         FluidRegistry.getFluidStack("cadaverine", 250))

@@ -51,10 +51,12 @@ import fox.spiteful.avaritia.crafting.ExtremeCraftingManager;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.enums.ToolDictNames;
 import gregtech.api.objects.OreDictItemStack;
+import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 
 public class ScriptStevesCarts implements IScriptLoader {
@@ -65,30 +67,30 @@ public class ScriptStevesCarts implements IScriptLoader {
     }
 
     @Override
-    public List<String> getDependencies() {
+    public List<Mods> getDependencies() {
         return Arrays.asList(
-                Backpack.ID,
-                BiomesOPlenty.ID,
-                Botany.ID,
-                BuildCraftFactory.ID,
-                BuildCraftSilicon.ID,
-                EnderIO.ID,
-                EtFuturumRequiem.ID,
-                ExtraBees.ID,
-                UtilitiesInExcess.ID,
-                Forestry.ID,
-                Gendustry.ID,
-                IndustrialCraft2.ID,
-                IronTanks.ID,
-                Natura.ID,
-                OpenBlocks.ID,
-                ProjectRedExploration.ID,
-                ProjectRedIntegration.ID,
-                Railcraft.ID,
-                StevesCarts2.ID,
-                Thaumcraft.ID,
-                TinkerConstruct.ID,
-                TwilightForest.ID);
+                Backpack,
+                BiomesOPlenty,
+                Botany,
+                BuildCraftFactory,
+                BuildCraftSilicon,
+                EnderIO,
+                EtFuturumRequiem,
+                ExtraBees,
+                UtilitiesInExcess,
+                Forestry,
+                Gendustry,
+                IndustrialCraft2,
+                IronTanks,
+                Natura,
+                OpenBlocks,
+                ProjectRedExploration,
+                ProjectRedIntegration,
+                Railcraft,
+                StevesCarts2,
+                Thaumcraft,
+                TinkerConstruct,
+                TwilightForest);
     }
 
     @Override
@@ -1684,8 +1686,8 @@ public class ScriptStevesCarts implements IScriptLoader {
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(getModItem(Minecraft.ID, "string", 1, 0), getModItem(Minecraft.ID, "gunpowder", 1, 0))
-                .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 43)).duration(2 * SECONDS + 10 * TICKS)
-                .eut(2).addTo(assemblerRecipes);
+                .circuit(4).itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 43))
+                .duration(2 * SECONDS + 10 * TICKS).eut(2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         getModItem(Minecraft.ID, "glass_pane", 7, 0),
@@ -1741,8 +1743,8 @@ public class ScriptStevesCarts implements IScriptLoader {
                 .eut(TierEU.RECIPE_HV).addTo(multiblockChemicalReactorRecipes);
         //
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 21))
-                .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 22)).duration(50 * SECONDS)
-                .eut(TierEU.RECIPE_MV).specialValue(1700).addTo(blastFurnaceRecipes);
+                .itemOutputs(GTOreDictUnificator.get(OrePrefixes.ingot, Materials.Reinforced, 1L))
+                .duration(50 * SECONDS).eut(TierEU.RECIPE_MV).specialValue(1700).addTo(blastFurnaceRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 46))
                 .itemOutputs(GTOreDictUnificator.get(OrePrefixes.ingotHot, Materials.Galgadorian, 1L))
                 .fluidInputs(FluidRegistry.getFluidStack("oxygen", 1000)).duration(1 * MINUTES + 40 * SECONDS)
@@ -1764,8 +1766,8 @@ public class ScriptStevesCarts implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(GTOreDictUnificator.get(OrePrefixes.itemCasing, Materials.Wood, 1L))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 30))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 3)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(3)).duration(5 * SECONDS).eut(TierEU.RECIPE_LV)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(GTOreDictUnificator.get(OrePrefixes.itemCasing, Materials.Wood, 1L))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 30))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 1)).duration(2 * SECONDS + 10 * TICKS)
@@ -1780,8 +1782,8 @@ public class ScriptStevesCarts implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 31))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 30))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 4)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(4)).duration(5 * SECONDS).eut(TierEU.RECIPE_LV)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 31))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 30))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 1)).duration(2 * SECONDS + 10 * TICKS)
@@ -1796,8 +1798,8 @@ public class ScriptStevesCarts implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 32))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 31))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 6)).duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(6)).duration(5 * SECONDS).eut(TierEU.RECIPE_LV)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 32))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 31))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 2)).duration(2 * SECONDS + 10 * TICKS)
@@ -1812,8 +1814,8 @@ public class ScriptStevesCarts implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(GTOreDictUnificator.get(OrePrefixes.itemCasing, Materials.Iron, 1L))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 34))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 6)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(6)).duration(10 * SECONDS).eut(TierEU.RECIPE_LV)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(GTOreDictUnificator.get(OrePrefixes.itemCasing, Materials.Iron, 1L))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 34))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 2)).duration(5 * SECONDS).eut(TierEU.RECIPE_LV)
@@ -1828,8 +1830,8 @@ public class ScriptStevesCarts implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 35))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 34))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 8)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(8)).duration(10 * SECONDS).eut(TierEU.RECIPE_LV)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 35))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 34))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 2)).duration(5 * SECONDS).eut(TierEU.RECIPE_LV)
@@ -1844,8 +1846,8 @@ public class ScriptStevesCarts implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 36))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 35))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 12)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(12)).duration(10 * SECONDS).eut(TierEU.RECIPE_LV)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 36))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 35))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 4)).duration(5 * SECONDS).eut(TierEU.RECIPE_LV)
@@ -1860,8 +1862,8 @@ public class ScriptStevesCarts implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 38))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 37))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 24)).duration(15 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(24)).duration(15 * SECONDS).eut(TierEU.RECIPE_LV)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 38))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 37))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 8)).duration(7 * SECONDS + 10 * TICKS)
@@ -1876,8 +1878,8 @@ public class ScriptStevesCarts implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 39))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 38))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 48)).duration(15 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(48)).duration(15 * SECONDS).eut(TierEU.RECIPE_LV)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 39))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 38))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 16)).duration(7 * SECONDS + 10 * TICKS)
@@ -1892,8 +1894,8 @@ public class ScriptStevesCarts implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 63))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 62))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 12)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(12)).duration(10 * SECONDS).eut(TierEU.RECIPE_LV)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 63))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 62))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 4)).duration(5 * SECONDS).eut(TierEU.RECIPE_LV)
@@ -1908,8 +1910,8 @@ public class ScriptStevesCarts implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(TinkerConstruct.ID, "GlassPane", 1, 0))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 61))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 6)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(6)).duration(10 * SECONDS).eut(TierEU.RECIPE_LV)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(TinkerConstruct.ID, "GlassPane", 1, 0))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 61))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 2)).duration(5 * SECONDS).eut(TierEU.RECIPE_LV)
@@ -1924,8 +1926,8 @@ public class ScriptStevesCarts implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Minecraft.ID, "glass_pane", 1, 0))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 61))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 6)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(6)).duration(10 * SECONDS).eut(TierEU.RECIPE_LV)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(Minecraft.ID, "glass_pane", 1, 0))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 61))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 2)).duration(5 * SECONDS).eut(TierEU.RECIPE_LV)
@@ -1940,8 +1942,8 @@ public class ScriptStevesCarts implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 62))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 61))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 8)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
+                .fluidInputs(GTModHandler.getDistilledWater(8)).duration(10 * SECONDS).eut(TierEU.RECIPE_LV)
+                .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(StevesCarts2.ID, "ModuleComponents", 1, 62))
                 .itemOutputs(getModItem(StevesCarts2.ID, "ModuleComponents", 4, 61))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 2)).duration(5 * SECONDS).eut(TierEU.RECIPE_LV)

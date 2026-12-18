@@ -31,6 +31,7 @@ import goodgenerator.util.ItemRefer;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTOreDictUnificator;
@@ -53,8 +54,8 @@ public class ScriptFoundryRecipes implements IScriptLoader {
     }
 
     @Override
-    public List<String> getDependencies() {
-        return Arrays.asList(UniversalSingularities.ID, EternalSingularity.ID, DraconicEvolution.ID);
+    public List<Mods> getDependencies() {
+        return Arrays.asList(UniversalSingularities, EternalSingularity, DraconicEvolution);
     }
 
     @Override
@@ -234,7 +235,7 @@ public class ScriptFoundryRecipes implements IScriptLoader {
                         ItemList.Timepiece.get(64),
                         GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.Eternity, 64),
                         ItemList.Black_Hole_Closer.get(64), ItemList.Field_Generator_UXV.get(16),
-                        GTOreDictUnificator.get(OrePrefixes.nanite, Materials.MagMatter, 4), ItemList.ZPM6.get(1),
+                        GTOreDictUnificator.get(OrePrefixes.nanite, Materials.MagMatter, 1), ItemList.ZPM6.get(1),
                         GTOreDictUnificator.get(OrePrefixes.gem, Materials.GravitonShard, 1) },
                 new FluidStack[] { Materials.RawStarMatter.getFluid(4_000_000), Materials.Time.getMolten(4_000_000),
                         Materials.Space.getMolten(4_000_000), Materials.PhononMedium.getFluid(1_000_000) },

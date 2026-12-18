@@ -31,12 +31,12 @@ import static gregtech.api.enums.Mods.UtilitiesInExcess;
 import static gregtech.api.enums.Mods.WitchingGadgets;
 import static gregtech.api.recipe.RecipeMaps.alloySmelterRecipes;
 import static gregtech.api.recipe.RecipeMaps.assemblerRecipes;
+import static gregtech.api.recipe.RecipeMaps.chemicalDehydratorRecipes;
 import static gregtech.api.recipe.RecipeMaps.fluidSolidifierRecipes;
 import static gregtech.api.recipe.RecipeMaps.maceratorRecipes;
 import static gregtech.api.util.GTRecipeBuilder.MINUTES;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
 import static gregtech.api.util.GTRecipeBuilder.TICKS;
-import static gtPlusPlus.api.recipe.GTPPRecipeMaps.chemicalDehydratorRecipes;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -58,10 +58,10 @@ import com.dreammaster.tinkersConstruct.TConstructHelper;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 import gregtech.GTMod;
-import gregtech.api.GregTechAPI;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.enums.ToolDictNames;
@@ -85,30 +85,30 @@ public class ScriptTinkersConstruct implements IScriptLoader {
     }
 
     @Override
-    public List<String> getDependencies() {
+    public List<Mods> getDependencies() {
         return Arrays.asList(
-                Backpack.ID,
-                BiomesOPlenty.ID,
-                BloodArsenal.ID,
-                BuildCraftCore.ID,
-                Chisel.ID,
-                ElectroMagicTools.ID,
-                ExtraTrees.ID,
-                UtilitiesInExcess.ID,
-                Forestry.ID,
-                ForgeMicroblocks.ID,
-                GalaxySpace.ID,
-                IguanaTweaksTinkerConstruct.ID,
-                IndustrialCraft2.ID,
-                Mantle.ID,
-                Natura.ID,
-                PamsHarvestCraft.ID,
-                Railcraft.ID,
-                RandomThings.ID,
-                Thaumcraft.ID,
-                TinkerConstruct.ID,
-                TinkersMechworks.ID,
-                WitchingGadgets.ID);
+                Backpack,
+                BiomesOPlenty,
+                BloodArsenal,
+                BuildCraftCore,
+                Chisel,
+                ElectroMagicTools,
+                ExtraTrees,
+                UtilitiesInExcess,
+                Forestry,
+                ForgeMicroblocks,
+                GalaxySpace,
+                IguanaTweaksTinkerConstruct,
+                IndustrialCraft2,
+                Mantle,
+                Natura,
+                PamsHarvestCraft,
+                Railcraft,
+                RandomThings,
+                Thaumcraft,
+                TinkerConstruct,
+                TinkersMechworks,
+                WitchingGadgets);
     }
 
     @Override
@@ -378,15 +378,19 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                 getModItem(TinkerConstruct.ID, "SmelteryNether", 1, 2));
         GTModHandler.addCraftingRecipe(
                 getModItem(TinkerConstruct.ID, "helmetWood", 1, 0),
+                GTModHandler.RecipeBits.BUFFERED,
                 new Object[] { "LLL", "LrL", "   ", 'L', "logWood" });
         GTModHandler.addCraftingRecipe(
                 getModItem(TinkerConstruct.ID, "chestplateWood", 1, 0),
+                GTModHandler.RecipeBits.BUFFERED,
                 new Object[] { "LrL", "LLL", "LLL", 'L', "logWood" });
         GTModHandler.addCraftingRecipe(
                 getModItem(TinkerConstruct.ID, "leggingsWood", 1, 0),
+                GTModHandler.RecipeBits.BUFFERED,
                 new Object[] { "LLL", "LrL", "L L", 'L', "logWood" });
         GTModHandler.addCraftingRecipe(
                 getModItem(TinkerConstruct.ID, "bootsWood", 1, 0),
+                GTModHandler.RecipeBits.BUFFERED,
                 new Object[] { "LrL", "L L", "   ", 'L', "logWood" });
         addShapedRecipe(
                 getModItem(TinkerConstruct.ID, "GlassPane", 2, 0),
@@ -526,6 +530,7 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                 getModItem(TinkerConstruct.ID, "CraftingStation", 1, 0));
         GTModHandler.addCraftingRecipe(
                 getModItem(TinkerConstruct.ID, "ToolStationBlock", 1, 0),
+                GTModHandler.RecipeBits.BUFFERED,
                 new Object[] { "SPS", "SCS", " r ", 'S', "stickWood", 'P',
                         getModItem(TinkerConstruct.ID, "blankPattern", 1, 0), 'C',
                         getModItem(TinkerConstruct.ID, "CraftingStation", 1, 0) });
@@ -571,11 +576,13 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                         getModItem(TinkerConstruct.ID, "trap.barricade.spruce", 1, 0) });
         GTModHandler.addCraftingRecipe(
                 getModItem(TinkerConstruct.ID, "ToolStationBlock", 1, 3),
+                GTModHandler.RecipeBits.BUFFERED,
                 new Object[] { "SPS", "BSB", " r ", 'S', "stickWood", 'P',
                         getModItem(TinkerConstruct.ID, "blankPattern", 1, 0), 'B',
                         getModItem(TinkerConstruct.ID, "trap.barricade.birch", 1, 0) });
         GTModHandler.addCraftingRecipe(
                 getModItem(TinkerConstruct.ID, "ToolStationBlock", 1, 4),
+                GTModHandler.RecipeBits.BUFFERED,
                 new Object[] { "SPS", "BSB", " r ", 'S', "stickWood", 'P',
                         getModItem(TinkerConstruct.ID, "blankPattern", 1, 0), 'B',
                         getModItem(TinkerConstruct.ID, "trap.barricade.jungle", 1, 0) });
@@ -610,10 +617,6 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                 getModItem(TinkerConstruct.ID, "CraftingSlab", 1, 4),
                 "craftingToolSaw",
                 getModItem(TinkerConstruct.ID, "ToolStationBlock", 1, 5));
-        GTModHandler.addCraftingRecipe(
-                getModItem(TinkerConstruct.ID, "ToolStationBlock", 1, 10),
-                new Object[] { "SPS", "FSF", " r ", 'S', "stickWood", 'P',
-                        getModItem(TinkerConstruct.ID, "blankPattern", 1, 0), 'F', "fenceWood" });
         Recipe.of(
                 getModItem(TinkerConstruct.ID, "ToolStationBlock", 1, 10),
                 "stickWood",
@@ -636,19 +639,29 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                 getModItem(TinkerConstruct.ID, "ToolStationBlock", 1, 13));
         GTModHandler.addCraftingRecipe(
                 getModItem(TinkerConstruct.ID, "ToolStationBlock", 1, 11),
+                GTModHandler.RecipeBits.BUFFERED,
                 new Object[] { "SPS", "FSF", " r ", 'S', "stickWood", 'P',
                         getModItem(TinkerConstruct.ID, "blankPattern", 1, 0), 'F',
-                        createItemStack(ExtraTrees.ID, "multifence", 1, 16387, "{meta:65537}") });
+                        getModItem(ExtraTrees.ID, "fence", 1, 1) });
         GTModHandler.addCraftingRecipe(
                 getModItem(TinkerConstruct.ID, "ToolStationBlock", 1, 12),
+                GTModHandler.RecipeBits.BUFFERED,
                 new Object[] { "SPS", "FSF", " r ", 'S', "stickWood", 'P',
                         getModItem(TinkerConstruct.ID, "blankPattern", 1, 0), 'F',
-                        createItemStack(ExtraTrees.ID, "multifence", 1, 16387, "{meta:131074}") });
+                        getModItem(ExtraTrees.ID, "fence", 1, 2) });
         GTModHandler.addCraftingRecipe(
                 getModItem(TinkerConstruct.ID, "ToolStationBlock", 1, 13),
+                GTModHandler.RecipeBits.BUFFERED,
                 new Object[] { "SPS", "FSF", " r ", 'S', "stickWood", 'P',
                         getModItem(TinkerConstruct.ID, "blankPattern", 1, 0), 'F',
-                        createItemStack(ExtraTrees.ID, "multifence", 1, 16387, "{meta:196611}") });
+                        getModItem(ExtraTrees.ID, "fence", 1, 3) });
+        // Keep the generic fence recipe after the wood-specific recipes.
+        GTModHandler.addCraftingRecipe(
+                getModItem(TinkerConstruct.ID, "ToolStationBlock", 1, 10),
+                GTModHandler.RecipeBits.BUFFERED,
+                new Object[] { "SPS", "FSF", " r ", 'S', "stickWood", 'P',
+                        getModItem(TinkerConstruct.ID, "blankPattern", 1, 0), 'F', "fenceWood" });
+
         addShapelessRecipe(
                 getModItem(TinkerConstruct.ID, "CraftingSlab", 1, 3),
                 "craftingToolSaw",
@@ -1520,15 +1533,17 @@ public class ScriptTinkersConstruct implements IScriptLoader {
         TConstructHelper.removeBasinRecipe(getModItem(TinkerConstruct.ID, "Smeltery", 1, 4));
         TConstructHelper.removeBasinRecipe(getModItem(TinkerConstruct.ID, "Smeltery", 1, 5));
         TConstructHelper.removeBasinRecipe(getModItem(TinkerConstruct.ID, "MetalBlock", 1, 10));
-        TConstructHelper.removeMeltingRecipe(new ItemStack(GregTechAPI.sBlockOres1, 1, 33));
-        TConstructHelper.removeMeltingRecipe(getModItem(TinkerConstruct.ID, "SearedBrick", 1, 1));
+        for (ItemStack cobaltOre : GTOreDictUnificator.getOres(OrePrefixes.ore, Materials.Cobalt)) {
+            TConstructHelper.removeMeltingRecipe(cobaltOre);
+        }
         TConstructHelper.removeMeltingRecipe(getModItem(GalaxySpace.ID, "phobosblocks", 1, 4));
         TConstructHelper.removeMeltingRecipe(getModItem(TinkerConstruct.ID, "GravelOre", 1, 5));
         TConstructHelper.removeMeltingRecipe(getModItem(TinkerConstruct.ID, "materials", 1, 39));
         TConstructHelper.removeMeltingRecipe(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Cobalt, 1L));
         TConstructHelper.removeMeltingRecipe(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Steel, 1L));
-        TConstructHelper.removeMeltingRecipe(getModItem(TinkerConstruct.ID, "SearedBrick", 1, 2));
-        TConstructHelper.removeMeltingRecipe(new ItemStack(GregTechAPI.sBlockOres1, 1, 382));
+        for (ItemStack arditeOre : GTOreDictUnificator.getOres(OrePrefixes.ore, Materials.Ardite)) {
+            TConstructHelper.removeMeltingRecipe(arditeOre);
+        }
         TConstructHelper.removeMeltingRecipe(getModItem(TinkerConstruct.ID, "materials", 1, 38));
         TConstructHelper.removeMeltingRecipe(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Ardite, 1L));
         TConstructHelper.removeMeltingRecipe(getModItem(TinkerConstruct.ID, "materials", 1, 29));
@@ -1563,14 +1578,13 @@ public class ScriptTinkersConstruct implements IScriptLoader {
         TConstructHelper.removeMeltingRecipe(getModItem(Minecraft.ID, "chainmail_leggings", 1, 0));
         TConstructHelper.removeMeltingRecipe(getModItem(Minecraft.ID, "chainmail_boots", 1, 0));
         TConstructHelper.removeMeltingRecipe(GTOreDictUnificator.get(OrePrefixes.nugget, Materials.Cobalt, 1L));
-        TConstructHelper.removeMeltingRecipe(getModItem(TinkerConstruct.ID, "materials", 1, 3));
-        TConstructHelper.removeMeltingRecipe(GTOreDictUnificator.get(OrePrefixes.ingot, Materials.Cobalt, 1L));
-        TConstructHelper.removeMeltingRecipe(new ItemStack(GregTechAPI.sBlockMetal2, 1, 5));
+        TConstructHelper.removeMeltingRecipe(GTOreDictUnificator.get(OrePrefixes.block, Materials.Cobalt, 1L));
         TConstructHelper.removeBasinRecipe(getModItem(TinkerConstruct.ID, "MetalBlock", 1, 0));
         TConstructHelper.removeBasinRecipe(getModItem(BloodArsenal.ID, "blood_infused_iron_block", 1, 0));
         TConstructHelper.removeMeltingRecipe(getModItem(Minecraft.ID, "sand", 1, 0));
         TConstructHelper.removeSmelterAlloyMix(FluidRegistry.getFluidStack("alumite.molten", 32));
         TConstructHelper.removeSmelterAlloyMix(FluidRegistry.getFluidStack("aluminumbrass.molten", 32));
+        TConstructHelper.removeSmelterAlloyMix(FluidRegistry.getFluidStack("manyullyn.molten", 32));
         TConstructHelper.removeMeltingRecipe(getModItem(TinkerConstruct.ID, "CraftedSoil", 1, 1));
         TConstructHelper.removeTableRecipe(getModItem(Minecraft.ID, "golden_apple", 1, 0));
         TConstructHelper.removeTableRecipe(getModItem(TinkerConstruct.ID, "gearCast", 1, 0));
@@ -1593,13 +1607,7 @@ public class ScriptTinkersConstruct implements IScriptLoader {
         TConstructHelper.removeMeltingRecipe(getModItem(UtilitiesInExcess.ID, "compressed_sand", 1, 1));
         TConstructHelper.removeBasinRecipe(getModItem(IndustrialCraft2.ID, "blockMetal", 1, 5));
         TConstructHelper.removeMeltingRecipe(getModItem(Thaumcraft.ID, "ItemNugget", 1, 19));
-        TConstructHelper
-                .getMeltingAdder(
-                        GameRegistry.findBlock("gregtech", "gt.blockmachines"),
-                        1585,
-                        500,
-                        "aluminum.molten",
-                        144)
+        TConstructHelper.getMeltingAdder(FluidType.getFluidType("Aluminum"), 150, 144)
                 .add(
                         GTOreDictUnificator.get(OrePrefixes.dust, Materials.Aluminium, 1L),
                         GTOreDictUnificator.get(OrePrefixes.ingot, Materials.Aluminium, 1))
@@ -1610,13 +1618,13 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                 .withAmount(36).add(GTOreDictUnificator.get(OrePrefixes.dustSmall, Materials.Aluminium, 1L));
         Smeltery.addMelting(
                 GTOreDictUnificator.get(OrePrefixes.dust, Materials.Glass, 1L),
-                GameRegistry.findBlock("minecraft", "sand"),
+                Blocks.sand,
                 0,
                 800,
                 FluidRegistry.getFluidStack("glass.molten", 1000));
         Smeltery.addMelting(
                 GTOreDictUnificator.get(OrePrefixes.ingot, Materials.Electrum, 1L),
-                GameRegistry.findBlock("TConstruct", "MetalBlock"),
+                GameRegistry.findBlock(TinkerConstruct.ID, "MetalBlock"),
                 7,
                 400,
                 FluidRegistry.getFluidStack("electrum.molten", 144));
@@ -1702,6 +1710,7 @@ public class ScriptTinkersConstruct implements IScriptLoader {
         addOresForMaterial(Materials.BrownLimonite, melterStacksIron);
         addOresForMaterial(Materials.YellowLimonite, melterStacksIron);
         addOresForMaterial(Materials.BandedIron, melterStacksIron);
+        addOresForMaterial(Materials.BasalticMineralSand, melterStacksIron);
         addOresForMaterial(Materials.GraniticMineralSand, melterStacksIron);
         addOresForMaterial(Materials.Magnetite, melterStacksIron);
         addOresForMaterial(Materials.Pyrite, melterStacksIron);
@@ -1806,7 +1815,9 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                 ItemList.Shape_Extruder_Rotor.get(1L),
                 ItemList.Shape_Extruder_Small_Gear.get(1L),
                 ItemList.Shape_Extruder_Turbine_Blade.get(1L),
-                NHItemList.ExtruderShapeBoat.get(1),
+                ItemList.Shape_Extruder_Boat.get(1L),
+                ItemList.Shape_Extruder_Pellet.get(1L),
+                ItemList.Shape_Extruder_Shaft.get(1L),
                 NHItemList.MarshmallowForm.get(),
                 NHItemList.MoldChestplate.get(),
                 NHItemList.MoldHelmet.get(),
@@ -1819,12 +1830,6 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.Rubber, 1L))
                 .withAmount(576).add(getModItem(ElectroMagicTools.ID, "EMTItems", 1, 10)).withAmount(288)
                 .add(getModItem(ElectroMagicTools.ID, "EMTItems", 1, 8));
-        Smeltery.addMelting(
-                GTOreDictUnificator.get(OrePrefixes.ingot, Materials.Cobalt, 1L),
-                GameRegistry.findBlock("TConstruct", "GravelOre"),
-                5,
-                650,
-                FluidRegistry.getFluidStack("cobalt.molten", 144));
         TConstructRegistry.getTableCasting().addCastingRecipe(
                 getModItem(TinkerConstruct.ID, "materials", 1, 12),
                 FluidRegistry.getFluidStack("aluminum.molten", 144),
@@ -1833,7 +1838,7 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                 200);
         Smeltery.addMelting(
                 getModItem(TinkerConstruct.ID, "materials", 1, 12),
-                GameRegistry.findBlock("TConstruct", "MetalBlock"),
+                GameRegistry.findBlock(TinkerConstruct.ID, "MetalBlock"),
                 6,
                 500,
                 FluidRegistry.getFluidStack("aluminum.molten", 144));
@@ -1866,7 +1871,7 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                 250);
         Smeltery.addMelting(
                 getModItem(TinkerConstruct.ID, "MetalBlock", 1, 10),
-                GameRegistry.findBlock("TConstruct", "MetalBlock"),
+                GameRegistry.findBlock(TinkerConstruct.ID, "MetalBlock"),
                 10,
                 250,
                 FluidRegistry.getFluidStack("ender", 2250));

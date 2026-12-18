@@ -25,6 +25,7 @@ import static gregtech.api.recipe.RecipeMaps.fluidSolidifierRecipes;
 import static gregtech.api.recipe.RecipeMaps.formingPressRecipes;
 import static gregtech.api.util.GTRecipeBuilder.MINUTES;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
+import static gregtech.api.util.GTRecipeBuilder.TICKS;
 import static gregtech.api.util.GTRecipeConstants.FUEL_TYPE;
 import static gregtech.api.util.GTRecipeConstants.FUEL_VALUE;
 
@@ -45,6 +46,7 @@ import forestry.api.recipes.RecipeManagers;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTOreDictUnificator;
@@ -64,21 +66,21 @@ public class ScriptForestry implements IScriptLoader {
     }
 
     @Override
-    public List<String> getDependencies() {
+    public List<Mods> getDependencies() {
         return Arrays.asList(
-                Backpack.ID,
-                BiomesOPlenty.ID,
-                BuildCraftFactory.ID,
-                ExtraBees.ID,
-                Forestry.ID,
-                IndustrialCraft2.ID,
-                MagicBees.ID,
-                Natura.ID,
-                PamsHarvestCraft.ID,
-                ProjectRedExpansion.ID,
-                Railcraft.ID,
-                Thaumcraft.ID,
-                TinkerConstruct.ID);
+                Backpack,
+                BiomesOPlenty,
+                BuildCraftFactory,
+                ExtraBees,
+                Forestry,
+                IndustrialCraft2,
+                MagicBees,
+                Natura,
+                PamsHarvestCraft,
+                ProjectRedExpansion,
+                Railcraft,
+                Thaumcraft,
+                TinkerConstruct);
     }
 
     @Override
@@ -252,6 +254,9 @@ public class ScriptForestry implements IScriptLoader {
         GTValues.RA.stdBuilder().itemInputs(getModItem(MagicBees.ID, "wax", 9, 2), ItemList.Shape_Mold_Block.get(0L))
                 .itemOutputs(getModItem(Forestry.ID, "waxCast", 1, 0)).duration(5 * SECONDS).eut(TierEU.RECIPE_LV)
                 .addTo(formingPressRecipes);
+        GTValues.RA.stdBuilder().fluidInputs(Materials.Honey.getFluid(1000)).circuit(9)
+                .itemOutputs(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Sugar, 9))
+                .duration(12 * SECONDS + 15 * TICKS).eut(30).addTo(centrifugeRecipes);
 
         new ResearchItem(
                 "PROVENFRAME",
@@ -470,7 +475,7 @@ public class ScriptForestry implements IScriptLoader {
                 getModItem(Minecraft.ID, "iron_bars", 1, 0),
                 "plateIron",
                 "dyeBlue",
-                getModItem(IndustrialCraft2.ID, "blockMachine", 1, 0),
+                ItemList.Casing_LV.get(1L),
                 "dyeBlue",
                 "gearGtSmallBronze",
                 "chestWood",

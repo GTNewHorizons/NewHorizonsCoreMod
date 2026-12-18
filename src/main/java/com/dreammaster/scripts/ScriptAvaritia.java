@@ -63,6 +63,7 @@ import fox.spiteful.forbidden.DarkAspects;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.recipe.RecipeCategories;
@@ -86,31 +87,31 @@ public class ScriptAvaritia implements IScriptLoader {
     }
 
     @Override
-    public List<String> getDependencies() {
+    public List<Mods> getDependencies() {
         return Arrays.asList(
-                AdvancedSolarPanel.ID,
-                Avaritia.ID,
-                BloodArsenal.ID,
-                BloodMagic.ID,
-                Botania.ID,
-                DraconicEvolution.ID,
-                ElectroMagicTools.ID,
-                EternalSingularity.ID,
-                UtilitiesInExcess.ID,
-                ForbiddenMagic.ID,
-                Gadomancy.ID,
-                GalaxySpace.ID,
-                GraviSuite.ID,
-                IndustrialCraft2.ID,
-                MagicBees.ID,
-                TaintedMagic.ID,
-                Thaumcraft.ID,
-                ThaumicBases.ID,
-                ThaumicTinkerer.ID,
-                TinkerConstruct.ID,
-                TinkersGregworks.ID,
-                UniversalSingularities.ID,
-                WitchingGadgets.ID);
+                AdvancedSolarPanel,
+                Avaritia,
+                BloodArsenal,
+                BloodMagic,
+                Botania,
+                DraconicEvolution,
+                ElectroMagicTools,
+                EternalSingularity,
+                UtilitiesInExcess,
+                ForbiddenMagic,
+                Gadomancy,
+                GalaxySpace,
+                GraviSuite,
+                IndustrialCraft2,
+                MagicBees,
+                TaintedMagic,
+                Thaumcraft,
+                ThaumicBases,
+                ThaumicTinkerer,
+                TinkerConstruct,
+                TinkersGregworks,
+                UniversalSingularities,
+                WitchingGadgets);
     }
 
     @Override
@@ -418,6 +419,7 @@ public class ScriptAvaritia implements IScriptLoader {
                 getModItem(EternalSingularity.ID, "combined_singularity", 1, 6));
         ExtremeCraftingManager.getInstance().addExtremeShapedOreRecipe(
                 getModItem(Avaritia.ID, "Orb_Armok", 1, 0),
+                "---------",
                 "---aia---",
                 "--ababa--",
                 "--jacaj--",
@@ -425,7 +427,6 @@ public class ScriptAvaritia implements IScriptLoader {
                 "ddeafagdd",
                 "-dddhddd-",
                 "---ddd---",
-                "---------",
                 "---------",
                 'a',
                 "plateInfinity",
@@ -683,7 +684,7 @@ public class ScriptAvaritia implements IScriptLoader {
                 'h',
                 getModItem(Botania.ID, "terrasteelHelmReveal", 1, 0),
                 'i',
-                getModItem(GalaxySpace.ID, "item.spacesuit_helmetglasses", 1, 0),
+                getModItem(GalaxySpace.ID, "item.spacesuit_helmetglasses", 1, wildcard),
                 'j',
                 getModItem(TaintedMagic.ID, "ItemFocusTime", 1, 0),
                 'k',
@@ -714,7 +715,7 @@ public class ScriptAvaritia implements IScriptLoader {
                 'f',
                 getModItem(Botania.ID, "terrasteelChest", 1, 0),
                 'g',
-                getModItem(GalaxySpace.ID, "item.spacesuit_jetplate", 1, 0),
+                getModItem(GalaxySpace.ID, "item.spacesuit_jetplate", 1, wildcard),
                 'h',
                 getModItem(Avaritia.ID, "Resource", 1, 5),
                 'i',
@@ -741,7 +742,7 @@ public class ScriptAvaritia implements IScriptLoader {
                 'b',
                 getModItem(TaintedMagic.ID, "ItemFocusTime", 1, 0),
                 'c',
-                getModItem(GalaxySpace.ID, "item.spacesuit_leg", 1, 0),
+                getModItem(GalaxySpace.ID, "item.spacesuit_leg", 1, wildcard),
                 'd',
                 createItemStack(BloodArsenal.ID, "life_imbued_leggings", 1, 0, "{LPStored:0}"),
                 'e',
@@ -790,7 +791,7 @@ public class ScriptAvaritia implements IScriptLoader {
                 'h',
                 getModItem(Botania.ID, "terrasteelBoots", 1, 0),
                 'i',
-                getModItem(GalaxySpace.ID, "item.spacesuit_gravityboots", 1, 0),
+                getModItem(GalaxySpace.ID, "item.spacesuit_gravityboots", 1, wildcard),
                 'j',
                 getModItem(ElectroMagicTools.ID, "ShieldFocus", 1, 0),
                 'k',
