@@ -4,7 +4,36 @@ import static com.dreammaster.scripts.IngredientFactory.createItemStack;
 import static com.dreammaster.scripts.IngredientFactory.getModItem;
 import static gregtech.api.enums.Materials.MeatCooked;
 import static gregtech.api.enums.Materials.MeatRaw;
-import static gregtech.api.enums.Mods.*;
+import static gregtech.api.enums.Mods.AdventureBackpack;
+import static gregtech.api.enums.Mods.AppliedEnergistics2;
+import static gregtech.api.enums.Mods.Avaritia;
+import static gregtech.api.enums.Mods.BiomesOPlenty;
+import static gregtech.api.enums.Mods.BloodMagic;
+import static gregtech.api.enums.Mods.Botania;
+import static gregtech.api.enums.Mods.Chisel;
+import static gregtech.api.enums.Mods.DraconicEvolution;
+import static gregtech.api.enums.Mods.ElectroMagicTools;
+import static gregtech.api.enums.Mods.EnderIO;
+import static gregtech.api.enums.Mods.EtFuturumRequiem;
+import static gregtech.api.enums.Mods.Fether;
+import static gregtech.api.enums.Mods.ForbiddenMagic;
+import static gregtech.api.enums.Mods.Forestry;
+import static gregtech.api.enums.Mods.HardcoreEnderExpansion;
+import static gregtech.api.enums.Mods.IndustrialCraft2;
+import static gregtech.api.enums.Mods.MagicBees;
+import static gregtech.api.enums.Mods.Minecraft;
+import static gregtech.api.enums.Mods.PamsHarvestCraft;
+import static gregtech.api.enums.Mods.StevesCarts2;
+import static gregtech.api.enums.Mods.TaintedMagic;
+import static gregtech.api.enums.Mods.Thaumcraft;
+import static gregtech.api.enums.Mods.ThaumicBases;
+import static gregtech.api.enums.Mods.ThaumicHorizons;
+import static gregtech.api.enums.Mods.TinkerConstruct;
+import static gregtech.api.enums.Mods.TinkersGregworks;
+import static gregtech.api.enums.Mods.UtilitiesInExcess;
+import static gregtech.api.enums.Mods.Witchery;
+import static gregtech.api.enums.Mods.WitchingGadgets;
+import static gregtech.api.enums.Mods.ZTones;
 import static gregtech.api.recipe.RecipeMaps.alloySmelterRecipes;
 import static gregtech.api.recipe.RecipeMaps.arcFurnaceRecipes;
 import static gregtech.api.recipe.RecipeMaps.assemblerRecipes;
@@ -95,6 +124,7 @@ public class ScriptEFR implements IScriptLoader {
         return Arrays.asList(
                 AdventureBackpack,
                 AppliedEnergistics2,
+                Avaritia,
                 BiomesOPlenty,
                 BloodMagic,
                 Botania,
@@ -103,7 +133,7 @@ public class ScriptEFR implements IScriptLoader {
                 ElectroMagicTools,
                 EnderIO,
                 EtFuturumRequiem,
-                ExtraUtilities,
+                UtilitiesInExcess,
                 Fether,
                 ForbiddenMagic,
                 Forestry,
@@ -131,7 +161,7 @@ public class ScriptEFR implements IScriptLoader {
                 getModItem(EtFuturumRequiem.ID, "observer", 1),
                 bits,
                 new Object[] { "AEA", "BCD", "AAA", 'A', "cobblestone", 'B', "dustRedstone", 'C',
-                        getModItem(ExtraUtilities.ID, "budoff", 1, 0), 'D',
+                        getModItem(UtilitiesInExcess.ID, "block_update_detector", 1, 0), 'D',
                         getModItem(Minecraft.ID, "comparator", 1, 0), 'E', "gearGtSmallAnyIron" });
 
         // Copper Grate
@@ -1126,7 +1156,7 @@ public class ScriptEFR implements IScriptLoader {
                 new Object[] { "WTR", "CHD", "RTW", 'W', "blockWoolWhite", 'R', "blockWoolRed", 'T', "dustRedstone",
                         'C', getModItem(Minecraft.ID, "comparator", 1, 0), 'H',
                         getModItem(Minecraft.ID, "hay_block", 1, 0), 'D',
-                        getModItem(ExtraUtilities.ID, "budoff", 1, 0) });
+                        getModItem(UtilitiesInExcess.ID, "block_update_detector", 1, 0) });
 
         GTModHandler.addCraftingRecipe(
                 getModItem(EtFuturumRequiem.ID, "smoker", 1, 0),
