@@ -67,7 +67,7 @@ public class ScriptBetterBuildersWands implements IScriptLoader {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         getModItem(TinkerConstruct.ID, "toughRod", 1, 314),
-                        getModItem(UtilitiesInExcess.ID, "architects_wand", 1, 0))
+                        getModItem(UtilitiesInExcess.ID, "builders_wand", 1, 0))
                 .itemOutputs(getModItem(BetterBuildersWands.ID, "wandUnbreakable", 1, 4)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
@@ -85,7 +85,7 @@ public class ScriptBetterBuildersWands implements IScriptLoader {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         getModItem(BetterBuildersWands.ID, "wandUnbreakable", 1, 6),
-                        getModItem(UtilitiesInExcess.ID, "super_architects_wand", 1, 0))
+                        getModItem(UtilitiesInExcess.ID, "super_builders_wand", 1, 0))
                 .itemOutputs(getModItem(BetterBuildersWands.ID, "wandUnbreakable", 1, 12)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_EV / 2).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()

@@ -173,7 +173,7 @@ public class GT_Loader_OreDictionary extends gregtech.loaders.preload.LoaderGTOr
         GTOreDictUnificator.registerOre("cropBarley", getModItem(Natura.ID, "barleyFood", 1, 0));
 
         GTOreDictUnificator
-                .registerOre("craftingToolShears", getModItem(UtilitiesInExcess.ID, "precision_shears", 1, 32767));
+                .registerOre("craftingToolShears", getModItem(UtilitiesInExcess.ID, "recall_shears", 1, 32767));
         // TODO: change materials to inverted after gt5u pr
         GTOreDictUnificator.registerOre(
                 OrePrefixes.block,
