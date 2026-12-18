@@ -685,9 +685,9 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 "screwEnderPearl",
                 ItemList.Electric_Pump_LV.get(1L),
                 "screwEnderPearl",
-                getModItem(UtilitiesInExcess.ID, "transfer_node", 1, 6),
-                getModItem(UtilitiesInExcess.ID, "transfer_node", 1, 6),
-                getModItem(UtilitiesInExcess.ID, "transfer_node", 1, 6));
+                getModItem(UtilitiesInExcess.ID, "transfer_node", 1, 1),
+                getModItem(UtilitiesInExcess.ID, "transfer_node", 1, 1),
+                getModItem(UtilitiesInExcess.ID, "transfer_node", 1, 1));
         // Transfer Node (Items)
         addShapedRecipe(
                 getModItem(UtilitiesInExcess.ID, "transfer_node", 1, 0),
@@ -759,7 +759,7 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 getModItem(Thaumcraft.ID, "blockStoneDevice", 1, 2),
                 "blockEnderObsidian",
                 "plateTitanium",
-                getModItem(UtilitiesInExcess.ID, "decorativeBlock1", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 0),
                 "plateTitanium");
         // Wood Spike
         addShapedRecipe(
@@ -1347,7 +1347,7 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
         // Heavenly Ring (Magic)
         InfusionRecipe heavenlyRecipe = TCHelper.addInfusionCraftingRecipe(
                 "EXURINGS_CRAFTING",
-                getModItem(UtilitiesInExcess.ID, "heavenly_ring_magic", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "heavenly_ring_feather", 1, 0),
                 30,
                 new AspectList().add(Aspect.MAGIC, 256).add(Aspect.FLIGHT, 256).add(Aspect.TOOL, 128)
                         .add(TB_Aspect.SPACE, 128).add(Aspect.GREED, 64).add(Aspect.AIR, 64),
@@ -1356,7 +1356,7 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 screw.get(ElvenElementium),
                 getModItem(BloodMagic.ID, "aether", 1, 0),
                 getModItem(ThaumicTinkerer.ID, "kamiResource", 1, 1),
-                getModItem(UtilitiesInExcess.ID, "angelBlock", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "heavenly_block", 1, 0),
                 getModItem(ThaumicTinkerer.ID, "kamiResource", 1, 1),
                 getModItem(UtilitiesInExcess.ID, "inverted_ingot", 1, 2),
                 ItemList.QuantumStar.get(1),
@@ -1364,13 +1364,13 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 ItemList.QuantumStar.get(1),
                 getModItem(UtilitiesInExcess.ID, "inverted_ingot", 1, 2),
                 getModItem(ThaumicTinkerer.ID, "kamiResource", 1, 1),
-                getModItem(UtilitiesInExcess.ID, "angelBlock", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "heavenly_block", 1, 0),
                 getModItem(ThaumicTinkerer.ID, "kamiResource", 1, 1),
                 getModItem(BloodMagic.ID, "aether", 1, 0),
                 screw.get(ElvenElementium));
 
-        ItemStack[] heavenlyRingInputs = { getModItem(UtilitiesInExcess.ID, "heavenly_ring_magic", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "heavenly_ring_feather", 1, 0),
+        ItemStack[] heavenlyRingInputs = { getModItem(UtilitiesInExcess.ID, "heavenly_ring_feather", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "heavenly_ring_magic", 1, 0),
                 getModItem(UtilitiesInExcess.ID, "heavenly_ring_fairy", 1, 0),
                 getModItem(UtilitiesInExcess.ID, "heavenly_ring_dragon", 1, 0),
                 getModItem(UtilitiesInExcess.ID, "heavenly_ring_metal", 1, 0) };

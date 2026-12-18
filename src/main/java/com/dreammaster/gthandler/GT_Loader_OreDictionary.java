@@ -174,10 +174,9 @@ public class GT_Loader_OreDictionary extends gregtech.loaders.preload.LoaderGTOr
 
         GTOreDictUnificator
                 .registerOre("craftingToolShears", getModItem(UtilitiesInExcess.ID, "recall_shears", 1, 32767));
-        // TODO: change materials to inverted after gt5u pr
         GTOreDictUnificator.registerOre(
                 OrePrefixes.block,
-                Materials.Unstable,
+                Materials.Inverted,
                 getModItem(UtilitiesInExcess.ID, "inverted_block", 1, 0));
 
         GTOreDictUnificator.registerOre("logWood", getModItem(ForbiddenMagic.ID, "TaintLog", 1, 32767));

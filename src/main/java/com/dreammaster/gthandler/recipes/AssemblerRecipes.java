@@ -1647,8 +1647,8 @@ public class AssemblerRecipes implements Runnable {
                     .circuit(1).itemOutputs(getModItem(UtilitiesInExcess.ID, "bedrockium_ingot", 1, 0))
                     .duration(1 * TICKS).eut(TierEU.RECIPE_ZPM).addTo(assemblerRecipes);
 
-            GTValues.RA.stdBuilder().itemInputs(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Unstable, 9L))
-                    .circuit(1).itemOutputs(getModItem(UtilitiesInExcess.ID, "inverted_ingot", 1, 2))
+            GTValues.RA.stdBuilder().itemInputs(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Inverted, 9L))
+                    .circuit(1).itemOutputs(getModItem(UtilitiesInExcess.ID, "inverted_ingot", 1, 1))
                     .duration(1 * TICKS).eut(TierEU.RECIPE_ZPM).addTo(assemblerRecipes);
 
         }
@@ -8767,7 +8767,7 @@ public class AssemblerRecipes implements Runnable {
                             getModItem(Botania.ID, "tinyPlanetBlock", 1, 0),
                             getModItem(GalaxySpace.ID, "barnardaEgrunt", 64, 0),
                             getModItem(GalaxySpace.ID, "barnardaEsubgrunt", 64, 0),
-                            GTOreDictUnificator.get(OrePrefixes.block, Materials.Unstable, 64))
+                            GTOreDictUnificator.get(OrePrefixes.block, Materials.Inverted, 64))
                     .circuit(17).fluidInputs(Materials.LiquidAir.getFluid(10000))
                     .itemOutputs(new ItemStack(ModBlocks.blocks.get("BE"), 1, 0)).duration(15 * SECONDS)
                     .eut(TierEU.RECIPE_UEV).addTo(assemblerRecipes);
