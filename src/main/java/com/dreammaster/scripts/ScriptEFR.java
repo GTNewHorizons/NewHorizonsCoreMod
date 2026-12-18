@@ -6,6 +6,7 @@ import static gregtech.api.enums.Materials.MeatCooked;
 import static gregtech.api.enums.Materials.MeatRaw;
 import static gregtech.api.enums.Mods.AdventureBackpack;
 import static gregtech.api.enums.Mods.AppliedEnergistics2;
+import static gregtech.api.enums.Mods.Avaritia;
 import static gregtech.api.enums.Mods.BiomesOPlenty;
 import static gregtech.api.enums.Mods.BloodMagic;
 import static gregtech.api.enums.Mods.Botania;
@@ -123,6 +124,7 @@ public class ScriptEFR implements IScriptLoader {
         return Arrays.asList(
                 AdventureBackpack,
                 AppliedEnergistics2,
+                Avaritia,
                 BiomesOPlenty,
                 BloodMagic,
                 Botania,
