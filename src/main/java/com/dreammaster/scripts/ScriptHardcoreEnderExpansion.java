@@ -548,8 +548,7 @@ public class ScriptHardcoreEnderExpansion implements IScriptLoader {
         GTValues.RA.stdBuilder().itemInputs(getModItem(HardcoreEnderExpansion.ID, "endium_block", 1, 0))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Endium, Shapes.plate, 9))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 10))
+                        MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 10))
                 .duration(36 * SECONDS).eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(HardcoreEnderExpansion.ID, "sphalerite", 1, 0))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Sphalerite, Shapes.crushed, 2)).duration(4).eut(10)

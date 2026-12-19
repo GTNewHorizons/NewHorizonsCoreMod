@@ -260,7 +260,7 @@ public class ScriptEFR implements IScriptLoader {
                         .fluidInputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DimensionallyShiftedSuperfluid,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         1))
                         .duration(10 * TICKS).eut(4).addTo(cutterRecipes);
                 GTValues.RA.stdBuilder().itemInputs(getModItem(Minecraft.ID, inName, 1, inMeta))
@@ -294,7 +294,7 @@ public class ScriptEFR implements IScriptLoader {
                         .fluidInputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DimensionallyShiftedSuperfluid,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         1))
                         .duration(10 * TICKS).eut(4).addTo(cutterRecipes);
                 GTValues.RA.stdBuilder().itemInputs(getModItem(EtFuturumRequiem.ID, inName, 1, inMeta))
@@ -377,7 +377,7 @@ public class ScriptEFR implements IScriptLoader {
 
             GTValues.RA.stdBuilder().itemInputs(getModItem(EtFuturumRequiem.ID, inName, 1, inMeta))
                     .itemOutputs(getModItem(EtFuturumRequiem.ID, outName, 1, outMeta))
-                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Acetone, FluidShapes.fluidLiquid, 16))
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Acetone, FluidShapes.fluidGt, 16))
                     .duration(5 * SECONDS).eut(4).addTo(UniversalChemical);
         }
 
@@ -456,10 +456,8 @@ public class ScriptEFR implements IScriptLoader {
             GTValues.RA.stdBuilder().itemInputs(getModItem(EtFuturumRequiem.ID, inParts, 1))
                     .itemOutputs(getModItem(EtFuturumRequiem.ID, outParts, 2))
                     .fluidInputs(
-                            MaterialLibAPI.getFluidStack(
-                                    Materials.DimensionallyShiftedSuperfluid,
-                                    FluidShapes.fluidLiquid,
-                                    1))
+                            MaterialLibAPI
+                                    .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 1))
                     .duration(10 * TICKS).eut(4).addTo(cutterRecipes);
             GTValues.RA.stdBuilder().itemInputs(getModItem(EtFuturumRequiem.ID, inParts, 1))
                     .itemOutputs(getModItem(EtFuturumRequiem.ID, outParts, 2))
@@ -2310,8 +2308,8 @@ public class ScriptEFR implements IScriptLoader {
     private static void addCopperOxidationRecipes(@NotNull ItemStack lessOxidized, @NotNull ItemStack moreOxidized) {
         GTValues.RA.stdBuilder().itemInputs(lessOxidized).itemOutputs(moreOxidized)
                 .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 50),
-                        MaterialLibAPI.getFluidStack(Materials.CarbonDioxide, FluidShapes.fluidGas, 100))
+                        MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 50),
+                        MaterialLibAPI.getFluidStack(Materials.CarbonDioxide, FluidShapes.fluidGt, 100))
                 .duration(20 * SECONDS).eut(TierEU.RECIPE_LV).addTo(multiblockChemicalReactorRecipes);
 
         // x20 to keep the same ratio as the LCR
@@ -2320,14 +2318,14 @@ public class ScriptEFR implements IScriptLoader {
 
         GTValues.RA.stdBuilder().itemInputs(singleBlockInput, MaterialParts.requireCell(Materials.CarbonDioxide, 2))
                 .itemOutputs(singleBlockOutput, ItemList.Cell_Empty.get(2))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(20 * SECONDS).eut(TierEU.RECIPE_LV).addTo(chemicalReactorRecipes);
         GTValues.RA.stdBuilder().itemInputs(singleBlockInput, MaterialParts.requireCell(Materials.Oxygen, 1))
                 .itemOutputs(singleBlockOutput, ItemList.Cell_Empty.get(1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.CarbonDioxide, FluidShapes.fluidGas, 2000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.CarbonDioxide, FluidShapes.fluidGt, 2000))
                 .duration(20 * SECONDS).eut(TierEU.RECIPE_LV).addTo(chemicalReactorRecipes);
         GTValues.RA.stdBuilder().itemInputs(moreOxidized).itemOutputs(lessOxidized)
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGas, 100))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGt, 100))
                 .duration(20 * SECONDS).eut(TierEU.RECIPE_MV).addTo(arcFurnaceRecipes);
     }
 

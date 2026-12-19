@@ -65,13 +65,13 @@ public class DTPFRecipes implements Runnable {
                 GTValues.RA.stdBuilder().fluidInputs(
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTEC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (neutronium.getCatalystAmount(3))),
                         MaterialLibAPI.getFluidStack(Materials.Iron, FluidShapes.fluidMolten, (int) (tier_4_quantity)))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (neutronium.getResidueAmount(3))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.Neutronium,
@@ -84,13 +84,13 @@ public class DTPFRecipes implements Runnable {
                 GTValues.RA.stdBuilder().fluidInputs(
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTRC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (neutronium.getCatalystAmount(2))),
                         MaterialLibAPI.getFluidStack(Materials.Iron, FluidShapes.fluidMolten, (int) (tier_3_quantity)))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (neutronium.getResidueAmount(2))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.Neutronium,
@@ -103,13 +103,13 @@ public class DTPFRecipes implements Runnable {
                 GTValues.RA.stdBuilder().fluidInputs(
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTPC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (neutronium.getCatalystAmount(1))),
                         MaterialLibAPI.getFluidStack(Materials.Iron, FluidShapes.fluidMolten, (int) (tier_2_quantity)))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (neutronium.getResidueAmount(1))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.Neutronium,
@@ -122,13 +122,13 @@ public class DTPFRecipes implements Runnable {
                 GTValues.RA.stdBuilder().fluidInputs(
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTCC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (neutronium.getCatalystAmount(0))),
                         MaterialLibAPI.getFluidStack(Materials.Iron, FluidShapes.fluidMolten, (int) (tier_1_quantity)))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (neutronium.getResidueAmount(0))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.Neutronium,
@@ -156,14 +156,14 @@ public class DTPFRecipes implements Runnable {
                 GTValues.RA.stdBuilder().circuit(4).fluidInputs(
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTEC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (cosmic_neutronium.getCatalystAmount(3))),
                         MaterialLibAPI
                                 .getFluidStack(Materials.Copper, FluidShapes.fluidMolten, (int) (tier_4_quantity)))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (cosmic_neutronium.getResidueAmount(3))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.CosmicNeutronium,
@@ -176,14 +176,14 @@ public class DTPFRecipes implements Runnable {
                 GTValues.RA.stdBuilder().circuit(4).fluidInputs(
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTRC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (cosmic_neutronium.getCatalystAmount(2))),
                         MaterialLibAPI
                                 .getFluidStack(Materials.Copper, FluidShapes.fluidMolten, (int) (tier_3_quantity)))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (cosmic_neutronium.getResidueAmount(2))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.CosmicNeutronium,
@@ -196,14 +196,14 @@ public class DTPFRecipes implements Runnable {
                 GTValues.RA.stdBuilder().circuit(4).fluidInputs(
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTPC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (cosmic_neutronium.getCatalystAmount(1))),
                         MaterialLibAPI
                                 .getFluidStack(Materials.Copper, FluidShapes.fluidMolten, (int) (tier_2_quantity)))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (cosmic_neutronium.getResidueAmount(1))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.CosmicNeutronium,
@@ -216,14 +216,14 @@ public class DTPFRecipes implements Runnable {
                 GTValues.RA.stdBuilder().circuit(4).fluidInputs(
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTCC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (cosmic_neutronium.getCatalystAmount(0))),
                         MaterialLibAPI
                                 .getFluidStack(Materials.Copper, FluidShapes.fluidMolten, (int) (tier_1_quantity)))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (cosmic_neutronium.getResidueAmount(0))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.CosmicNeutronium,
@@ -248,7 +248,7 @@ public class DTPFRecipes implements Runnable {
                             .fluidInputs(
                                     MaterialLibAPI.getFluidStack(
                                             Materials.ExcitedDTEC,
-                                            FluidShapes.fluidLiquid,
+                                            FluidShapes.fluidGt,
                                             (int) (cosmic_neutronium_bee.getCatalystAmount(3))),
                                     MaterialLibAPI.getFluidStack(
                                             Materials.Copper,
@@ -257,7 +257,7 @@ public class DTPFRecipes implements Runnable {
                             .fluidOutputs(
                                     MaterialLibAPI.getFluidStack(
                                             Materials.DTR,
-                                            FluidShapes.fluidLiquid,
+                                            FluidShapes.fluidGt,
                                             (int) (cosmic_neutronium_bee.getResidueAmount(3))),
                                     MaterialLibAPI.getFluidStack(
                                             Materials.CosmicNeutronium,
@@ -272,7 +272,7 @@ public class DTPFRecipes implements Runnable {
                             .fluidInputs(
                                     MaterialLibAPI.getFluidStack(
                                             Materials.ExcitedDTRC,
-                                            FluidShapes.fluidLiquid,
+                                            FluidShapes.fluidGt,
                                             (int) (cosmic_neutronium_bee.getCatalystAmount(2))),
                                     MaterialLibAPI.getFluidStack(
                                             Materials.Copper,
@@ -281,7 +281,7 @@ public class DTPFRecipes implements Runnable {
                             .fluidOutputs(
                                     MaterialLibAPI.getFluidStack(
                                             Materials.DTR,
-                                            FluidShapes.fluidLiquid,
+                                            FluidShapes.fluidGt,
                                             (int) (cosmic_neutronium_bee.getResidueAmount(2))),
                                     MaterialLibAPI.getFluidStack(
                                             Materials.CosmicNeutronium,
@@ -296,7 +296,7 @@ public class DTPFRecipes implements Runnable {
                             .fluidInputs(
                                     MaterialLibAPI.getFluidStack(
                                             Materials.ExcitedDTPC,
-                                            FluidShapes.fluidLiquid,
+                                            FluidShapes.fluidGt,
                                             (int) (cosmic_neutronium_bee.getCatalystAmount(1))),
                                     MaterialLibAPI.getFluidStack(
                                             Materials.Copper,
@@ -305,7 +305,7 @@ public class DTPFRecipes implements Runnable {
                             .fluidOutputs(
                                     MaterialLibAPI.getFluidStack(
                                             Materials.DTR,
-                                            FluidShapes.fluidLiquid,
+                                            FluidShapes.fluidGt,
                                             (int) (cosmic_neutronium_bee.getResidueAmount(1))),
                                     MaterialLibAPI.getFluidStack(
                                             Materials.CosmicNeutronium,
@@ -320,7 +320,7 @@ public class DTPFRecipes implements Runnable {
                             .fluidInputs(
                                     MaterialLibAPI.getFluidStack(
                                             Materials.ExcitedDTCC,
-                                            FluidShapes.fluidLiquid,
+                                            FluidShapes.fluidGt,
                                             (int) (cosmic_neutronium_bee.getCatalystAmount(0))),
                                     MaterialLibAPI.getFluidStack(
                                             Materials.Copper,
@@ -329,7 +329,7 @@ public class DTPFRecipes implements Runnable {
                             .fluidOutputs(
                                     MaterialLibAPI.getFluidStack(
                                             Materials.DTR,
-                                            FluidShapes.fluidLiquid,
+                                            FluidShapes.fluidGt,
                                             (int) (cosmic_neutronium_bee.getResidueAmount(0))),
                                     MaterialLibAPI.getFluidStack(
                                             Materials.CosmicNeutronium,
@@ -359,13 +359,13 @@ public class DTPFRecipes implements Runnable {
                 GTValues.RA.stdBuilder().fluidInputs(
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTEC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (bedrockium.getCatalystAmount(3))),
                         MaterialLibAPI.getFluidStack(Materials.Steel, FluidShapes.fluidMolten, (int) (tier_4_quantity)))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (bedrockium.getResidueAmount(3))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.Bedrockium,
@@ -378,13 +378,13 @@ public class DTPFRecipes implements Runnable {
                 GTValues.RA.stdBuilder().fluidInputs(
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTRC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (bedrockium.getCatalystAmount(2))),
                         MaterialLibAPI.getFluidStack(Materials.Steel, FluidShapes.fluidMolten, (int) (tier_3_quantity)))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (bedrockium.getResidueAmount(2))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.Bedrockium,
@@ -397,13 +397,13 @@ public class DTPFRecipes implements Runnable {
                 GTValues.RA.stdBuilder().fluidInputs(
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTPC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (bedrockium.getCatalystAmount(1))),
                         MaterialLibAPI.getFluidStack(Materials.Steel, FluidShapes.fluidMolten, (int) (tier_2_quantity)))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (bedrockium.getResidueAmount(1))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.Bedrockium,
@@ -416,13 +416,13 @@ public class DTPFRecipes implements Runnable {
                 GTValues.RA.stdBuilder().fluidInputs(
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTCC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (bedrockium.getCatalystAmount(0))),
                         MaterialLibAPI.getFluidStack(Materials.Steel, FluidShapes.fluidMolten, (int) (tier_1_quantity)))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (bedrockium.getResidueAmount(0))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.Bedrockium,
@@ -440,10 +440,10 @@ public class DTPFRecipes implements Runnable {
                         MaterialLibAPI.getFluidStack(Materials.Neutronium, FluidShapes.fluidMolten, (int) (5760L * 2)),
                         MaterialLibAPI.getFluidStack(Materials.Quantum, FluidShapes.fluidMolten, 5760),
                         MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 1440),
-                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidLiquid, 1000))
+                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidGt, 1000))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(Materials.Hypogen, FluidShapes.fluidMolten, 5760 * 2),
-                                MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidLiquid, 2000))
+                                MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidGt, 2000))
                         .duration(1 * MINUTES + 15 * SECONDS).eut(2_000_000_000).metadata(COIL_HEAT, eternal_heat)
                         .addTo(plasmaForgeRecipes);
 
@@ -453,10 +453,10 @@ public class DTPFRecipes implements Runnable {
                                 MaterialLibAPI.getFluidStack(Materials.Neutronium, FluidShapes.fluidMolten, 5760),
                                 MaterialLibAPI.getFluidStack(Materials.Quantum, FluidShapes.fluidMolten, 5760),
                                 MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 1440),
-                                MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidLiquid, 1000))
+                                MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, 1000))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(Materials.Hypogen, FluidShapes.fluidMolten, 5760),
-                                MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidLiquid, 1000))
+                                MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidGt, 1000))
                         .duration(1 * MINUTES + 15 * SECONDS).eut(1_600_000_000).metadata(COIL_HEAT, eternal_heat)
                         .addTo(plasmaForgeRecipes);
 
@@ -466,10 +466,10 @@ public class DTPFRecipes implements Runnable {
                                 MaterialLibAPI.getFluidStack(Materials.Neutronium, FluidShapes.fluidMolten, 5760),
                                 MaterialLibAPI.getFluidStack(Materials.Quantum, FluidShapes.fluidMolten, 5760),
                                 MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 1440),
-                                MaterialLibAPI.getFluidStack(Materials.ExcitedDTRC, FluidShapes.fluidLiquid, 1000))
+                                MaterialLibAPI.getFluidStack(Materials.ExcitedDTRC, FluidShapes.fluidGt, 1000))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(Materials.Hypogen, FluidShapes.fluidMolten, 2880),
-                                MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidLiquid, (int) (1000L / 2)))
+                                MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidGt, (int) (1000L / 2)))
                         .duration(1 * MINUTES + 15 * SECONDS).eut(1_200_000_000).metadata(COIL_HEAT, hypogen_heat)
                         .addTo(plasmaForgeRecipes);
 
@@ -480,10 +480,10 @@ public class DTPFRecipes implements Runnable {
                                 MaterialLibAPI.getFluidStack(Materials.Neutronium, FluidShapes.fluidMolten, 5760),
                                 MaterialLibAPI.getFluidStack(Materials.Quantum, FluidShapes.fluidMolten, 5760),
                                 MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 1440),
-                                MaterialLibAPI.getFluidStack(Materials.ExcitedDTPC, FluidShapes.fluidLiquid, 1000))
+                                MaterialLibAPI.getFluidStack(Materials.ExcitedDTPC, FluidShapes.fluidGt, 1000))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(Materials.Hypogen, FluidShapes.fluidMolten, 1584),
-                                MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidLiquid, (int) (1000L / 4)))
+                                MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidGt, (int) (1000L / 4)))
                         .duration(1 * MINUTES + 15 * SECONDS).eut(800_000_000).metadata(COIL_HEAT, infinity_heat)
                         .addTo(plasmaForgeRecipes);
             }
@@ -506,13 +506,13 @@ public class DTPFRecipes implements Runnable {
                 GTValues.RA.stdBuilder().fluidInputs(
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTEC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (chromatic_glass.getCatalystAmount(3))),
                         MaterialLibAPI.getFluidStack(Materials.Glass, FluidShapes.fluidMolten, (int) (tier_4_quantity)))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (chromatic_glass.getResidueAmount(3))),
                                 new FluidStack(FluidRegistry.getFluid("molten.chromaticglass"), (int) tier_4_quantity))
                         .duration(chromatic_glass.getDuration(3)).eut(chromatic_glass.getEUt(3))
@@ -522,13 +522,13 @@ public class DTPFRecipes implements Runnable {
                 GTValues.RA.stdBuilder().fluidInputs(
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTRC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (chromatic_glass.getCatalystAmount(2))),
                         MaterialLibAPI.getFluidStack(Materials.Glass, FluidShapes.fluidMolten, (int) (tier_3_quantity)))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (chromatic_glass.getResidueAmount(2))),
                                 new FluidStack(FluidRegistry.getFluid("molten.chromaticglass"), (int) tier_3_quantity))
                         .duration(chromatic_glass.getDuration(2)).eut(chromatic_glass.getEUt(2))
@@ -538,13 +538,13 @@ public class DTPFRecipes implements Runnable {
                 GTValues.RA.stdBuilder().fluidInputs(
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTPC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (chromatic_glass.getCatalystAmount(1))),
                         MaterialLibAPI.getFluidStack(Materials.Glass, FluidShapes.fluidMolten, (int) (tier_2_quantity)))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (chromatic_glass.getResidueAmount(1))),
                                 new FluidStack(FluidRegistry.getFluid("molten.chromaticglass"), (int) tier_2_quantity))
                         .duration(chromatic_glass.getDuration(1)).eut(chromatic_glass.getEUt(1))
@@ -554,13 +554,13 @@ public class DTPFRecipes implements Runnable {
                 GTValues.RA.stdBuilder().fluidInputs(
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTCC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (chromatic_glass.getCatalystAmount(0))),
                         MaterialLibAPI.getFluidStack(Materials.Glass, FluidShapes.fluidMolten, (int) (tier_1_quantity)))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (chromatic_glass.getResidueAmount(0))),
                                 new FluidStack(FluidRegistry.getFluid("molten.chromaticglass"), (int) tier_1_quantity))
                         .duration(chromatic_glass.getDuration(0)).eut(chromatic_glass.getEUt(0))
@@ -576,7 +576,7 @@ public class DTPFRecipes implements Runnable {
                                 ItemList.EnergisedTesseract.get(1),
                                 GregtechItemList.Compressed_Fusion_Reactor.get(0))
                         .fluidInputs(
-                                MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidLiquid, 5000),
+                                MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidGt, 5000),
                                 MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 1152))
                         .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.SpaceTime, FluidShapes.fluidMolten, 576))
                         .duration(20 * SECONDS).eut(2_000_000_000).metadata(COIL_HEAT, eternal_heat)
@@ -585,7 +585,7 @@ public class DTPFRecipes implements Runnable {
                 // V1
                 GTValues.RA.stdBuilder().itemInputs(ItemList.EnergisedTesseract.get(1))
                         .fluidInputs(
-                                MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidLiquid, 10000),
+                                MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidGt, 10000),
                                 MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 2304),
                                 MaterialLibAPI.getFluidStack(Materials.Hypogen, FluidShapes.fluidMolten, 1152))
                         .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.SpaceTime, FluidShapes.fluidMolten, 144))
@@ -605,8 +605,8 @@ public class DTPFRecipes implements Runnable {
                                 MaterialLibAPI.getStack(Materials.Zeron100, Shapes.screw, 16),
                                 GregtechItemList.Laser_Lens_Special.get(1))
                         .itemOutputs(ItemList.Tesseract.get(16))
-                        .fluidInputs(MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidLiquid, 1000))
-                        .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidLiquid, 2000))
+                        .fluidInputs(MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidGt, 1000))
+                        .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidGt, 2000))
                         .duration(20 * SECONDS).eut(512_000_000).metadata(COIL_HEAT, eternal_heat)
                         .addTo(plasmaForgeRecipes);
 
@@ -620,8 +620,8 @@ public class DTPFRecipes implements Runnable {
                                 MaterialLibAPI.getStack(Materials.Arcanite, Shapes.screw, 16),
                                 getModItem(SuperSolarPanels.ID, "enderquantumcomponent", 1))
                         .itemOutputs(ItemList.Tesseract.get(8))
-                        .fluidInputs(MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidLiquid, 1000))
-                        .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidLiquid, 1000))
+                        .fluidInputs(MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, 1000))
+                        .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidGt, 1000))
                         .duration(40 * SECONDS).eut(128_000_000).metadata(COIL_HEAT, eternal_heat)
                         .addTo(plasmaForgeRecipes);
 
@@ -636,8 +636,8 @@ public class DTPFRecipes implements Runnable {
                                 MaterialLibAPI.getStack(Materials.Botmium, Shapes.screw, 16),
                                 Circuits.ZPM.get(1))
                         .itemOutputs(ItemList.Tesseract.get(4))
-                        .fluidInputs(MaterialLibAPI.getFluidStack(Materials.ExcitedDTRC, FluidShapes.fluidLiquid, 1000))
-                        .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidLiquid, 1000 / 2))
+                        .fluidInputs(MaterialLibAPI.getFluidStack(Materials.ExcitedDTRC, FluidShapes.fluidGt, 1000))
+                        .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidGt, 1000 / 2))
                         .duration(80 * SECONDS).eut(32_000_000).metadata(COIL_HEAT, infinity_heat)
                         .addTo(plasmaForgeRecipes);
             }
@@ -651,8 +651,7 @@ public class DTPFRecipes implements Runnable {
                                     getModItem(Avaritia.ID, "Resource", 16, 8),
                                     ItemList.StableBosonContainmentUnit.get(0))
                             .fluidInputs(
-                                    MaterialLibAPI
-                                            .getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidLiquid, 1797693),
+                                    MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, 1797693),
                                     MaterialLibAPI.getFluidStack(
                                             Materials.CosmicNeutronium,
                                             FluidShapes.fluidMolten,
@@ -665,7 +664,7 @@ public class DTPFRecipes implements Runnable {
                                             4096 * 144))
                             .itemOutputs(getModItem(GalacticraftAmunRa.ID, "tile.baseBlockRock", 1, 14))
                             .duration(80 * SECONDS)
-                            .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidLiquid, 1797693))
+                            .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidGt, 1797693))
                             .eut(TierEU.RECIPE_UMV).metadata(COIL_HEAT, hypogen_heat).addTo(plasmaForgeRecipes);
                 }
 
@@ -684,12 +683,12 @@ public class DTPFRecipes implements Runnable {
                             .fluidInputs(
                                     MaterialLibAPI.getFluidStack(
                                             Materials.ExcitedDTSC,
-                                            FluidShapes.fluidLiquid,
+                                            FluidShapes.fluidGt,
                                             (int) (infinity.getCatalystAmount(4))))
                             .fluidOutputs(
                                     MaterialLibAPI.getFluidStack(
                                             Materials.DTR,
-                                            FluidShapes.fluidLiquid,
+                                            FluidShapes.fluidGt,
                                             (int) (infinity.getResidueAmount(4))),
                                     MaterialLibAPI.getFluidStack(
                                             Materials.Infinity,
@@ -703,12 +702,12 @@ public class DTPFRecipes implements Runnable {
                             .fluidInputs(
                                     MaterialLibAPI.getFluidStack(
                                             Materials.ExcitedDTEC,
-                                            FluidShapes.fluidLiquid,
+                                            FluidShapes.fluidGt,
                                             (int) (infinity.getCatalystAmount(3))))
                             .fluidOutputs(
                                     MaterialLibAPI.getFluidStack(
                                             Materials.DTR,
-                                            FluidShapes.fluidLiquid,
+                                            FluidShapes.fluidGt,
                                             (int) (infinity.getResidueAmount(3))),
                                     MaterialLibAPI.getFluidStack(
                                             Materials.Infinity,
@@ -722,12 +721,12 @@ public class DTPFRecipes implements Runnable {
                             .fluidInputs(
                                     MaterialLibAPI.getFluidStack(
                                             Materials.ExcitedDTRC,
-                                            FluidShapes.fluidLiquid,
+                                            FluidShapes.fluidGt,
                                             (int) (infinity.getCatalystAmount(2) / 64)))
                             .fluidOutputs(
                                     MaterialLibAPI.getFluidStack(
                                             Materials.DTR,
-                                            FluidShapes.fluidLiquid,
+                                            FluidShapes.fluidGt,
                                             (int) (infinity.getResidueAmount(2) / 64)),
                                     MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 144))
                             .duration(infinity.getDuration(2) / 128).eut(infinity.getEUt(2) / 64)
@@ -738,12 +737,12 @@ public class DTPFRecipes implements Runnable {
                             .fluidInputs(
                                     MaterialLibAPI.getFluidStack(
                                             Materials.ExcitedDTRC,
-                                            FluidShapes.fluidLiquid,
+                                            FluidShapes.fluidGt,
                                             (int) (infinity.getCatalystAmount(2))))
                             .fluidOutputs(
                                     MaterialLibAPI.getFluidStack(
                                             Materials.DTR,
-                                            FluidShapes.fluidLiquid,
+                                            FluidShapes.fluidGt,
                                             (int) (infinity.getResidueAmount(2))),
                                     MaterialLibAPI.getFluidStack(
                                             Materials.Infinity,
@@ -767,12 +766,12 @@ public class DTPFRecipes implements Runnable {
                                 .fluidInputs(
                                         MaterialLibAPI.getFluidStack(
                                                 Materials.ExcitedDTSC,
-                                                FluidShapes.fluidLiquid,
+                                                FluidShapes.fluidGt,
                                                 (int) (infinity_bee.getCatalystAmount(4))))
                                 .fluidOutputs(
                                         MaterialLibAPI.getFluidStack(
                                                 Materials.DTR,
-                                                FluidShapes.fluidLiquid,
+                                                FluidShapes.fluidGt,
                                                 (int) (infinity_bee.getResidueAmount(4))),
                                         MaterialLibAPI.getFluidStack(
                                                 Materials.Infinity,
@@ -790,12 +789,12 @@ public class DTPFRecipes implements Runnable {
                                 .fluidInputs(
                                         MaterialLibAPI.getFluidStack(
                                                 Materials.ExcitedDTEC,
-                                                FluidShapes.fluidLiquid,
+                                                FluidShapes.fluidGt,
                                                 (int) (infinity_bee.getCatalystAmount(3))))
                                 .fluidOutputs(
                                         MaterialLibAPI.getFluidStack(
                                                 Materials.DTR,
-                                                FluidShapes.fluidLiquid,
+                                                FluidShapes.fluidGt,
                                                 (int) (infinity_bee.getResidueAmount(3))),
                                         MaterialLibAPI.getFluidStack(
                                                 Materials.Infinity,
@@ -813,12 +812,12 @@ public class DTPFRecipes implements Runnable {
                                 .fluidInputs(
                                         MaterialLibAPI.getFluidStack(
                                                 Materials.ExcitedDTRC,
-                                                FluidShapes.fluidLiquid,
+                                                FluidShapes.fluidGt,
                                                 (int) (infinity_bee.getCatalystAmount(2))))
                                 .fluidOutputs(
                                         MaterialLibAPI.getFluidStack(
                                                 Materials.DTR,
-                                                FluidShapes.fluidLiquid,
+                                                FluidShapes.fluidGt,
                                                 (int) (infinity_bee.getResidueAmount(2))),
                                         MaterialLibAPI.getFluidStack(
                                                 Materials.Infinity,
@@ -836,12 +835,12 @@ public class DTPFRecipes implements Runnable {
                                 .fluidInputs(
                                         MaterialLibAPI.getFluidStack(
                                                 Materials.ExcitedDTRC,
-                                                FluidShapes.fluidLiquid,
+                                                FluidShapes.fluidGt,
                                                 (int) (infinity_bee.getCatalystAmount(2) / 64)))
                                 .fluidOutputs(
                                         MaterialLibAPI.getFluidStack(
                                                 Materials.DTR,
-                                                FluidShapes.fluidLiquid,
+                                                FluidShapes.fluidGt,
                                                 (int) (infinity_bee.getResidueAmount(2) / 64)),
                                         MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 144))
                                 .duration(infinity_bee.getDuration(2) / 128).eut(infinity_bee.getEUt(2) / 64)
@@ -895,12 +894,12 @@ public class DTPFRecipes implements Runnable {
                                         (int) (14_000L / 32 * tier_4_quantity / 30 / 144)),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.ExcitedDTEC,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseLuV.getCatalystAmount(3))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseLuV.getResidueAmount(3))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorLuVBase,
@@ -938,12 +937,12 @@ public class DTPFRecipes implements Runnable {
                                         (int) (14_000L / 32 * tier_3_quantity / 30 / 144)),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.ExcitedDTRC,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseLuV.getCatalystAmount(2))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseLuV.getResidueAmount(2))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorLuVBase,
@@ -981,12 +980,12 @@ public class DTPFRecipes implements Runnable {
                                         (int) (14_000L / 32 * tier_2_quantity / 30 / 144)),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.ExcitedDTPC,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseLuV.getCatalystAmount(1))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseLuV.getResidueAmount(1))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorLuVBase,
@@ -1024,12 +1023,12 @@ public class DTPFRecipes implements Runnable {
                                         (int) (14_000L / 32 * tier_1_quantity / 30 / 144)),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.ExcitedDTCC,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseLuV.getCatalystAmount(0))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseLuV.getResidueAmount(0))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorLuVBase,
@@ -1071,12 +1070,12 @@ public class DTPFRecipes implements Runnable {
                                 (int) (4L * tier_4_quantity / 13)),
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTEC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (baseZPM.getCatalystAmount(3))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseZPM.getResidueAmount(3))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorZPMBase,
@@ -1103,12 +1102,12 @@ public class DTPFRecipes implements Runnable {
                                 (int) (4L * tier_3_quantity / 13)),
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTRC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (baseZPM.getCatalystAmount(2))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseZPM.getResidueAmount(2))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorZPMBase,
@@ -1135,12 +1134,12 @@ public class DTPFRecipes implements Runnable {
                                 (int) (4L * tier_2_quantity / 13)),
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTPC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (baseZPM.getCatalystAmount(1))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseZPM.getResidueAmount(1))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorZPMBase,
@@ -1167,12 +1166,12 @@ public class DTPFRecipes implements Runnable {
                                 (int) (4L * tier_1_quantity / 13)),
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTCC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (baseZPM.getCatalystAmount(0))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseZPM.getResidueAmount(0))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorZPMBase,
@@ -1217,12 +1216,12 @@ public class DTPFRecipes implements Runnable {
                                         (int) (4L * tier_4_quantity / 9)),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.ExcitedDTEC,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUV.getCatalystAmount(3))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUV.getResidueAmount(3))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorUVBase,
@@ -1252,12 +1251,12 @@ public class DTPFRecipes implements Runnable {
                                         (int) (4L * tier_3_quantity / 9)),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.ExcitedDTRC,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUV.getCatalystAmount(2))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUV.getResidueAmount(2))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorUVBase,
@@ -1287,12 +1286,12 @@ public class DTPFRecipes implements Runnable {
                                         (int) (4L * tier_2_quantity / 9)),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.ExcitedDTPC,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUV.getCatalystAmount(1))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUV.getResidueAmount(1))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorUVBase,
@@ -1322,12 +1321,12 @@ public class DTPFRecipes implements Runnable {
                                         (int) (4L * tier_1_quantity / 9)),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.ExcitedDTCC,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUV.getCatalystAmount(0))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUV.getResidueAmount(0))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorUVBase,
@@ -1372,12 +1371,12 @@ public class DTPFRecipes implements Runnable {
                                         (int) (5L * tier_5_quantity / 24)),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.ExcitedDTSC,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUHV.getCatalystAmount(4))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUHV.getResidueAmount(4))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorUHVBase,
@@ -1407,12 +1406,12 @@ public class DTPFRecipes implements Runnable {
                                         (int) (5L * tier_4_quantity / 24)),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.ExcitedDTEC,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUHV.getCatalystAmount(3))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUHV.getResidueAmount(3))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorUHVBase,
@@ -1442,12 +1441,12 @@ public class DTPFRecipes implements Runnable {
                                         (int) (5L * tier_3_quantity / 24)),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.ExcitedDTRC,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUHV.getCatalystAmount(2))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUHV.getResidueAmount(2))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorUHVBase,
@@ -1477,12 +1476,12 @@ public class DTPFRecipes implements Runnable {
                                         (int) (5L * tier_2_quantity / 24)),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.ExcitedDTPC,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUHV.getCatalystAmount(1))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUHV.getResidueAmount(1))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorUHVBase,
@@ -1521,12 +1520,12 @@ public class DTPFRecipes implements Runnable {
                                 .getFluidStack(Materials.Iron, FluidShapes.fluidPlasma, (int) (tier_5_quantity / 12)),
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTSC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (baseUEV.getCatalystAmount(4))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUEV.getResidueAmount(4))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorUEVBase,
@@ -1551,12 +1550,12 @@ public class DTPFRecipes implements Runnable {
                                 .getFluidStack(Materials.Iron, FluidShapes.fluidPlasma, (int) (tier_4_quantity / 12)),
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTEC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (baseUEV.getCatalystAmount(3))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUEV.getResidueAmount(3))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorUEVBase,
@@ -1581,12 +1580,12 @@ public class DTPFRecipes implements Runnable {
                                 .getFluidStack(Materials.Iron, FluidShapes.fluidPlasma, (int) (tier_3_quantity / 12)),
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTRC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (baseUEV.getCatalystAmount(2))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUEV.getResidueAmount(2))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorUEVBase,
@@ -1627,12 +1626,12 @@ public class DTPFRecipes implements Runnable {
                                 (int) (tier_5_quantity / 25)),
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTSC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (baseUIV.getCatalystAmount(4))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUIV.getResidueAmount(4))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorUIVBase,
@@ -1659,12 +1658,12 @@ public class DTPFRecipes implements Runnable {
                                 (int) (tier_4_quantity / 25)),
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTEC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (baseUIV.getCatalystAmount(3))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUIV.getResidueAmount(3))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorUIVBase,
@@ -1691,12 +1690,12 @@ public class DTPFRecipes implements Runnable {
                                 (int) (tier_3_quantity / 25)),
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTRC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (baseUIV.getCatalystAmount(2))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUIV.getResidueAmount(2))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorUIVBase,
@@ -1732,12 +1731,12 @@ public class DTPFRecipes implements Runnable {
                                 .getFluidStack(Materials.Oxygen, FluidShapes.fluidPlasma, (int) (tier_5_quantity / 27)),
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTSC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (baseUMV.getCatalystAmount(4))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUMV.getResidueAmount(4))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorUMVBase,
@@ -1760,12 +1759,12 @@ public class DTPFRecipes implements Runnable {
                                 .getFluidStack(Materials.Oxygen, FluidShapes.fluidPlasma, (int) (tier_4_quantity / 27)),
                         MaterialLibAPI.getFluidStack(
                                 Materials.ExcitedDTEC,
-                                FluidShapes.fluidLiquid,
+                                FluidShapes.fluidGt,
                                 (int) (baseUMV.getCatalystAmount(3))))
                         .fluidOutputs(
                                 MaterialLibAPI.getFluidStack(
                                         Materials.DTR,
-                                        FluidShapes.fluidLiquid,
+                                        FluidShapes.fluidGt,
                                         (int) (baseUMV.getResidueAmount(3))),
                                 MaterialLibAPI.getFluidStack(
                                         Materials.SuperconductorUMVBase,
@@ -1797,12 +1796,12 @@ public class DTPFRecipes implements Runnable {
                             MaterialLibAPI.getFluidStack(Materials.Tungsten, FluidShapes.fluidMolten, 144 * 40 * 9),
                             MaterialLibAPI.getFluidStack(
                                     Materials.ExcitedDTSC,
-                                    FluidShapes.fluidLiquid,
+                                    FluidShapes.fluidGt,
                                     (int) (transcendent_metal.getCatalystAmount(4))))
                     .fluidOutputs(
                             MaterialLibAPI.getFluidStack(
                                     Materials.DTR,
-                                    FluidShapes.fluidLiquid,
+                                    FluidShapes.fluidGt,
                                     (int) (transcendent_metal.getResidueAmount(4))),
                             MaterialLibAPI
                                     .getFluidStack(Materials.CelestialTungsten, FluidShapes.fluidMolten, 144 * 20 * 9))
@@ -1846,12 +1845,12 @@ public class DTPFRecipes implements Runnable {
                             MaterialLibAPI.getFluidStack(Materials.Titanium, FluidShapes.fluidPlasma, 144 * 9 * 2 * 2),
                             MaterialLibAPI.getFluidStack(
                                     Materials.ExcitedDTEC,
-                                    FluidShapes.fluidLiquid,
+                                    FluidShapes.fluidGt,
                                     (int) (quantum.getCatalystAmount(3))))
                     .fluidOutputs(
                             MaterialLibAPI.getFluidStack(
                                     Materials.DTR,
-                                    FluidShapes.fluidLiquid,
+                                    FluidShapes.fluidGt,
                                     (int) (quantum.getResidueAmount(3))),
                             MaterialLibAPI.getFluidStack(Materials.Quantum, FluidShapes.fluidMolten, 144 * 320))
                     .duration(quantum.getDuration(3)).eut(quantum.getEUt(3)).metadata(COIL_HEAT, eternal_heat)
@@ -1875,12 +1874,12 @@ public class DTPFRecipes implements Runnable {
                             MaterialLibAPI.getFluidStack(Materials.Titanium, FluidShapes.fluidPlasma, 144 * 9 * 4 * 2),
                             MaterialLibAPI.getFluidStack(
                                     Materials.ExcitedDTSC,
-                                    FluidShapes.fluidLiquid,
+                                    FluidShapes.fluidGt,
                                     (int) (quantum.getCatalystAmount(4))))
                     .fluidOutputs(
                             MaterialLibAPI.getFluidStack(
                                     Materials.DTR,
-                                    FluidShapes.fluidLiquid,
+                                    FluidShapes.fluidGt,
                                     (int) (quantum.getResidueAmount(4))),
                             MaterialLibAPI.getFluidStack(Materials.Quantum, FluidShapes.fluidMolten, 144 * 640))
                     .duration(quantum.getDuration(4)).eut(quantum.getEUt(4)).metadata(COIL_HEAT, eternal_heat)
@@ -1895,11 +1894,11 @@ public class DTPFRecipes implements Runnable {
                             MaterialLibAPI.getStack(Materials.Universium, Shapes.nanite, 1))
                     .itemOutputs(ItemList.Timepiece.get(3))
                     .fluidInputs(
-                            MaterialLibAPI.getFluidStack(Materials.Time, FluidShapes.fluidLiquid, (int) (18432L * 8)),
-                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidLiquid, 100000))
+                            MaterialLibAPI.getFluidStack(Materials.Time, FluidShapes.fluidGt, (int) (18432L * 8)),
+                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidGt, 100000))
                     .fluidOutputs(
-                            MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidLiquid, (int) (100000L * 2)),
-                            MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidLiquid, (int) (18432L * 8)))
+                            MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidGt, (int) (100000L * 2)),
+                            MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidGt, (int) (18432L * 8)))
                     .duration(80 * SECONDS).eut(TierEU.RECIPE_MAX).metadata(COIL_HEAT, 13500).addTo(plasmaForgeRecipes);
 
             // Time to Space
@@ -1910,13 +1909,13 @@ public class DTPFRecipes implements Runnable {
                     // Quantum Anomaly
                     GregtechItemList.Laser_Lens_Special.get(16)).itemOutputs(ItemList.Tesseract.get(1))
                     .fluidInputs(
-                            MaterialLibAPI.getFluidStack(Materials.Time, FluidShapes.fluidLiquid, (int) (9216L * 64)),
+                            MaterialLibAPI.getFluidStack(Materials.Time, FluidShapes.fluidGt, (int) (9216L * 64)),
                             MaterialLibAPI
                                     .getFluidStack(Materials.SpaceTime, FluidShapes.fluidMolten, (int) (9216L * 16)),
-                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidLiquid, 1000))
+                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidGt, 1000))
                     .fluidOutputs(
-                            MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidLiquid, (int) (1000L * 2)),
-                            MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidLiquid, (int) (9216L * 64)))
+                            MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidGt, (int) (1000L * 2)),
+                            MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidGt, (int) (9216L * 64)))
                     .duration(10 * SECONDS).eut(TierEU.RECIPE_MAX).metadata(COIL_HEAT, 13500).addTo(plasmaForgeRecipes);
 
             // Space to Time
@@ -1926,13 +1925,13 @@ public class DTPFRecipes implements Runnable {
                     ItemList.EnergisedTesseract.get(2),
                     ItemList.Timepiece.get(16)).itemOutputs(ItemList.Tesseract.get(1))
                     .fluidInputs(
-                            MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidLiquid, (int) (9216L * 64)),
+                            MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidGt, (int) (9216L * 64)),
                             MaterialLibAPI
                                     .getFluidStack(Materials.SpaceTime, FluidShapes.fluidMolten, (int) (9216L * 16)),
-                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidLiquid, 1000))
+                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidGt, 1000))
                     .fluidOutputs(
-                            MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidLiquid, (int) (1000L * 2)),
-                            MaterialLibAPI.getFluidStack(Materials.Time, FluidShapes.fluidLiquid, (int) (9216L * 64)))
+                            MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidGt, (int) (1000L * 2)),
+                            MaterialLibAPI.getFluidStack(Materials.Time, FluidShapes.fluidGt, (int) (9216L * 64)))
                     .duration(10 * SECONDS).eut(TierEU.RECIPE_MAX).metadata(COIL_HEAT, 13500).addTo(plasmaForgeRecipes);
 
             // Quantum anomaly
@@ -1943,10 +1942,10 @@ public class DTPFRecipes implements Runnable {
                             NHItemList.MysteriousCrystalLens.get(0),
                             ItemRefer.HiC_T5.get(0))
                     .fluidInputs(
-                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidLiquid, 92),
+                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, 92),
                             MaterialLibAPI.getFluidStack(Materials.Tritanium, FluidShapes.fluidMolten, 144))
                     .itemOutputs(GregtechItemList.Laser_Lens_Special.get(4)).duration(5 * SECONDS)
-                    .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidLiquid, 92))
+                    .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidGt, 92))
                     .eut((int) TierEU.RECIPE_UIV).metadata(COIL_HEAT, eternal_heat).addTo(plasmaForgeRecipes);
 
         }

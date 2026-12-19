@@ -1841,14 +1841,13 @@ public class ScriptEnderIO implements IScriptLoader {
                         FluidRegistry.getFluidStack("binnie.growthmedium", 100),
                         FluidRegistry.getFluidStack("vapor_of_levity", 500),
                         FluidRegistry.getFluidStack("cadaverine", 250))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.SoulInfusedMedium, FluidShapes.fluidLiquid, 2880))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.SoulInfusedMedium, FluidShapes.fluidGt, 2880))
                 .duration(30 * SECONDS).eut(TierEU.RECIPE_EV).addTo(multiblockChemicalReactorRecipes);
 
         GTValues.RA.stdBuilder()
                 .itemInputs(GregtechItemList.RawHumanMeat.get(1), getModItem(RandomThings.ID, "ingredient", 1, 0))
                 .itemOutputs(getModItem(EnderIO.ID, "itemMaterial", 1, 9))
-                .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.SoulInfusedMedium, FluidShapes.fluidLiquid, 144 * 20))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SoulInfusedMedium, FluidShapes.fluidGt, 144 * 20))
                 .duration(25 * SECONDS).eut(TierEU.RECIPE_EV).addTo(autoclaveRecipes);
 
         GTValues.RA.stdBuilder()
@@ -1856,8 +1855,7 @@ public class ScriptEnderIO implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.EnderPearl, Shapes.dust, 1),
                         getModItem(EnderIO.ID, "itemMaterial", 1, 6))
                 .itemOutputs(getModItem(EnderIO.ID, "itemMaterial", 1, 8))
-                .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.SoulInfusedMedium, FluidShapes.fluidLiquid, 144 * 20))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SoulInfusedMedium, FluidShapes.fluidGt, 144 * 20))
                 .duration(25 * SECONDS).eut(TierEU.RECIPE_EV).addTo(autoclaveRecipes);
 
         GTValues.RA.stdBuilder()
@@ -1865,15 +1863,13 @@ public class ScriptEnderIO implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.EnderEye, Shapes.dust, 1),
                         getModItem(EnderIO.ID, "itemMaterial", 1, 5))
                 .itemOutputs(getModItem(EnderIO.ID, "itemMaterial", 1, 13))
-                .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.SoulInfusedMedium, FluidShapes.fluidLiquid, 144 * 10))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SoulInfusedMedium, FluidShapes.fluidGt, 144 * 10))
                 .duration(25 * SECONDS).eut(TierEU.RECIPE_EV).addTo(autoclaveRecipes);
 
         GTValues.RA.stdBuilder()
                 .itemInputs(new ItemStack(Items.rotten_flesh, 1), getModItem(EnderIO.ID, "itemFrankenSkull", 1, 1))
                 .itemOutputs(getModItem(EnderIO.ID, "itemFrankenSkull", 1, 2))
-                .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.SoulInfusedMedium, FluidShapes.fluidLiquid, 144 * 10))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SoulInfusedMedium, FluidShapes.fluidGt, 144 * 10))
                 .duration(25 * SECONDS).eut(TierEU.RECIPE_EV).addTo(autoclaveRecipes);
 
         GTValues.RA.stdBuilder()
@@ -1881,8 +1877,7 @@ public class ScriptEnderIO implements IScriptLoader {
                         new ItemStack(Items.fermented_spider_eye, 1),
                         getModItem(EnderIO.ID, "itemFrankenSkull", 1, 3))
                 .itemOutputs(getModItem(EnderIO.ID, "itemFrankenSkull", 1, 4))
-                .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.SoulInfusedMedium, FluidShapes.fluidLiquid, 144 * 10))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SoulInfusedMedium, FluidShapes.fluidGt, 144 * 10))
                 .duration(25 * SECONDS).eut(TierEU.RECIPE_EV).addTo(autoclaveRecipes);
 
         GTValues.RA.stdBuilder()
@@ -1890,8 +1885,7 @@ public class ScriptEnderIO implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.EnderEye, Shapes.dust, 1),
                         new ItemStack(Blocks.detector_rail, 1))
                 .itemOutputs(getModItem(EnderIO.ID, "blockEnderRail", 1, 0))
-                .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.SoulInfusedMedium, FluidShapes.fluidLiquid, 144 * 15))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SoulInfusedMedium, FluidShapes.fluidGt, 144 * 15))
                 .duration(25 * SECONDS).eut(TierEU.RECIPE_EV).addTo(autoclaveRecipes);
 
         GTValues.RA.stdBuilder()
@@ -1903,8 +1897,7 @@ public class ScriptEnderIO implements IScriptLoader {
                         new ItemStack(Blocks.dragon_egg, 1),
                         getModItem(EnderIO.ID, "itemFrankenSkull", 1, 4))
                 .itemOutputs(createItemStack(EnderIO.ID, "itemBasicCapacitor", 1, 6, "{ench:[0:{id:32s,lvl:5s}]}"))
-                .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.SoulInfusedMedium, FluidShapes.fluidLiquid, 144 * 40))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SoulInfusedMedium, FluidShapes.fluidGt, 144 * 40))
                 .requiresCleanRoom().duration(40 * SECONDS).eut(TierEU.RECIPE_ZPM).addTo(circuitAssemblerRecipes);
 
     }

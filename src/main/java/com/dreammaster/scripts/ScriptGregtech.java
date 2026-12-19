@@ -1225,7 +1225,7 @@ public class ScriptGregtech implements IScriptLoader {
                 .duration(50 * SECONDS).eut(TierEU.RECIPE_LV).addTo(autoclaveRecipes);
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.PotassiumHydroxide, Shapes.dust, 3))
                 .circuit(1).itemOutputs(MaterialLibAPI.getStack(Materials.Saltpeter, Shapes.dust, 5))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.NitricAcid, FluidShapes.fluidLiquid, 5000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.NitricAcid, FluidShapes.fluidGt, 5000))
                 .fluidOutputs(GTModHandler.getSteam(16000)).duration(10).eut(TierEU.RECIPE_LV).addTo(UniversalChemical);
         GTValues.RA.stdBuilder()
                 .itemInputs(

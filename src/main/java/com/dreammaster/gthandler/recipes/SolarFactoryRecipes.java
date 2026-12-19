@@ -404,7 +404,7 @@ public class SolarFactoryRecipes implements Runnable {
                     .itemOutputs(ItemList.SolarSail.get(1))
                     .fluidInputs(
                             new FluidStack(FluidRegistry.getFluid("molten.mutatedlivingsolder"), 720),
-                            MaterialLibAPI.getFluidStack(Materials.Grade8PurifiedWater, FluidShapes.fluidLiquid, 100))
+                            MaterialLibAPI.getFluidStack(Materials.Grade8PurifiedWater, FluidShapes.fluidGt, 100))
                     .metadata(data, new SolarFactoryRecipeData(0, 0, 3)).duration(10 * SECONDS)
                     .eut(TierEU.RECIPE_UEV) };
 

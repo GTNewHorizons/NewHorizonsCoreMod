@@ -65,7 +65,7 @@ public class ElectrolyzerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 5))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Aluminium, Shapes.dust, 2))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 3000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 3000))
                 .duration(5 * SECONDS).eut(TierEU.RECIPE_HV).addTo(electrolyzerRecipes);
         // Cryolite
 
@@ -73,13 +73,13 @@ public class ElectrolyzerRecipes implements Runnable {
                 .itemOutputs(
                         MaterialLibAPI.getStack(Materials.Sodium, Shapes.dust, 3),
                         MaterialLibAPI.getStack(Materials.Aluminium, Shapes.dust, 1))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Fluorine, FluidShapes.fluidGas, 6000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Fluorine, FluidShapes.fluidGt, 6000))
                 .duration(5 * SECONDS).eut(TierEU.RECIPE_HV).addTo(electrolyzerRecipes);
         // Magnesia
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Magnesia, Shapes.dust, 2))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Magnesium, Shapes.dust, 1))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(2 * SECONDS).eut(TierEU.RECIPE_LV).addTo(electrolyzerRecipes);
         // Brick Dust
 
@@ -95,7 +95,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Sodium, Shapes.dust, 2),
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 5),
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 12))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(10 * SECONDS).eut(90).addTo(electrolyzerRecipes);
         // Almandine
 
@@ -104,7 +104,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Iron, Shapes.dust, 3),
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 5),
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 9))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 3000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 3000))
                 .duration(5 * SECONDS).eut(TierEU.RECIPE_HV).addTo(electrolyzerRecipes);
         // Kaolinite
 
@@ -114,7 +114,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 5),
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 6),
                         MaterialParts.requireCell(Materials.Oxygen, 2))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGas, 4000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGt, 4000))
                 .duration(24 * SECONDS).eut(90).addTo(electrolyzerRecipes);
         // Kyanite
 
@@ -130,7 +130,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Lithium, Shapes.dust, 2),
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 5),
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 12))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(9 * SECONDS).eut(90).addTo(electrolyzerRecipes);
         // BlueTopaz
 
@@ -141,7 +141,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 3),
                         MaterialParts.requireCell(Materials.Hydrogen, 2),
                         MaterialParts.requireCell(Materials.Oxygen, 1))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Fluorine, FluidShapes.fluidGas, 2000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Fluorine, FluidShapes.fluidGt, 2000))
                 .duration(10 * SECONDS + 8 * TICKS).eut(TierEU.RECIPE_MV).addTo(electrolyzerRecipes);
         // Topaz
 
@@ -152,7 +152,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 3),
                         MaterialParts.requireCell(Materials.Hydrogen, 2),
                         MaterialParts.requireCell(Materials.Oxygen, 1))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Fluorine, FluidShapes.fluidGas, 2000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Fluorine, FluidShapes.fluidGt, 2000))
                 .duration(8 * SECONDS).eut(TierEU.RECIPE_MV).addTo(electrolyzerRecipes);
 
         // Clay
@@ -171,7 +171,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Beryllium, Shapes.dust, 3),
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 5),
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 18))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 3000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 3000))
                 .duration(26 * SECONDS + 2 * TICKS).eut(90).addTo(electrolyzerRecipes);
         // Grossular
 
@@ -180,7 +180,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Calcium, Shapes.dust, 3),
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 5),
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 9))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 3000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 3000))
                 .duration(22 * SECONDS).eut(90).addTo(electrolyzerRecipes);
         // Pyrope
 
@@ -204,7 +204,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Manganese, Shapes.dust, 3),
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 5),
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 9))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 3000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 3000))
                 .duration(22 * SECONDS).eut(90).addTo(electrolyzerRecipes);
         // Tanzanite
 
@@ -215,7 +215,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 15),
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 18),
                         MaterialParts.requireCell(Materials.Oxygen, 5))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGas, 2000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGt, 2000))
                 .duration(14 * SECONDS).eut(TierEU.RECIPE_MV).addTo(electrolyzerRecipes);
         // Potassium Feldspar
 
@@ -224,7 +224,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Potassium, Shapes.dust, 2),
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 5),
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 18))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(13 * SECONDS).eut(90).addTo(electrolyzerRecipes);
         // Biotite
 
@@ -236,7 +236,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 15),
                         MaterialLibAPI.getStack(Materials.Silicon, Shapes.dust, 6),
                         MaterialParts.requireCell(Materials.Oxygen, 11))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Fluorine, FluidShapes.fluidGas, 4000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Fluorine, FluidShapes.fluidGt, 4000))
                 .duration(14 * SECONDS).eut(TierEU.RECIPE_MV).addTo(electrolyzerRecipes);
         // Red Granite
 
@@ -265,7 +265,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Lithium, Shapes.dust, 3),
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 10),
                         MaterialParts.requireCell(Materials.Oxygen, 4))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Fluorine, FluidShapes.fluidGas, 2000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Fluorine, FluidShapes.fluidGt, 2000))
                 .duration(13 * SECONDS).eut(TierEU.RECIPE_MV).addTo(electrolyzerRecipes);
         // Glauconite Sand
 
@@ -278,7 +278,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Magnesium, Shapes.dust, 2),
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 10),
                         MaterialParts.requireCell(Materials.Oxygen, 6))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGas, 2000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGt, 2000))
                 .duration(18 * SECONDS + 18 * TICKS).eut(TierEU.RECIPE_MV).addTo(electrolyzerRecipes);
         // Glauconite Dust
 
@@ -289,7 +289,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Magnesium, Shapes.dust, 2),
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 10),
                         MaterialParts.requireCell(Materials.Oxygen, 6))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGas, 2000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGt, 2000))
                 .duration(18 * SECONDS + 18 * TICKS).eut(TierEU.RECIPE_MV).addTo(electrolyzerRecipes);
 
         // Chlorite
@@ -301,7 +301,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 1),
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 3),
                         MaterialLibAPI.getStack(Materials.Water, CellShapes.cell, 4))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 5000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 5000))
                 .duration(18 * SECONDS + 18 * TICKS).eut(TierEU.RECIPE_MV).addTo(electrolyzerRecipes);
 
         // Cordierite
@@ -311,7 +311,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Magnesium, Shapes.dust, 1),
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 1),
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 5))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 5000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 5000))
                 .duration(13 * SECONDS + 13 * TICKS).eut(TierEU.RECIPE_MV).addTo(electrolyzerRecipes);
 
         // Staurolite
@@ -323,7 +323,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Aluminium, Shapes.dust, 1),
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 4),
                         MaterialParts.requireCell(Materials.Hydrogen, 1))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 4000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 4000))
                 .duration(32 * SECONDS + 32 * TICKS).eut(TierEU.RECIPE_MV).addTo(electrolyzerRecipes);
 
         // Epidote
@@ -334,7 +334,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Aluminium, Shapes.dust, 3),
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 3),
                         MaterialParts.requireCell(Materials.Hydrogen, 1))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(10 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_MV).addTo(electrolyzerRecipes);
 
         // Datolite
@@ -345,7 +345,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Boron, Shapes.dust, 1),
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 1),
                         MaterialParts.requireCell(Materials.Hydrogen, 1))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 3000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 3000))
                 .duration(7 * SECONDS + 7 * TICKS).eut(TierEU.RECIPE_EV).addTo(electrolyzerRecipes);
 
         // Plagioclase
@@ -355,7 +355,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Sodium, Shapes.dust, 1),
                         MaterialLibAPI.getStack(Materials.Aluminium, Shapes.dust, 1),
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 9))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 2000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 2000))
                 .duration(14 * SECONDS + 14 * TICKS).eut(TierEU.RECIPE_MV).addTo(electrolyzerRecipes);
 
         // Vermiculite
@@ -380,7 +380,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 15),
                         MaterialLibAPI.getStack(Materials.Silicon, Shapes.dust, 6),
                         MaterialParts.requireCell(Materials.Oxygen, 11))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Fluorine, FluidShapes.fluidGas, 4000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Fluorine, FluidShapes.fluidGt, 4000))
                 .duration(13 * SECONDS).eut(TierEU.RECIPE_MV).addTo(electrolyzerRecipes);
         // Alunite
 
@@ -391,7 +391,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 15),
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 12),
                         MaterialParts.requireCell(Materials.Oxygen, 11))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGas, 12000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGt, 12000))
                 .duration(10 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_MV).addTo(electrolyzerRecipes);
         // Zeolite
 
@@ -405,7 +405,7 @@ public class ElectrolyzerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 64),
                         MaterialLibAPI.getStack(Materials.SiliconDioxide, Shapes.dust, 17),
                         MaterialLibAPI.getStack(Materials.Aluminium, Shapes.dust, 9))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 18000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 18000))
                 .duration(47 * SECONDS + 4 * TICKS).eut(TierEU.RECIPE_MV).addTo(electrolyzerRecipes);
 
     }

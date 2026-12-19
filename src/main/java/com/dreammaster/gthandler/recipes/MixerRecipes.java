@@ -56,7 +56,7 @@ public class MixerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Ledox, Shapes.dust, 1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Ice, Shapes.dust, 2))
                 .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 2000))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 2000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 2000))
                 .duration(10 * SECONDS).eut(TierEU.RECIPE_HV).addTo(mixerRecipes);
 
         GTValues.RA.stdBuilder()
@@ -448,7 +448,7 @@ public class MixerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Cadmium, Shapes.dust, 5),
                         MaterialLibAPI.getStack(Materials.Magnesium, Shapes.dust, 1))
                 .circuit(2).itemOutputs(MaterialLibAPI.getStack(Materials.SuperconductorMVBase, Shapes.dust, 12))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 6000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 6000))
                 .duration(10 * 20).eut(TierEU.RECIPE_MV).addTo(mixerRecipes);
         // HV Superconductor dust recipe.
 
@@ -458,7 +458,7 @@ public class MixerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Barium, Shapes.dust, 9),
                         MaterialLibAPI.getStack(Materials.Copper, Shapes.dust, 10))
                 .circuit(2).itemOutputs(MaterialLibAPI.getStack(Materials.SuperconductorHVBase, Shapes.dust, 40))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 20000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 20000))
                 .duration(10 * 20).eut(TierEU.RECIPE_HV).addTo(mixerRecipes);
         // EV Superconductor dust recipe.
 
@@ -486,7 +486,7 @@ public class MixerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Titanium, Shapes.dust, 1),
                         MaterialLibAPI.getStack(Materials.Copper, Shapes.dust, 7))
                 .circuit(3).itemOutputs(MaterialLibAPI.getStack(Materials.SuperconductorLuVBase, Shapes.dust, 30))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 14000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 14000))
                 .duration(10 * 20).eut(TierEU.RECIPE_LuV).addTo(mixerRecipes);
         // ZPM Superconductor dust recipe.
 
@@ -575,7 +575,7 @@ public class MixerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Barium, Shapes.dust, 2),
                         MaterialLibAPI.getStack(Materials.Copper, Shapes.dust, 3))
                 .circuit(2).itemOutputs(MaterialLibAPI.getStack(Materials.YttriumBariumCuprate, Shapes.dust, 13))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 7000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 7000))
                 .duration((int) (600L * OrePrefixes.dust.getMaterialAmount() / 3628800L)).eut(TierEU.RECIPE_EV)
                 .addTo(mixerRecipes);
 
@@ -861,8 +861,7 @@ public class MixerRecipes implements Runnable {
                         ItemList.StableBosonContainmentUnit.get(8),
                         MaterialLibAPI.getStack(Materials.GravitonShard, Shapes.gem, 4))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.Grade8PurifiedWater, FluidShapes.fluidLiquid, 1_000_000_000))
+                        MaterialLibAPI.getFluidStack(Materials.Grade8PurifiedWater, FluidShapes.fluidGt, 1_000_000_000))
                 .itemOutputs(NHItemList.StargateCrystalDust.get()).duration(3 * MINUTES).eut(TierEU.RECIPE_UXV)
                 .addTo(mixerRecipes);
 
@@ -894,10 +893,9 @@ public class MixerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Glowstone, Shapes.nanite, 2))
                 .fluidInputs(
                         new FluidStack(GTPPFluids.Kerosene, 4000),
-                        MaterialLibAPI.getFluidStack(Materials.LumipodExtract, FluidShapes.fluidLiquid, 1000))
+                        MaterialLibAPI.getFluidStack(Materials.LumipodExtract, FluidShapes.fluidGt, 1000))
                 .fluidOutputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.BiocatalyzedPropulsionFluid, FluidShapes.fluidLiquid, 5000))
+                        MaterialLibAPI.getFluidStack(Materials.BiocatalyzedPropulsionFluid, FluidShapes.fluidGt, 5000))
                 .duration(15 * SECONDS).eut(TierEU.RECIPE_UHV).addTo(mixerNonCellRecipes);
 
         if (PamsHarvestCraft.isModLoaded()) {
@@ -1090,8 +1088,8 @@ public class MixerRecipes implements Runnable {
                     .itemOutputs(getModItem(Avaritia.ID, "Resource", 1, 8))
                     .fluidInputs(
                             MaterialLibAPI
-                                    .getFluidStack(Materials.NaquadahBasedLiquidFuelMkV, FluidShapes.fluidLiquid, 1000),
-                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidLiquid, 128000))
+                                    .getFluidStack(Materials.NaquadahBasedLiquidFuelMkV, FluidShapes.fluidGt, 1000),
+                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, 128000))
                     .duration(3 * SECONDS).eut(TierEU.RECIPE_UIV).addTo(mixerNonCellRecipes);
         }
         if (EnderIO.isModLoaded() && BiomesOPlenty.isModLoaded() && Witchery.isModLoaded() && CropsNH.isModLoaded()) {

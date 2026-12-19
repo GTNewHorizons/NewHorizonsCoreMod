@@ -69,7 +69,7 @@ public class ScriptFoundryRecipes implements IScriptLoader {
                         new ItemStack(bw_realglas, 8, 6),
                         ItemList.Naquarite_Universal_Insulator_Foil.get(4),
                         getModItem(UniversalSingularities.ID, "universal.general.singularity", 1, 13))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 64000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 64000))
                 .itemOutputs(ItemList.Glass_ExoFoundry.get(8)).duration(20 * SECONDS).eut(TierEU.RECIPE_UHV)
                 .addTo(formingPressRecipes);
 
@@ -117,8 +117,7 @@ public class ScriptFoundryRecipes implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.CosmicNeutronium, Shapes.plateSuperdense, 2),
                         MaterialLibAPI.getStack(Materials.Neutronium, Shapes.plateSuperdense, 2), },
                 new FluidStack[] {
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, INGOTS * 20),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, INGOTS * 20),
                         MaterialLibAPI.getFluidStack(Materials.Naquadria, FluidShapes.fluidMolten, INGOTS * 400),
                         MaterialLibAPI.getFluidStack(Materials.Manyullyn, FluidShapes.fluidMolten, INGOTS * 100),
                         MaterialLibAPI
@@ -140,8 +139,7 @@ public class ScriptFoundryRecipes implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.CelestialTungsten, Shapes.rotor, 4),
                         new Object[] { Circuits.UEV.getIngredient(), 2 }, ItemList.Electric_Pump_UHV.get(1) },
                 new FluidStack[] {
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, INGOTS * 20),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, INGOTS * 20),
                         MaterialLibAPI.getFluidStack(Materials.Holmium, FluidShapes.fluidMolten, INGOTS * 40),
                         MaterialLibAPI
                                 .getFluidStack(Materials.EnrichedNaquadahAlloy, FluidShapes.fluidMolten, INGOTS * 10) },
@@ -163,8 +161,7 @@ public class ScriptFoundryRecipes implements IScriptLoader {
                         ItemList.Energy_Cluster.get(1), },
                 // 4 : 2 : 1 magnet ratio
                 new FluidStack[] {
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, INGOTS * 20),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, INGOTS * 20),
                         MaterialLibAPI.getFluidStack(Materials.Neodymium, FluidShapes.fluidMolten, INGOTS * 256),
                         MaterialLibAPI.getFluidStack(Materials.Samarium, FluidShapes.fluidMolten, INGOTS * 128),
                         MaterialLibAPI.getFluidStack(Materials.TengamPurified, FluidShapes.fluidMolten, INGOTS * 64) },
@@ -186,14 +183,11 @@ public class ScriptFoundryRecipes implements IScriptLoader {
                         ItemList.AcceleratorUV.get(8), ItemList.Electric_Pump_UIV.get(4),
                         ItemList.FluidRegulator_UIV.get(4), new Object[] { Circuits.UIV.getIngredient(), 2L }, },
                 new FluidStack[] {
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, INGOTS * 1024),
                         MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, INGOTS * 1024),
-                        MaterialLibAPI.getFluidStack(
-                                Materials.DimensionallyShiftedSuperfluid,
-                                FluidShapes.fluidLiquid,
-                                90000),
+                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 90000),
                         MaterialLibAPI
-                                .getFluidStack(Materials.MoltenProtoHalkoniteBase, FluidShapes.fluidLiquid, INGOTS * 8),
+                                .getFluidStack(Materials.MoltenProtoHalkoniteBase, FluidShapes.fluidGt, INGOTS * 8),
                         MaterialLibAPI.getFluidStack(Materials.SpaceTime, FluidShapes.fluidMolten, 36) },
                 ItemList.Hypercooler_ExoFoundry.get(1),
                 45 * SECONDS,
@@ -213,12 +207,9 @@ public class ScriptFoundryRecipes implements IScriptLoader {
                         ItemList.Electric_Pump_UMV.get(4),
                         ItemList.Field_Generator_UMV.get(1))
                 .fluidInputs(
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, INGOTS * 1024),
                         MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, INGOTS * 1024),
-                        MaterialLibAPI.getFluidStack(
-                                Materials.DimensionallyShiftedSuperfluid,
-                                FluidShapes.fluidLiquid,
-                                300000),
+                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 300000),
                         MaterialLibAPI.getFluidStack(Materials.Shirabon, FluidShapes.fluidMolten, INGOTS * 40))
                 .itemOutputs(ItemList.Efficient_Overclocking_ExoFoundry.get(1)).duration(45 * SECONDS)
                 .eut(TierEU.RECIPE_UMV).addTo(AssemblyLine);
@@ -263,10 +254,10 @@ public class ScriptFoundryRecipes implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.MagMatter, Shapes.nanite, 1), ItemList.ZPM6.get(1),
                         MaterialLibAPI.getStack(Materials.GravitonShard, Shapes.gem, 1) },
                 new FluidStack[] {
-                        MaterialLibAPI.getFluidStack(Materials.RawStarMatter, FluidShapes.fluidLiquid, 4_000_000),
-                        MaterialLibAPI.getFluidStack(Materials.Time, FluidShapes.fluidLiquid, 4_000_000),
-                        MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidLiquid, 4_000_000),
-                        MaterialLibAPI.getFluidStack(Materials.PhononMedium, FluidShapes.fluidLiquid, 1_000_000) },
+                        MaterialLibAPI.getFluidStack(Materials.RawStarMatter, FluidShapes.fluidGt, 4_000_000),
+                        MaterialLibAPI.getFluidStack(Materials.Time, FluidShapes.fluidGt, 4_000_000),
+                        MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidGt, 4_000_000),
+                        MaterialLibAPI.getFluidStack(Materials.PhononMedium, FluidShapes.fluidGt, 1_000_000) },
                 ItemList.Universal_Collapser_ExoFoundry.get(1),
                 60 * SECONDS,
                 (int) TierEU.RECIPE_UXV);
@@ -288,8 +279,7 @@ public class ScriptFoundryRecipes implements IScriptLoader {
                         getModItem(EternalSingularity.ID, "eternal_singularity", 1),
                         GregtechItemList.Laser_Lens_Special.get(1) },
                 new FluidStack[] {
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, INGOTS * 64),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, INGOTS * 64),
                         MaterialLibAPI
                                 .getFluidStack(Materials.PreciousMetalsAlloy, FluidShapes.fluidMolten, INGOTS * 32),
                         MaterialLibAPI
@@ -311,8 +301,7 @@ public class ScriptFoundryRecipes implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.Infinity, Shapes.screw, 4),
                         MaterialLibAPI.getStack(Materials.SuperconductorUEV, TEBlockShapes.wireGt01, 2) },
                 new FluidStack[] {
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, INGOTS * 4),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, INGOTS * 4),
                         new FluidStack(FluidRegistry.getFluid("oganesson"), 500),
                         MaterialLibAPI.getFluidStack(Materials.CosmicNeutronium, FluidShapes.fluidMolten, INGOTS * 2) },
                 ItemList.Primary_Casing_ExoFoundry.get(1),
@@ -333,8 +322,7 @@ public class ScriptFoundryRecipes implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.TengamAttuned, Shapes.screw, 6),
                         ItemList.NuclearStar.get(1) },
                 new FluidStack[] {
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, INGOTS * 4),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, INGOTS * 4),
                         MaterialLibAPI
                                 .getFluidStack(Materials.SuperconductorUEVBase, FluidShapes.fluidMolten, INGOTS * 2),
                         MaterialLibAPI.getFluidStack(Materials.Rhugnor, FluidShapes.fluidMolten, INGOTS) },
@@ -357,14 +345,13 @@ public class ScriptFoundryRecipes implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.TranscendentMetal, Shapes.nanite, 2),
                         MaterialLibAPI.getStack(Materials.SixPhasedCopper, Shapes.plateSuperdense, 1),
                         ItemList.Emitter_UIV.get(1) },
-                new FluidStack[] { MaterialLibAPI
-                        .getFluidStack(Materials.MoltenProtoHalkoniteBase, FluidShapes.fluidLiquid, INGOTS * 20),
+                new FluidStack[] {
+                        MaterialLibAPI
+                                .getFluidStack(Materials.MoltenProtoHalkoniteBase, FluidShapes.fluidGt, INGOTS * 20),
                         MaterialLibAPI.getFluidStack(Materials.Mellion, FluidShapes.fluidMolten, INGOTS * 4),
                         MaterialLibAPI.getFluidStack(Materials.Creon, FluidShapes.fluidMolten, INGOTS * 4),
-                        MaterialLibAPI.getFluidStack(
-                                Materials.DimensionallyShiftedSuperfluid,
-                                FluidShapes.fluidLiquid,
-                                20000) },
+                        MaterialLibAPI
+                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 20000) },
                 ItemList.Magnetic_Chassis_T2_ExoFoundry.get(1),
                 45 * SECONDS,
                 (int) TierEU.RECIPE_UIV);

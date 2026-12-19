@@ -59,7 +59,7 @@ public class BrewingMachineRecipes implements Runnable {
 
                 boolean alreadyHasRecipe = brewingRecipes.containsInput(resource);
                 boolean resultsInBiomass = recipe.getOutput()
-                        .equals(MaterialLibAPI.getFluid(Materials.Biomass, FluidShapes.fluidLiquid));
+                        .equals(MaterialLibAPI.getFluid(Materials.Biomass, FluidShapes.fluidGt));
 
                 if (!alreadyHasRecipe && resultsInBiomass) {
                     int amountIn = recipe.getFermentationValue() * 2;
@@ -68,7 +68,7 @@ public class BrewingMachineRecipes implements Runnable {
                     GTValues.RA.stdBuilder().itemInputs(resource)
                             .fluidInputs(FluidRegistry.getFluidStack("water", amountIn))
                             .fluidOutputs(
-                                    MaterialLibAPI.getFluidStack(Materials.Biomass, FluidShapes.fluidLiquid, amountOut))
+                                    MaterialLibAPI.getFluidStack(Materials.Biomass, FluidShapes.fluidGt, amountOut))
                             .duration(8 * amountOut).eut(3).addTo(brewingRecipes);
 
                     amountOut = (int) (amountOut * 1.5);
@@ -76,13 +76,13 @@ public class BrewingMachineRecipes implements Runnable {
                     GTValues.RA.stdBuilder().itemInputs(resource)
                             .fluidInputs(FluidRegistry.getFluidStack("juice", amountIn))
                             .fluidOutputs(
-                                    MaterialLibAPI.getFluidStack(Materials.Biomass, FluidShapes.fluidLiquid, amountOut))
+                                    MaterialLibAPI.getFluidStack(Materials.Biomass, FluidShapes.fluidGt, amountOut))
                             .duration(8 * amountOut).eut(3).addTo(brewingRecipes);
 
                     GTValues.RA.stdBuilder().itemInputs(resource).fluidInputs(
-                            MaterialLibAPI.getFluidStack(Materials.Honey, FluidShapes.fluidLiquid, (int) (amountIn)))
+                            MaterialLibAPI.getFluidStack(Materials.Honey, FluidShapes.fluidGt, (int) (amountIn)))
                             .fluidOutputs(
-                                    MaterialLibAPI.getFluidStack(Materials.Biomass, FluidShapes.fluidLiquid, amountOut))
+                                    MaterialLibAPI.getFluidStack(Materials.Biomass, FluidShapes.fluidGt, amountOut))
                             .duration(8 * amountOut).eut(3).addTo(brewingRecipes);
 
                 }

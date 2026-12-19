@@ -26,29 +26,29 @@ public class DistillationRecipes implements Runnable {
 
     public static void distillationTowerRecipes() {
         GTValues.RA.stdBuilder().circuit(1).itemOutputs(MaterialLibAPI.getStack(Materials.Ash, Shapes.dust, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Pollution, FluidShapes.fluidLiquid, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Pollution, FluidShapes.fluidGt, 1000))
                 .fluidOutputs(
-                        MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidLiquid, 150),
-                        MaterialLibAPI.getFluidStack(Materials.NitrogenDioxide, FluidShapes.fluidGas, 150),
-                        MaterialLibAPI.getFluidStack(Materials.Methane, FluidShapes.fluidGas, 150),
-                        MaterialLibAPI.getFluidStack(Materials.Mercury, FluidShapes.fluidLiquid, 10))
+                        MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidGt, 150),
+                        MaterialLibAPI.getFluidStack(Materials.NitrogenDioxide, FluidShapes.fluidGt, 150),
+                        MaterialLibAPI.getFluidStack(Materials.Methane, FluidShapes.fluidGt, 150),
+                        MaterialLibAPI.getFluidStack(Materials.Mercury, FluidShapes.fluidGt, 10))
                 .duration(30 * SECONDS).eut(TierEU.RECIPE_HV).addTo(distillationTowerRecipes);
 
         GTValues.RA.stdBuilder().circuit(2).itemOutputs(MaterialLibAPI.getStack(Materials.Ash, Shapes.dust, 10))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Pollution, FluidShapes.fluidLiquid, 10000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Pollution, FluidShapes.fluidGt, 10000))
                 .fluidOutputs(
-                        MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidLiquid, 3000),
-                        MaterialLibAPI.getFluidStack(Materials.NitrogenDioxide, FluidShapes.fluidGas, 3000),
-                        MaterialLibAPI.getFluidStack(Materials.Methane, FluidShapes.fluidGas, 3000),
-                        MaterialLibAPI.getFluidStack(Materials.Mercury, FluidShapes.fluidLiquid, 200))
+                        MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidGt, 3000),
+                        MaterialLibAPI.getFluidStack(Materials.NitrogenDioxide, FluidShapes.fluidGt, 3000),
+                        MaterialLibAPI.getFluidStack(Materials.Methane, FluidShapes.fluidGt, 3000),
+                        MaterialLibAPI.getFluidStack(Materials.Mercury, FluidShapes.fluidGt, 200))
                 .duration(30 * SECONDS).eut(TierEU.RECIPE_EV).addTo(distillationTowerRecipes);
     }
 
     public static void distilleryRecipes() {
         // Sodium Potassium
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.RockSalt, Shapes.dust, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Sodium, FluidShapes.fluidLiquid, 1000))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.SodiumPotassium, FluidShapes.fluidLiquid, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Sodium, FluidShapes.fluidGt, 1000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.SodiumPotassium, FluidShapes.fluidGt, 1000))
                 .duration(20 * SECONDS).eut(TierEU.RECIPE_LV).addTo(distilleryRecipes);
 
         // unify milk from Automagy
@@ -57,11 +57,11 @@ public class DistillationRecipes implements Runnable {
             FluidStack fluidMilk = FluidRegistry.getFluidStack("fluidmilk", 1000);
 
             GTValues.RA.stdBuilder().circuit(1)
-                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Milk, FluidShapes.fluidLiquid, 1000))
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Milk, FluidShapes.fluidGt, 1000))
                     .fluidOutputs(fluidMilk.copy()).duration(5 * SECONDS).eut(2).addTo(distilleryRecipes);
 
             GTValues.RA.stdBuilder().circuit(1).fluidInputs(fluidMilk.copy())
-                    .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Milk, FluidShapes.fluidLiquid, 1000))
+                    .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Milk, FluidShapes.fluidGt, 1000))
                     .duration(5 * SECONDS).eut(2).addTo(distilleryRecipes);
         }
     }

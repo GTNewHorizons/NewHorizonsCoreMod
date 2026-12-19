@@ -38,7 +38,7 @@ public class FluidSolidifierRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(ItemList.Shape_Mold_Ball.get(0L))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Sodium, Shapes.dust, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Sodium, FluidShapes.fluidLiquid, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Sodium, FluidShapes.fluidGt, 1000))
                 .duration(20 * TICKS).eut(4).addTo(fluidSolidifierRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(ItemList.Shape_Mold_Ball.get(0L)).itemOutputs(ItemList.Color_00.get(1L))
@@ -119,7 +119,7 @@ public class FluidSolidifierRecipes implements Runnable {
 
         // Non photonic matter exclusion glass
         GTValues.RA.stdBuilder().itemInputs(ItemList.GlassOmniPurposeInfinityFused.get(1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.ExcitedDTRC, FluidShapes.fluidLiquid, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.ExcitedDTRC, FluidShapes.fluidGt, 1000))
                 .itemOutputs(ItemList.GlassQuarkContainment.get(1)).eut(TierEU.RECIPE_UEV).duration(5 * SECONDS)
                 .addTo(fluidSolidifierRecipes);
         if (Botania.isModLoaded()) {
@@ -492,8 +492,7 @@ public class FluidSolidifierRecipes implements Runnable {
 
             // TODO: move into exo-foundry when special uiv+ module is finished
             GTValues.RA.stdBuilder().itemInputs(ItemList.Circuit_Silicon_Wafer8.get(1))
-                    .fluidInputs(
-                            MaterialLibAPI.getFluidStack(Materials.QuarkGluonPlasma, FluidShapes.fluidLiquid, 1500))
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.QuarkGluonPlasma, FluidShapes.fluidGt, 1500))
                     .itemOutputs(ItemList.Circuit_Wafer_YPIC.get(1)).duration(5 * SECONDS).eut(TierEU.RECIPE_MAX)
                     .addTo(fluidSolidifierRecipes);
         }

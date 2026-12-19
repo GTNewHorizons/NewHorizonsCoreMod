@@ -81,7 +81,7 @@ public class BioItemLoader {
         GTValues.RA.stdBuilder()
                 .itemInputs(MaterialLibAPI.getStack(Materials.MeatRaw, Shapes.dust, 2), new ItemStack(Items.bone, 1))
                 .itemOutputs(new ItemStack(BIOTEMS, 2, 0))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DilutedSulfuricAcid, FluidShapes.fluidLiquid, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DilutedSulfuricAcid, FluidShapes.fluidGt, 1000))
                 .fluidOutputs(GTUtility.getWater(1000)).duration(1 * MINUTES + 20 * SECONDS).eut(TierEU.RECIPE_HV)
                 .addTo(UniversalChemical);
 
@@ -90,7 +90,7 @@ public class BioItemLoader {
                         MaterialLibAPI.getStack(Materials.MeatRaw, Shapes.dust, 1),
                         MaterialLibAPI.getStack(Materials.Bone, Shapes.dust, 2))
                 .itemOutputs(new ItemStack(BIOTEMS, 1, 0))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DilutedSulfuricAcid, FluidShapes.fluidLiquid, 500))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DilutedSulfuricAcid, FluidShapes.fluidGt, 500))
                 .fluidOutputs(GTUtility.getWater(500)).duration(40 * SECONDS).eut(TierEU.RECIPE_HV)
                 .addTo(UniversalChemical);
 
@@ -131,7 +131,7 @@ public class BioItemLoader {
                         MaterialLibAPI.getStack(Materials.Salt, Shapes.dust, 64))
                 .fluidInputs(
                         FluidRegistry.getFluidStack("unknowwater", 4000),
-                        MaterialLibAPI.getFluidStack(Materials.PhthalicAcid, FluidShapes.fluidLiquid, 3000),
+                        MaterialLibAPI.getFluidStack(Materials.PhthalicAcid, FluidShapes.fluidGt, 3000),
                         new FluidStack(BIOFLUIDS[1], 1000))
                 .fluidOutputs(new FluidStack(BIOFLUIDS[2], 8000)).duration(60 * SECONDS).eut(TierEU.RECIPE_UV)
                 .addTo(multiblockChemicalReactorRecipes);
@@ -161,7 +161,7 @@ public class BioItemLoader {
                         new ItemStack(BIOTEMS, 4, 2))
                 .special(BioCultureEnum.getPetriDish(BioCultureEnum.OvaEvolutionis.bioCulture))
                 .fluidInputs(FluidRegistry.getFluidStack("binnie.bacteria", 4))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumRaw, FluidShapes.fluidLiquid, 1))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumRaw, FluidShapes.fluidGt, 1))
                 .duration(1 * MINUTES).eut(TierEU.RECIPE_IV).metadata(GLASS, 5)
                 .metadata(SIEVERT, new Sievert(BWUtil.calculateSv(Materials.Uranium), false))
                 .addTo(bacterialVatRecipes);
@@ -174,7 +174,7 @@ public class BioItemLoader {
                         new ItemStack(BIOTEMS, 4, 2))
                 .special(BioCultureEnum.getPetriDish(BioCultureEnum.OvaEvolutionis.bioCulture))
                 .fluidInputs(FluidRegistry.getFluidStack("bacterialsludge", 4))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumRaw, FluidShapes.fluidLiquid, 2))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumRaw, FluidShapes.fluidGt, 2))
                 .duration(1 * MINUTES).eut(TierEU.RECIPE_LuV).metadata(GLASS, 6)
                 .metadata(SIEVERT, new Sievert(BWUtil.calculateSv(Materials.Plutonium), false))
                 .addTo(bacterialVatRecipes);
@@ -187,7 +187,7 @@ public class BioItemLoader {
                         new ItemStack(BIOTEMS, 4, 2))
                 .special(BioCultureEnum.getPetriDish(BioCultureEnum.OvaEvolutionis.bioCulture))
                 .fluidInputs(FluidRegistry.getFluidStack("mutagen", 4))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumRaw, FluidShapes.fluidLiquid, 4))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumRaw, FluidShapes.fluidGt, 4))
                 .duration(1 * MINUTES).eut(TierEU.RECIPE_ZPM).metadata(GLASS, 7)
                 .metadata(SIEVERT, new Sievert(BWUtil.calculateSv(Materials.NaquadahEnriched), true))
                 .addTo(bacterialVatRecipes);

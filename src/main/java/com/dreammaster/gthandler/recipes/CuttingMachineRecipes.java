@@ -119,14 +119,13 @@ public class CuttingMachineRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(ItemList.Circuit_Wafer_FPIC.get(1))
                 .itemOutputs(ItemList.Circuit_Chip_FPIC.get(2))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 250))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 250))
                 .requiresCleanRoom().duration(45 * SECONDS).eut(TierEU.RECIPE_UEV).addTo(cutterRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(ItemList.Circuit_Wafer_FPIC.get(1))
                 .itemOutputs(ItemList.Circuit_Chip_FPIC.get(2))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 10))
+                        MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 10))
                 .requiresCleanRoom().duration(18 * SECONDS).eut(TierEU.RECIPE_UEV).addTo(cutterRecipes);
 
         if (ZTones.isModLoaded() && ProjectRedCore.isModLoaded()) {
@@ -144,17 +143,15 @@ public class CuttingMachineRecipes implements Runnable {
             GTValues.RA.stdBuilder()
                     .itemInputs(getModItem(ProjectRedIllumination.ID, "projectred.illumination.lamp", 1, 16))
                     .itemOutputs(getModItem(ZTones.ID, "lampf", 4, 0))
-                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 25))
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 25))
                     .duration(5 * SECONDS).eut(4).addTo(cutterRecipes);
 
             GTValues.RA.stdBuilder()
                     .itemInputs(getModItem(ProjectRedIllumination.ID, "projectred.illumination.lamp", 1, 16))
                     .itemOutputs(getModItem(ZTones.ID, "lampf", 4, 0))
                     .fluidInputs(
-                            MaterialLibAPI.getFluidStack(
-                                    Materials.DimensionallyShiftedSuperfluid,
-                                    FluidShapes.fluidLiquid,
-                                    5))
+                            MaterialLibAPI
+                                    .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 5))
                     .duration(2 * SECONDS).eut(4).addTo(cutterRecipes);
 
             GTValues.RA.stdBuilder()
@@ -170,17 +167,15 @@ public class CuttingMachineRecipes implements Runnable {
             GTValues.RA.stdBuilder()
                     .itemInputs(getModItem(ProjectRedIllumination.ID, "projectred.illumination.lamp", 1, 24))
                     .itemOutputs(getModItem(ZTones.ID, "lampt", 4, 0))
-                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 25))
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 25))
                     .duration(5 * SECONDS).eut(4).addTo(cutterRecipes);
 
             GTValues.RA.stdBuilder()
                     .itemInputs(getModItem(ProjectRedIllumination.ID, "projectred.illumination.lamp", 1, 24))
                     .itemOutputs(getModItem(ZTones.ID, "lampt", 4, 0))
                     .fluidInputs(
-                            MaterialLibAPI.getFluidStack(
-                                    Materials.DimensionallyShiftedSuperfluid,
-                                    FluidShapes.fluidLiquid,
-                                    5))
+                            MaterialLibAPI
+                                    .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 5))
                     .duration(2 * SECONDS).eut(4).addTo(cutterRecipes);
 
             GTValues.RA.stdBuilder()
@@ -196,16 +191,14 @@ public class CuttingMachineRecipes implements Runnable {
             GTValues.RA.stdBuilder()
                     .itemInputs(getModItem(ProjectRedIllumination.ID, "projectred.illumination.lamp", 1, 23))
                     .itemOutputs(getModItem(ZTones.ID, "lampb", 4, 0))
-                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 25))
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 25))
                     .duration(5 * SECONDS).eut(4).addTo(cutterRecipes);
             GTValues.RA.stdBuilder()
                     .itemInputs(getModItem(ProjectRedIllumination.ID, "projectred.illumination.lamp", 1, 23))
                     .itemOutputs(getModItem(ZTones.ID, "lampb", 4, 0))
                     .fluidInputs(
-                            MaterialLibAPI.getFluidStack(
-                                    Materials.DimensionallyShiftedSuperfluid,
-                                    FluidShapes.fluidLiquid,
-                                    5))
+                            MaterialLibAPI
+                                    .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 5))
                     .duration(2 * SECONDS).eut(4).addTo(cutterRecipes);
 
         }
@@ -228,11 +221,11 @@ public class CuttingMachineRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(ItemList.Circuit_Silicon_Ingot6.get(1L)) // Optical boule
                 .itemOutputs(ItemList.Circuit_Silicon_Wafer6.get(16))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Grade7PurifiedWater, FluidShapes.fluidLiquid, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Grade7PurifiedWater, FluidShapes.fluidGt, 1000))
                 .duration(wafer_duration_ticks).eut(wafer_eu_per_tick).addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(ItemList.Circuit_Silicon_Ingot6.get(1L)) // Optical boule
                 .itemOutputs(ItemList.Circuit_Silicon_Wafer6.get(24))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Grade8PurifiedWater, FluidShapes.fluidLiquid, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Grade8PurifiedWater, FluidShapes.fluidGt, 1000))
                 .duration(wafer_duration_ticks / 2).eut(wafer_eu_per_tick).addTo(cutterRecipes);
 
         if (Chisel.isModLoaded()) {
@@ -246,11 +239,10 @@ public class CuttingMachineRecipes implements Runnable {
                         .itemOutputs(getModItem(Chisel.ID, "carpet", 2, meta)).duration(5 * SECONDS).eut(7)
                         .addTo(cutterRecipes);
                 GTValues.RA.stdBuilder().itemInputs(getModItem(Chisel.ID, "carpet_block", 1, meta))
-                        .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 1))
+                        .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 1))
                         .itemOutputs(getModItem(Chisel.ID, "carpet", 2, meta)).duration(50).eut(7).addTo(cutterRecipes);
                 GTValues.RA.stdBuilder().itemInputs(getModItem(Chisel.ID, "carpet_block", 1, meta)).fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 1))
+                        MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 1))
                         .itemOutputs(getModItem(Chisel.ID, "carpet", 2, meta)).duration(20).eut(7).addTo(cutterRecipes);
             }
         }

@@ -808,8 +808,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.EnrichedHolmium, Shapes.bolt, 64))
                 .itemOutputs(ItemList.Circuit_OpticalProcessor.get(1L))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 8 * INGOTS))
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 8 * INGOTS))
                 .requiresCleanRoom().duration(80 * SECONDS).eut(614400).addTo(circuitAssemblerRecipes);
     }
 
@@ -828,8 +827,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                         Circuits.IV.get(1),
                         MaterialLibAPI.getStack(Materials.NiobiumTitanium, Shapes.foil, 16))
                 .itemOutputs(ItemList.Circuit_Board_Wetware.get(16L))
-                .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.GrowthMediumSterilized, FluidShapes.fluidLiquid, 4000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumSterilized, FluidShapes.fluidGt, 4000))
                 .requiresCleanRoom().duration(60 * SECONDS).eut(TierEU.RECIPE_LuV).addTo(circuitAssemblerRecipes);
         // Bio Board
 
@@ -842,8 +840,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                         Circuits.UV.get(1),
                         MaterialLibAPI.getStack(Materials.Neutronium, Shapes.foil, 32))
                 .itemOutputs(ItemList.Circuit_Board_Bio.get(32L))
-                .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidLiquid, 16000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidGt, 16000))
                 .requiresCleanRoom().duration(60 * SECONDS).eut(TierEU.RECIPE_UV).addTo(circuitAssemblerRecipes);
 
         // 1k ME Storage Component

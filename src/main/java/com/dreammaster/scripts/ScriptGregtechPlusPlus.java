@@ -84,10 +84,10 @@ public class ScriptGregtechPlusPlus implements IScriptLoader {
                         getModItem(EternalSingularity.ID, "combined_singularity", 1, 15),
                         ItemList.EnergisedTesseract.get(1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Shirabon, Shapes.dust, 64), ItemList.Timepiece.get(1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.PrimordialMatter, FluidShapes.fluidLiquid, 1152))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.PrimordialMatter, FluidShapes.fluidGt, 1152))
                 .fluidOutputs(
                         MaterialLibAPI.getFluidStack(Materials.Eternity, FluidShapes.fluidMolten, 9216),
-                        MaterialLibAPI.getFluidStack(Materials.Time, FluidShapes.fluidLiquid, 18432))
+                        MaterialLibAPI.getFluidStack(Materials.Time, FluidShapes.fluidGt, 18432))
                 .metadata(QFT_CATALYST, GregtechItemList.TemporalHarmonyCatalyst.get(0)).metadata(QFT_FOCUS_TIER, 4)
                 .duration(20 * SECONDS).eut(TierEU.RECIPE_UMV).addTo(quantumForceTransformerRecipes);
         addForestryRecipes();

@@ -92,7 +92,7 @@ public class DTPFCalculator {
             }
         }
         // Determine oganesson recipe stats
-        FluidStack radon = MaterialLibAPI.getFluidStack(Materials.Radon, FluidShapes.fluidGas, 1000);
+        FluidStack radon = MaterialLibAPI.getFluidStack(Materials.Radon, FluidShapes.fluidGt, 1000);
         for (GTRecipe recipe : foundEBFRecipes) {
             if (recipe.mFluidInputs.length == 0) {
                 ebfDuration = (long) Math.max(1, recipe.mDuration * 0.3);

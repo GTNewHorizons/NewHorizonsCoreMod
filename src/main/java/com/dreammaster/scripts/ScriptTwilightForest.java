@@ -347,7 +347,7 @@ public class ScriptTwilightForest implements IScriptLoader {
                 .itemOutputs(getModItem(TwilightForest.ID, "tile.TFAuroraBrick", 16, 0))
                 .fluidInputs(
                         MaterialUtils.gas(Materials.Helium3, 1600),
-                        MaterialLibAPI.getFluidStack(Materials.Helium, FluidShapes.fluidGas, 16000))
+                        MaterialLibAPI.getFluidStack(Materials.Helium, FluidShapes.fluidGt, 16000))
                 .duration(3 * SECONDS).eut(TierEU.RECIPE_HV).addTo(mixerNonCellRecipes);
 
         GTValues.RA.stdBuilder()

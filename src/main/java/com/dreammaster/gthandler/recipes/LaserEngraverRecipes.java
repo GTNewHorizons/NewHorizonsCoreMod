@@ -36,7 +36,7 @@ public class LaserEngraverRecipes implements Runnable {
         // Energised tesseract
         GTValues.RA.stdBuilder().itemInputs(ItemList.Tesseract.get(1), GregtechItemList.Laser_Lens_Special.get(0))
                 .itemOutputs(ItemList.EnergisedTesseract.get(1))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidLiquid, 100))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, 100))
                 .requiresCleanRoom().duration(30 * SECONDS).eut(TierEU.RECIPE_UIV).addTo(laserEngraverRecipes);
 
         // Mysterious crystal upgrading
@@ -199,7 +199,7 @@ public class LaserEngraverRecipes implements Runnable {
                         GTUtility.copyAmount(0, MaterialLibAPI.getStack(Materials.Diamond, Shapes.lens, 1)),
                         ItemList.Circuit_Chip_CrystalSoC2.get(1L))
                 .itemOutputs(ItemList.Circuit_Parts_Crystal_Chip_Wetware.get(1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidLiquid, 50))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidGt, 50))
                 .duration(60 * SECONDS).eut(160_000).requiresCleanRoom().addTo(laserEngraverRecipes);
 
         // GC/GS Wafer
@@ -270,29 +270,29 @@ public class LaserEngraverRecipes implements Runnable {
                 .eut(TierEU.RECIPE_MV).addTo(laserEngraverRecipes);
 
         // Protomatter recipes
-        GTValues.RA.stdBuilder().fluidInputs(MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidLiquid, 100))
+        GTValues.RA.stdBuilder().fluidInputs(MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidGt, 100))
                 .duration(10 * SECONDS).eut(TierEU.RECIPE_UIV)
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Protomatter, FluidShapes.fluidLiquid, 100))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Protomatter, FluidShapes.fluidGt, 100))
                 .requiresCleanRoom().addTo(laserEngraverRecipes);
 
         GTValues.RA.stdBuilder()
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SpaceTime, FluidShapes.fluidMolten, 100))
                 .duration(10 * SECONDS).eut(TierEU.RECIPE_UMV)
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Protomatter, FluidShapes.fluidLiquid, 1000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Protomatter, FluidShapes.fluidGt, 1000))
                 .requiresCleanRoom().addTo(laserEngraverRecipes);
 
         GTValues.RA.stdBuilder()
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.PrimordialMatter, FluidShapes.fluidLiquid, 100))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.PrimordialMatter, FluidShapes.fluidGt, 100))
                 .duration(10 * SECONDS).eut(TierEU.RECIPE_UXV)
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Protomatter, FluidShapes.fluidLiquid, 10000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Protomatter, FluidShapes.fluidGt, 10000))
                 .requiresCleanRoom().addTo(laserEngraverRecipes);
 
         // Bootstrap antimatter recipe
         GTValues.RA.stdBuilder()
                 .itemInputs(MaterialLibAPI.getStack(Materials.HotProtoHalkonite, Shapes.plateSuperdense, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Protomatter, FluidShapes.fluidLiquid, 100))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Protomatter, FluidShapes.fluidGt, 100))
                 .duration(10000 * SECONDS).eut(TierEU.RECIPE_UIV)
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Antimatter, FluidShapes.fluidLiquid, 1))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Antimatter, FluidShapes.fluidGt, 1))
                 .requiresCleanRoom().addTo(laserEngraverRecipes);
 
         // APIC+ laser cutting recipes
@@ -302,8 +302,7 @@ public class LaserEngraverRecipes implements Runnable {
                         ItemList.EnergisedTesseract.get(1),
                         NHItemList.ChromaticLens.get(0))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 30))
+                        MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 30))
                 .duration(20 * SECONDS).eut(TierEU.RECIPE_UIV)
                 .itemOutputs(
                         ItemList.Circuit_Chip_APIC.get(1),
@@ -315,8 +314,7 @@ public class LaserEngraverRecipes implements Runnable {
                         ItemList.Circuit_Wafer_APIC.get(1),
                         GTUtility.copyAmount(0, ItemList.Gravitational_Lens.get(1)))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 15))
+                        MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 15))
                 .duration(5 * SECONDS).eut(TierEU.RECIPE_UIV).itemOutputs(ItemList.Circuit_Chip_APIC.get(2))
                 .requiresCleanRoom().addTo(laserEngraverRecipes);
 
@@ -325,8 +323,7 @@ public class LaserEngraverRecipes implements Runnable {
                         ItemList.Circuit_Wafer_ZPIC.get(1),
                         GTUtility.copyAmount(0, ItemList.Gravitational_Lens.get(1)))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 20))
+                        MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 20))
                 .duration(5 * SECONDS).eut(TierEU.RECIPE_UMV).itemOutputs(ItemList.Circuit_Chip_ZPIC.get(2))
                 .requiresCleanRoom().addTo(laserEngraverRecipes);
 
@@ -335,8 +332,7 @@ public class LaserEngraverRecipes implements Runnable {
                         ItemList.Circuit_Wafer_YPIC.get(1),
                         GTUtility.copyAmount(0, ItemList.Gravitational_Lens.get(1)))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 25))
+                        MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 25))
                 .duration(5 * SECONDS).eut(TierEU.RECIPE_UXV).itemOutputs(ItemList.Circuit_Chip_YPIC.get(2))
                 .requiresCleanRoom().addTo(laserEngraverRecipes);
 

@@ -42,7 +42,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.RedstoneAlloy, Shapes.dust, 1))
                 .circuit(11).itemOutputs(MaterialLibAPI.getStack(Materials.RedstoneAlloy, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(40 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1000).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.RedstoneAlloy, Shapes.dust, 1)).circuit(1)
@@ -52,7 +52,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.ConductiveIron, Shapes.dust, 1))
                 .circuit(11).itemOutputs(MaterialLibAPI.getStack(Materials.ConductiveIron, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(60 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1200).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.ConductiveIron, Shapes.dust, 1))
@@ -61,7 +61,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.EnergeticAlloy, Shapes.dust, 1))
                 .circuit(11).itemOutputs(MaterialLibAPI.getStack(Materials.EnergeticAlloy, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGt, 1000))
                 .duration(1 * MINUTES + 20 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 2200)
                 .addTo(blastFurnaceRecipes);
 
@@ -72,7 +72,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.EnergeticSilver, Shapes.dust, 1))
                 .circuit(11).itemOutputs(MaterialLibAPI.getStack(Materials.EnergeticSilver, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGt, 1000))
                 .duration(1 * MINUTES + 20 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 2200)
                 .addTo(blastFurnaceRecipes);
 
@@ -83,7 +83,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.VibrantAlloy, Shapes.dust, 1)).circuit(11)
                 .itemOutputs(MaterialLibAPI.getStack(Materials.VibrantAlloy, Shapes.ingotHot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGt, 1000))
                 .duration(2 * MINUTES + 30 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 3000)
                 .addTo(blastFurnaceRecipes);
 
@@ -93,7 +93,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.VividAlloy, Shapes.dust, 1)).circuit(11)
                 .itemOutputs(MaterialLibAPI.getStack(Materials.VividAlloy, Shapes.ingotHot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGt, 1000))
                 .duration(2 * MINUTES + 30 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 3000)
                 .addTo(blastFurnaceRecipes);
 
@@ -126,7 +126,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.ElectricalSteel, Shapes.dust, 1))
                 .circuit(11).itemOutputs(MaterialLibAPI.getStack(Materials.ElectricalSteel, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(60 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1000).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.ElectricalSteel, Shapes.dust, 1))
@@ -135,7 +135,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.PulsatingIron, Shapes.dust, 1))
                 .circuit(11).itemOutputs(MaterialLibAPI.getStack(Materials.PulsatingIron, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(1 * MINUTES + 20 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1800)
                 .addTo(blastFurnaceRecipes);
 
@@ -151,7 +151,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.DarkSteel, Shapes.dust, 1)).circuit(11)
                 .itemOutputs(MaterialLibAPI.getStack(Materials.DarkSteel, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(50 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1800).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.DarkSteel, Shapes.dust, 1)).circuit(1)
@@ -178,7 +178,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Reinforced, Shapes.dust, 1)).circuit(11)
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Reinforced, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(60 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1700).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Reinforced, Shapes.dust, 1)).circuit(1)
@@ -188,7 +188,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Galgadorian, Shapes.dust, 1)).circuit(11)
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Galgadorian, Shapes.ingotHot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGt, 1000))
                 .duration(1 * MINUTES + 40 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 2800)
                 .addTo(blastFurnaceRecipes);
 
@@ -199,7 +199,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.GalgadorianEnhanced, Shapes.dust, 1))
                 .circuit(11).itemOutputs(MaterialLibAPI.getStack(Materials.GalgadorianEnhanced, Shapes.ingotHot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGt, 1000))
                 .duration(2 * MINUTES + 30 * SECONDS).eut(TierEU.RECIPE_HV).metadata(COIL_HEAT, 4200)
                 .addTo(blastFurnaceRecipes);
 
@@ -221,7 +221,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Ardite, Shapes.dust, 1)).circuit(11)
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Ardite, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGt, 1000))
                 .duration(1 * MINUTES + 30 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1600)
                 .addTo(blastFurnaceRecipes);
 
@@ -231,7 +231,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Manyullyn, Shapes.dust, 1)).circuit(11)
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Manyullyn, Shapes.ingotHot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGt, 1000))
                 .duration(1 * MINUTES + 15 * SECONDS).eut(TierEU.RECIPE_HV).metadata(COIL_HEAT, 3300)
                 .addTo(blastFurnaceRecipes);
 
@@ -241,7 +241,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Desh, Shapes.dust, 1)).circuit(11)
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Desh, Shapes.ingotHot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(1 * MINUTES + 40 * SECONDS).eut(TierEU.RECIPE_HV).metadata(COIL_HEAT, 2500)
                 .addTo(blastFurnaceRecipes);
 
@@ -257,7 +257,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.FierySteel, Shapes.dust, 1)).circuit(11)
                 .itemOutputs(MaterialLibAPI.getStack(Materials.FierySteel, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(50 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1600).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.FierySteel, Shapes.dust, 1)).circuit(1)
@@ -391,7 +391,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.VanadiumSteel, Shapes.dust, 1))
                 .circuit(11).itemOutputs(MaterialLibAPI.getStack(Materials.VanadiumSteel, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(60 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1453).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.VanadiumSteel, Shapes.dust, 1)).circuit(1)
@@ -401,7 +401,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.DamascusSteel, Shapes.dust, 1))
                 .circuit(11).itemOutputs(MaterialLibAPI.getStack(Materials.DamascusSteel, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(60 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1500).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.DamascusSteel, Shapes.dust, 1)).circuit(1)
@@ -411,7 +411,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.BlackSteel, Shapes.dust, 1)).circuit(11)
                 .itemOutputs(MaterialLibAPI.getStack(Materials.BlackSteel, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(50 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1200).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.BlackSteel, Shapes.dust, 1)).circuit(1)
@@ -421,7 +421,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.RedSteel, Shapes.dust, 1)).circuit(11)
                 .itemOutputs(MaterialLibAPI.getStack(Materials.RedSteel, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(55 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1300).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.RedSteel, Shapes.dust, 1)).circuit(1)
@@ -431,7 +431,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.BlueSteel, Shapes.dust, 1)).circuit(11)
                 .itemOutputs(MaterialLibAPI.getStack(Materials.BlueSteel, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(60 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1400).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.BlueSteel, Shapes.dust, 1)).circuit(1)
@@ -456,7 +456,7 @@ public class BlastFurnaceRecipes implements Runnable {
                 .itemOutputs(
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 5),
                         MaterialLibAPI.getStack(Materials.SodiumCarbonate, Shapes.dust, 6))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.CarbonDioxide, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.CarbonDioxide, FluidShapes.fluidGt, 1000))
                 .duration(5 * SECONDS).eut(TierEU.RECIPE_HV).metadata(COIL_HEAT, 1200).addTo(blastFurnaceRecipes);
         // 2Al2O3 + 3C = 4Al + 3CO2
 
@@ -465,7 +465,7 @@ public class BlastFurnaceRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Aluminiumoxide, Shapes.dust, 10),
                         MaterialLibAPI.getStack(Materials.Carbon, Shapes.dust, 3))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Aluminium, Shapes.ingot, 4))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.CarbonDioxide, FluidShapes.fluidGas, 3000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.CarbonDioxide, FluidShapes.fluidGt, 3000))
                 .duration(60 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 2054).addTo(blastFurnaceRecipes);
         // 6Al2O3 =Na3AlF6= 12Al
 
@@ -498,8 +498,8 @@ public class BlastFurnaceRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Steel, Shapes.ingot, 1),
                         MaterialLibAPI.getStack(Materials.Ash, Shapes.dust, 1))
                 .outputChances(10000, 1111)
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.CarbonDioxide, FluidShapes.fluidGas, 250))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.CarbonDioxide, FluidShapes.fluidGt, 250))
                 .duration(25 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1000).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder()
@@ -518,7 +518,7 @@ public class BlastFurnaceRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Steel, Shapes.ingot, 1),
                         MaterialLibAPI.getStack(Materials.Ash, Shapes.dust, 1))
                 .outputChances(10000, 1111)
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(5 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1000).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder()
@@ -530,12 +530,12 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.MeteoricIron, Shapes.dust, 1)).circuit(11)
                 .itemOutputs(MaterialLibAPI.getStack(Materials.MeteoricSteel, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(25 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1200).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.GalliumArsenide, Shapes.dust, 1))
                 .circuit(11).itemOutputs(MaterialLibAPI.getStack(Materials.GalliumArsenide, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(30 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1200).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder()
@@ -547,7 +547,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.GalliumArsenide, Shapes.dust, 2))
                 .circuit(2).itemOutputs(ItemList.GalliumArsenideCrystal.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(45 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1511).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder()
@@ -557,7 +557,7 @@ public class BlastFurnaceRecipes implements Runnable {
                 .itemOutputs(
                         MaterialLibAPI.getStack(Materials.CastIron, Shapes.ingot, 1),
                         MaterialLibAPI.getStack(Materials.Rutile, Shapes.dust, 3))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.CarbonMonoxide, FluidShapes.fluidGas, 1000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.CarbonMonoxide, FluidShapes.fluidGt, 1000))
                 .duration(2 * MINUTES + 40 * SECONDS).eut(TierEU.RECIPE_HV).metadata(COIL_HEAT, 1700)
                 .addTo(blastFurnaceRecipes);
         // 2Mg + TiCl4 = Ti + 2MgCl2
@@ -566,13 +566,12 @@ public class BlastFurnaceRecipes implements Runnable {
                 .itemOutputs(
                         MaterialLibAPI.getStack(Materials.Titanium, Shapes.ingotHot, 1),
                         MaterialLibAPI.getStack(Materials.Magnesiumchloride, Shapes.dust, 6))
-                .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.Titaniumtetrachloride, FluidShapes.fluidLiquid, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Titaniumtetrachloride, FluidShapes.fluidGt, 1000))
                 .duration(40 * SECONDS).eut(TierEU.RECIPE_HV).metadata(COIL_HEAT, 2140).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Copper, Shapes.dust, 1)).circuit(11)
                 .itemOutputs(MaterialLibAPI.getStack(Materials.AnnealedCopper, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(25 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1200).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Titanium, Shapes.dust, 1)).circuit(11)
@@ -634,7 +633,7 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.dust, 1))
                 .circuit(11).itemOutputs(MaterialLibAPI.getStack(Materials.StainlessSteel, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(60 * SECONDS).eut(TierEU.RECIPE_HV).metadata(COIL_HEAT, 1700).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.SuperconductorMVBase, Shapes.dust, 1))
@@ -731,24 +730,24 @@ public class BlastFurnaceRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Kanthal, Shapes.dust, 1)).circuit(11)
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Kanthal, Shapes.ingotHot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(45 * SECONDS).eut(TierEU.RECIPE_HV).metadata(COIL_HEAT, 1800).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.FerriteMixture, Shapes.dust, 1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.NickelZincFerrite, Shapes.ingot, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 2000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 2000))
                 .duration(30 * SECONDS).eut(TierEU.RECIPE_MV)
                 .metadata(COIL_HEAT, MaterialUtils.blastFurnaceTemp(Materials.NickelZincFerrite))
                 .addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(getModItem(Minecraft.ID, "netherbrick", 1, 0)).circuit(1)
                 .itemOutputs(NHItemList.HotNetherrackBrick.get())
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(30 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1200).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(NHItemList.InfernalBrick.get(), NHItemList.CokeOvenBrick.get())
                 .itemOutputs(NHItemList.AdvancedCokeOvenBrick.get(2))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 1000))
                 .duration(60 * SECONDS).eut(TierEU.RECIPE_MV).metadata(COIL_HEAT, 1600).addTo(blastFurnaceRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(NHItemList.RawNeutronium.get()).circuit(11)
@@ -889,7 +888,7 @@ public class BlastFurnaceRecipes implements Runnable {
         if (SGCraft.isModLoaded()) {
 
             GTValues.RA.stdBuilder().itemInputs(NHItemList.StargateCrystalDust.get().splitStack(64)).fluidInputs(
-                    MaterialLibAPI.getFluidStack(Materials.StargateCrystalSlurry, FluidShapes.fluidLiquid, 128_000_000))
+                    MaterialLibAPI.getFluidStack(Materials.StargateCrystalSlurry, FluidShapes.fluidGt, 128_000_000))
                     .itemOutputs(getModItem(SGCraft.ID, "sgCoreCrystal", 1)).duration(7 * 24 * HOURS * 2)
                     .eut(TierEU.RECIPE_MAX).metadata(COIL_HEAT, 100_000).addTo(blastFurnaceRecipes); // ^ 2 weeks
 

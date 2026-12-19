@@ -657,7 +657,7 @@ public class ScriptLogisticPipes implements IScriptLoader {
                         ItemList.Electric_Motor_LV.get(1L),
                         getModItem(ProjectRedCore.ID, "projectred.core.part", 2, 32))
                 .circuit(18).itemOutputs(getModItem(LogisticsPipes.ID, "item.itemUpgrade", 8, 20))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 500))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 500))
                 .duration(30 * SECONDS).eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
 
         // Advanced Satellite Upgrade

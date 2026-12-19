@@ -1038,8 +1038,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.EnrichedHolmium, Shapes.bolt, 64))
                 .itemOutputs(ItemList.Circuit_OpticalProcessor.get(16))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 2 * INGOTS))
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 2 * INGOTS))
                 .special(ItemList.CircuitImprint_OpticalProcessor.get(0)).eut(614_400).duration(4 * MINUTES)
                 .addTo(circuitAssemblyLineRecipes);
 
@@ -1052,8 +1051,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.ChromaticGlass, Shapes.bolt, 64))
                 .itemOutputs(ItemList.Circuit_Bioprocessor.get(16))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 1 * INGOTS))
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 1 * INGOTS))
                 .special(ItemList.CircuitImprint_BiowareProcessor.get(0)).eut(2_457_600).duration(45 * SECONDS)
                 .addTo(circuitAssemblyLineRecipes);
     }

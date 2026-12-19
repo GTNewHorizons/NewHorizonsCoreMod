@@ -145,7 +145,7 @@ public class AssemblingLineRecipes implements Runnable {
                         new Object[] { Wildcard.AnySyntheticRubber.ingredient(OrePrefixes.foil), 64L },
                         MaterialLibAPI.getStack(Materials.TungstenSteel, Shapes.bolt, 32))
                 .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.GrowthMediumSterilized, FluidShapes.fluidLiquid, 250),
+                        MaterialLibAPI.getFluidStack(Materials.GrowthMediumSterilized, FluidShapes.fluidGt, 250),
                         MaterialUtils.fluid(Materials.UUMatter, 250L),
                         FluidRegistry.getFluidStack("ic2coolant", 1000))
                 .itemOutputs(ItemList.Circuit_Chip_NeuroCPU.get(1L)).eut(TierEU.RECIPE_ZPM).duration(30 * SECONDS)
@@ -163,7 +163,7 @@ public class AssemblingLineRecipes implements Runnable {
                         new Object[] { Wildcard.AnySyntheticRubber.ingredient(OrePrefixes.foil), 64L },
                         MaterialLibAPI.getStack(Materials.HSSS, Shapes.bolt, 32))
                 .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidLiquid, 500),
+                        MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidGt, 500),
                         MaterialUtils.fluid(Materials.UUMatter, 500L),
                         FluidRegistry.getFluidStack("ic2coolant", 2000))
                 .itemOutputs(ItemList.Circuit_Chip_BioCPU.get(1L)).eut(TierEU.RECIPE_UHV / 2).duration(30 * SECONDS)
@@ -225,7 +225,7 @@ public class AssemblingLineRecipes implements Runnable {
                         // Energized tesseract
                         ItemList.EnergisedTesseract.get(1) },
                 new FluidStack[] { new FluidStack(solderUEV, 1296),
-                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidLiquid, 500) },
+                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, 500) },
                 // Cloud Computation Client Hatch
                 dataIn_Wireless_Hatch.get(1),
                 30 * SECONDS,
@@ -257,7 +257,7 @@ public class AssemblingLineRecipes implements Runnable {
                         // Energized tesseract
                         ItemList.EnergisedTesseract.get(1) },
                 new FluidStack[] { new FluidStack(solderUEV, 1296),
-                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidLiquid, 500) },
+                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, 500) },
                 // Cloud Computation Server Hatch
                 dataOut_Wireless_Hatch.get(1),
                 30 * SECONDS,
@@ -355,8 +355,9 @@ public class AssemblingLineRecipes implements Runnable {
                         ItemList.EnergisedTesseract.get(1),
                         MaterialLibAPI.getStack(Materials.EnrichedNaquadahAlloy, Shapes.screw, 8),
                         MaterialLibAPI.getStack(Materials.SuperconductorUEV, TEBlockShapes.wireGt01, 4) },
-                new FluidStack[] { new FluidStack(solderUEV, 720), MaterialLibAPI
-                        .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 1_000) },
+                new FluidStack[] { new FluidStack(solderUEV, 720),
+                        MaterialLibAPI
+                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 1_000) },
                 ItemList.Femtocontroller.get(1),
                 5 * SECONDS,
                 (int) TierEU.RECIPE_UHV);
@@ -387,7 +388,7 @@ public class AssemblingLineRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.SuperconductorUEV, TEBlockShapes.wireGt16, 4),
                         ItemList.UEV_Coil.get(64), },
                 new FluidStack[] { new FluidStack(FluidRegistry.getFluid("liquid helium"), 50_000),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 16_000),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 16_000),
                         new FluidStack(solderUEV, 11_520), MaterialUtils.fluid(Materials.UUMatter, 8_000) },
                 ItemList.DysonSwarmReceiverCasing.get(4),
                 40 * SECONDS,
@@ -407,7 +408,7 @@ public class AssemblingLineRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Infinity, TEBlockShapes.pipeMedium, 8),
                         ItemRefer.Field_Restriction_Coil_T2.get(2) },
                 new FluidStack[] { MaterialLibAPI.getFluidStack(Materials.Rhugnor, FluidShapes.fluidMolten, 40),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 16_000),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 16_000),
                         new FluidStack(solderUEV, 11_520), MaterialUtils.fluid(Materials.UUMatter, 8_000) },
                 ItemList.DysonSwarmReceiverDish.get(3),
                 30 * SECONDS,
@@ -424,9 +425,10 @@ public class AssemblingLineRecipes implements Runnable {
                         ItemList.Electric_Pump_UIV.get(32), ItemList.Quantum_Tank_IV.get(2),
                         ItemList.Conveyor_Module_UIV.get(32), ItemList.Quantum_Chest_IV.get(2),
                         MaterialLibAPI.getStack(Materials.RadoxPolymer, Shapes.foil, 64) },
-                new FluidStack[] { MaterialLibAPI
-                        .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 50000),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 16_000),
+                new FluidStack[] {
+                        MaterialLibAPI
+                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 50000),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 16_000),
                         new FluidStack(solderUEV, 11_520), MaterialUtils.fluid(Materials.UUMatter, 8_000) },
                 ItemList.DysonSwarmDeploymentUnitCasing.get(4),
                 40 * SECONDS,
@@ -443,9 +445,10 @@ public class AssemblingLineRecipes implements Runnable {
                         ItemList.Robot_Arm_UIV.get(32), ItemList.Electric_Piston_UIV.get(32),
                         new ItemStack(Blocks.dropper, 64), new ItemStack(Blocks.dropper, 64),
                         new ItemStack(Blocks.dropper, 64), new ItemStack(Blocks.dropper, 64), },
-                new FluidStack[] { MaterialLibAPI
-                        .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 50_000),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 16_000),
+                new FluidStack[] {
+                        MaterialLibAPI
+                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 50_000),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 16_000),
                         new FluidStack(solderUEV, 11520), MaterialUtils.fluid(Materials.UUMatter, 8_000) },
                 ItemList.DysonSwarmDeploymentUnitCore.get(1),
                 10 * SECONDS,
@@ -463,7 +466,7 @@ public class AssemblingLineRecipes implements Runnable {
                         ItemList.Circuit_Chip_FPIC.get(32), new Object[] { Circuits.UIV.getIngredient(), 16L },
                         MaterialLibAPI.getStack(Materials.RadoxPolymer, Shapes.stickLong, 32) },
                 new FluidStack[] { MaterialLibAPI.getFluidStack(Materials.Rhugnor, FluidShapes.fluidMolten, 40),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 16_000),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 16_000),
                         new FluidStack(solderUEV, 11_520), MaterialUtils.fluid(Materials.UUMatter, 8_000) },
                 ItemList.DysonSwarmDeploymentUnitMagnet.get(4),
                 40 * SECONDS,
@@ -480,7 +483,7 @@ public class AssemblingLineRecipes implements Runnable {
                         new Object[] { Circuits.UIV.getIngredient(), 8L },
                         tectech.thing.CustomItemList.Machine_Multi_Computer.get(4) },
                 new FluidStack[] { MaterialLibAPI.getFluidStack(Materials.RadoxPolymer, FluidShapes.fluidMolten, 2_304),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 32_000),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 32_000),
                         new FluidStack(solderUEV, 11_520), MaterialUtils.fluid(Materials.UUMatter, 8_000) },
                 ItemList.DysonSwarmControlCasing.get(8),
                 80 * SECONDS,
@@ -497,7 +500,7 @@ public class AssemblingLineRecipes implements Runnable {
                         ItemList.Naquarite_Universal_Insulator_Foil.get(24),
                         tectech.thing.CustomItemList.eM_Coil.get(4) },
                 new FluidStack[] { MaterialLibAPI.getFluidStack(Materials.RadoxPolymer, FluidShapes.fluidMolten, 3_456),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 16_000),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 16_000),
                         new FluidStack(solderUEV, 11_520), MaterialUtils.fluid(Materials.UUMatter, 8_000) },
                 ItemList.DysonSwarmControlPrimary.get(4),
                 40 * SECONDS,
@@ -514,7 +517,7 @@ public class AssemblingLineRecipes implements Runnable {
                         ItemList.Naquarite_Universal_Insulator_Foil.get(24),
                         ItemList.Casing_Coil_AwakenedDraconium.get(4) },
                 new FluidStack[] { MaterialLibAPI.getFluidStack(Materials.RadoxPolymer, FluidShapes.fluidMolten, 3_240),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 16_000),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 16_000),
                         new FluidStack(solderUEV, 11_520), MaterialUtils.fluid(Materials.UUMatter, 8_000) },
                 ItemList.DysonSwarmControlSecondary.get(4),
                 40 * SECONDS,
@@ -531,7 +534,7 @@ public class AssemblingLineRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Neutronium, Shapes.foil, 8),
                         MaterialLibAPI.getStack(Materials.SuperconductorUEVBase, TEBlockShapes.frameGt, 4), },
                 new FluidStack[] { MaterialLibAPI.getFluidStack(Materials.RadoxPolymer, FluidShapes.fluidMolten, 144),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 16_000),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 16_000),
                         new FluidStack(solderUEV, 11_520), MaterialUtils.fluid(Materials.UUMatter, 8_000) },
                 ItemList.DysonSwarmControlToroid.get(1),
                 10 * SECONDS,
@@ -550,7 +553,7 @@ public class AssemblingLineRecipes implements Runnable {
                         getModItem(OpenComputers.ID, "item", 8, 103),
                         MaterialLibAPI.getStack(Materials.RadoxPolymer, Shapes.itemCasing, 64) },
                 new FluidStack[] { MaterialLibAPI.getFluidStack(Materials.Rhugnor, FluidShapes.fluidMolten, 100),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 16_000),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 16_000),
                         new FluidStack(solderUEV, 11_520), MaterialUtils.fluid(Materials.UUMatter, 8_000) },
                 ItemList.DysonSwarmController.get(1),
                 2 * MINUTES,
@@ -895,10 +898,8 @@ public class AssemblingLineRecipes implements Runnable {
                                     Materials.SuperconductorUMVBase,
                                     FluidShapes.fluidMolten,
                                     (int) (4 * 36864L)),
-                            MaterialLibAPI.getFluidStack(
-                                    Materials.ExcitedDTEC,
-                                    FluidShapes.fluidLiquid,
-                                    (int) (4 * 36864L)) },
+                            MaterialLibAPI
+                                    .getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, (int) (4 * 36864L)) },
                     NHItemList.GatePlateDimensional.get(1),
                     1 * HOURS,
                     (int) TierEU.RECIPE_UXV);
@@ -930,10 +931,8 @@ public class AssemblingLineRecipes implements Runnable {
                                     Materials.SuperconductorUMVBase,
                                     FluidShapes.fluidMolten,
                                     (int) (4 * 36864L)),
-                            MaterialLibAPI.getFluidStack(
-                                    Materials.ExcitedDTEC,
-                                    FluidShapes.fluidLiquid,
-                                    (int) (4 * 36864L)) },
+                            MaterialLibAPI
+                                    .getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, (int) (4 * 36864L)) },
                     NHItemList.ChevronDimensional.get(1),
                     1 * HOURS,
                     (int) TierEU.RECIPE_UXV);
@@ -968,10 +967,8 @@ public class AssemblingLineRecipes implements Runnable {
                                     Materials.SuperconductorUMVBase,
                                     FluidShapes.fluidMolten,
                                     (int) (4 * 36864L)),
-                            MaterialLibAPI.getFluidStack(
-                                    Materials.ExcitedDTEC,
-                                    FluidShapes.fluidLiquid,
-                                    (int) (4 * 36864L)) },
+                            MaterialLibAPI
+                                    .getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, (int) (4 * 36864L)) },
                     NHItemList.FramePartDimensional.get(1),
                     1 * HOURS,
                     (int) TierEU.RECIPE_UXV);
@@ -1006,10 +1003,8 @@ public class AssemblingLineRecipes implements Runnable {
                                     Materials.SuperconductorUMVBase,
                                     FluidShapes.fluidMolten,
                                     (int) (4 * 36864L)),
-                            MaterialLibAPI.getFluidStack(
-                                    Materials.ExcitedDTEC,
-                                    FluidShapes.fluidLiquid,
-                                    (int) (4 * 36864L)) },
+                            MaterialLibAPI
+                                    .getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, (int) (4 * 36864L)) },
                     NHItemList.GatePlateHarmonic.get(1),
                     125_000 * SECONDS,
                     (int) TierEU.RECIPE_UMV);
@@ -1039,10 +1034,8 @@ public class AssemblingLineRecipes implements Runnable {
                             MaterialLibAPI
                                     .getFluidStack(Materials.SpaceTime, FluidShapes.fluidMolten, (int) (4 * 36864L)),
                             MaterialLibAPI.getFluidStack(Materials.MHDCSM, FluidShapes.fluidMolten, 36864),
-                            MaterialLibAPI.getFluidStack(
-                                    Materials.ExcitedDTEC,
-                                    FluidShapes.fluidLiquid,
-                                    (int) (4 * 36864L)) },
+                            MaterialLibAPI
+                                    .getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, (int) (4 * 36864L)) },
                     NHItemList.ChevronHarmonic.get(1),
                     125_000 * SECONDS,
                     (int) TierEU.RECIPE_UMV);
@@ -1077,10 +1070,8 @@ public class AssemblingLineRecipes implements Runnable {
                                     .getFluidStack(Materials.SpaceTime, FluidShapes.fluidMolten, (int) (4 * 36864L)),
                             MaterialLibAPI
                                     .getFluidStack(Materials.Universium, FluidShapes.fluidMolten, (int) (4 * 36864L)),
-                            MaterialLibAPI.getFluidStack(
-                                    Materials.ExcitedDTEC,
-                                    FluidShapes.fluidLiquid,
-                                    (int) (4 * 36864L)) },
+                            MaterialLibAPI
+                                    .getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, (int) (4 * 36864L)) },
                     NHItemList.FramePartHarmonic.get(1),
                     125_000 * SECONDS,
                     (int) TierEU.RECIPE_UMV);
@@ -1236,8 +1227,8 @@ public class AssemblingLineRecipes implements Runnable {
                                 MaterialLibAPI.getFluidStack(Materials.Incoloy903, FluidShapes.fluidMolten, 256 * 144),
                                 MaterialLibAPI
                                         .getFluidStack(Materials.NaquadahEnriched, FluidShapes.fluidMolten, 64 * 144),
-                                MaterialLibAPI.getFluidStack(Materials.LiquidAir, FluidShapes.fluidLiquid, 16000),
-                                MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 16000))
+                                MaterialLibAPI.getFluidStack(Materials.LiquidAir, FluidShapes.fluidGt, 16000),
+                                MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 16000))
                         .duration(120 * SECONDS).eut(TierEU.RECIPE_ZPM).addTo(AssemblyLine);
             }
 
@@ -1296,7 +1287,7 @@ public class AssemblingLineRecipes implements Runnable {
                             MaterialLibAPI.getStack(Materials.NiobiumTitanium, TEBlockShapes.cableGt08, 8))
                     .fluidInputs(
                             new FluidStack(solderIndalloy, 8 * 144),
-                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 16000))
+                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 16000))
                     .itemOutputs(ItemList.Machine_Multi_PurificationPlant.get(1)).duration(60 * SECONDS)
                     .eut(TierEU.RECIPE_LuV).addTo(AssemblyLine);
 
@@ -1316,7 +1307,7 @@ public class AssemblingLineRecipes implements Runnable {
                     .fluidInputs(
                             MaterialLibAPI.getFluidStack(Materials.Osmium, FluidShapes.fluidMolten, 8 * 144),
                             new FluidStack(solderIndalloy, 8 * 144),
-                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 16000))
+                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 16000))
                     .itemOutputs(ItemList.Machine_Multi_PurificationUnitClarifier.get(1)).duration(60 * SECONDS)
                     .eut(TierEU.RECIPE_LuV).addTo(AssemblyLine);
 
@@ -1342,7 +1333,7 @@ public class AssemblingLineRecipes implements Runnable {
                             MaterialLibAPI.getFluidStack(Materials.HastelloyC276, FluidShapes.fluidMolten, 8 * 144),
                             MaterialLibAPI.getFluidStack(Materials.HastelloyX, FluidShapes.fluidMolten, 8 * 144),
                             new FluidStack(solderIndalloy, 8 * 144),
-                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 16000))
+                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 16000))
                     .itemOutputs(ItemList.Machine_Multi_PurificationUnitOzonation.get(1)).duration(60 * SECONDS)
                     .eut(TierEU.RECIPE_LuV).addTo(AssemblyLine);
 
@@ -1369,7 +1360,7 @@ public class AssemblingLineRecipes implements Runnable {
                             MaterialLibAPI.getFluidStack(Materials.Iridium, FluidShapes.fluidMolten, 16 * 144),
                             MaterialLibAPI.getFluidStack(Materials.NaquadahAlloy, FluidShapes.fluidMolten, 16 * 144),
                             new FluidStack(solderIndalloy, 16 * 144),
-                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 32000))
+                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 32000))
                     .itemOutputs(ItemList.Machine_Multi_PurificationUnitFlocculator.get(1)).duration(60 * SECONDS)
                     .eut(TierEU.RECIPE_ZPM).addTo(AssemblyLine);
 
@@ -1396,7 +1387,7 @@ public class AssemblingLineRecipes implements Runnable {
                             MaterialLibAPI.getFluidStack(Materials.NaquadahAlloy, FluidShapes.fluidMolten, 16 * 144),
                             MaterialLibAPI.getFluidStack(Materials.HastelloyC276, FluidShapes.fluidMolten, 16 * 144),
                             new FluidStack(solderIndalloy, 16 * 144),
-                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 32000))
+                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 32000))
                     .itemOutputs(ItemList.Machine_Multi_PurificationUnitPhAdjustment.get(1)).duration(60 * SECONDS)
                     .eut(TierEU.RECIPE_ZPM).addTo(AssemblyLine);
 
@@ -1423,7 +1414,7 @@ public class AssemblingLineRecipes implements Runnable {
                             MaterialLibAPI.getFluidStack(Materials.Neutronium, FluidShapes.fluidMolten, 32 * 144),
                             MaterialLibAPI.getFluidStack(Materials.Naquadria, FluidShapes.fluidMolten, 32 * 144),
                             new FluidStack(solderIndalloy, 32 * 144),
-                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 64000))
+                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 64000))
                     .itemOutputs(ItemList.Machine_Multi_PurificationUnitPlasmaHeater.get(1)).duration(60 * SECONDS)
                     .eut(TierEU.RECIPE_UV).addTo(AssemblyLine);
 
@@ -1450,7 +1441,7 @@ public class AssemblingLineRecipes implements Runnable {
                             MaterialLibAPI.getFluidStack(Materials.Neutronium, FluidShapes.fluidMolten, 32 * 144),
                             MaterialLibAPI.getFluidStack(Materials.Naquadria, FluidShapes.fluidMolten, 32 * 144),
                             new FluidStack(solderIndalloy, 32 * 144),
-                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 64000))
+                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 64000))
                     .itemOutputs(ItemList.Machine_Multi_PurificationUnitUVTreatment.get(1)).duration(60 * SECONDS)
                     .eut(TierEU.RECIPE_UV).addTo(AssemblyLine);
 
@@ -1476,7 +1467,7 @@ public class AssemblingLineRecipes implements Runnable {
                             MaterialLibAPI.getFluidStack(Materials.Quantium, FluidShapes.fluidMolten, 64 * 144),
                             MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 64 * 144),
                             new FluidStack(solderUEV, 64 * 144),
-                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 128000))
+                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 128000))
                     .itemOutputs(ItemList.Machine_Multi_PurificationUnitDegasifier.get(1)).duration(60 * SECONDS)
                     .eut(TierEU.RECIPE_UEV).addTo(AssemblyLine);
 
@@ -1503,7 +1494,7 @@ public class AssemblingLineRecipes implements Runnable {
                                     .getFluidStack(Materials.SuperconductorUHVBase, FluidShapes.fluidMolten, 64 * 144),
                             MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 64 * 144),
                             new FluidStack(solderUEV, 64 * 144),
-                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 128000))
+                            MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 128000))
                     .itemOutputs(ItemList.Machine_Multi_PurificationUnitParticleExtractor.get(1)).duration(60 * SECONDS)
                     .eut(TierEU.RECIPE_UIV).addTo(AssemblyLine);
 
@@ -1530,7 +1521,7 @@ public class AssemblingLineRecipes implements Runnable {
                                     .getFluidStack(Materials.SuperconductorUHVBase, FluidShapes.fluidMolten, 64 * 144),
                             MaterialLibAPI.getFluidStack(Materials.Ledox, FluidShapes.fluidMolten, 64 * 144),
                             MaterialLibAPI.getFluidStack(Materials.CallistoIce, FluidShapes.fluidMolten, 64 * 144),
-                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTRC, FluidShapes.fluidLiquid, 8000) },
+                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTRC, FluidShapes.fluidGt, 8000) },
                     ItemList.BlockQuarkContainmentCasing.get(8),
                     60 * SECONDS,
                     (int) TierEU.RECIPE_UIV);
@@ -1557,7 +1548,7 @@ public class AssemblingLineRecipes implements Runnable {
                             MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 32 * 144),
                             MaterialLibAPI.getFluidStack(Materials.Tritanium, FluidShapes.fluidMolten, 32 * 144),
                             new FluidStack(solderUEV, 32 * 144),
-                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTRC, FluidShapes.fluidLiquid, 4000) },
+                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTRC, FluidShapes.fluidGt, 4000) },
                     ItemList.BlockQuarkReleaseChamber.get(4),
                     60 * SECONDS,
                     (int) TierEU.RECIPE_UIV);
@@ -1584,7 +1575,7 @@ public class AssemblingLineRecipes implements Runnable {
                             MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 32 * 144),
                             MaterialLibAPI.getFluidStack(Materials.Tritanium, FluidShapes.fluidMolten, 32 * 144),
                             new FluidStack(solderUEV, 32 * 144),
-                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTRC, FluidShapes.fluidLiquid, 4000) },
+                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTRC, FluidShapes.fluidGt, 4000) },
                     ItemList.BlockQuarkPipe.get(4),
                     60 * SECONDS,
                     (int) TierEU.RECIPE_UIV);
@@ -1636,7 +1627,7 @@ public class AssemblingLineRecipes implements Runnable {
                             ItemList.Large_Fluid_Cell_Chrome.get(1),
                             ItemList.Electric_Pump_UV.get(1))
                     .fluidInputs(
-                            MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 16000),
+                            MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 16000),
                             new FluidStack(solderIndalloy, INGOTS * 16))
                     .itemOutputs(ItemList.Superconducting_Magnet_Solenoid_UV.get(1)).duration(20 * SECONDS)
                     .eut(TierEU.RECIPE_UV).addTo(AssemblyLine);
@@ -1653,7 +1644,7 @@ public class AssemblingLineRecipes implements Runnable {
                             ItemList.Large_Fluid_Cell_Iridium.get(1),
                             ItemList.Electric_Pump_UHV.get(1))
                     .fluidInputs(
-                            MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 64000),
+                            MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 64000),
                             new FluidStack(solderIndalloy, INGOTS * 64))
                     .itemOutputs(ItemList.Superconducting_Magnet_Solenoid_UHV.get(1)).duration(20 * SECONDS)
                     .eut(TierEU.RECIPE_UHV).addTo(AssemblyLine);
@@ -1670,7 +1661,7 @@ public class AssemblingLineRecipes implements Runnable {
                             ItemList.Large_Fluid_Cell_Iridium.get(1),
                             ItemList.Electric_Pump_UEV.get(1))
                     .fluidInputs(
-                            MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 256000),
+                            MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 256000),
                             new FluidStack(solderUEV, INGOTS * 8))
                     .itemOutputs(ItemList.Superconducting_Magnet_Solenoid_UEV.get(1)).duration(20 * SECONDS)
                     .eut(TierEU.RECIPE_UEV).addTo(AssemblyLine);
@@ -1687,7 +1678,7 @@ public class AssemblingLineRecipes implements Runnable {
                             ItemList.Large_Fluid_Cell_Neutronium.get(1),
                             ItemList.Electric_Pump_UIV.get(1))
                     .fluidInputs(
-                            MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 1_024_000),
+                            MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 1_024_000),
                             // TODO: Change with Taranium line
                             new FluidStack(solderUEV, INGOTS * 32))
                     .itemOutputs(ItemList.Superconducting_Magnet_Solenoid_UIV.get(1)).duration(20 * SECONDS)
@@ -1728,7 +1719,7 @@ public class AssemblingLineRecipes implements Runnable {
                         MaterialLibAPI.getFluidStack(Materials.Neutronium, FluidShapes.fluidMolten, 144 * 12),
                         MaterialLibAPI.getFluidStack(Materials.Tritanium, FluidShapes.fluidMolten, 144 * 12),
                         new FluidStack(solderIndalloy, 144 * 24),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 144 * 48))
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 144 * 48))
                 .itemOutputs(ItemList.WormholeGenerator.get(1L)).eut(TierEU.RECIPE_ZPM).duration(60 * SECONDS)
                 .addTo(AssemblyLine);
 
@@ -1747,13 +1738,11 @@ public class AssemblingLineRecipes implements Runnable {
                         new Object[] { Circuits.UIV.getIngredient(), 16L }, ItemList.Electric_Pump_UIV.get(16),
                         MaterialLibAPI.getStack(Materials.ProtoHalkonite, Shapes.plateSuperdense, 4),
                         MaterialLibAPI.getStack(Materials.TranscendentMetal, Shapes.plateDense, 64) },
-                new FluidStack[] { MaterialLibAPI.getFluidStack(Materials.Protomatter, FluidShapes.fluidLiquid, 10000),
+                new FluidStack[] { MaterialLibAPI.getFluidStack(Materials.Protomatter, FluidShapes.fluidGt, 10000),
                         MaterialLibAPI.getFluidStack(Materials.SixPhasedCopper, FluidShapes.fluidMolten, 9216),
                         MaterialLibAPI.getFluidStack(Materials.TranscendentMetal, FluidShapes.fluidMolten, 9216),
-                        MaterialLibAPI.getFluidStack(
-                                Materials.DimensionallyShiftedSuperfluid,
-                                FluidShapes.fluidLiquid,
-                                10000) },
+                        MaterialLibAPI
+                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 10000) },
                 ItemRefer.AntimatterForge.get(1),
                 6 * MINUTES,
                 (int) TierEU.RECIPE_UMV);
@@ -1775,7 +1764,7 @@ public class AssemblingLineRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Hypogen, Shapes.wireFine, 64),
                         MaterialLibAPI.getStack(Materials.Hypogen, Shapes.wireFine, 64),
                         MaterialLibAPI.getStack(Materials.Hypogen, Shapes.wireFine, 64) },
-                new FluidStack[] { MaterialLibAPI.getFluidStack(Materials.Antimatter, FluidShapes.fluidLiquid, 1000),
+                new FluidStack[] { MaterialLibAPI.getFluidStack(Materials.Antimatter, FluidShapes.fluidGt, 1000),
                         MaterialLibAPI.getFluidStack(Materials.SixPhasedCopper, FluidShapes.fluidMolten, 9216),
                         MaterialLibAPI.getFluidStack(Materials.TranscendentMetal, FluidShapes.fluidMolten, 9216),
                         MaterialLibAPI.getFluidStack(Materials.SuperconductorUIVBase, FluidShapes.fluidMolten, 9216) },
@@ -1795,11 +1784,9 @@ public class AssemblingLineRecipes implements Runnable {
                         ItemList.Electric_Pump_UIV.get(4), ItemList.Electromagnet_Tengam.get(1),
                         MaterialLibAPI.getStack(Materials.ProtoHalkonite, Shapes.foil, 32) },
                 new FluidStack[] { MaterialLibAPI.getFluidStack(Materials.RadoxPolymer, FluidShapes.fluidMolten, 1296),
-                        MaterialLibAPI.getFluidStack(Materials.Protomatter, FluidShapes.fluidLiquid, 250),
-                        MaterialLibAPI.getFluidStack(
-                                Materials.DimensionallyShiftedSuperfluid,
-                                FluidShapes.fluidLiquid,
-                                1000) },
+                        MaterialLibAPI.getFluidStack(Materials.Protomatter, FluidShapes.fluidGt, 250),
+                        MaterialLibAPI
+                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 1000) },
                 goodgenerator.loader.Loaders.AMHatch,
                 300 * SECONDS,
                 (int) TierEU.RECIPE_UIV);
@@ -1835,8 +1822,9 @@ public class AssemblingLineRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.ProtoHalkonite, Shapes.gearGt, 1), ItemList.Gravistar.get(4),
                         new Object[] { Circuits.UIV.getIngredient(), 1L },
                         MaterialLibAPI.getStack(Materials.SuperconductorUIV, TEBlockShapes.wireGt04, 16), },
-                new FluidStack[] { new FluidStack(FluidRegistry.getFluid("molten.chromaticglass"), 9216), MaterialLibAPI
-                        .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 2304) },
+                new FluidStack[] { new FluidStack(FluidRegistry.getFluid("molten.chromaticglass"), 9216),
+                        MaterialLibAPI
+                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 2304) },
                 ItemRefer.GravityStabilizationCasing.get(4),
                 60 * SECONDS,
                 (int) TierEU.RECIPE_UIV);
@@ -1857,7 +1845,7 @@ public class AssemblingLineRecipes implements Runnable {
                 new FluidStack[] {
                         MaterialLibAPI.getFluidStack(Materials.TengamPurified, FluidShapes.fluidMolten, 9216),
                         MaterialLibAPI.getFluidStack(Materials.TranscendentMetal, FluidShapes.fluidMolten, 2304),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 10000) },
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 10000) },
                 ItemRefer.MagneticFluxCasing.get(4),
                 60 * SECONDS,
                 (int) TierEU.RECIPE_UIV);
@@ -1874,12 +1862,10 @@ public class AssemblingLineRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Infinity, Shapes.plateSuperdense, 1),
                         MaterialLibAPI.getStack(Materials.ProtoHalkonite, Shapes.rotor, 4),
                         new Object[] { Circuits.UIV.getIngredient(), 1L }, ItemList.Field_Generator_UEV.get(4) },
-                new FluidStack[] { MaterialLibAPI.getFluidStack(Materials.Protomatter, FluidShapes.fluidLiquid, 100),
+                new FluidStack[] { MaterialLibAPI.getFluidStack(Materials.Protomatter, FluidShapes.fluidGt, 100),
                         MaterialLibAPI.getFluidStack(Materials.TranscendentMetal, FluidShapes.fluidMolten, 2304),
-                        MaterialLibAPI.getFluidStack(
-                                Materials.DimensionallyShiftedSuperfluid,
-                                FluidShapes.fluidLiquid,
-                                1000) },
+                        MaterialLibAPI
+                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 1000) },
                 ItemRefer.ProtomatterActivationCoil.get(4),
                 60 * SECONDS,
                 (int) TierEU.RECIPE_UIV);
@@ -1898,12 +1884,10 @@ public class AssemblingLineRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.SuperconductorUIV, TEBlockShapes.wireGt16, 8),
                         ItemList.Sensor_UIV.get(2),
                         MaterialLibAPI.getStack(Materials.ProtoHalkonite, Shapes.rotor, 4), },
-                new FluidStack[] { MaterialLibAPI.getFluidStack(Materials.Antimatter, FluidShapes.fluidLiquid, 4),
+                new FluidStack[] { MaterialLibAPI.getFluidStack(Materials.Antimatter, FluidShapes.fluidGt, 4),
                         MaterialLibAPI.getFluidStack(Materials.Hypogen, FluidShapes.fluidMolten, 1440),
-                        MaterialLibAPI.getFluidStack(
-                                Materials.DimensionallyShiftedSuperfluid,
-                                FluidShapes.fluidLiquid,
-                                1000) },
+                        MaterialLibAPI
+                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 1000) },
                 ItemRefer.AntimatterAnnihilationMatrix.get(4),
                 60 * SECONDS,
                 (int) TierEU.RECIPE_UIV);
@@ -1926,7 +1910,7 @@ public class AssemblingLineRecipes implements Runnable {
                 .fluidInputs(
                         MaterialLibAPI.getFluidStack(Materials.MARCeM200Steel, FluidShapes.fluidMolten, 16 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.Indalloy140, FluidShapes.fluidMolten, 10 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 4000))
+                        MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 4000))
                 .itemOutputs(ItemList.Machine_Multi_Spinmatron.get(1)).eut(TierEU.RECIPE_ZPM).duration(60 * SECONDS)
                 .addTo(AssemblyLine);
 
@@ -1948,8 +1932,7 @@ public class AssemblingLineRecipes implements Runnable {
                         MaterialLibAPI.getFluidStack(Materials.Neutronium, FluidShapes.fluidMolten, 16 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.ChromaticGlass, FluidShapes.fluidMolten, 32 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.CelestialTungsten, FluidShapes.fluidMolten, 16 * INGOTS),
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 8 * STACKS) },
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 8 * STACKS) },
                 CustomItemList.Hatch_BEC_Nanites.get(1),
                 30 * SECONDS,
                 (int) TierEU.RECIPE_UIV);
@@ -1971,8 +1954,7 @@ public class AssemblingLineRecipes implements Runnable {
                         MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 16 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.ChromaticGlass, FluidShapes.fluidMolten, 32 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.CelestialTungsten, FluidShapes.fluidMolten, 16 * INGOTS),
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 8 * STACKS) },
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 8 * STACKS) },
                 CustomItemList.Hatch_BEC_Connector.get(1),
                 30 * SECONDS,
                 (int) TierEU.RECIPE_UIV);
@@ -1993,8 +1975,7 @@ public class AssemblingLineRecipes implements Runnable {
                         MaterialLibAPI.getFluidStack(Materials.Churitsu, FluidShapes.fluidMolten, 16 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.ChromaticGlass, FluidShapes.fluidMolten, 32 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.CelestialTungsten, FluidShapes.fluidMolten, 16 * INGOTS),
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 8 * STACKS) },
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 8 * STACKS) },
                 CustomItemList.Hatch_BEC_CondensateDetector.get(1),
                 30 * SECONDS,
                 (int) TierEU.RECIPE_UIV);
@@ -2015,8 +1996,7 @@ public class AssemblingLineRecipes implements Runnable {
                         MaterialLibAPI.getFluidStack(Materials.ChromaticGlass, FluidShapes.fluidMolten, 32 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 16 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.CelestialTungsten, FluidShapes.fluidMolten, 16 * INGOTS),
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 8 * STACKS) },
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 8 * STACKS) },
                 CustomItemList.Hatch_BEC_IOController.get(1),
                 30 * SECONDS,
                 (int) TierEU.RECIPE_UIV);
@@ -2037,8 +2017,7 @@ public class AssemblingLineRecipes implements Runnable {
                         MaterialLibAPI.getFluidStack(Materials.Hypogen, FluidShapes.fluidMolten, 16 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.ChromaticGlass, FluidShapes.fluidMolten, 32 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.CelestialTungsten, FluidShapes.fluidMolten, 16 * INGOTS),
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 8 * STACKS) },
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 8 * STACKS) },
                 CustomItemList.Hatch_LineOfSight_Connector.get(1),
                 30 * SECONDS,
                 (int) TierEU.RECIPE_UIV);
@@ -2060,9 +2039,8 @@ public class AssemblingLineRecipes implements Runnable {
                         ItemList.Electric_Pump_UIV.get(16), GregtechItemList.Laser_Lens_Special.get(16) },
                 new FluidStack[] {
                         MaterialLibAPI.getFluidStack(Materials.ChromaticGlass, FluidShapes.fluidMolten, 1024 * INGOTS),
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 512 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidLiquid, 1_000_000),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 512 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, 1_000_000),
                         MaterialLibAPI.getFluidStack(Materials.SpaceTime, FluidShapes.fluidMolten, 32 * INGOTS) },
                 CustomItemList.Machine_Multi_BECGenerator.get(1),
                 150 * SECONDS,
@@ -2086,9 +2064,8 @@ public class AssemblingLineRecipes implements Runnable {
                         ItemList.StableMesonContainmentUnit.get(8), ItemList.StableBosonContainmentUnit.get(8) },
                 new FluidStack[] {
                         MaterialLibAPI.getFluidStack(Materials.ChromaticGlass, FluidShapes.fluidMolten, 2048 * INGOTS),
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 1024 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidLiquid, 2_000_000),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 1024 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, 2_000_000),
                         MaterialLibAPI.getFluidStack(Materials.SpaceTime, FluidShapes.fluidMolten, 64 * INGOTS) },
                 CustomItemList.Machine_Multi_BECStorage.get(1),
                 300 * SECONDS,
@@ -2112,9 +2089,8 @@ public class AssemblingLineRecipes implements Runnable {
                         AEApi.instance().definitions().materials().singularity().maybeStack(8).get() },
                 new FluidStack[] {
                         MaterialLibAPI.getFluidStack(Materials.ChromaticGlass, FluidShapes.fluidMolten, 1024 * INGOTS),
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 512 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidLiquid, 1_000_000),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 512 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, 1_000_000),
                         MaterialLibAPI.getFluidStack(Materials.SpaceTime, FluidShapes.fluidMolten, 32 * INGOTS) },
                 CustomItemList.Machine_Multi_BECAssembler.get(1),
                 150 * SECONDS,
@@ -2139,9 +2115,8 @@ public class AssemblingLineRecipes implements Runnable {
                         AEApi.instance().definitions().materials().singularity().maybeStack(8).get() },
                 new FluidStack[] {
                         MaterialLibAPI.getFluidStack(Materials.ChromaticGlass, FluidShapes.fluidMolten, 1024 * INGOTS),
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 512 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidLiquid, 1_000_000),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 512 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, 1_000_000),
                         MaterialLibAPI.getFluidStack(Materials.SpaceTime, FluidShapes.fluidMolten, 32 * INGOTS) },
                 CustomItemList.Machine_Multi_BECIONode.get(1),
                 150 * SECONDS,
@@ -2163,9 +2138,8 @@ public class AssemblingLineRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Shijima, Shapes.plateDense, 4) },
                 new FluidStack[] {
                         MaterialLibAPI.getFluidStack(Materials.ChromaticGlass, FluidShapes.fluidMolten, 512 * INGOTS),
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 256 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidLiquid, 500_000),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 256 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, 500_000),
                         MaterialLibAPI.getFluidStack(Materials.SpaceTime, FluidShapes.fluidMolten, 16 * INGOTS) },
                 CustomItemList.Machine_Multi_BECDiode.get(1),
                 75 * SECONDS,
@@ -2263,14 +2237,13 @@ public class AssemblingLineRecipes implements Runnable {
                             MaterialLibAPI.getStack(Materials.WhiteDwarfMatter, Shapes.nanite, 16),
                             MaterialLibAPI.getStack(Materials.SixPhasedCopper, Shapes.nanite, 16) },
                     new FluidStack[] {
-                            MaterialLibAPI
-                                    .getFluidStack(Materials.QuarkGluonPlasma, FluidShapes.fluidLiquid, 1_024_000),
-                            MaterialLibAPI.getFluidStack(Materials.PhononMedium, FluidShapes.fluidLiquid, 256_000),
+                            MaterialLibAPI.getFluidStack(Materials.QuarkGluonPlasma, FluidShapes.fluidGt, 1_024_000),
+                            MaterialLibAPI.getFluidStack(Materials.PhononMedium, FluidShapes.fluidGt, 256_000),
                             MaterialLibAPI.getFluidStack(
                                     Materials.SuperconductorUMVBase,
                                     FluidShapes.fluidMolten,
                                     64 * STACKS),
-                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidLiquid, 512_000) },
+                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidGt, 512_000) },
                     NHItemList.GatePlateHeavenly.get(),
                     125_000 * SECONDS,
                     (int) TierEU.RECIPE_UXV);
@@ -2296,11 +2269,10 @@ public class AssemblingLineRecipes implements Runnable {
                             ItemList.Electric_Motor_UXV.get(64L), ItemList.Electric_Piston_UXV.get(64L),
                             ItemList.Field_Generator_UXV.get(16L), NHItemList.QuantumCircuitHeavenly.get(32) },
                     new FluidStack[] {
-                            MaterialLibAPI
-                                    .getFluidStack(Materials.QuarkGluonPlasma, FluidShapes.fluidLiquid, 1_024_000),
-                            MaterialLibAPI.getFluidStack(Materials.PhononMedium, FluidShapes.fluidLiquid, 256_000),
+                            MaterialLibAPI.getFluidStack(Materials.QuarkGluonPlasma, FluidShapes.fluidGt, 1_024_000),
+                            MaterialLibAPI.getFluidStack(Materials.PhononMedium, FluidShapes.fluidGt, 256_000),
                             MaterialLibAPI.getFluidStack(Materials.MagMatter, FluidShapes.fluidMolten, 128 * STACKS),
-                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidLiquid, 512_000) },
+                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidGt, 512_000) },
                     NHItemList.ChevronHeavenly.get(),
                     125_000 * SECONDS,
                     (int) TierEU.RECIPE_UXV);
@@ -2328,11 +2300,10 @@ public class AssemblingLineRecipes implements Runnable {
                             MaterialLibAPI.getStack(Materials.BlackDwarfMatter, Shapes.stickLong, 64),
                             MaterialLibAPI.getStack(Materials.TranscendentMetal, Shapes.stickLong, 64) },
                     new FluidStack[] {
-                            MaterialLibAPI
-                                    .getFluidStack(Materials.QuarkGluonPlasma, FluidShapes.fluidLiquid, 1_024_000),
-                            MaterialLibAPI.getFluidStack(Materials.PhononMedium, FluidShapes.fluidLiquid, 256_000),
+                            MaterialLibAPI.getFluidStack(Materials.QuarkGluonPlasma, FluidShapes.fluidGt, 1_024_000),
+                            MaterialLibAPI.getFluidStack(Materials.PhononMedium, FluidShapes.fluidGt, 256_000),
                             MaterialLibAPI.getFluidStack(Materials.Universium, FluidShapes.fluidMolten, 16 * STACKS),
-                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidLiquid, 512_000) },
+                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidGt, 512_000) },
                     NHItemList.FramePartHeavenly.get(),
                     125_000 * SECONDS,
                     (int) TierEU.RECIPE_UXV);

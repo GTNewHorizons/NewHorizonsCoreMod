@@ -465,7 +465,7 @@ public class ScriptAmunRa implements IScriptLoader {
                         new ItemStack(baseItem, 4, 27) },
                 new FluidStack[] {
                         MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 50 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 64 * BUCKETS),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 64 * BUCKETS),
                         new FluidStack(mutatedLivingSolder, 64 * INGOTS) },
                 new ItemStack(machines2),
                 5 * MINUTES,
@@ -484,7 +484,7 @@ public class ScriptAmunRa implements IScriptLoader {
                         new ItemStack(baseItem, 4, 27) },
                 new FluidStack[] {
                         MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 50 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 64 * BUCKETS),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 64 * BUCKETS),
                         new FluidStack(mutatedLivingSolder, 64 * INGOTS) },
                 new ItemStack(machines2, 1, 1),
                 6 * MINUTES,
@@ -501,7 +501,7 @@ public class ScriptAmunRa implements IScriptLoader {
                         new ItemStack(baseItem, 1, 27) },
                 new FluidStack[] {
                         MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 50 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 64 * BUCKETS),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 64 * BUCKETS),
                         new FluidStack(mutatedLivingSolder, 64 * INGOTS) },
                 new ItemStack(msBoosters1),
                 50 * SECONDS,
@@ -518,7 +518,7 @@ public class ScriptAmunRa implements IScriptLoader {
                         ItemList.Field_Generator_UHV.get(2), new ItemStack(baseItem, 1, 27) },
                 new FluidStack[] {
                         MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 50 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 64 * BUCKETS),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 64 * BUCKETS),
                         new FluidStack(mutatedLivingSolder, 64 * INGOTS) },
                 new ItemStack(msBoosters1, 1, 1),
                 60 * SECONDS,
@@ -600,11 +600,12 @@ public class ScriptAmunRa implements IScriptLoader {
         // Slab (efficient)
         final int eut = isRock ? 7 : 4;
 
-        GTValues.RA.stdBuilder().itemInputs(input).fluidInputs(
-                MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 1))
+        GTValues.RA.stdBuilder().itemInputs(input)
+                .fluidInputs(
+                        MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 1))
                 .itemOutputs(slab).duration(10 * TICKS).eut(eut).addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(input)
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 1))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 1))
                 .itemOutputs(slab).duration(1 * SECONDS + 5 * TICKS).eut(eut).addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(input).fluidInputs(GTUtility.getWater(4)).itemOutputs(slab)
                 .duration(2 * SECONDS + 10 * TICKS).eut(eut).addTo(cutterRecipes);
