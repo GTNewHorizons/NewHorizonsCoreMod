@@ -28,7 +28,6 @@ import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.material.MaterialParts;
-import gregtech.api.material.MaterialUtils;
 import gregtech.api.util.GTUtility;
 import gregtech.common.items.CombType;
 import gregtech.loaders.misc.GTBees;
@@ -238,8 +237,8 @@ public class CentrifugeRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Jade, Shapes.dust, 4),
                         MaterialLibAPI.getStack(Materials.Diamond, Shapes.dust, 4))
                 .outputChances(5000, 3000, 1000, 750, 500, 250)
-                .fluidOutputs(MaterialUtils.gas(Materials.Helium3, 1800L)).duration(3 * MINUTES + 36 * SECONDS)
-                .eut(TierEU.RECIPE_EV).addTo(centrifugeRecipes);
+                .fluidOutputs(MaterialLibAPI.findFluidStack(Materials.Helium3, FluidShapes.fluidGt, (int) 1800L))
+                .duration(3 * MINUTES + 36 * SECONDS).eut(TierEU.RECIPE_EV).addTo(centrifugeRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(NHItemList.MercuryCoreDust.get(36))
                 .itemOutputs(

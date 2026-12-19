@@ -39,7 +39,6 @@ import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.enums.materials.TEBlockShapes;
-import gregtech.api.material.MaterialUtils;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTUtility;
 
@@ -53,12 +52,12 @@ public class ChemicalBathRecipes implements Runnable {
         // tanned leather
         GTValues.RA.stdBuilder().itemInputs(new ItemStack(Items.leather, 2, 0))
                 .itemOutputs(getModItem(Backpack.ID, "tannedLeather", 1, 0))
-                .fluidInputs(MaterialUtils.fluid(Materials.PhosphoricAcid, 250)).duration(15 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(chemicalBathRecipes);
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.PhosphoricAcid, FluidShapes.fluidGt, 250))
+                .duration(15 * SECONDS).eut(TierEU.RECIPE_LV).addTo(chemicalBathRecipes);
         GTValues.RA.stdBuilder().itemInputs(NHItemList.ArtificialLeather.get(2))
                 .itemOutputs(getModItem(Backpack.ID, "tannedLeather", 1, 0))
-                .fluidInputs(MaterialUtils.fluid(Materials.PhosphoricAcid, 250)).duration(15 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(chemicalBathRecipes);
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.PhosphoricAcid, FluidShapes.fluidGt, 250))
+                .duration(15 * SECONDS).eut(TierEU.RECIPE_LV).addTo(chemicalBathRecipes);
 
         // Chlorine cleaning of pistons
         GTValues.RA.stdBuilder().itemInputs(new ItemStack(Blocks.sticky_piston, 1, 0))
@@ -130,8 +129,8 @@ public class ChemicalBathRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(NHItemList.MysteriousCrystalGemExquisite.get())
                 .itemOutputs(NHItemList.MysteriousCrystalLens.get())
-                .fluidInputs(MaterialUtils.fluid(Materials.UUMatter, 144)).duration(30 * SECONDS).eut(TierEU.RECIPE_UV)
-                .addTo(chemicalBathRecipes);
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.UUMatter, FluidShapes.fluidGt, 144))
+                .duration(30 * SECONDS).eut(TierEU.RECIPE_UV).addTo(chemicalBathRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(ItemList.Circuit_Parts_GlassFiber.get(1L))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.EpoxidFiberReinforced, Shapes.plate, 1))

@@ -109,7 +109,6 @@ import gregtech.api.enums.materials.OreShapes;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.enums.materials.TEBlockShapes;
 import gregtech.api.enums.materials.XModMaterials;
-import gregtech.api.material.MaterialUtils;
 import gregtech.api.objects.OreDictItemStack;
 import gregtech.api.objects.SubstituteFluidStack;
 import gregtech.api.util.GTModHandler;
@@ -3072,7 +3071,8 @@ public class AssemblerRecipes implements Runnable {
                         ItemList.Casing_RadiationProof.get(1),
                         new ItemStack(advancedRadiationProtectionPlate, 8),
                         MaterialLibAPI.getStack(Materials.PrismaticNaquadah, Shapes.plateSuperdense, 1))
-                .circuit(16).fluidInputs(MaterialUtils.fluid(Materials.UUMatter, 64000L))
+                .circuit(16)
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.UUMatter, FluidShapes.fluidGt, (int) 64000L))
                 .itemOutputs(ItemList.Background_Radiation_Casing.get(1)).duration(10).eut(TierEU.RECIPE_UIV)
                 .addTo(assemblerRecipes);
 
@@ -8760,7 +8760,8 @@ public class AssemblerRecipes implements Runnable {
                             getModItem(GalacticraftCore.ID, "tile.moonBlock", 64, 3),
                             getModItem(GalacticraftCore.ID, "tile.moonBlock", 64, 4),
                             getModItem(GalacticraftCore.ID, "tile.moonBlock", 64, 5))
-                    .circuit(17).fluidInputs(MaterialUtils.gas(Materials.Helium3, 10000))
+                    .circuit(17)
+                    .fluidInputs(MaterialLibAPI.findFluidStack(Materials.Helium3, FluidShapes.fluidGt, 10000))
                     .itemOutputs(new ItemStack(ModBlocks.blocks.get("Ra"), 1, 0)).duration(15 * SECONDS)
                     .eut(TierEU.RECIPE_ZPM).addTo(assemblerRecipes);
             // T6 Planets
@@ -8833,7 +8834,9 @@ public class AssemblerRecipes implements Runnable {
                                         OreShapes.ore,
                                         OreShapes.variantOf(stoneType.name()),
                                         64))
-                        .circuit(17).fluidInputs(MaterialUtils.fluid(Materials.HydrofluoricAcid, 10000))
+                        .circuit(17)
+                        .fluidInputs(
+                                MaterialLibAPI.findFluidStack(Materials.HydrofluoricAcid, FluidShapes.fluidGt, 10000))
                         .itemOutputs(new ItemStack(ModBlocks.blocks.get("MM"), 1, 0)).duration(15 * SECONDS)
                         .eut(TierEU.RECIPE_UHV).addTo(assemblerRecipes);
             }
@@ -8849,7 +8852,9 @@ public class AssemblerRecipes implements Runnable {
                                         OreShapes.ore,
                                         OreShapes.variantOf(stoneType.name()),
                                         64))
-                        .circuit(17).fluidInputs(MaterialUtils.fluid(Materials.HydrofluoricAcid, 10000))
+                        .circuit(17)
+                        .fluidInputs(
+                                MaterialLibAPI.findFluidStack(Materials.HydrofluoricAcid, FluidShapes.fluidGt, 10000))
                         .itemOutputs(new ItemStack(ModBlocks.blocks.get("KB"), 1, 0)).duration(15 * SECONDS)
                         .eut(TierEU.RECIPE_UHV).addTo(assemblerRecipes);
             }

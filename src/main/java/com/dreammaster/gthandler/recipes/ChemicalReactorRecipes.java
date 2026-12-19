@@ -33,7 +33,6 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
-import gregtech.api.material.MaterialUtils;
 import gregtech.api.util.GTUtility;
 import gregtech.common.items.CombType;
 import gregtech.loaders.misc.GTBees;
@@ -55,7 +54,7 @@ public class ChemicalReactorRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.PotassiumHydroxide, Shapes.dust, 3))
                 .circuit(2).itemOutputs(MaterialLibAPI.getStack(Materials.RockSalt, Shapes.dust, 2))
-                .fluidInputs(MaterialUtils.fluid(Materials.HydrochloricAcid, 1000))
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.HydrochloricAcid, FluidShapes.fluidGt, 1000))
                 .fluidOutputs(GTUtility.getWater(1000)).duration(5 * SECONDS).eut(TierEU.RECIPE_LV)
                 .addTo(UniversalChemical);
 
@@ -395,7 +394,8 @@ public class ChemicalReactorRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.SodiumHydroxide, Shapes.dust, 9),
                         MaterialLibAPI.getStack(Materials.Aluminiumhydroxide, Shapes.dust, 4))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Cryolite, Shapes.dust, 10))
-                .fluidInputs(MaterialUtils.fluid(Materials.HydrofluoricAcid, 6000L))
+                .fluidInputs(
+                        MaterialLibAPI.findFluidStack(Materials.HydrofluoricAcid, FluidShapes.fluidGt, (int) 6000L))
                 .fluidOutputs(GTUtility.getWater(6000L)).duration(15 * SECONDS).eut(TierEU.RECIPE_LV)
                 .addTo(chemicalReactorRecipes);
 
@@ -419,7 +419,8 @@ public class ChemicalReactorRecipes implements Runnable {
                 .itemOutputs(
                         MaterialLibAPI.getStack(Materials.Cryolite, Shapes.dust, 64),
                         MaterialLibAPI.getStack(Materials.Cryolite, Shapes.dust, 6))
-                .fluidInputs(MaterialUtils.fluid(Materials.HydrofluoricAcid, 42000L))
+                .fluidInputs(
+                        MaterialLibAPI.findFluidStack(Materials.HydrofluoricAcid, FluidShapes.fluidGt, (int) 42000L))
                 .fluidOutputs(GTUtility.getWater(42000L)).duration(30 * SECONDS).eut(TierEU.RECIPE_HV)
                 .addTo(multiblockChemicalReactorRecipes);
 

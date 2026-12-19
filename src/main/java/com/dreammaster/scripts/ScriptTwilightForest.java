@@ -38,7 +38,6 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
-import gregtech.api.material.MaterialUtils;
 import gregtech.api.objects.OreDictItemStack;
 import magicbees.api.MagicBeesAPI;
 import thaumcraft.api.ThaumcraftApi;
@@ -346,7 +345,7 @@ public class ScriptTwilightForest implements IScriptLoader {
         GTValues.RA.stdBuilder().itemInputs(getModItem(ZTones.ID, "auroraBlock", 1, 0), NHItemList.StonePlate.get(16))
                 .itemOutputs(getModItem(TwilightForest.ID, "tile.TFAuroraBrick", 16, 0))
                 .fluidInputs(
-                        MaterialUtils.gas(Materials.Helium3, 1600),
+                        MaterialLibAPI.findFluidStack(Materials.Helium3, FluidShapes.fluidGt, 1600),
                         MaterialLibAPI.getFluidStack(Materials.Helium, FluidShapes.fluidGt, 16000))
                 .duration(3 * SECONDS).eut(TierEU.RECIPE_HV).addTo(mixerNonCellRecipes);
 

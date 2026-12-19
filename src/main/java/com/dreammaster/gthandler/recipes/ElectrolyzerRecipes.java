@@ -16,7 +16,6 @@ import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.material.MaterialParts;
-import gregtech.api.material.MaterialUtils;
 import gregtech.api.util.GTUtility;
 
 public class ElectrolyzerRecipes implements Runnable {
@@ -31,24 +30,24 @@ public class ElectrolyzerRecipes implements Runnable {
                     .itemOutputs(
                             MaterialLibAPI.getStack(Materials.Stone, Shapes.dust, 1),
                             MaterialParts.requireCell(Materials.Helium, 1))
-                    .fluidOutputs(MaterialUtils.gas(Materials.Helium3, 100)).duration(30 * SECONDS)
-                    .eut(TierEU.RECIPE_HV).addTo(electrolyzerRecipes);
+                    .fluidOutputs(MaterialLibAPI.findFluidStack(Materials.Helium3, FluidShapes.fluidGt, 100))
+                    .duration(30 * SECONDS).eut(TierEU.RECIPE_HV).addTo(electrolyzerRecipes);
 
             GTValues.RA.stdBuilder()
                     .itemInputs(ItemList.Cell_Empty.get(1), getModItem(TwilightForest.ID, "tile.AuroraPillar", 1, 0))
                     .itemOutputs(
                             MaterialLibAPI.getStack(Materials.Stone, Shapes.dust, 1),
                             MaterialParts.requireCell(Materials.Helium, 1))
-                    .fluidOutputs(MaterialUtils.gas(Materials.Helium3, 200)).duration(30 * SECONDS)
-                    .eut(TierEU.RECIPE_HV).addTo(electrolyzerRecipes);
+                    .fluidOutputs(MaterialLibAPI.findFluidStack(Materials.Helium3, FluidShapes.fluidGt, 200))
+                    .duration(30 * SECONDS).eut(TierEU.RECIPE_HV).addTo(electrolyzerRecipes);
 
             GTValues.RA.stdBuilder()
                     .itemInputs(ItemList.Cell_Empty.get(1), getModItem(TwilightForest.ID, "tile.AuroraSlab", 2, 0))
                     .itemOutputs(
                             MaterialLibAPI.getStack(Materials.Stone, Shapes.dust, 1),
                             MaterialParts.requireCell(Materials.Helium, 1))
-                    .fluidOutputs(MaterialUtils.gas(Materials.Helium3, 50)).duration(30 * SECONDS).eut(TierEU.RECIPE_HV)
-                    .addTo(electrolyzerRecipes);
+                    .fluidOutputs(MaterialLibAPI.findFluidStack(Materials.Helium3, FluidShapes.fluidGt, 50))
+                    .duration(30 * SECONDS).eut(TierEU.RECIPE_HV).addTo(electrolyzerRecipes);
 
             GTValues.RA.stdBuilder()
                     .itemInputs(
@@ -57,8 +56,8 @@ public class ElectrolyzerRecipes implements Runnable {
                     .itemOutputs(
                             MaterialLibAPI.getStack(Materials.Stone, Shapes.dust, 1),
                             MaterialParts.requireCell(Materials.Helium, 1))
-                    .fluidOutputs(MaterialUtils.gas(Materials.Helium3, 100)).duration(30 * SECONDS)
-                    .eut(TierEU.RECIPE_HV).addTo(electrolyzerRecipes);
+                    .fluidOutputs(MaterialLibAPI.findFluidStack(Materials.Helium3, FluidShapes.fluidGt, 100))
+                    .duration(30 * SECONDS).eut(TierEU.RECIPE_HV).addTo(electrolyzerRecipes);
         }
         // Ore Processing related to alumina and silicon dioxide
         // Alumina

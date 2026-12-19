@@ -21,7 +21,6 @@ import gregtech.api.enums.ItemList;
 import gregtech.api.enums.TierEU;
 import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
-import gregtech.api.material.MaterialUtils;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTUtility;
 
@@ -103,8 +102,8 @@ public class CuttingMachineRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(ItemList.Circuit_Wafer_Bioware.get(1L))
                 .itemOutputs(ItemList.Circuit_Parts_Chip_Bioware.get(16L), ItemList.Circuit_Chip_Biocell.get(16L))
-                .fluidInputs(MaterialUtils.fluid(Materials.UUMatter, 8_000L)).duration(15 * SECONDS)
-                .eut(TierEU.RECIPE_UEV).addTo(cutterRecipes);
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.UUMatter, FluidShapes.fluidGt, (int) 8_000L))
+                .duration(15 * SECONDS).eut(TierEU.RECIPE_UEV).addTo(cutterRecipes);
         if (IndustrialCraft2.isModLoaded()) {
 
             GTValues.RA.stdBuilder().itemInputs(ItemList.ReinforcedGlass.get(1L))

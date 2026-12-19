@@ -11,7 +11,6 @@ import gregtech.api.enums.GTValues;
 import gregtech.api.enums.TierEU;
 import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
-import gregtech.api.material.MaterialUtils;
 
 public class FermenterRecipes implements Runnable {
 
@@ -23,10 +22,11 @@ public class FermenterRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Concrete, FluidShapes.fluidMolten, 1000))
-                .fluidOutputs(MaterialUtils.fluid(Materials.ConstructionFoam, 1000)).duration(1 * SECONDS)
-                .eut(TierEU.RECIPE_LV / 2).addTo(fermentingRecipes);
+                .fluidOutputs(MaterialLibAPI.findFluidStack(Materials.ConstructionFoam, FluidShapes.fluidGt, 1000))
+                .duration(1 * SECONDS).eut(TierEU.RECIPE_LV / 2).addTo(fermentingRecipes);
 
-        GTValues.RA.stdBuilder().fluidInputs(MaterialUtils.fluid(Materials.ConstructionFoam, 1000))
+        GTValues.RA.stdBuilder()
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.ConstructionFoam, FluidShapes.fluidGt, 1000))
                 .fluidOutputs(FluidRegistry.getFluidStack("concrete", 1000)).duration(1 * SECONDS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(fermentingRecipes);
 

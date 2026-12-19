@@ -40,7 +40,6 @@ import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.fluid.GTFluidFactory;
-import gregtech.api.material.MaterialUtils;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTUtility;
 import gregtech.api.util.recipe.Sievert;
@@ -97,7 +96,7 @@ public class BioItemLoader {
         GTValues.RA.stdBuilder()
                 .itemInputs(new ItemStack(BIOTEMS, 4, 0), MaterialLibAPI.getStack(Materials.Water, CellShapes.cell, 3))
                 .itemOutputs(ItemList.Cell_Empty.get(3))
-                .fluidInputs(MaterialUtils.fluid(Materials.PhosphoricAcid, 1000))
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.PhosphoricAcid, FluidShapes.fluidGt, 1000))
                 .fluidOutputs(new FluidStack(BIOFLUIDS[0], 4000)).duration(1 * MINUTES + 20 * SECONDS)
                 .eut(TierEU.RECIPE_HV).addTo(UniversalChemical);
 

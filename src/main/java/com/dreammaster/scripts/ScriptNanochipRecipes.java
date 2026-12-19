@@ -48,7 +48,6 @@ import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.enums.materials.TEBlockShapes;
-import gregtech.api.material.MaterialUtils;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.recipe.metadata.BoardProcessingModuleFluidKey;
@@ -662,8 +661,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
         // Pico Board fake recipe
         GTValues.RA.stdBuilder().fake().itemInputs(CircuitComponent.BoardPico.getFakeStack(1))
-                .fluidInputs(MaterialUtils.fluid(Materials.UUMatter, 0))
-                .fluidOutputs(MaterialUtils.fluid(Materials.UUAmplifier, 0))
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.UUMatter, FluidShapes.fluidGt, 0))
+                .fluidOutputs(MaterialLibAPI.findFluidStack(Materials.UUAmplifier, FluidShapes.fluidGt, 0))
                 .itemOutputs(CircuitComponent.CleansedBoardPico.getFakeStack(1)).duration(40 * SECONDS)
                 .eut(TierEU.RECIPE_UMV).addTo(nanochipBoardProcessorRecipes);
 
@@ -675,8 +674,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
         // Quantum Board fake recipe
         GTValues.RA.stdBuilder().fake().itemInputs(CircuitComponent.BoardQuantum.getFakeStack(1))
-                .fluidInputs(MaterialUtils.fluid(Materials.UUMatter, 0))
-                .fluidOutputs(MaterialUtils.fluid(Materials.UUAmplifier, 0))
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.UUMatter, FluidShapes.fluidGt, 0))
+                .fluidOutputs(MaterialLibAPI.findFluidStack(Materials.UUAmplifier, FluidShapes.fluidGt, 0))
                 .itemOutputs(CircuitComponent.CleansedBoardQuantum.getFakeStack(1)).duration(20 * SECONDS)
                 .eut(TierEU.RECIPE_UXV).addTo(nanochipBoardProcessorRecipes);
 
@@ -688,8 +687,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
         // Planck Board fake recipe
         GTValues.RA.stdBuilder().fake().itemInputs(CircuitComponent.BoardPlanck.getFakeStack(1))
-                .fluidInputs(MaterialUtils.fluid(Materials.UUMatter, 0))
-                .fluidOutputs(MaterialUtils.fluid(Materials.UUAmplifier, 0))
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.UUMatter, FluidShapes.fluidGt, 0))
+                .fluidOutputs(MaterialLibAPI.findFluidStack(Materials.UUAmplifier, FluidShapes.fluidGt, 0))
                 .itemOutputs(CircuitComponent.CleansedBoardPlanck.getFakeStack(1)).duration(10 * SECONDS)
                 .eut(TierEU.RECIPE_MAX).addTo(nanochipBoardProcessorRecipes);
     }
@@ -2219,7 +2218,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         new CircuitComponentStack(CircuitComponent.ProcessedWireInfinity, 8)),
                 Arrays.asList(
                         MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 16 * INGOTS),
-                        MaterialUtils.fluid(Materials.UUMatter, 8000),
+                        MaterialLibAPI.findFluidStack(Materials.UUMatter, FluidShapes.fluidGt, 8000),
                         MaterialLibAPI.getFluidStack(Materials.PreciousMetalsAlloy, FluidShapes.fluidMolten, 8 * INGOTS)),
                 CircuitComponent.PicoCircuit,
                 200 * SECONDS,
@@ -2271,7 +2270,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         new CircuitComponentStack(CircuitComponent.ProcessedWireSpacetime, 8)),
                 Arrays.asList(
                         MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 32 * INGOTS),
-                        MaterialUtils.fluid(Materials.UUMatter, 16000),
+                        MaterialLibAPI.findFluidStack(Materials.UUMatter, FluidShapes.fluidGt, 16000),
                         MaterialLibAPI.getFluidStack(Materials.SixPhasedCopper, FluidShapes.fluidMolten, 1 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, 1000)),
                 CircuitComponent.QuantumCircuit,

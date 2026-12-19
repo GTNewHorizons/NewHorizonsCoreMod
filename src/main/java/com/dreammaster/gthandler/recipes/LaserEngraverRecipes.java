@@ -25,7 +25,6 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
-import gregtech.api.material.MaterialUtils;
 import gregtech.api.util.GTUtility;
 import gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList;
 
@@ -173,8 +172,8 @@ public class LaserEngraverRecipes implements Runnable {
                 // Fayalite lens
                 MaterialLibAPI.getStack(Materials.Fayalite, Shapes.lens, 0),
                 NHItemList.MysteriousCrystalLens.get(0)).itemOutputs(ItemList.Circuit_Silicon_Ingot6.get(1L))
-                .fluidInputs(MaterialUtils.fluid(Materials.UUMatter, 16000L)).duration(30 * SECONDS).eut(7_864_320)
-                .requiresCleanRoom().addTo(laserEngraverRecipes);
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.UUMatter, FluidShapes.fluidGt, (int) 16000L))
+                .duration(30 * SECONDS).eut(7_864_320).requiresCleanRoom().addTo(laserEngraverRecipes);
 
         Fluid oganesson = FluidRegistry.getFluid("oganesson") != null ? FluidRegistry.getFluid("oganesson")
                 : FluidRegistry.getFluid("radon");
