@@ -18,6 +18,7 @@ import static gregtech.api.util.GTRecipeBuilder.TICKS;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.fluids.FluidRegistry;
 
 import com.dreammaster.item.NHItemList;
 import com.ruling_0.materiallib.api.MaterialLibAPI;
@@ -29,7 +30,6 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
-import gregtech.api.material.MaterialUtils;
 import gregtech.api.objects.OreDictItemStack;
 import gregtech.api.util.GTUtility;
 
@@ -529,7 +529,7 @@ public class FormingPressRecipes implements Runnable {
                         NHItemList.BlankMusicDisc.get(1),
                         MaterialLibAPI.getStack(Materials.CallistoIce, Shapes.dust, 9),
                         MaterialLibAPI.getStack(Materials.Ledox, Shapes.dust, 9))
-                .fluidInputs(MaterialUtils.solid(Materials.Ice, 256_000))
+                .fluidInputs(FluidRegistry.getFluidStack("ice", 256_000))
                 .itemOutputs(NHItemList.AbsoluteZeroDisc.get(1)).duration(60 * SECONDS).eut(TierEU.RECIPE_IV)
                 .addTo(formingPressRecipes);
 
