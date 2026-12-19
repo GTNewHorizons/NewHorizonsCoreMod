@@ -1036,7 +1036,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                         ItemList.Wrap_OpticalSMDDiodes.get(16),
                         tectech.thing.CustomItemList.DATApipe.get(64),
                         MaterialLibAPI.getStack(Materials.EnrichedHolmium, Shapes.bolt, 64))
-                .itemOutputs(ItemList.Circuit_OpticalProcessor.get(4))
+                .itemOutputs(ItemList.Circuit_OpticalProcessor.get(16))
                 .fluidInputs(
                         MaterialLibAPI
                                 .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 2 * INGOTS))
