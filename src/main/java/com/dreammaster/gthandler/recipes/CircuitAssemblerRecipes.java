@@ -36,7 +36,6 @@ import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTUtility;
 import gtPlusPlus.core.material.MaterialMisc;
-import gtPlusPlus.core.material.MaterialsElements;
 
 public class CircuitAssemblerRecipes implements Runnable {
 
@@ -740,9 +739,9 @@ public class CircuitAssemblerRecipes implements Runnable {
         // Bio Processor
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        ItemList.Circuit_Chip_BioCPU.get(6),
-                        ItemList.Circuit_Chip_CrystalSoC2.get(6),
-                        ItemList.Circuit_Chip_NanoCPU.get(12),
+                        ItemList.Bio_Computing_Core.get(6),
+                        ItemList.Artificial_Heart.get(6),
+                        ItemList.Axon_Bus.get(6),
                         ItemList.Circuit_Parts_CapacitorASMD.get(64),
                         ItemList.Circuit_Parts_TransistorASMD.get(64),
                         GTOreDictUnificator.get(OrePrefixes.wireFine, Materials.NiobiumTitanium, 64))
@@ -752,9 +751,9 @@ public class CircuitAssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        ItemList.Circuit_Chip_BioCPU.get(6),
-                        ItemList.Circuit_Chip_CrystalSoC2.get(6),
-                        ItemList.Circuit_Chip_NanoCPU.get(12),
+                        ItemList.Bio_Computing_Core.get(6),
+                        ItemList.Artificial_Heart.get(6),
+                        ItemList.Axon_Bus.get(6),
                         ItemList.Circuit_Parts_CapacitorXSMD.get(18),
                         ItemList.Circuit_Parts_TransistorXSMD.get(18),
                         GTOreDictUnificator.get(OrePrefixes.wireFine, Materials.NiobiumTitanium, 64))
@@ -767,7 +766,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                         ItemList.Circuit_Board_Bio_Ultra.get(6),
                         ItemList.Circuit_Parts_Chip_Bioware.get(6),
                         GTOreDictUnificator.get(OrePrefixes.wireFine, Materials.NiobiumTitanium, 64),
-                        MaterialsElements.STANDALONE.CHRONOMATIC_GLASS.getBolt(48))
+                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.DraconiumAwakened, 48))
                 .itemOutputs(ItemList.Circuit_Bioprocessor.get(1)).fluidInputs(new FluidStack(solderUEV, 4 * INGOTS))
                 .requiresCleanRoom().duration(15 * SECONDS).eut(2457600).addTo(circuitAssemblerRecipes);
 
@@ -838,7 +837,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                         GTOreDictUnificator.get(OrePrefixes.circuit, Materials.UV, 1L),
                         GTOreDictUnificator.get(OrePrefixes.foil, Materials.Neutronium, 32L))
                 .itemOutputs(ItemList.Circuit_Board_Bio.get(32L))
-                .fluidInputs(Materials.BioMediumSterilized.getFluid(16000L)).requiresCleanRoom().duration(60 * SECONDS)
+                .fluidInputs(Materials.PsycofluxSubstrate.getFluid(51200L)).requiresCleanRoom().duration(60 * SECONDS)
                 .eut(TierEU.RECIPE_UV).addTo(circuitAssemblerRecipes);
 
         // 1k ME Storage Component
