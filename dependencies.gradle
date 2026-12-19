@@ -1,7 +1,7 @@
 // Add your dependencies here
 
 dependencies {
-    api("com.github.GTNewHorizons:GT5-Unofficial:5.09.55.33:dev")
+    api("com.github.GTNewHorizons:GT5-Unofficial:5.09.55.90-pre:dev")
     api("com.github.GTNewHorizons:Yamcl:0.7.5:dev")
     api("com.github.GTNewHorizons:Baubles-Expanded:2.2.25-GTNH:dev")
 
@@ -23,7 +23,7 @@ dependencies {
     compileOnly("com.github.GTNewHorizons:Chisel:2.17.34-GTNH:dev") { transitive = false }
     compileOnly("com.github.GTNewHorizons:Botania:1.13.39-GTNH:dev")
     compileOnly("com.github.GTNewHorizons:BloodMagic:1.9.14:dev") { transitive = false }
-    compileOnly('com.fouristhenumber.utilitiesinexcess:UtilitiesInExcess:1.0.0:dev') { transitive = false }
+    compileOnly('com.fouristhenumber.utilitiesinexcess:UtilitiesInExcess:1.0.1:dev') { transitive = false }
     compileOnly("TGregworks:TGregworks:1.7.10-GTNH-1.0.26:deobf") { transitive = false }
     compileOnly("com.github.GTNewHorizons:amunra:0.8.14:dev") { transitive = false }
     compileOnly("com.github.GTNewHorizons:Galacticraft:3.4.35-GTNH:dev") { transitive = false }
