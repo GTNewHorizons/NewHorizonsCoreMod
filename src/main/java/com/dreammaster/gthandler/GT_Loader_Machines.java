@@ -4,6 +4,7 @@ import static com.dreammaster.scripts.IngredientFactory.getModItem;
 import static gregtech.api.enums.GTValues.VP;
 import static gregtech.api.enums.Mods.CookingForBlockheads;
 import static gregtech.api.enums.Mods.PamsHarvestCraft;
+import static gregtech.api.enums.Variants.AlteredPricing;
 import static gregtech.api.recipe.RecipeMaps.assemblerRecipes;
 import static gregtech.api.recipe.RecipeMaps.cutterRecipes;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
@@ -75,7 +76,8 @@ public class GT_Loader_Machines {
                         | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
                 new Object[] { "PHP", "WMW", 'M', ItemList.Casing_UEV, 'W',
                         OrePrefixes.cableGt08.get(Materials.Draconium), 'H', OrePrefixes.plate.get(Materials.Infinity),
-                        'P', OrePrefixes.plateDouble.get(Materials.Polybenzimidazole) });
+                        'P', OrePrefixes.plateDouble.get(Materials.Polybenzimidazole) },
+                AlteredPricing);
 
         GTModHandler.addCraftingRecipe(
                 ItemList.Hull_UIV.get(1L),
@@ -84,7 +86,8 @@ public class GT_Loader_Machines {
                 new Object[] { "PHP", "WMW", 'M', ItemList.Casing_UIV, 'W',
                         OrePrefixes.cableGt08.get(Materials.NetherStar), 'H',
                         OrePrefixes.plate.get(Materials.TranscendentMetal), 'P',
-                        OrePrefixes.plateDouble.get(Materials.Polybenzimidazole) });
+                        OrePrefixes.plateDouble.get(Materials.Polybenzimidazole) },
+                AlteredPricing);
 
         GTModHandler.addCraftingRecipe(
                 ItemList.Hull_UMV.get(1L),
@@ -92,7 +95,8 @@ public class GT_Loader_Machines {
                         | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
                 new Object[] { "PHP", "WMW", 'M', ItemList.Casing_UMV, 'W',
                         OrePrefixes.cableGt12.get(Materials.Quantium), 'H', OrePrefixes.plate.get(Materials.SpaceTime),
-                        'P', OrePrefixes.plateDouble.get(Materials.Polybenzimidazole) });
+                        'P', OrePrefixes.plateDouble.get(Materials.Polybenzimidazole) },
+                AlteredPricing);
 
         GTModHandler.addCraftingRecipe(
                 ItemList.Hull_UXV.get(1L),
@@ -100,7 +104,8 @@ public class GT_Loader_Machines {
                         | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
                 new Object[] { "PHP", "WMW", 'M', ItemList.Casing_UXV, 'W',
                         OrePrefixes.cableGt16.get(Materials.BlackPlutonium), 'H',
-                        OrePrefixes.plate.get(Materials.MHDCSM), 'P', OrePrefixes.plateDense.get(Materials.Kevlar) });
+                        OrePrefixes.plate.get(Materials.MHDCSM), 'P', OrePrefixes.plateDense.get(Materials.Kevlar) },
+                AlteredPricing);
 
         GTModHandler.addCraftingRecipe(
                 ItemList.Generator_Plasma_ZPMV.get(1L),

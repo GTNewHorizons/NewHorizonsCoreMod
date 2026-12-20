@@ -154,7 +154,7 @@ public class MainRegistry {
     public MainRegistry() {
         if (DetravScannerMod.isModLoaded()) GregTechAPI.sAfterGTPreload.add(ScannerTools::new);
 
-        GregTechAPI.sGTCompleteLoad.add(new CircuitAssemblyLineRecipes());
+        GregTechAPI.sAfterGTPostload.add(new CircuitAssemblyLineRecipes());
         GregTechAPI.sGTCompleteLoad.add(new SpaceAssemblerRecipes());
     }
 
