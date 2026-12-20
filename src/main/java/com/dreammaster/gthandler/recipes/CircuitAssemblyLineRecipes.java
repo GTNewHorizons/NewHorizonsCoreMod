@@ -6,6 +6,7 @@ import static gregtech.api.enums.GTValues.RA;
 import static gregtech.api.enums.Mods.Forestry;
 import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.Railcraft;
+import static gregtech.api.enums.Variants.AlteredPricing;
 import static gregtech.api.util.GTRecipeBuilder.EIGHTH_INGOTS;
 import static gregtech.api.util.GTRecipeBuilder.HALF_INGOTS;
 import static gregtech.api.util.GTRecipeBuilder.INGOTS;
@@ -28,46 +29,6 @@ import gregtech.api.util.GTUtility;
 public class CircuitAssemblyLineRecipes implements Runnable {
 
     public void run() {
-        // Integrated Logic Circuit
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_CircuitBoards.get(1),
-                        ItemList.Wrap_IntegratedLogicCircuits.get(1),
-                        ItemList.Wrap_SMDResistors.get(2),
-                        ItemList.Wrap_SMDDiodes.get(2),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.Copper, 2),
-                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.Tin, 32))
-                .itemOutputs(ItemList.Circuit_Basic.get(16))
-                .fluidInputs(Materials.SolderingAlloy.getMolten(1 * HALF_INGOTS))
-                .special(ItemList.CircuitImprint_IntegratedLogicCircuit.get(0)).eut(TierEU.RECIPE_LV / 2)
-                .duration(2 * MINUTES).addTo(circuitAssemblyLineRecipes);
-
-        // Good Integrated Circuit
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_GoodCircuitBoards.get(1),
-                        ItemList.Circuit_Basic.get(32),
-                        ItemList.Wrap_AdvancedSMDResistors.get(1),
-                        ItemList.Wrap_AdvancedSMDDiodes.get(1),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.Gold, 4),
-                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.Silver, 64))
-                .itemOutputs(ItemList.Circuit_Integrated_Good.get(16))
-                .fluidInputs(Materials.SolderingAlloy.getMolten(1 * HALF_INGOTS))
-                .special(ItemList.CircuitImprint_GoodIntegratedCircuit.get(0)).eut(24).duration(2 * MINUTES)
-                .addTo(circuitAssemblyLineRecipes);
-
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_GoodCircuitBoards.get(1),
-                        ItemList.Circuit_Basic.get(32),
-                        ItemList.Wrap_SMDResistors.get(4),
-                        ItemList.Wrap_SMDDiodes.get(4),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.Gold, 4),
-                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.Silver, 64))
-                .itemOutputs(ItemList.Circuit_Integrated_Good.get(16))
-                .fluidInputs(Materials.SolderingAlloy.getMolten(1 * HALF_INGOTS))
-                .special(ItemList.CircuitImprint_GoodIntegratedCircuit.get(0)).eut(24).duration(4 * MINUTES)
-                .addTo(circuitAssemblyLineRecipes);
 
         // ModLoader check because the Imprint is not set if Forestry is not loaded, preventing map creation in dev env
         // without forestry
@@ -230,7 +191,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
         }
 
         // Good Electronic Circuit
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/good_electronic_circuit")
                 .itemInputs(
                         ItemList.Wrap_GoodCircuitBoards.get(1),
                         getModItem(IndustrialCraft2.ID, "itemPartCircuit", 32, 0),
@@ -241,8 +202,49 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .special(ItemList.CircuitImprint_GoodElectronicCircuit.get(0)).eut(TierEU.RECIPE_LV)
                 .duration(3 * MINUTES).requireMods(IndustrialCraft2).addTo(circuitAssemblyLineRecipes);
 
+        // Integrated Logic Circuit
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/integrated_logic_circuit")
+                .itemInputs(
+                        ItemList.Wrap_CircuitBoards.get(1),
+                        ItemList.Wrap_IntegratedLogicCircuits.get(1),
+                        ItemList.Wrap_SMDResistors.get(2),
+                        ItemList.Wrap_SMDDiodes.get(2),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.Copper, 2),
+                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.Tin, 32))
+                .itemOutputs(ItemList.Circuit_Basic.get(16))
+                .fluidInputs(Materials.SolderingAlloy.getMolten(1 * HALF_INGOTS))
+                .special(ItemList.CircuitImprint_IntegratedLogicCircuit.get(0)).eut(TierEU.RECIPE_LV / 2)
+                .duration(2 * MINUTES).addTo(circuitAssemblyLineRecipes);
+
+        // Good Integrated Circuit
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/good_integrated_logic_circuit_smd_advanced")
+                .itemInputs(
+                        ItemList.Wrap_GoodCircuitBoards.get(1),
+                        ItemList.Circuit_Basic.get(32),
+                        ItemList.Wrap_AdvancedSMDResistors.get(1),
+                        ItemList.Wrap_AdvancedSMDDiodes.get(1),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.Gold, 4),
+                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.Silver, 64))
+                .itemOutputs(ItemList.Circuit_Integrated_Good.get(16))
+                .fluidInputs(Materials.SolderingAlloy.getMolten(1 * HALF_INGOTS))
+                .special(ItemList.CircuitImprint_GoodIntegratedCircuit.get(0)).eut(24).duration(2 * MINUTES)
+                .addTo(circuitAssemblyLineRecipes);
+
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/good_integrated_logic_circuit_smd")
+                .itemInputs(
+                        ItemList.Wrap_GoodCircuitBoards.get(1),
+                        ItemList.Circuit_Basic.get(32),
+                        ItemList.Wrap_SMDResistors.get(4),
+                        ItemList.Wrap_SMDDiodes.get(4),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.Gold, 4),
+                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.Silver, 64))
+                .itemOutputs(ItemList.Circuit_Integrated_Good.get(16))
+                .fluidInputs(Materials.SolderingAlloy.getMolten(1 * HALF_INGOTS))
+                .special(ItemList.CircuitImprint_GoodIntegratedCircuit.get(0)).eut(24).duration(4 * MINUTES)
+                .addTo(circuitAssemblyLineRecipes);
+
         // Integrated Processor
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/integrated_processor_smd_advanced")
                 .itemInputs(
                         ItemList.Wrap_PlasticCircuitBoards2.get(1),
                         ItemList.Wrap_CentralProcessingUnits.get(1),
@@ -256,7 +258,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .duration(1 * MINUTES).addTo(circuitAssemblyLineRecipes);
 
         // Microprocessor
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/microprocessor")
                 .itemInputs(
                         ItemList.Wrap_PlasticCircuitBoards2.get(1),
                         ItemList.Wrap_CentralProcessingUnits.get(1),
@@ -270,7 +272,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Integrated Processor
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/integrated_processor_smd")
                 .itemInputs(
                         ItemList.Wrap_PlasticCircuitBoards2.get(1),
                         ItemList.Wrap_CentralProcessingUnits.get(1),
@@ -284,7 +286,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .duration(2 * MINUTES).addTo(circuitAssemblyLineRecipes);
 
         // Processor Assembly
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/processor_assembly_smd_advanced")
                 .itemInputs(
                         ItemList.Wrap_PlasticCircuitBoards2.get(1),
                         ItemList.Circuit_Processor.get(32),
@@ -298,7 +300,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // NAND Chip Array
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/nand_chip_array_1")
                 .itemInputs(
                         ItemList.Wrap_GoodCircuitBoards.get(1),
                         ItemList.Wrap_SimpleSOCs.get(1),
@@ -310,7 +312,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .duration(1 * MINUTES + 30 * SECONDS).addTo(circuitAssemblyLineRecipes);
 
         // Workstation
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/workstation_smd_advanced")
                 .itemInputs(
                         ItemList.Wrap_PlasticCircuitBoards2.get(1),
                         ItemList.Circuit_Advanced.get(32),
@@ -323,7 +325,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // NAND Chip Array
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/nand_chip_array_0")
                 .itemInputs(
                         ItemList.Wrap_GoodCircuitBoards.get(1),
                         ItemList.Wrap_SimpleSOCs.get(1),
@@ -335,7 +337,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Processor Assembly
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/processor_assembly_smd")
                 .itemInputs(
                         ItemList.Wrap_PlasticCircuitBoards2.get(1),
                         ItemList.Circuit_Processor.get(32),
@@ -349,7 +351,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Workstation
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/workstation_smd")
                 .itemInputs(
                         ItemList.Wrap_PlasticCircuitBoards2.get(1),
                         ItemList.Circuit_Advanced.get(32),
@@ -362,7 +364,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // NAND Chip Array
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/nand_chip_array_3")
                 .itemInputs(
                         ItemList.Wrap_PlasticCircuitBoards2.get(1),
                         ItemList.Wrap_SimpleSOCs.get(2),
@@ -374,7 +376,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .duration(1 * MINUTES + 30 * SECONDS).addTo(circuitAssemblyLineRecipes);
 
         // NAND Chip Array
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/nand_chip_array_2")
                 .itemInputs(
                         ItemList.Wrap_PlasticCircuitBoards2.get(1),
                         ItemList.Wrap_SimpleSOCs.get(2),
@@ -386,7 +388,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Mainframe
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/mainframe_smd_advanced")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Aluminium, 32),
                         ItemList.Circuit_Data.get(32),
@@ -399,7 +401,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Mainframe
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/mainframe_smd")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Aluminium, 32),
                         ItemList.Circuit_Data.get(32),
@@ -412,7 +414,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Microprocessor
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/microprocessor_soc")
                 .itemInputs(
                         ItemList.Wrap_PlasticCircuitBoards2.get(1),
                         ItemList.Wrap_SoCs.get(1),
@@ -424,7 +426,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Nano Processor
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/nano_processor_smd_advanced")
                 .itemInputs(
                         ItemList.Wrap_AdvancedCircuitBoards.get(1),
                         ItemList.Wrap_NanocomponentCentralProcessingUnits.get(1),
@@ -438,7 +440,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Nano Processor
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/nano_processor_smd")
                 .itemInputs(
                         ItemList.Wrap_AdvancedCircuitBoards.get(1),
                         ItemList.Wrap_NanocomponentCentralProcessingUnits.get(1),
@@ -452,7 +454,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Nano Assembly
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/nano_assembly_smd_advanced")
                 .itemInputs(
                         ItemList.Wrap_AdvancedCircuitBoards.get(1),
                         ItemList.Circuit_Nanoprocessor.get(32),
@@ -466,7 +468,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Nano Supercomputer
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/nano_computer_smd_advanced")
                 .itemInputs(
                         ItemList.Wrap_AdvancedCircuitBoards.get(1),
                         ItemList.Circuit_Nanocomputer.get(32),
@@ -480,7 +482,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Nano Assembly
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/nano_assembly_smd")
                 .itemInputs(
                         ItemList.Wrap_AdvancedCircuitBoards.get(1),
                         ItemList.Circuit_Nanoprocessor.get(32),
@@ -494,7 +496,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Nano Supercomputer
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/nano_computer_smd")
                 .itemInputs(
                         ItemList.Wrap_AdvancedCircuitBoards.get(1),
                         ItemList.Circuit_Nanocomputer.get(32),
@@ -508,7 +510,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // NAND Chip Array
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/nand_chip_array_5")
                 .itemInputs(
                         ItemList.Wrap_AdvancedCircuitBoards.get(1),
                         ItemList.Wrap_SimpleSOCs.get(4),
@@ -520,7 +522,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .duration(1 * MINUTES + 30 * SECONDS).addTo(circuitAssemblyLineRecipes);
 
         // NAND Chip Array
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/nand_chip_array_4")
                 .itemInputs(
                         ItemList.Wrap_AdvancedCircuitBoards.get(1),
                         ItemList.Wrap_SimpleSOCs.get(4),
@@ -532,7 +534,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Nano Mainframe
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/nano_mainframe_smd_advanced")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Aluminium, 32),
                         ItemList.Circuit_Elitenanocomputer.get(32),
@@ -546,7 +548,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Nano Mainframe
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/nano_mainframe_smd")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Aluminium, 32),
                         ItemList.Circuit_Elitenanocomputer.get(32),
@@ -560,7 +562,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Integrated Processor
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/integrated_processor_soc")
                 .itemInputs(
                         ItemList.Wrap_PlasticCircuitBoards2.get(1),
                         ItemList.Wrap_SoCs.get(1),
@@ -572,7 +574,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Quantum Processor
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/quantum_processor_smd_advanced")
                 .itemInputs(
                         ItemList.Wrap_MoreAdvancedCircuitBoards.get(1),
                         ItemList.Wrap_QBitProcessingUnits.get(1),
@@ -586,7 +588,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Quantum Processor
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/quantum_processor_smd")
                 .itemInputs(
                         ItemList.Wrap_MoreAdvancedCircuitBoards.get(1),
                         ItemList.Wrap_QBitProcessingUnits.get(1),
@@ -600,7 +602,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Quantum Assembly
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/quantum_assembly_smd_advanced")
                 .itemInputs(
                         ItemList.Wrap_MoreAdvancedCircuitBoards.get(1),
                         ItemList.Circuit_Quantumprocessor.get(32),
@@ -614,7 +616,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Quantum Supercomputer
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/quantum_computer_smd_advanced")
                 .itemInputs(
                         ItemList.Wrap_MoreAdvancedCircuitBoards.get(1),
                         ItemList.Circuit_Quantumcomputer.get(32),
@@ -628,7 +630,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Quantum Assembly
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/quantum_assembly_smd")
                 .itemInputs(
                         ItemList.Wrap_MoreAdvancedCircuitBoards.get(1),
                         ItemList.Circuit_Quantumprocessor.get(32),
@@ -642,7 +644,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Quantum Supercomputer
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/quantum_computer_smd")
                 .itemInputs(
                         ItemList.Wrap_MoreAdvancedCircuitBoards.get(1),
                         ItemList.Circuit_Quantumcomputer.get(32),
@@ -656,7 +658,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Quantum Mainframe
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/quantum_mainframe_smd_advanced")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Aluminium, 32),
                         ItemList.Circuit_Masterquantumcomputer.get(32),
@@ -670,7 +672,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .addTo(circuitAssemblyLineRecipes);
 
         // Quantum Mainframe
-        RA.stdBuilder()
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/quantum_mainframe_smd")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Aluminium, 32),
                         ItemList.Circuit_Masterquantumcomputer.get(32),
@@ -681,6 +683,278 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .itemOutputs(ItemList.Circuit_Quantummainframe.get(16))
                 .fluidInputs(Materials.SolderingAlloy.getMolten(2 * INGOTS))
                 .special(ItemList.CircuitImprint_QuantumMainframe.get(0)).eut(TierEU.RECIPE_IV).duration(16 * MINUTES)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Nano Processor
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/nano_processor_soc")
+                .itemInputs(
+                        ItemList.Wrap_AdvancedCircuitBoards.get(1),
+                        ItemList.Wrap_ASoCs.get(1),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.Electrum, 8),
+                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.Platinum, 64))
+                .itemOutputs(ItemList.Circuit_Nanoprocessor.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(1 * HALF_INGOTS))
+                .special(ItemList.CircuitImprint_NanoProcessor.get(0)).eut(9600).duration(30 * SECONDS)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Continuer a la page 27
+
+        // Crystal Processor
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/crystal_processor")
+                .itemInputs(
+                        ItemList.Wrap_EliteCircuitBoards.get(1),
+                        ItemList.Wrap_CrystalProcessingUnits.get(1),
+                        ItemList.Wrap_NanocomponentCentralProcessingUnits.get(2),
+                        ItemList.Wrap_AdvancedSMDCapacitors.get(6),
+                        ItemList.Wrap_AdvancedSMDTransistors.get(6),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 8))
+                .itemOutputs(ItemList.Circuit_Crystalprocessor.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(1 * HALF_INGOTS))
+                .special(ItemList.CircuitImprint_CrystalProcessor.get(0)).eut(9600).duration(1 * MINUTES)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Crystal Assembly
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/crystal_assembly")
+                .itemInputs(
+                        ItemList.Wrap_EliteCircuitBoards.get(1),
+                        ItemList.Circuit_Crystalprocessor.get(32),
+                        ItemList.Wrap_AdvancedSMDInductors.get(6),
+                        ItemList.Wrap_AdvancedSMDCapacitors.get(8),
+                        ItemList.Wrap_RandomAccessMemoryChips.get(24),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 16))
+                .itemOutputs(ItemList.Circuit_Crystalcomputer.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
+                .special(ItemList.CircuitImprint_CrystalAssembly.get(0)).eut(9600).duration(2 * MINUTES)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Crystal Supercomputer
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/crystal_computer")
+                .itemInputs(
+                        ItemList.Wrap_EliteCircuitBoards.get(1),
+                        ItemList.Circuit_Crystalcomputer.get(32),
+                        ItemList.Wrap_RandomAccessMemoryChips.get(4),
+                        ItemList.Wrap_NORMemoryChips.get(32),
+                        ItemList.Wrap_NANDMemoryChips.get(64),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 32))
+                .itemOutputs(ItemList.Circuit_Ultimatecrystalcomputer.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
+                .special(ItemList.CircuitImprint_CrystalSupercomputer.get(0)).eut(9_600).duration(4 * MINUTES)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Crystal Mainframe
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/crystal_mainframe")
+                .itemInputs(
+                        GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Aluminium, 32),
+                        ItemList.Circuit_Ultimatecrystalcomputer.get(32),
+                        ItemList.Wrap_AdvancedSMDInductors.get(8),
+                        ItemList.Wrap_AdvancedSMDCapacitors.get(16),
+                        ItemList.Wrap_RandomAccessMemoryChips.get(32),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt16, Materials.SuperconductorLuV, 16))
+                .itemOutputs(ItemList.Circuit_Crystalmainframe.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(2 * INGOTS))
+                .special(ItemList.CircuitImprint_CrystalMainframe.get(0)).eut(TierEU.RECIPE_LuV).duration(8 * MINUTES)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Quantum Processor
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/quantum_processor_soc")
+                .itemInputs(
+                        ItemList.Wrap_MoreAdvancedCircuitBoards.get(1),
+                        ItemList.Wrap_ASoCs.get(1),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.Platinum, 16),
+                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.NiobiumTitanium, 64))
+                .itemOutputs(ItemList.Circuit_Quantumprocessor.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(1 * HALF_INGOTS))
+                .special(ItemList.CircuitImprint_QuantumProcessor.get(0)).eut(38_400).duration(30 * SECONDS)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Wetware Processor
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/wetware_processor_smd_advanced")
+                .itemInputs(
+                        ItemList.Wrap_NeuroProcessingUnits.get(1),
+                        ItemList.Wrap_CrystalProcessingUnits.get(1),
+                        ItemList.Wrap_NanocomponentCentralProcessingUnits.get(1),
+                        ItemList.Wrap_AdvancedSMDCapacitors.get(8),
+                        ItemList.Wrap_AdvancedSMDTransistors.get(8),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.YttriumBariumCuprate, 8))
+                .itemOutputs(ItemList.Circuit_Neuroprocessor.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(1 * HALF_INGOTS))
+                .special(ItemList.CircuitImprint_WetwareProcessor.get(0)).eut(38_400).duration(2 * MINUTES)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Wetware Assembly
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/wetware_assembly_smd_advanced")
+                .itemInputs(
+                        ItemList.Wrap_ExtremeWetwareLifesupportCircuitBoards.get(1),
+                        ItemList.Circuit_Neuroprocessor.get(32),
+                        ItemList.Wrap_AdvancedSMDInductors.get(8),
+                        ItemList.Wrap_AdvancedSMDCapacitors.get(12),
+                        ItemList.Wrap_RandomAccessMemoryChips.get(24),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.YttriumBariumCuprate, 16))
+                .itemOutputs(ItemList.Circuit_Wetwarecomputer.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
+                .special(ItemList.CircuitImprint_WetwareAssembly.get(0)).eut(38_400).duration(3 * MINUTES)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Wetware Supercomputer
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/wetware_computer_smd_advanced")
+                .itemInputs(
+                        ItemList.Wrap_ExtremeWetwareLifesupportCircuitBoards.get(2),
+                        ItemList.Circuit_Wetwarecomputer.get(32),
+                        ItemList.Wrap_AdvancedSMDDiodes.get(8),
+                        ItemList.Wrap_NORMemoryChips.get(16),
+                        ItemList.Wrap_RandomAccessMemoryChips.get(64),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.YttriumBariumCuprate, 24))
+                .itemOutputs(ItemList.Circuit_Wetwaresupercomputer.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
+                .special(ItemList.CircuitImprint_WetwareSupercomputer.get(0)).eut(38_400).duration(6 * MINUTES)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Wetware Processor
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/wetware_processor_smd_optical")
+                .itemInputs(
+                        ItemList.Wrap_NeuroProcessingUnits.get(1),
+                        ItemList.Wrap_CrystalProcessingUnits.get(1),
+                        ItemList.Wrap_NanocomponentCentralProcessingUnits.get(1),
+                        ItemList.Wrap_OpticalSMDCapacitors.get(2),
+                        ItemList.Wrap_OpticalSMDTransistors.get(2),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.YttriumBariumCuprate, 8))
+                .itemOutputs(ItemList.Circuit_Neuroprocessor.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(1 * HALF_INGOTS))
+                .special(ItemList.CircuitImprint_WetwareProcessor.get(0)).eut(153_600).duration(15 * SECONDS)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Wetware Assembly
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/wetware_assembly_smd_optical")
+                .itemInputs(
+                        ItemList.Wrap_ExtremeWetwareLifesupportCircuitBoards.get(1),
+                        ItemList.Circuit_Neuroprocessor.get(32),
+                        ItemList.Wrap_OpticalSMDInductors.get(2),
+                        ItemList.Wrap_OpticalSMDCapacitors.get(3),
+                        ItemList.Wrap_RandomAccessMemoryChips.get(24),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.YttriumBariumCuprate, 16))
+                .itemOutputs(ItemList.Circuit_Wetwarecomputer.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
+                .special(ItemList.CircuitImprint_WetwareAssembly.get(0)).eut(153_600).duration(22 * SECONDS + 4 * TICKS)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Crystal Processor
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/crystal_processor_soc")
+                .itemInputs(
+                        ItemList.Wrap_EliteCircuitBoards.get(1),
+                        ItemList.Wrap_CrystalSoCs.get(1),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 8),
+                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.YttriumBariumCuprate, 64))
+                .itemOutputs(ItemList.Circuit_Crystalprocessor.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(1 * HALF_INGOTS))
+                .special(ItemList.CircuitImprint_CrystalProcessor.get(0)).eut(153_600).duration(30 * SECONDS)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Wetware Supercomputer
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/wetware_computer_smd_optical")
+                .itemInputs(
+                        ItemList.Wrap_ExtremeWetwareLifesupportCircuitBoards.get(2),
+                        ItemList.Circuit_Wetwarecomputer.get(32),
+                        ItemList.Wrap_OpticalSMDDiodes.get(2),
+                        ItemList.Wrap_NORMemoryChips.get(16),
+                        ItemList.Wrap_RandomAccessMemoryChips.get(64),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.YttriumBariumCuprate, 24))
+                .itemOutputs(ItemList.Circuit_Wetwaresupercomputer.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
+                .special(ItemList.CircuitImprint_WetwareSupercomputer.get(0)).eut(153_600).duration(45 * SECONDS)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Bioware Processor
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/bio_processor_smd_advanced")
+                .itemInputs(
+                        ItemList.Wrap_BioProcessingUnits.get(1),
+                        ItemList.Wrap_RawAdvancedCrystalChips.get(1),
+                        ItemList.Wrap_NanocomponentCentralProcessingUnits.get(2),
+                        ItemList.Wrap_AdvancedSMDCapacitors.get(12),
+                        ItemList.Wrap_AdvancedSMDTransistors.get(12),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 16))
+                .itemOutputs(ItemList.Circuit_Bioprocessor.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(1 * HALF_INGOTS))
+                .special(ItemList.CircuitImprint_BiowareProcessor.get(0)).eut(153_600).duration(3 * MINUTES)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Bioware Assembly
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/bio_assembly_smd_advanced")
+                .itemInputs(
+                        ItemList.Wrap_UltraBioMutatedCircuitBoards.get(1),
+                        ItemList.Circuit_Bioprocessor.get(32),
+                        ItemList.Wrap_AdvancedSMDInductors.get(12),
+                        ItemList.Wrap_AdvancedSMDCapacitors.get(16),
+                        ItemList.Wrap_RandomAccessMemoryChips.get(32),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 24))
+                .itemOutputs(ItemList.Circuit_Biowarecomputer.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
+                .special(ItemList.CircuitImprint_BiowareAssembly.get(0)).eut(153_600).duration(4 * MINUTES)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Bioware Processor
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/bio_processor_smd_optical")
+                .itemInputs(
+                        ItemList.Wrap_BioProcessingUnits.get(1),
+                        ItemList.Wrap_RawAdvancedCrystalChips.get(1),
+                        ItemList.Wrap_NanocomponentCentralProcessingUnits.get(2),
+                        ItemList.Wrap_OpticalSMDCapacitors.get(3),
+                        ItemList.Wrap_OpticalSMDTransistors.get(3),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 16))
+                .itemOutputs(ItemList.Circuit_Bioprocessor.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(1 * HALF_INGOTS))
+                .special(ItemList.CircuitImprint_BiowareProcessor.get(0)).eut(614_400)
+                .duration(22 * SECONDS + 4 * TICKS).addTo(circuitAssemblyLineRecipes);
+
+        // Wetware Processor
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/wetware_processor_soc")
+                .itemInputs(
+                        ItemList.Wrap_ExtremeWetwareLifesupportCircuitBoards.get(1),
+                        ItemList.Wrap_LivingCrystalChips.get(1),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.YttriumBariumCuprate, 8),
+                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.CosmicNeutronium, 64))
+                .itemOutputs(ItemList.Circuit_Neuroprocessor.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
+                .special(ItemList.CircuitImprint_WetwareProcessor.get(0)).eut(614_400).duration(30 * SECONDS)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Bioware Assembly
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/bio_assembly_smd_optical")
+                .itemInputs(
+                        ItemList.Wrap_UltraBioMutatedCircuitBoards.get(1),
+                        ItemList.Circuit_Bioprocessor.get(32),
+                        ItemList.Wrap_OpticalSMDInductors.get(3),
+                        ItemList.Wrap_OpticalSMDCapacitors.get(4),
+                        ItemList.Wrap_RandomAccessMemoryChips.get(32),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 24))
+                .itemOutputs(ItemList.Circuit_Biowarecomputer.get(16))
+                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
+                .special(ItemList.CircuitImprint_BiowareAssembly.get(0)).eut(614_400).duration(30 * SECONDS)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Optical Processor
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/optical_processor")
+                .itemInputs(
+                        ItemList.Wrap_OpticallyPerfectedCPUs.get(1),
+                        ItemList.Wrap_OpticallyCompatibleMemories.get(2),
+                        ItemList.Wrap_OpticalSMDCapacitors.get(16),
+                        ItemList.Wrap_OpticalSMDDiodes.get(16),
+                        tectech.thing.CustomItemList.DATApipe.get(64),
+                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.EnrichedHolmium, 64))
+                .itemOutputs(ItemList.Circuit_OpticalProcessor.get(16))
+                .fluidInputs(MUTATED_LIVING_SOLDER.getFluidStack(2 * INGOTS))
+                .special(ItemList.CircuitImprint_OpticalProcessor.get(0)).eut(614_400).duration(4 * MINUTES)
+                .addTo(circuitAssemblyLineRecipes);
+
+        // Bioware Processor
+        RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("CAL/bio_processor_soc")
+                .itemInputs(
+                        ItemList.Wrap_UltraBioMutatedCircuitBoards.get(1),
+                        ItemList.Wrap_LivingBioChips.get(1),
+                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 16),
+                        CHRONOMATIC_GLASS.getBolt(64))
+                .itemOutputs(ItemList.Circuit_Bioprocessor.get(16))
+                .fluidInputs(MUTATED_LIVING_SOLDER.getFluidStack(1 * INGOTS))
+                .special(ItemList.CircuitImprint_BiowareProcessor.get(0)).eut(2_457_600).duration(45 * SECONDS)
                 .addTo(circuitAssemblyLineRecipes);
 
         // High Energy Flow Circuit
@@ -696,277 +970,5 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                 .fluidInputs(INDALLOY_140.getFluidStack(2 * INGOTS))
                 .special(ItemList.CircuitImprint_HighEnergyFlowCircuit.get(0)).eut(TierEU.RECIPE_IV)
                 .duration(24 * MINUTES).addTo(circuitAssemblyLineRecipes);
-
-        // Nano Processor
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_AdvancedCircuitBoards.get(1),
-                        ItemList.Wrap_ASoCs.get(1),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.Electrum, 8),
-                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.Platinum, 64))
-                .itemOutputs(ItemList.Circuit_Nanoprocessor.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(1 * HALF_INGOTS))
-                .special(ItemList.CircuitImprint_NanoProcessor.get(0)).eut(9600).duration(30 * SECONDS)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Continuer a la page 27
-
-        // Crystal Processor
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_EliteCircuitBoards.get(1),
-                        ItemList.Wrap_CrystalProcessingUnits.get(1),
-                        ItemList.Wrap_NanocomponentCentralProcessingUnits.get(2),
-                        ItemList.Wrap_AdvancedSMDCapacitors.get(6),
-                        ItemList.Wrap_AdvancedSMDTransistors.get(6),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 8))
-                .itemOutputs(ItemList.Circuit_Crystalprocessor.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(1 * HALF_INGOTS))
-                .special(ItemList.CircuitImprint_CrystalProcessor.get(0)).eut(9600).duration(1 * MINUTES)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Crystal Assembly
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_EliteCircuitBoards.get(1),
-                        ItemList.Circuit_Crystalprocessor.get(32),
-                        ItemList.Wrap_AdvancedSMDInductors.get(6),
-                        ItemList.Wrap_AdvancedSMDCapacitors.get(8),
-                        ItemList.Wrap_RandomAccessMemoryChips.get(24),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 16))
-                .itemOutputs(ItemList.Circuit_Crystalcomputer.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
-                .special(ItemList.CircuitImprint_CrystalAssembly.get(0)).eut(9600).duration(2 * MINUTES)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Crystal Supercomputer
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_EliteCircuitBoards.get(1),
-                        ItemList.Circuit_Crystalcomputer.get(32),
-                        ItemList.Wrap_RandomAccessMemoryChips.get(4),
-                        ItemList.Wrap_NORMemoryChips.get(32),
-                        ItemList.Wrap_NANDMemoryChips.get(64),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 32))
-                .itemOutputs(ItemList.Circuit_Ultimatecrystalcomputer.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
-                .special(ItemList.CircuitImprint_CrystalSupercomputer.get(0)).eut(9_600).duration(4 * MINUTES)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Crystal Mainframe
-        RA.stdBuilder()
-                .itemInputs(
-                        GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Aluminium, 32),
-                        ItemList.Circuit_Ultimatecrystalcomputer.get(32),
-                        ItemList.Wrap_AdvancedSMDInductors.get(8),
-                        ItemList.Wrap_AdvancedSMDCapacitors.get(16),
-                        ItemList.Wrap_RandomAccessMemoryChips.get(32),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt16, Materials.SuperconductorLuV, 16))
-                .itemOutputs(ItemList.Circuit_Crystalmainframe.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(2 * INGOTS))
-                .special(ItemList.CircuitImprint_CrystalMainframe.get(0)).eut(TierEU.RECIPE_LuV).duration(8 * MINUTES)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Quantum Processor
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_MoreAdvancedCircuitBoards.get(1),
-                        ItemList.Wrap_ASoCs.get(1),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.Platinum, 16),
-                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.NiobiumTitanium, 64))
-                .itemOutputs(ItemList.Circuit_Quantumprocessor.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(1 * HALF_INGOTS))
-                .special(ItemList.CircuitImprint_QuantumProcessor.get(0)).eut(38_400).duration(30 * SECONDS)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Wetware Processor
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_NeuroProcessingUnits.get(1),
-                        ItemList.Wrap_CrystalProcessingUnits.get(1),
-                        ItemList.Wrap_NanocomponentCentralProcessingUnits.get(1),
-                        ItemList.Wrap_AdvancedSMDCapacitors.get(8),
-                        ItemList.Wrap_AdvancedSMDTransistors.get(8),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.YttriumBariumCuprate, 8))
-                .itemOutputs(ItemList.Circuit_Neuroprocessor.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(1 * HALF_INGOTS))
-                .special(ItemList.CircuitImprint_WetwareProcessor.get(0)).eut(38_400).duration(2 * MINUTES)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Wetware Assembly
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_ExtremeWetwareLifesupportCircuitBoards.get(1),
-                        ItemList.Circuit_Neuroprocessor.get(32),
-                        ItemList.Wrap_AdvancedSMDInductors.get(8),
-                        ItemList.Wrap_AdvancedSMDCapacitors.get(12),
-                        ItemList.Wrap_RandomAccessMemoryChips.get(24),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.YttriumBariumCuprate, 16))
-                .itemOutputs(ItemList.Circuit_Wetwarecomputer.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
-                .special(ItemList.CircuitImprint_WetwareAssembly.get(0)).eut(38_400).duration(3 * MINUTES)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Wetware Supercomputer
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_ExtremeWetwareLifesupportCircuitBoards.get(2),
-                        ItemList.Circuit_Wetwarecomputer.get(32),
-                        ItemList.Wrap_AdvancedSMDDiodes.get(8),
-                        ItemList.Wrap_NORMemoryChips.get(16),
-                        ItemList.Wrap_RandomAccessMemoryChips.get(64),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.YttriumBariumCuprate, 24))
-                .itemOutputs(ItemList.Circuit_Wetwaresupercomputer.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
-                .special(ItemList.CircuitImprint_WetwareSupercomputer.get(0)).eut(38_400).duration(6 * MINUTES)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Wetware Processor
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_NeuroProcessingUnits.get(1),
-                        ItemList.Wrap_CrystalProcessingUnits.get(1),
-                        ItemList.Wrap_NanocomponentCentralProcessingUnits.get(1),
-                        ItemList.Wrap_OpticalSMDCapacitors.get(2),
-                        ItemList.Wrap_OpticalSMDTransistors.get(2),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.YttriumBariumCuprate, 8))
-                .itemOutputs(ItemList.Circuit_Neuroprocessor.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(1 * HALF_INGOTS))
-                .special(ItemList.CircuitImprint_WetwareProcessor.get(0)).eut(153_600).duration(15 * SECONDS)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Wetware Assembly
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_ExtremeWetwareLifesupportCircuitBoards.get(1),
-                        ItemList.Circuit_Neuroprocessor.get(32),
-                        ItemList.Wrap_OpticalSMDInductors.get(2),
-                        ItemList.Wrap_OpticalSMDCapacitors.get(3),
-                        ItemList.Wrap_RandomAccessMemoryChips.get(24),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.YttriumBariumCuprate, 16))
-                .itemOutputs(ItemList.Circuit_Wetwarecomputer.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
-                .special(ItemList.CircuitImprint_WetwareAssembly.get(0)).eut(153_600).duration(22 * SECONDS + 4 * TICKS)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Crystal Processor
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_EliteCircuitBoards.get(1),
-                        ItemList.Wrap_CrystalSoCs.get(1),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 8),
-                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.YttriumBariumCuprate, 64))
-                .itemOutputs(ItemList.Circuit_Crystalprocessor.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(1 * HALF_INGOTS))
-                .special(ItemList.CircuitImprint_CrystalProcessor.get(0)).eut(153_600).duration(30 * SECONDS)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Wetware Supercomputer
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_ExtremeWetwareLifesupportCircuitBoards.get(2),
-                        ItemList.Circuit_Wetwarecomputer.get(32),
-                        ItemList.Wrap_OpticalSMDDiodes.get(2),
-                        ItemList.Wrap_NORMemoryChips.get(16),
-                        ItemList.Wrap_RandomAccessMemoryChips.get(64),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.YttriumBariumCuprate, 24))
-                .itemOutputs(ItemList.Circuit_Wetwaresupercomputer.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
-                .special(ItemList.CircuitImprint_WetwareSupercomputer.get(0)).eut(153_600).duration(45 * SECONDS)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Bioware Processor
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_BioProcessingUnits.get(1),
-                        ItemList.Wrap_RawAdvancedCrystalChips.get(1),
-                        ItemList.Wrap_NanocomponentCentralProcessingUnits.get(2),
-                        ItemList.Wrap_AdvancedSMDCapacitors.get(12),
-                        ItemList.Wrap_AdvancedSMDTransistors.get(12),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 16))
-                .itemOutputs(ItemList.Circuit_Bioprocessor.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(1 * HALF_INGOTS))
-                .special(ItemList.CircuitImprint_BiowareProcessor.get(0)).eut(153_600).duration(3 * MINUTES)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Bioware Assembly
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_UltraBioMutatedCircuitBoards.get(1),
-                        ItemList.Circuit_Bioprocessor.get(32),
-                        ItemList.Wrap_AdvancedSMDInductors.get(12),
-                        ItemList.Wrap_AdvancedSMDCapacitors.get(16),
-                        ItemList.Wrap_RandomAccessMemoryChips.get(32),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 24))
-                .itemOutputs(ItemList.Circuit_Biowarecomputer.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
-                .special(ItemList.CircuitImprint_BiowareAssembly.get(0)).eut(153_600).duration(4 * MINUTES)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Bioware Processor
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_BioProcessingUnits.get(1),
-                        ItemList.Wrap_RawAdvancedCrystalChips.get(1),
-                        ItemList.Wrap_NanocomponentCentralProcessingUnits.get(2),
-                        ItemList.Wrap_OpticalSMDCapacitors.get(3),
-                        ItemList.Wrap_OpticalSMDTransistors.get(3),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 16))
-                .itemOutputs(ItemList.Circuit_Bioprocessor.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(1 * HALF_INGOTS))
-                .special(ItemList.CircuitImprint_BiowareProcessor.get(0)).eut(614_400)
-                .duration(22 * SECONDS + 4 * TICKS).addTo(circuitAssemblyLineRecipes);
-
-        // Wetware Processor
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_ExtremeWetwareLifesupportCircuitBoards.get(1),
-                        ItemList.Wrap_LivingCrystalChips.get(1),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.YttriumBariumCuprate, 8),
-                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.CosmicNeutronium, 64))
-                .itemOutputs(ItemList.Circuit_Neuroprocessor.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
-                .special(ItemList.CircuitImprint_WetwareProcessor.get(0)).eut(614_400).duration(30 * SECONDS)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Bioware Assembly
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_UltraBioMutatedCircuitBoards.get(1),
-                        ItemList.Circuit_Bioprocessor.get(32),
-                        ItemList.Wrap_OpticalSMDInductors.get(3),
-                        ItemList.Wrap_OpticalSMDCapacitors.get(4),
-                        ItemList.Wrap_RandomAccessMemoryChips.get(32),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 24))
-                .itemOutputs(ItemList.Circuit_Biowarecomputer.get(16))
-                .fluidInputs(INDALLOY_140.getFluidStack(1 * INGOTS))
-                .special(ItemList.CircuitImprint_BiowareAssembly.get(0)).eut(614_400).duration(30 * SECONDS)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Optical Processor
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_OpticallyPerfectedCPUs.get(1),
-                        ItemList.Wrap_OpticallyCompatibleMemories.get(2),
-                        ItemList.Wrap_OpticalSMDCapacitors.get(16),
-                        ItemList.Wrap_OpticalSMDDiodes.get(16),
-                        tectech.thing.CustomItemList.DATApipe.get(64),
-                        GTOreDictUnificator.get(OrePrefixes.bolt, Materials.EnrichedHolmium, 64))
-                .itemOutputs(ItemList.Circuit_OpticalProcessor.get(16))
-                .fluidInputs(MUTATED_LIVING_SOLDER.getFluidStack(2 * INGOTS))
-                .special(ItemList.CircuitImprint_OpticalProcessor.get(0)).eut(614_400).duration(4 * MINUTES)
-                .addTo(circuitAssemblyLineRecipes);
-
-        // Bioware Processor
-        RA.stdBuilder()
-                .itemInputs(
-                        ItemList.Wrap_UltraBioMutatedCircuitBoards.get(1),
-                        ItemList.Wrap_LivingBioChips.get(1),
-                        GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.NiobiumTitanium, 16),
-                        CHRONOMATIC_GLASS.getBolt(64))
-                .itemOutputs(ItemList.Circuit_Bioprocessor.get(16))
-                .fluidInputs(MUTATED_LIVING_SOLDER.getFluidStack(1 * INGOTS))
-                .special(ItemList.CircuitImprint_BiowareProcessor.get(0)).eut(2_457_600).duration(45 * SECONDS)
-                .addTo(circuitAssemblyLineRecipes);
     }
 }
