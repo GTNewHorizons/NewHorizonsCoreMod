@@ -107,6 +107,7 @@ public class DreamCoreMod implements IEarlyMixinLoader, IFMLLoadingPlugin {
         if (FMLLaunchHandler.side().isClient()) {
             mixins.add("MixinMinecraft_ConfirmExit");
             mixins.add("MixinMinecraft_PackIcon");
+            mixins.add("MixinSoundManager_MenuMusic");
 
             // neuter Open to LAN
             mixins.add("MixinIntegratedServer");
