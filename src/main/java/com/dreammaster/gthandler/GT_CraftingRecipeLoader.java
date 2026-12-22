@@ -26,6 +26,7 @@ import static gregtech.api.enums.Mods.Railcraft;
 import static gregtech.api.enums.Mods.TinkerConstruct;
 import static gregtech.api.enums.Mods.Witchery;
 import static gregtech.api.enums.Mods.ZTones;
+import static gregtech.api.enums.Variants.AlteredPricing;
 import static gregtech.api.util.GTRecipeBuilder.WILDCARD;
 
 import java.util.ArrayList;
@@ -59,6 +60,7 @@ import gregtech.api.enums.Mods;
 import gregtech.api.enums.OreDictNames;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.ToolDictNames;
+import gregtech.api.enums.Variants;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.enums.materials.TEBlockShapes;
@@ -97,26 +99,28 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
 
     @Override
     public void run() {
-        // UEV, UIV, UMV, UXV casings
-        GTModHandler.addCraftingRecipe(
-                ItemList.Casing_UEV.get(1L),
-                GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "PPP", "PwP", "PPP", 'P', OrePrefixes.plate.ingredient(Materials.Infinity) });
-        GTModHandler.addCraftingRecipe(
-                ItemList.Casing_UIV.get(1L),
-                GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "PPP", "PwP", "PPP", 'P', OrePrefixes.plate.ingredient(Materials.TranscendentMetal) });
-        GTModHandler.addCraftingRecipe(
-                ItemList.Casing_UMV.get(1L),
-                GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "PPP", "PwP", "PPP", 'P', OrePrefixes.plate.ingredient(Materials.SpaceTime) });
+        if (Variants.checkIfActive(AlteredPricing)) {
+            // UEV, UIV, UMV, UXV casings
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Casing_UEV.get(1L),
+                    GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
+                    new Object[] { "PPP", "PwP", "PPP", 'P', OrePrefixes.plate.ingredient(Materials.Infinity) });
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Casing_UIV.get(1L),
+                    GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
+                    new Object[] { "PPP", "PwP", "PPP", 'P',
+                            OrePrefixes.plate.ingredient(Materials.TranscendentMetal) });
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Casing_UMV.get(1L),
+                    GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
+                    new Object[] { "PPP", "PwP", "PPP", 'P', OrePrefixes.plate.ingredient(Materials.SpaceTime) });
 
-        GTModHandler.addCraftingRecipe(
-                ItemList.Casing_UXV.get(1L),
-                GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "PSP", "SwS", "PSP", 'P', OrePrefixes.plate.ingredient(Materials.MHDCSM), 'S',
-                        OrePrefixes.plate.ingredient(Materials.MagMatter) });
-
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Casing_UXV.get(1L),
+                    GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
+                    new Object[] { "PSP", "SwS", "PSP", 'P', OrePrefixes.plate.ingredient(Materials.MHDCSM), 'S',
+                            OrePrefixes.plate.ingredient(Materials.MagMatter) });
+        }
         // Hull recycling placed here after the casing recipes for proper item data
         MaterialData.addFromInputs(
                 ItemList.Hull_UEV.get(1L),
@@ -365,32 +369,34 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
                 new Object[] { "PPP", "PIP", "PPP", 'P', OrePrefixes.plate.ingredient(Materials.Infinity), 'I',
                         OrePrefixes.pipeLarge.ingredient(Materials.MysteriousCrystal) });
 
-        GTModHandler.addCraftingRecipe(
-                ItemList.Field_Generator_LV.get(1L),
-                GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.REVERSIBLE,
-                new Object[] { "WCW", "CGC", "WCW", 'G', OrePrefixes.plate.ingredient(Materials.EnderPearl), 'C',
-                        Circuits.HV.getIngredient(), 'W', OrePrefixes.plate.ingredient(Materials.RedSteel) });
-        GTModHandler.addCraftingRecipe(
-                ItemList.Field_Generator_MV.get(1L),
-                GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.REVERSIBLE,
-                new Object[] { "WCW", "CGC", "WCW", 'G', OrePrefixes.plate.ingredient(Materials.EnderEye), 'C',
-                        Circuits.EV.getIngredient(), 'W', OrePrefixes.plate.ingredient(Materials.Titanium) });
-        GTModHandler.addCraftingRecipe(
-                ItemList.Field_Generator_HV.get(1L),
-                GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.REVERSIBLE,
-                new Object[] { "WCW", "CGC", "WCW", 'G', ItemList.QuantumEye.get(1L), 'C', Circuits.IV.getIngredient(),
-                        'W', OrePrefixes.plateDouble.ingredient(Materials.NiobiumTitanium) });
-        GTModHandler.addCraftingRecipe(
-                ItemList.Field_Generator_EV.get(1L),
-                GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.REVERSIBLE,
-                new Object[] { "WCW", "CGC", "WCW", 'G', OrePrefixes.gem.ingredient(Materials.NetherStar), 'C',
-                        Circuits.LuV.getIngredient(), 'W', OrePrefixes.plateDouble.ingredient(Materials.HSSG) });
-        GTModHandler.addCraftingRecipe(
-                ItemList.Field_Generator_IV.get(1L),
-                GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.REVERSIBLE,
-                new Object[] { "WCW", "CGC", "WCW", 'G', ItemList.QuantumStar.get(1L), 'C',
-                        Circuits.ZPM.getIngredient(), 'W', OrePrefixes.plateTriple.ingredient(Materials.HSSS) });
-
+        if (!Variants.checkIfActive(AlteredPricing)) {
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Field_Generator_LV.get(1L),
+                    GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.REVERSIBLE,
+                    new Object[] { "WCW", "CGC", "WCW", 'G', OrePrefixes.plate.ingredient(Materials.EnderPearl), 'C',
+                            Circuits.HV.getIngredient(), 'W', OrePrefixes.plate.ingredient(Materials.RedSteel) });
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Field_Generator_MV.get(1L),
+                    GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.REVERSIBLE,
+                    new Object[] { "WCW", "CGC", "WCW", 'G', OrePrefixes.plate.ingredient(Materials.EnderEye), 'C',
+                            Circuits.EV.getIngredient(), 'W', OrePrefixes.plate.ingredient(Materials.Titanium) });
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Field_Generator_HV.get(1L),
+                    GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.REVERSIBLE,
+                    new Object[] { "WCW", "CGC", "WCW", 'G', ItemList.QuantumEye.get(1L), 'C',
+                            Circuits.IV.getIngredient(), 'W',
+                            OrePrefixes.plateDouble.ingredient(Materials.NiobiumTitanium) });
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Field_Generator_EV.get(1L),
+                    GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.REVERSIBLE,
+                    new Object[] { "WCW", "CGC", "WCW", 'G', OrePrefixes.gem.ingredient(Materials.NetherStar), 'C',
+                            Circuits.LuV.getIngredient(), 'W', OrePrefixes.plateDouble.ingredient(Materials.HSSG) });
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Field_Generator_IV.get(1L),
+                    GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.REVERSIBLE,
+                    new Object[] { "WCW", "CGC", "WCW", 'G', ItemList.QuantumStar.get(1L), 'C',
+                            Circuits.ZPM.getIngredient(), 'W', OrePrefixes.plateTriple.ingredient(Materials.HSSS) });
+        }
         // Solar Panels 1-8 EU. Higher tier ones are in script because they're DCT crafts
         GTModHandler.addCraftingRecipe(
                 ItemList.Cover_SolarPanel.get(1L, o),
@@ -534,7 +540,8 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
                 new Object[] { "PAP", "CBC", "DCD", 'D', ItemList.Circuit_Parts_Diode.get(1, o), 'C',
                         Ic2Items.electronicCircuit, 'A', MaterialLibAPI.getStack(Materials.Steel, Shapes.itemCasing, 1),
                         'P', MaterialLibAPI.getStack(Materials.Copper, TEBlockShapes.wireGt01, 1), 'B',
-                        ItemList.Circuit_Board_Phenolic_Good.get(1, o) });
+                        ItemList.Circuit_Board_Phenolic_Good.get(1, o) },
+                AlteredPricing);
         GTModHandler.addCraftingRecipe(
                 ItemList.Circuit_Board_Phenolic_Good.get(1, o),
                 new Object[] { "FFF", "FCF", "FFF", 'C', ItemList.Circuit_Board_Phenolic.get(1, o), 'F',
@@ -585,7 +592,8 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
                         OrePrefixes.wireFine.ingredient(Materials.Copper), 'W',
                         OrePrefixes.wireGt01.ingredient(Materials.Copper), 'S',
                         OrePrefixes.stick.ingredient(Materials.Steel), 'A',
-                        OrePrefixes.bolt.ingredient(Materials.RedAlloy) });
+                        OrePrefixes.bolt.ingredient(Materials.RedAlloy) },
+                AlteredPricing);
 
         // Filter Machine Casing for cleanroom
         GTModHandler.addCraftingRecipe(
@@ -826,70 +834,72 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
                 new Object[] { "PhP", "PFP", "PwP", 'P', OrePrefixes.plate.ingredient(Materials.WoodSealed), 'F',
                         OrePrefixes.frameGt.ingredient(Materials.StainlessSteel) });
 
-        // Item Pipe Casings
-        // Tin
-        GTModHandler.addCraftingRecipe(
-                ItemList.Casing_Item_Pipe_Tin.get(1),
-                GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "PQP", "QFQ", "PQP", 'P', OrePrefixes.plate.ingredient(Materials.Tin), 'Q',
-                        OrePrefixes.pipeMedium.ingredient(Materials.Tin), 'F',
-                        OrePrefixes.frameGt.ingredient(Materials.Tin) });
+        if (!Variants.checkIfActive(AlteredPricing)) {
+            // Item Pipe Casings
+            // Tin
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Casing_Item_Pipe_Tin.get(1),
+                    GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
+                    new Object[] { "PQP", "QFQ", "PQP", 'P', OrePrefixes.plate.ingredient(Materials.Tin), 'Q',
+                            OrePrefixes.pipeMedium.ingredient(Materials.Tin), 'F',
+                            OrePrefixes.frameGt.ingredient(Materials.Tin) });
 
-        // Brass
-        GTModHandler.addCraftingRecipe(
-                ItemList.Casing_Item_Pipe_Brass.get(1),
-                GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "PQP", "QFQ", "PQP", 'P', OrePrefixes.plate.ingredient(Materials.Brass), 'Q',
-                        OrePrefixes.pipeMedium.ingredient(Materials.Brass), 'F',
-                        OrePrefixes.frameGt.ingredient(Materials.Brass) });
+            // Brass
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Casing_Item_Pipe_Brass.get(1),
+                    GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
+                    new Object[] { "PQP", "QFQ", "PQP", 'P', OrePrefixes.plate.ingredient(Materials.Brass), 'Q',
+                            OrePrefixes.pipeMedium.ingredient(Materials.Brass), 'F',
+                            OrePrefixes.frameGt.ingredient(Materials.Brass) });
 
-        // Electrum
-        GTModHandler.addCraftingRecipe(
-                ItemList.Casing_Item_Pipe_Electrum.get(1),
-                GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "PQP", "QFQ", "PQP", 'P', OrePrefixes.plate.ingredient(Materials.Electrum), 'Q',
-                        OrePrefixes.pipeMedium.ingredient(Materials.Electrum), 'F',
-                        OrePrefixes.frameGt.ingredient(Materials.Electrum) });
+            // Electrum
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Casing_Item_Pipe_Electrum.get(1),
+                    GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
+                    new Object[] { "PQP", "QFQ", "PQP", 'P', OrePrefixes.plate.ingredient(Materials.Electrum), 'Q',
+                            OrePrefixes.pipeMedium.ingredient(Materials.Electrum), 'F',
+                            OrePrefixes.frameGt.ingredient(Materials.Electrum) });
 
-        // Platinum
-        GTModHandler.addCraftingRecipe(
-                ItemList.Casing_Item_Pipe_Platinum.get(1),
-                GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "PQP", "QFQ", "PQP", 'P', OrePrefixes.plate.ingredient(Materials.Platinum), 'Q',
-                        OrePrefixes.pipeMedium.ingredient(Materials.Platinum), 'F',
-                        OrePrefixes.frameGt.ingredient(Materials.Platinum) });
+            // Platinum
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Casing_Item_Pipe_Platinum.get(1),
+                    GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
+                    new Object[] { "PQP", "QFQ", "PQP", 'P', OrePrefixes.plate.ingredient(Materials.Platinum), 'Q',
+                            OrePrefixes.pipeMedium.ingredient(Materials.Platinum), 'F',
+                            OrePrefixes.frameGt.ingredient(Materials.Platinum) });
 
-        // Osmium
-        GTModHandler.addCraftingRecipe(
-                ItemList.Casing_Item_Pipe_Osmium.get(1),
-                GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "PQP", "QFQ", "PQP", 'P', OrePrefixes.plate.ingredient(Materials.Osmium), 'Q',
-                        OrePrefixes.pipeMedium.ingredient(Materials.Osmium), 'F',
-                        OrePrefixes.frameGt.ingredient(Materials.Osmium) });
+            // Osmium
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Casing_Item_Pipe_Osmium.get(1),
+                    GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
+                    new Object[] { "PQP", "QFQ", "PQP", 'P', OrePrefixes.plate.ingredient(Materials.Osmium), 'Q',
+                            OrePrefixes.pipeMedium.ingredient(Materials.Osmium), 'F',
+                            OrePrefixes.frameGt.ingredient(Materials.Osmium) });
 
-        // Quantium
-        GTModHandler.addCraftingRecipe(
-                ItemList.Casing_Item_Pipe_Quantium.get(1),
-                GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "PQP", "QFQ", "PQP", 'P', OrePrefixes.plate.ingredient(Materials.Quantium), 'Q',
-                        OrePrefixes.pipeMedium.ingredient(Materials.Quantium), 'F',
-                        OrePrefixes.frameGt.ingredient(Materials.Quantium) });
+            // Quantium
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Casing_Item_Pipe_Quantium.get(1),
+                    GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
+                    new Object[] { "PQP", "QFQ", "PQP", 'P', OrePrefixes.plate.ingredient(Materials.Quantium), 'Q',
+                            OrePrefixes.pipeMedium.ingredient(Materials.Quantium), 'F',
+                            OrePrefixes.frameGt.ingredient(Materials.Quantium) });
 
-        // Fluxed Electrum
-        GTModHandler.addCraftingRecipe(
-                ItemList.Casing_Item_Pipe_Fluxed_Electrum.get(1),
-                GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "PQP", "QFQ", "PQP", 'P', OrePrefixes.plate.ingredient(Materials.ElectrumFlux), 'Q',
-                        OrePrefixes.pipeMedium.ingredient(Materials.ElectrumFlux), 'F',
-                        OrePrefixes.frameGt.ingredient(Materials.ElectrumFlux) });
+            // Fluxed Electrum
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Casing_Item_Pipe_Fluxed_Electrum.get(1),
+                    GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
+                    new Object[] { "PQP", "QFQ", "PQP", 'P', OrePrefixes.plate.ingredient(Materials.ElectrumFlux), 'Q',
+                            OrePrefixes.pipeMedium.ingredient(Materials.ElectrumFlux), 'F',
+                            OrePrefixes.frameGt.ingredient(Materials.ElectrumFlux) });
 
-        // Black Plutonium
-        GTModHandler.addCraftingRecipe(
-                ItemList.Casing_Item_Pipe_Black_Plutonium.get(1),
-                GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-                new Object[] { "PQP", "QFQ", "PQP", 'P', OrePrefixes.plate.ingredient(Materials.BlackPlutonium), 'Q',
-                        OrePrefixes.pipeMedium.ingredient(Materials.BlackPlutonium), 'F',
-                        OrePrefixes.frameGt.ingredient(Materials.BlackPlutonium) });
+            // Black Plutonium
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Casing_Item_Pipe_Black_Plutonium.get(1),
+                    GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
+                    new Object[] { "PQP", "QFQ", "PQP", 'P', OrePrefixes.plate.ingredient(Materials.BlackPlutonium),
+                            'Q', OrePrefixes.pipeMedium.ingredient(Materials.BlackPlutonium), 'F',
+                            OrePrefixes.frameGt.ingredient(Materials.BlackPlutonium) });
+        }
 
         // BM raw orbs
         GTModHandler.addCraftingRecipe(

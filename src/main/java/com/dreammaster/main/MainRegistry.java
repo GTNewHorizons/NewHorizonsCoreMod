@@ -152,7 +152,7 @@ public class MainRegistry {
     public MainRegistry() {
         if (DetravScannerMod.isModLoaded()) MinecraftForge.EVENT_BUS.register(new ScannerTools());
 
-        GregTechAPI.sGTCompleteLoad.add(new CircuitAssemblyLineRecipes());
+        GregTechAPI.sAfterGTPostload.add(new CircuitAssemblyLineRecipes());
         GregTechAPI.sGTCompleteLoad.add(new SpaceAssemblerRecipes());
     }
 

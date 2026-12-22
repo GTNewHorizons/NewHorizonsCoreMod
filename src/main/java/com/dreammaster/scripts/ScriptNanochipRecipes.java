@@ -6,6 +6,7 @@ import static gregtech.api.enums.Mods.AE2FluidCraft;
 import static gregtech.api.enums.Mods.AppliedEnergistics2;
 import static gregtech.api.enums.Mods.OpenComputers;
 import static gregtech.api.enums.Mods.UniversalSingularities;
+import static gregtech.api.enums.Variants.AlteredPricing;
 import static gregtech.api.recipe.RecipeMaps.arcFurnaceRecipes;
 import static gregtech.api.recipe.RecipeMaps.assemblerRecipes;
 import static gregtech.api.recipe.RecipeMaps.autoclaveRecipes;
@@ -43,6 +44,7 @@ import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Mods;
 import gregtech.api.enums.TierEU;
+import gregtech.api.enums.Variants;
 import gregtech.api.enums.VoltageIndex;
 import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
@@ -451,7 +453,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
     }
 
     private static void addAssemblyMatrixRecipe(List<Object> input, List<FluidStack> fluidInputs,
-            CircuitComponent output, int duration, long eut, int recipeTier) {
+            CircuitComponent output, int duration, long eut, int recipeTier, Variants... variants) {
         if (output.realComponent == null) {
             throw new IllegalArgumentException("No real circuit was defined for given output!");
         }
@@ -476,7 +478,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             }
         }
 
-        GTValues.RA.stdBuilder().metadata(NanochipAssemblyMatrixTierKey.INSTANCE, recipeTier)
+        GTValues.RA.stdBuilder().modifiedByVariant(variants)
+                .metadata(NanochipAssemblyMatrixTierKey.INSTANCE, recipeTier)
                 .metadata(GTRecipeConstants.CIRCUIT_CALIBRATION_TYPE, output.circuitType).itemInputs(inputs)
                 .fluidInputs(fluidInputs.toArray(new FluidStack[0])).itemOutputs(output.getFakeStack(1))
                 .duration(duration).eut(eut).addTo(RecipeMaps.nanochipAssemblyMatrixRecipes);
@@ -484,7 +487,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
     // Overload that allows for the output to be more than one item
     private static void addAssemblyMatrixRecipe(List<Object> input, List<FluidStack> fluidInputs,
-            CircuitComponentStack output, int duration, long eut, int recipeTier) {
+            CircuitComponentStack output, int duration, long eut, int recipeTier, Variants... variants) {
         if (output.getCircuitComponent().realComponent == null) {
             throw new IllegalArgumentException("No real circuit was defined for given output!");
         }
@@ -506,7 +509,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             }
         }
 
-        GTValues.RA.stdBuilder().metadata(NanochipAssemblyMatrixTierKey.INSTANCE, recipeTier)
+        GTValues.RA.stdBuilder().modifiedByVariant(variants)
+                .metadata(NanochipAssemblyMatrixTierKey.INSTANCE, recipeTier)
                 .metadata(GTRecipeConstants.CIRCUIT_CALIBRATION_TYPE, output.getCircuitComponent().circuitType)
                 .itemInputs(inputs).fluidInputs(fluidInputs.toArray(new FluidStack[0]))
                 .itemOutputs(output.getCircuitComponent().getFakeStack(output.getSize())).duration(duration).eut(eut)
@@ -528,7 +532,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
     private static void registerRealWorldRecipes() {
         // Realized Quantum Circuit Rack
-        GTValues.RA.stdBuilder().itemInputs(ItemList.LostQuantumCircuitRack.get(1))
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).itemInputs(ItemList.LostQuantumCircuitRack.get(1))
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidGt, 1000))
                 .itemOutputs(ItemList.RealizedQuantumCircuitRack.get(1)).duration(1 * SECONDS).eut(TierEU.RECIPE_UMV)
                 .addTo(autoclaveRecipes);
@@ -1058,7 +1062,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 .eut(TierEU.RECIPE_MAX).addTo(RecipeMaps.nanochipEncasementWrapper);
 
         // Pico CPU
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
                 .itemInputs(
                         CircuitComponent.OpticalMainframeRack.getFakeStack(1),
                         CircuitComponent.ProcessedPlateRhugnor.getFakeStack(2),
@@ -1068,7 +1072,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 .addTo(nanochipEncasementWrapper);
 
         // Quantum CPU
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
                 .itemInputs(
                         CircuitComponent.PicoCircuitRack.getFakeStack(1),
                         CircuitComponent.ProcessedPlateMetastableOganesson.getFakeStack(2),
@@ -1078,7 +1082,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 .addTo(nanochipEncasementWrapper);
 
         // Planck CPU
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
                 .itemInputs(
                         CircuitComponent.RealizedQuantumCircuitRack.getFakeStack(1),
                         CircuitComponent.ProcessedPlateHexanite.getFakeStack(2),
@@ -1138,7 +1142,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 nanochipEtchingArray);
 
         // Optical Mainframe Rack
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
                 .itemInputs(
                         CircuitComponent.OpticalMainframe.getFakeStack(2),
                         CircuitComponent.ScrewEnrichedNaquadahAlloy.getFakeStack(2))
@@ -1146,7 +1150,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 .eut(TierEU.RECIPE_UXV).addTo(nanochipEtchingArray);
 
         // Pico Circuit Rack
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
                 .itemInputs(
                         CircuitComponent.OrganizedPicoCircuit.getFakeStack(2),
                         CircuitComponent.ScrewQuantum.getFakeStack(2))
@@ -1156,7 +1160,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 .duration(20 * SECONDS).eut(TierEU.RECIPE_UMV).addTo(nanochipEtchingArray);
 
         // Lost Quantum Circuit Rack
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
                 .itemInputs(
                         CircuitComponent.OrganizedQuantumCircuit.getFakeStack(2),
                         CircuitComponent.ScrewEternity.getFakeStack(2))
@@ -1708,7 +1712,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             new CircuitComponentStack(CircuitComponent.NandChip,64),
             25 * SECONDS,
             TierEU.RECIPE_UV,
-            VoltageIndex.UV);
+            VoltageIndex.UV,
+                AlteredPricing);
 
         // LV - 32
         addAssemblyMatrixRecipe(
@@ -1722,7 +1727,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             new CircuitComponentStack(CircuitComponent.Microprocessor,32),
             25 * SECONDS,
             TierEU.RECIPE_UV,
-            VoltageIndex.UV);
+            VoltageIndex.UV,
+                AlteredPricing);
         // MV - 16
         addAssemblyMatrixRecipe(
             Arrays.asList(
@@ -1735,7 +1741,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             new CircuitComponentStack(CircuitComponent.IntegratedProcessor,16),
             25 * SECONDS,
             TierEU.RECIPE_UV,
-            VoltageIndex.UV);
+            VoltageIndex.UV,
+                AlteredPricing);
         // HV - 8
         addAssemblyMatrixRecipe(
             Arrays.asList(
@@ -1748,7 +1755,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             new CircuitComponentStack(CircuitComponent.NanoProcessor,8),
             25 * SECONDS,
             TierEU.RECIPE_UV,
-            VoltageIndex.UV);
+            VoltageIndex.UV,
+            AlteredPricing);
         // EV - 4
         addAssemblyMatrixRecipe(
             Arrays.asList(
@@ -1761,7 +1769,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             new CircuitComponentStack(CircuitComponent.QuantumProcessor,4),
             25 * SECONDS,
             TierEU.RECIPE_UV,
-            VoltageIndex.UV);
+            VoltageIndex.UV,
+                AlteredPricing);
 
 
         // ======= //
@@ -1798,8 +1807,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.CrystalProcessor,
                 2 * SECONDS + 10 * TICKS,
                 TierEU.RECIPE_UHV,
-                VoltageIndex.UV);
-
+                VoltageIndex.UV,
+                AlteredPricing);
         addAssemblyMatrixRecipe(
                 Arrays.asList(
                         new CircuitComponentStack(CircuitComponent.ProcessedBoardMultifiberglassElite, 1),
@@ -1812,7 +1821,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.CrystalAssembly,
                 5 * SECONDS,
                 TierEU.RECIPE_UHV,
-                VoltageIndex.UV);
+                VoltageIndex.UV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -1826,7 +1836,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.CrystalComputer,
                 10 * SECONDS,
                 TierEU.RECIPE_UHV,
-                VoltageIndex.UV);
+                VoltageIndex.UV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -1840,7 +1851,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.CrystalMainframe,
                 20 * SECONDS,
                 TierEU.RECIPE_UHV,
-                VoltageIndex.UV);
+                VoltageIndex.UV,
+                AlteredPricing);
 
         // ======= //
         // Wetware //
@@ -1876,7 +1888,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.WetwareProcessor,
                 11 * SECONDS + 4 * TICKS,
                 TierEU.RECIPE_UEV,
-                VoltageIndex.UV);
+                VoltageIndex.UV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -1890,7 +1903,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.WetwareAssembly,
                 22 * SECONDS + 10 * TICKS,
                 TierEU.RECIPE_UEV,
-                VoltageIndex.UV);
+                VoltageIndex.UV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -1904,7 +1918,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.WetwareComputer,
                 45 * SECONDS,
                 TierEU.RECIPE_UEV,
-                VoltageIndex.UV);
+                VoltageIndex.UV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -1931,7 +1946,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.WetwareMainframe,
                 90 * SECONDS,
                 TierEU.RECIPE_UEV,
-                VoltageIndex.UV);
+                VoltageIndex.UV,
+                AlteredPricing);
 
         // ======= //
         // Bioware //
@@ -1983,7 +1999,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.BiowareProcessor,
                 11 * SECONDS + 5 * TICKS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         // SoC
         addAssemblyMatrixRecipe(
@@ -1996,7 +2013,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.BiowareProcessor,
                 11 * SECONDS + 5 * TICKS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -2010,7 +2028,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.BiowareAssembly,
                 22 * SECONDS + 10 * TICKS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -2034,7 +2053,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.BiowareComputer,
                 45 * SECONDS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -2059,7 +2079,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.BiowareMainframe,
                 90 * SECONDS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         // ======= //
         // Optical //
@@ -2099,7 +2120,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.OpticalProcessor,
                 25 * SECONDS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -2123,7 +2145,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.OpticalAssembly,
                 50 * SECONDS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -2149,7 +2172,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.OpticalComputer,
                 100 * SECONDS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -2174,7 +2198,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.OpticalMainframe,
                 200 * SECONDS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         // ======= //
         // Special //
@@ -2223,7 +2248,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.PicoCircuit,
                 200 * SECONDS,
                 TierEU.RECIPE_MAX,
-                VoltageIndex.UEV);
+                VoltageIndex.UEV,
+                AlteredPricing);
 
         // Quantum
 
@@ -2276,7 +2302,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.QuantumCircuit,
                 400 * SECONDS,
                 TierEU.RECIPE_MAX,
-                VoltageIndex.UIV);
+                VoltageIndex.UIV,
+                AlteredPricing);
 
         // Planck
 
@@ -2356,7 +2383,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.PlanckCircuit,
                 600 * SECONDS,
                 TierEU.RECIPE_MAX,
-                VoltageIndex.UMV);
+                VoltageIndex.UMV,
+                AlteredPricing);
     }
     // spotless:on
 }

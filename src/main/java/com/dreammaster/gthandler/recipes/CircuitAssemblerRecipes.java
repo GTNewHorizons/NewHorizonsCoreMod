@@ -8,6 +8,7 @@ import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.OpenComputers;
 import static gregtech.api.enums.Mods.ProjectRedIllumination;
 import static gregtech.api.enums.Mods.StevesCarts2;
+import static gregtech.api.enums.Variants.AlteredPricing;
 import static gregtech.api.recipe.RecipeMaps.circuitAssemblerRecipes;
 import static gregtech.api.util.GTRecipeBuilder.EIGHTH_INGOTS;
 import static gregtech.api.util.GTRecipeBuilder.HALF_INGOTS;
@@ -85,8 +86,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .requiresCleanRoom().duration(2 * MINUTES).eut(TierEU.RECIPE_IV).addTo(circuitAssemblerRecipes);
 
         // Primitive Circuit
-
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/nand_chip_array_0")
                 .itemInputs(
                         ItemList.Circuit_Board_Phenolic_Good.get(1L),
                         ItemList.Circuit_Chip_Simple_SoC.get(1L),
@@ -96,7 +96,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * EIGHTH_INGOTS)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_MV).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/nand_chip_array_1")
                 .itemInputs(
                         ItemList.Circuit_Board_Phenolic_Good.get(1L),
                         ItemList.Circuit_Chip_Simple_SoC.get(1L),
@@ -106,7 +106,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * EIGHTH_INGOTS)).duration(7 * SECONDS + 10 * TICKS)
                 .eut(TierEU.RECIPE_MV).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/nand_chip_array_2")
                 .itemInputs(
                         ItemList.Circuit_Board_Plastic_Advanced.get(1L),
                         ItemList.Circuit_Chip_Simple_SoC.get(2L),
@@ -116,7 +116,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * EIGHTH_INGOTS)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_HV).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/nand_chip_array_3")
                 .itemInputs(
                         ItemList.Circuit_Board_Plastic_Advanced.get(1L),
                         ItemList.Circuit_Chip_Simple_SoC.get(2L),
@@ -126,7 +126,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * EIGHTH_INGOTS)).duration(7 * SECONDS + 10 * TICKS)
                 .eut(TierEU.RECIPE_HV).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/nand_chip_array_4")
                 .itemInputs(
                         ItemList.Circuit_Board_Epoxy_Advanced.get(1L),
                         ItemList.Circuit_Chip_Simple_SoC.get(4L),
@@ -136,7 +136,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * EIGHTH_INGOTS)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_EV).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/nand_chip_array_5")
                 .itemInputs(
                         ItemList.Circuit_Board_Epoxy_Advanced.get(1L),
                         ItemList.Circuit_Chip_Simple_SoC.get(4L),
@@ -147,7 +147,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .eut(TierEU.RECIPE_EV).addTo(circuitAssemblerRecipes);
 
         // Basic Circuit
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/electronic_circuit")
                 .itemInputs(
                         ItemList.Circuit_Board_Coated_Basic.get(1L),
                         ItemList.Circuit_Parts_Resistor.get(2L),
@@ -158,7 +158,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .eut(TierEU.RECIPE_LV / 2).addTo(circuitAssemblerRecipes);
 
         // Good Circuit
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/good_electronic_circuit")
                 .itemInputs(
                         ItemList.Circuit_Board_Phenolic_Good.get(1L),
                         getModItem(IndustrialCraft2.ID, "itemPartCircuit", 2, 0),
@@ -168,7 +168,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .duration(15 * SECONDS).eut(TierEU.RECIPE_LV).addTo(circuitAssemblerRecipes);
 
         // Integrated Logic Circuit
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/integrated_logic_circuit")
                 .itemInputs(
                         ItemList.Circuit_Board_Coated_Basic.get(1L),
                         ItemList.Circuit_Chip_ILC.get(1L),
@@ -181,7 +181,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .eut(TierEU.RECIPE_LV / 2).addTo(circuitAssemblerRecipes);
 
         // Good Integrated Circuit
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/good_integrated_logic_circuit")
                 .itemInputs(
                         ItemList.Circuit_Board_Phenolic_Good.get(1L),
                         ItemList.Circuit_Basic.get(2L),
@@ -193,7 +194,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * HALF_INGOTS)).duration(20 * SECONDS).eut(24)
                 .addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/good_integrated_logic_circuit_smd_advanced")
                 .itemInputs(
                         ItemList.Circuit_Board_Phenolic_Good.get(1L),
                         ItemList.Circuit_Basic.get(2L),
@@ -206,7 +208,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .addTo(circuitAssemblerRecipes);
 
         // Advanced circuit
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/advanced_circuit")
                 .itemInputs(
                         ItemList.Circuit_Integrated_Good.get(1L),
                         ItemList.Circuit_Chip_ILC.get(2L),
@@ -218,7 +220,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * HALF_INGOTS)).duration(40 * SECONDS)
                 .eut(TierEU.RECIPE_LV).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/advanced_circuit_smd_advanced")
                 .itemInputs(
                         ItemList.Circuit_Integrated_Good.get(1L),
                         ItemList.Circuit_Chip_ILC.get(2L),
@@ -231,7 +234,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .eut(TierEU.RECIPE_LV).addTo(circuitAssemblerRecipes);
 
         // Microprocessor
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/microprocessor")
                 .itemInputs(
                         ItemList.Circuit_Board_Plastic_Advanced.get(1L),
                         ItemList.Circuit_Chip_CPU.get(1L),
@@ -244,7 +247,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .eut(TierEU.RECIPE_MV / 2).addTo(circuitAssemblerRecipes);
 
         // Integrated Processor
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/integrated_processor")
                 .itemInputs(
                         ItemList.Circuit_Board_Plastic_Advanced.get(1L),
                         ItemList.Circuit_Chip_CPU.get(1L),
@@ -256,7 +259,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * HALF_INGOTS)).requiresCleanRoom().duration(10 * SECONDS)
                 .eut(TierEU.RECIPE_MV / 2).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/integrated_processor_smd_advanced")
                 .itemInputs(
                         ItemList.Circuit_Board_Plastic_Advanced.get(1L),
                         ItemList.Circuit_Chip_CPU.get(1L),
@@ -269,7 +273,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .eut(TierEU.RECIPE_MV / 2).addTo(circuitAssemblerRecipes);
 
         // Processor Assembly
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/processor_assembly")
                 .itemInputs(
                         ItemList.Circuit_Board_Plastic_Advanced.get(1L),
                         ItemList.Circuit_Processor.get(2L),
@@ -280,7 +284,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Circuit_Computer.get(1L)).fluidInputs(SubstituteFluidStack.soldering(1 * INGOTS))
                 .requiresCleanRoom().duration(20 * SECONDS).eut(TierEU.RECIPE_MV).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/processor_assembly_smd_advanced")
                 .itemInputs(
                         ItemList.Circuit_Board_Plastic_Advanced.get(1L),
                         ItemList.Circuit_Processor.get(2L),
@@ -292,7 +297,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .requiresCleanRoom().duration(10 * SECONDS).eut(96).addTo(circuitAssemblerRecipes);
 
         // Workstation
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/workstation")
                 .itemInputs(
                         ItemList.Circuit_Board_Plastic_Advanced.get(1L),
                         ItemList.Circuit_Advanced.get(2L),
@@ -303,7 +308,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Circuit_Data.get(1L)).fluidInputs(SubstituteFluidStack.soldering(1 * INGOTS))
                 .requiresCleanRoom().duration(20 * SECONDS).eut(TierEU.RECIPE_MV).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/workstation_smd_advanced")
                 .itemInputs(
                         ItemList.Circuit_Board_Plastic_Advanced.get(1L),
                         ItemList.Circuit_Advanced.get(2L),
@@ -315,7 +320,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .requiresCleanRoom().duration(10 * SECONDS).eut(TierEU.RECIPE_MV).addTo(circuitAssemblerRecipes);
 
         // Mainframe
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/mainframe")
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Aluminium, TEBlockShapes.frameGt, 2),
                         ItemList.Circuit_Data.get(2),
@@ -327,7 +332,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .requiresCleanRoom().duration(1 * MINUTES + 20 * SECONDS).eut(TierEU.RECIPE_HV)
                 .addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/mainframe_smd_advanced")
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Aluminium, TEBlockShapes.frameGt, 2),
                         ItemList.Circuit_Data.get(2),
@@ -339,7 +344,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .requiresCleanRoom().duration(40 * SECONDS).eut(TierEU.RECIPE_HV).addTo(circuitAssemblerRecipes);
 
         // Nanotech Circuits
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/nano_processor_smd")
                 .itemInputs(
                         ItemList.Circuit_Board_Epoxy_Advanced.get(1L),
                         ItemList.Circuit_Chip_NanoCPU.get(1L),
@@ -351,7 +356,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * HALF_INGOTS)).requiresCleanRoom().duration(10 * SECONDS)
                 .eut(600).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/nano_processor_smd_advanced")
                 .itemInputs(
                         ItemList.Circuit_Board_Epoxy_Advanced.get(1L),
                         ItemList.Circuit_Chip_NanoCPU.get(1L),
@@ -363,7 +369,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * HALF_INGOTS)).requiresCleanRoom().duration(5 * SECONDS)
                 .eut(600).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/nano_assembly_smd")
                 .itemInputs(
                         ItemList.Circuit_Board_Epoxy_Advanced.get(1L),
                         ItemList.Circuit_Nanoprocessor.get(2L),
@@ -375,7 +381,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * INGOTS)).requiresCleanRoom().duration(20 * SECONDS)
                 .eut(600).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/nano_assembly_smd_advanced")
                 .itemInputs(
                         ItemList.Circuit_Board_Epoxy_Advanced.get(1L),
                         ItemList.Circuit_Nanoprocessor.get(2L),
@@ -398,7 +405,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Tool_DataOrb.get(1L)).fluidInputs(SubstituteFluidStack.soldering(1 * INGOTS))
                 .requiresCleanRoom().duration(20 * SECONDS).eut(1200).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/nano_computer_smd")
                 .itemInputs(
                         ItemList.Circuit_Board_Epoxy_Advanced.get(1L),
                         ItemList.Circuit_Nanocomputer.get(2L),
@@ -410,7 +417,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * INGOTS)).requiresCleanRoom().duration(20 * SECONDS)
                 .eut(600).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/nano_computer_smd_advanced")
                 .itemInputs(
                         ItemList.Circuit_Board_Epoxy_Advanced.get(1L),
                         ItemList.Circuit_Nanocomputer.get(2L),
@@ -422,7 +430,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * INGOTS)).requiresCleanRoom().duration(10 * SECONDS)
                 .eut(600).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/nano_mainframe_smd")
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Aluminium, TEBlockShapes.frameGt, 2),
                         ItemList.Circuit_Elitenanocomputer.get(2L),
@@ -434,7 +442,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .requiresCleanRoom().duration(1 * MINUTES + 20 * SECONDS).eut(TierEU.RECIPE_EV)
                 .addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/nano_mainframe_smd_advanced")
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Aluminium, TEBlockShapes.frameGt, 2),
                         ItemList.Circuit_Elitenanocomputer.get(2L),
@@ -446,7 +455,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .requiresCleanRoom().duration(40 * SECONDS).eut(TierEU.RECIPE_EV).addTo(circuitAssemblerRecipes);
         // Quantum Circuits
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/quantum_processor_smd")
                 .itemInputs(
                         ItemList.Circuit_Board_Fiberglass_Advanced.get(1L),
                         ItemList.Circuit_Chip_QuantumCPU.get(1L),
@@ -458,7 +467,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * HALF_INGOTS)).requiresCleanRoom().duration(10 * SECONDS)
                 .eut(2400).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/quantum_processor_smd_advanced")
                 .itemInputs(
                         ItemList.Circuit_Board_Fiberglass_Advanced.get(1L),
                         ItemList.Circuit_Chip_QuantumCPU.get(1L),
@@ -470,7 +480,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * HALF_INGOTS)).requiresCleanRoom().duration(5 * SECONDS)
                 .eut(2400).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/quantum_assembly_smd")
                 .itemInputs(
                         ItemList.Circuit_Board_Fiberglass_Advanced.get(1L),
                         ItemList.Circuit_Quantumprocessor.get(2L),
@@ -482,7 +492,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * INGOTS)).requiresCleanRoom().duration(20 * SECONDS)
                 .eut(2400).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/quantum_assembly_smd_advanced")
                 .itemInputs(
                         ItemList.Circuit_Board_Fiberglass_Advanced.get(1L),
                         ItemList.Circuit_Quantumprocessor.get(2L),
@@ -494,7 +505,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * INGOTS)).requiresCleanRoom().duration(10 * SECONDS)
                 .eut(2400).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/quantum_computer_smd")
                 .itemInputs(
                         ItemList.Circuit_Board_Fiberglass_Advanced.get(1L),
                         ItemList.Circuit_Quantumcomputer.get(2L),
@@ -506,7 +517,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * INGOTS)).requiresCleanRoom().duration(20 * SECONDS)
                 .eut(2400).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/quantum_computer_smd_advanced")
                 .itemInputs(
                         ItemList.Circuit_Board_Fiberglass_Advanced.get(1L),
                         ItemList.Circuit_Quantumcomputer.get(2L),
@@ -518,7 +530,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * INGOTS)).requiresCleanRoom().duration(10 * SECONDS)
                 .eut(2400).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/quantum_mainframe_smd")
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Aluminium, TEBlockShapes.frameGt, 2),
                         ItemList.Circuit_Masterquantumcomputer.get(2L),
@@ -530,7 +542,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(2 * INGOTS)).requiresCleanRoom()
                 .duration(1 * MINUTES + 20 * SECONDS).eut(TierEU.RECIPE_IV).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/quantum_mainframe_smd_advanced")
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Aluminium, TEBlockShapes.frameGt, 2),
                         ItemList.Circuit_Masterquantumcomputer.get(2L),
@@ -543,8 +556,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .eut(TierEU.RECIPE_IV).addTo(circuitAssemblerRecipes);
 
         // SoC
-
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/microprocessor_soc")
                 .itemInputs(
                         ItemList.Circuit_Board_Plastic_Advanced.get(1L),
                         ItemList.Circuit_Chip_SoC.get(1L),
@@ -554,7 +566,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(SubstituteFluidStack.soldering(1 * HALF_INGOTS)).requiresCleanRoom()
                 .duration(2 * SECONDS + 10 * TICKS).eut(600).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/integrated_processor_soc")
                 .itemInputs(
                         ItemList.Circuit_Board_Plastic_Advanced.get(1L),
                         ItemList.Circuit_Chip_SoC.get(1L),
@@ -570,7 +582,7 @@ public class CircuitAssemblerRecipes implements Runnable {
         Fluid solderUEV = FluidRegistry.getFluid("molten.mutatedlivingsolder");
 
         // SoC for nano, quantum
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/nano_processor_soc")
                 .itemInputs(
                         ItemList.Circuit_Board_Epoxy_Advanced.get(6),
                         ItemList.Circuit_Chip_SoC2.get(6),
@@ -581,7 +593,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .eut(9600).addTo(circuitAssemblerRecipes);
 
         // Todo: find why the fine wires are 64 here and not 48 like the others.
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/quantum_processor_soc")
                 .itemInputs(
                         ItemList.Circuit_Board_Fiberglass_Advanced.get(6),
                         ItemList.Circuit_Chip_SoC2.get(6),
@@ -592,7 +604,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .eut(38400).addTo(circuitAssemblerRecipes);
 
         // Crystal processor
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/crystal_processor")
                 .itemInputs(
                         ItemList.Circuit_Board_Multifiberglass_Elite.get(6),
                         ItemList.Circuit_Chip_CrystalCPU.get(6),
@@ -604,7 +616,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(new FluidStack(solderIndalloy, 2 * INGOTS)).requiresCleanRoom().duration(20 * SECONDS)
                 .eut(9600).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/crystal_processor_soc")
                 .itemInputs(
                         ItemList.Circuit_Board_Multifiberglass_Elite.get(6),
                         ItemList.Circuit_Chip_CrystalSoC.get(6),
@@ -615,7 +627,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .eut(153600).addTo(circuitAssemblerRecipes);
 
         // Crystal Assembly
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/crystal_assembly")
                 .itemInputs(
                         ItemList.Circuit_Board_Multifiberglass_Elite.get(6),
                         ItemList.Circuit_Crystalprocessor.get(2),
@@ -628,7 +640,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .eut(9600).addTo(circuitAssemblerRecipes);
 
         // Crystal Supercomputer
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/crystal_computer")
                 .itemInputs(
                         ItemList.Circuit_Board_Multifiberglass_Elite.get(6),
                         ItemList.Circuit_Crystalcomputer.get(2),
@@ -641,7 +653,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .duration(1 * MINUTES + 20 * SECONDS).eut(9600).addTo(circuitAssemblerRecipes);
 
         // Crystal Mainframe
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/crystal_mainframe")
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Aluminium, TEBlockShapes.frameGt, 12),
                         ItemList.Circuit_Ultimatecrystalcomputer.get(2),
@@ -654,7 +666,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .duration(2 * MINUTES + 40 * SECONDS).eut(TierEU.RECIPE_LuV).addTo(circuitAssemblerRecipes);
 
         // Wetware Processor
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/wetware_processor_smd_advanced")
                 .itemInputs(
                         ItemList.Circuit_Chip_NeuroCPU.get(6),
                         ItemList.Circuit_Chip_CrystalCPU.get(6),
@@ -666,7 +679,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(new FluidStack(solderIndalloy, 2 * INGOTS)).requiresCleanRoom().duration(40 * SECONDS)
                 .eut(38400).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/wetware_processor_smd_optical")
                 .itemInputs(
                         ItemList.Circuit_Chip_NeuroCPU.get(6),
                         ItemList.Circuit_Chip_CrystalCPU.get(6),
@@ -678,7 +692,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(new FluidStack(solderIndalloy, 2 * INGOTS)).requiresCleanRoom().duration(5 * SECONDS)
                 .eut(153600).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/wetware_processor_soc")
                 .itemInputs(
                         ItemList.Circuit_Board_Wetware_Extreme.get(6),
                         ItemList.Circuit_Parts_Crystal_Chip_Wetware.get(6),
@@ -689,7 +703,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .eut(614400).addTo(circuitAssemblerRecipes);
 
         // Wetware Assembly
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/wetware_assembly_smd_advanced")
                 .itemInputs(
                         ItemList.Circuit_Board_Wetware_Extreme.get(6),
                         ItemList.Circuit_Neuroprocessor.get(2),
@@ -701,7 +716,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(new FluidStack(solderIndalloy, 4 * INGOTS)).requiresCleanRoom().duration(1 * MINUTES)
                 .eut(38400).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/wetware_assembly_smd_optical")
                 .itemInputs(
                         ItemList.Circuit_Board_Wetware_Extreme.get(6),
                         ItemList.Circuit_Neuroprocessor.get(2),
@@ -714,7 +730,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .duration(7 * SECONDS + 8 * TICKS).eut(153600).addTo(circuitAssemblerRecipes);
 
         // Wetware Supercomputer
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/wetware_computer_smd_advanced")
                 .itemInputs(
                         ItemList.Circuit_Board_Wetware_Extreme.get(12),
                         ItemList.Circuit_Wetwarecomputer.get(2),
@@ -726,7 +743,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(new FluidStack(solderIndalloy, 4 * INGOTS)).requiresCleanRoom().duration(2 * MINUTES)
                 .eut(38400).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/wetware_computer_smd_optical")
                 .itemInputs(
                         ItemList.Circuit_Board_Wetware_Extreme.get(12),
                         ItemList.Circuit_Wetwarecomputer.get(2),
@@ -739,7 +757,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .eut(153600).addTo(circuitAssemblerRecipes);
 
         // Bio Processor
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/bio_processor_smd_advanced")
                 .itemInputs(
                         ItemList.Circuit_Chip_BioCPU.get(6),
                         ItemList.Circuit_Chip_CrystalSoC2.get(6),
@@ -751,7 +770,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(new FluidStack(solderIndalloy, 2 * INGOTS)).requiresCleanRoom().duration(1 * MINUTES)
                 .eut(153600).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/bio_processor_smd_optical")
                 .itemInputs(
                         ItemList.Circuit_Chip_BioCPU.get(6),
                         ItemList.Circuit_Chip_CrystalSoC2.get(6),
@@ -763,7 +783,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(new FluidStack(solderIndalloy, 2 * INGOTS)).requiresCleanRoom()
                 .duration(7 * SECONDS + 8 * TICKS).eut(614400).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/bio_processor_soc")
                 .itemInputs(
                         ItemList.Circuit_Board_Bio_Ultra.get(6),
                         ItemList.Circuit_Parts_Chip_Bioware.get(6),
@@ -773,7 +793,8 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .requiresCleanRoom().duration(15 * SECONDS).eut(2457600).addTo(circuitAssemblerRecipes);
 
         // Bioware Assembly
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
+                .recipeID("circuitassembler/bio_assembly_smd_advanced")
                 .itemInputs(
                         ItemList.Circuit_Board_Bio_Ultra.get(6),
                         ItemList.Circuit_Bioprocessor.get(2),
@@ -785,7 +806,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .fluidInputs(new FluidStack(solderIndalloy, 4 * INGOTS)).requiresCleanRoom()
                 .duration(1 * MINUTES + 20 * SECONDS).eut(153600).addTo(circuitAssemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/bio_assembly_smd_optical")
                 .itemInputs(
                         ItemList.Circuit_Board_Bio_Ultra.get(6),
                         ItemList.Circuit_Bioprocessor.get(2),
@@ -798,7 +819,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .eut(614400).addTo(circuitAssemblerRecipes);
 
         // Optical Processor
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("circuitassembler/optical_processor")
                 .itemInputs(
                         ItemList.Optically_Perfected_CPU.get(6),
                         ItemList.Optically_Compatible_Memory.get(12),
