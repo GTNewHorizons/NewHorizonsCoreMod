@@ -1,8 +1,8 @@
 package com.dreammaster.scripts;
 
-import static gregtech.api.enums.Mods.ExtraUtilities;
 import static gregtech.api.enums.Mods.Thaumcraft;
 import static gregtech.api.enums.Mods.TinkerConstruct;
+import static gregtech.api.enums.Mods.UtilitiesInExcess;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -61,7 +61,7 @@ public class ScriptLoader {
                         new ScriptEnhancedLootBags(),
                         new ScriptExtraBees(),
                         new ScriptExtraTrees(),
-                        new ScriptExtraUtilities(),
+                        new ScriptUtilitiesInExcess(),
                         new ScriptFloodLight(),
                         new ScriptForbiddenMagic(),
                         new ScriptForestry(),
@@ -130,7 +130,7 @@ public class ScriptLoader {
 
         // If you access any classes from the mod, you have to put it behind one of these handlers
         // because it will otherwise always be classloaded and crash. This is gross.
-        if (TinkerConstruct.isModLoaded() && ExtraUtilities.isModLoaded()) {
+        if (TinkerConstruct.isModLoaded() && UtilitiesInExcess.isModLoaded()) {
             scripts.add(new ScriptAvaritia());
         }
         if (Thaumcraft.isModLoaded()) {
