@@ -3,7 +3,6 @@ package com.dreammaster.recipes;
 import static gregtech.api.enums.Mods.BiomesOPlenty;
 import static gregtech.api.enums.Mods.Botania;
 import static gregtech.api.enums.Mods.Chisel;
-import static gregtech.api.enums.Mods.EnderIO;
 import static gregtech.api.enums.Mods.Forestry;
 import static gregtech.api.enums.Mods.GalacticraftAmunRa;
 import static gregtech.api.enums.Mods.GalacticraftCore;
@@ -85,8 +84,6 @@ public final class MaterialPartReplacements {
     }
 
     private void collect() {
-        replace(EnderIO.ID, "itemMaterial", 11, Materials.EndSteel, Shapes.nugget);
-
         replace(IndustrialCraft2.ID, "itemDust", 2, Materials.Coal, Shapes.dust);
         replace(IndustrialCraft2.ID, "itemDust", 3, Materials.Copper, Shapes.dust);
         replace(IndustrialCraft2.ID, "itemDust", 4, Materials.Gold, Shapes.dust);
