@@ -1,7 +1,7 @@
 // Add your dependencies here
 
 dependencies {
-    api("com.github.GTNewHorizons:GT5-Unofficial:5.99.99-mu77:dev")
+    api("com.github.GTNewHorizons:GT5-Unofficial:5.99.99-mu80:dev")
     api("com.ruling_0:MaterialLib:0.1.1:dev")
     api("com.github.GTNewHorizons:Yamcl:0.8.0:dev")
     api("com.github.GTNewHorizons:Baubles-Expanded:2.3.2-GTNH:dev")
