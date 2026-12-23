@@ -362,6 +362,13 @@ public class MechanicalArmorRecipes {
                         new ItemStack(Blocks.wool, 1, WILDCARD), 'F', OrePrefixes.frameGt.get(Materials.Electrum), 'R',
                         ItemList.Armor_Chip_T1.get(1) });
 
+        GTModHandler.addCraftingRecipe(
+                ItemList.Augment_Haste.get(1),
+                new Object[] { "MDM", "PRP", "ICI", 'M', ItemList.Electric_Motor_HV.get(1), 'D',
+                        OrePrefixes.toolHeadDrill.get(Materials.Steel), 'P', OrePrefixes.plate.get(Materials.Electrum),
+                        'R', ItemList.Armor_Chip_T1.get(1), 'I', ItemList.Electric_Piston_HV.get(1), 'C',
+                        OrePrefixes.circuit.get(Materials.HV) });
+
         // T2 Augments
         GTModHandler.addCraftingRecipe(
                 ItemList.Augment_OmniMovement.get(1),
