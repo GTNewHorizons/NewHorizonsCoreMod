@@ -612,7 +612,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                         GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.Platinum, 24))
                 .itemOutputs(ItemList.Circuit_Quantumcomputer.get(16))
                 .fluidInputs(Materials.SolderingAlloy.getMolten(1 * INGOTS))
-                .special(ItemList.CircuitImprint_QuantumAssembly.get(1)).eut(2400).duration(2 * MINUTES)
+                .special(ItemList.CircuitImprint_QuantumAssembly.get(0)).eut(2400).duration(2 * MINUTES)
                 .addTo(circuitAssemblyLineRecipes);
 
         // Quantum Supercomputer
@@ -626,7 +626,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                         GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.Platinum, 48))
                 .itemOutputs(ItemList.Circuit_Masterquantumcomputer.get(16))
                 .fluidInputs(Materials.SolderingAlloy.getMolten(1 * INGOTS))
-                .special(ItemList.CircuitImprint_QuantumSupercomputer.get(1)).eut(2400).duration(2 * MINUTES)
+                .special(ItemList.CircuitImprint_QuantumSupercomputer.get(0)).eut(2400).duration(2 * MINUTES)
                 .addTo(circuitAssemblyLineRecipes);
 
         // Quantum Assembly
@@ -640,7 +640,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                         GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.Platinum, 24))
                 .itemOutputs(ItemList.Circuit_Quantumcomputer.get(16))
                 .fluidInputs(Materials.SolderingAlloy.getMolten(1 * INGOTS))
-                .special(ItemList.CircuitImprint_QuantumAssembly.get(1)).eut(2400).duration(4 * MINUTES)
+                .special(ItemList.CircuitImprint_QuantumAssembly.get(0)).eut(2400).duration(4 * MINUTES)
                 .addTo(circuitAssemblyLineRecipes);
 
         // Quantum Supercomputer
@@ -654,7 +654,7 @@ public class CircuitAssemblyLineRecipes implements Runnable {
                         GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.Platinum, 48))
                 .itemOutputs(ItemList.Circuit_Masterquantumcomputer.get(16))
                 .fluidInputs(Materials.SolderingAlloy.getMolten(1 * INGOTS))
-                .special(ItemList.CircuitImprint_QuantumSupercomputer.get(1)).eut(2400).duration(4 * MINUTES)
+                .special(ItemList.CircuitImprint_QuantumSupercomputer.get(0)).eut(2400).duration(4 * MINUTES)
                 .addTo(circuitAssemblyLineRecipes);
 
         // Quantum Mainframe
