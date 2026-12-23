@@ -369,6 +369,7 @@ public class MechanicalArmorRecipes {
                         ItemList.Emitter_EV.get(1), 'G', OrePrefixes.lens.get(Materials.Emerald), 'R',
                         OrePrefixes.lens.get(Materials.Ruby), 'B', OrePrefixes.lens.get(Materials.Sapphire), 'C',
                         ItemList.Armor_Chip_T1.get(1), 'P', OrePrefixes.circuit.get(Materials.EV) });
+        GTModHandler.addCraftingRecipe(
                 ItemList.Augment_Haste.get(1),
                 new Object[] { "MDM", "PRP", "ICI", 'M', ItemList.Electric_Motor_HV.get(1), 'D',
                         OrePrefixes.toolHeadDrill.get(Materials.Steel), 'P', OrePrefixes.plate.get(Materials.Electrum),
