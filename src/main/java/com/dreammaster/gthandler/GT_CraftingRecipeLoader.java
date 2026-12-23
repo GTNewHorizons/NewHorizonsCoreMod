@@ -61,6 +61,7 @@ import gregtech.api.enums.OreDictNames;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.ToolDictNames;
 import gregtech.api.enums.Variants;
+import gregtech.api.enums.VoltageIndex;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.enums.materials.TEBlockShapes;
@@ -1003,8 +1004,9 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
 
         final long BITSD = GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.REVERSIBLE;
 
-        for (int i = 9; i < 9 + cables.length; i++) {
-            Material cable = cables[i - 9];
+        for (int cableIndex = 0; cableIndex < cables.length; cableIndex++) {
+            final int i = VoltageIndex.UHV + cableIndex;
+            Material cable = cables[cableIndex];
             ItemStack hull;
 
             ItemStack machinehull;
