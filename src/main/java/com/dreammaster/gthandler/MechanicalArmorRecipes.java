@@ -2,6 +2,7 @@ package com.dreammaster.gthandler;
 
 import static com.dreammaster.scripts.IScriptLoader.missing;
 import static gregtech.api.enums.Mods.BiomesOPlenty;
+import static gregtech.api.enums.Mods.DraconicEvolution;
 import static gregtech.api.enums.Mods.EnderIO;
 import static gregtech.api.enums.Mods.Forestry;
 import static gregtech.api.enums.Mods.GalacticraftCore;
@@ -361,6 +362,16 @@ public class MechanicalArmorRecipes {
                 new Object[] { "FWF", "PRP", "FWF", 'P', ItemList.Electric_Piston_HV.get(1), 'W',
                         new ItemStack(Blocks.wool, 1, WILDCARD), 'F', OrePrefixes.frameGt.get(Materials.Electrum), 'R',
                         ItemList.Armor_Chip_T1.get(1) });
+
+        if (DraconicEvolution.isModLoaded() && EnderIO.isModLoaded()) {
+            GTModHandler.addCraftingRecipe(
+                    ItemList.Augment_Magnet.get(1),
+                    new Object[] { "NDN", "CRC", "GMG", 'N', OrePrefixes.plateDense.get(Materials.NeodymiumMagnetic),
+                            'D', getModItem(DraconicEvolution.ID, "magnet", 1, 0, missing), 'C',
+                            OrePrefixes.circuit.get(Materials.EV), 'R', ItemList.Armor_Chip_T1.get(1), 'G',
+                            OrePrefixes.ring.get(Materials.NeodymiumMagnetic), 'M',
+                            getModItem(EnderIO.ID, "itemMagnet", 1, 0, missing) });
+        }
 
         // T2 Augments
         GTModHandler.addCraftingRecipe(
