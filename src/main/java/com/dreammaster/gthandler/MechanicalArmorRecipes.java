@@ -362,6 +362,13 @@ public class MechanicalArmorRecipes {
                         new ItemStack(Blocks.wool, 1, WILDCARD), 'F', OrePrefixes.frameGt.get(Materials.Electrum), 'R',
                         ItemList.Armor_Chip_T1.get(1) });
 
+        GTModHandler.addCraftingRecipe(
+                ItemList.Augment_Cloak.get(1),
+                new Object[] { "EGE", "RCB", "FPF", 'F', ItemList.Field_Generator_HV.get(1), 'E',
+                        ItemList.Emitter_EV.get(1), 'G', OrePrefixes.lens.get(Materials.Emerald), 'R',
+                        OrePrefixes.lens.get(Materials.Ruby), 'B', OrePrefixes.lens.get(Materials.Sapphire), 'C',
+                        ItemList.Armor_Chip_T1.get(1), 'P', OrePrefixes.circuit.get(Materials.EV) });
+
         // T2 Augments
         GTModHandler.addCraftingRecipe(
                 ItemList.Augment_OmniMovement.get(1),
