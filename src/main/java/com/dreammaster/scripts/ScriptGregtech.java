@@ -56,6 +56,7 @@ import gregtech.api.enums.Materials;
 import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
+import gregtech.api.objects.OreDictItemStack;
 import gregtech.api.recipe.RecipeCategories;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
@@ -447,9 +448,9 @@ public class ScriptGregtech implements IScriptLoader {
                 getModItem(Minecraft.ID, "noteblock", 1, 0),
                 ItemList.Hull_MV.get(1),
                 getModItem(Minecraft.ID, "noteblock", 1, 0),
-                GTOreDictUnificator.get(OrePrefixes.cableGt01, Materials.Copper, 1L),
+                "cableGt01AnyCopper",
                 "circuitGood",
-                GTOreDictUnificator.get(OrePrefixes.cableGt01, Materials.Copper, 1L));
+                "cableGt01AnyCopper");
         addShapedRecipe(
                 ItemList.BetterJukebox_HV.get(1),
                 ItemList.Electric_Piston_HV.get(1),
@@ -1076,7 +1077,7 @@ public class ScriptGregtech implements IScriptLoader {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         getModItem(IndustrialCraft2.ID, "blockElectric", 1, 4),
-                        GTOreDictUnificator.get(OrePrefixes.cableGt01, Materials.Copper, 2L))
+                        new OreDictItemStack("cableGt01AnyCopper", 2))
                 .itemOutputs(ItemList.Transformer_HV_MV.get(1L)).duration(12 * SECONDS + 10 * TICKS)
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
