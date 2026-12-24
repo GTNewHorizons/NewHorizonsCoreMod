@@ -9,6 +9,7 @@ import static gregtech.api.enums.Mods.Gendustry;
 import static gregtech.api.enums.Mods.PamsHarvestCraft;
 import static gregtech.api.enums.Mods.Thaumcraft;
 import static gregtech.api.enums.Mods.TinkerConstruct;
+import static gregtech.api.recipe.RecipeMaps.centrifugeNonCellRecipes;
 import static gregtech.api.recipe.RecipeMaps.centrifugeRecipes;
 import static gregtech.api.util.GTRecipeBuilder.MINUTES;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
@@ -31,6 +32,8 @@ import gregtech.api.util.GTOreDictUnificator;
 import gregtech.common.items.CombType;
 import gregtech.loaders.misc.GTBees;
 import gtnhlanth.common.register.WerkstoffMaterialPool;
+import kubatech.loaders.HTGRLoader;
+import kubatech.loaders.item.htgritem.HTGRItem;
 
 public class CentrifugeRecipes implements Runnable {
 
@@ -644,6 +647,33 @@ public class CentrifugeRecipes implements Runnable {
                             GTOreDictUnificator.get(OrePrefixes.dust, Materials.Indium, 12))
                     .outputChances(10000, 8000, 10000, 8000, 3000, 5000).duration(1 * MINUTES + 15 * SECONDS)
                     .eut(TierEU.RECIPE_EV / 2).addTo(centrifugeRecipes);
+        }
+    }
+
+    public void runLate() {
+        if (Forestry.isModLoaded()) {
+            GTValues.RA.stdBuilder()
+                    .itemInputs(
+                            HTGRItem.createBurnedTRISOFuel(Materials.Silver),
+                            GTBees.combs.getStackForType(CombType.INDIUM, 4))
+                    .circuit(2)
+                    .itemOutputs(
+                            GTOreDictUnificator.get(OrePrefixes.dust, Materials.Silver, 1L),
+                            GTOreDictUnificator.get(OrePrefixes.dust, Materials.Indium, 3L),
+                            GTOreDictUnificator.get(OrePrefixes.dust, Materials.Uranium235, 1L),
+                            GTOreDictUnificator.get(OrePrefixes.dust, Materials.Plutonium241, 2L),
+                            GTOreDictUnificator.get(OrePrefixes.dust, Materials.Carbon, 1L),
+                            GTOreDictUnificator.get(OrePrefixes.dust, Materials.Silicon, 1L),
+                            GTOreDictUnificator.get(OrePrefixes.dust, Materials.Graphite, 1L))
+                    .outputChances(
+                            10000,
+                            10000,
+                            10000,
+                            10000,
+                            HTGRLoader.SHELL_RECYCLE_CHANCE,
+                            HTGRLoader.SHELL_RECYCLE_CHANCE,
+                            HTGRLoader.SHELL_RECYCLE_CHANCE)
+                    .duration(15 * SECONDS).eut(TierEU.RECIPE_EV).nbtSensitive().addTo(centrifugeNonCellRecipes);
         }
     }
 }
