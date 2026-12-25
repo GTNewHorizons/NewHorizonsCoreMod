@@ -1602,6 +1602,7 @@ public class ScriptTinkersConstruct implements IScriptLoader {
         TConstructHelper.removeTableRecipe(getModItem(TinkerConstruct.ID, "materials", 1, 5));
         TConstructHelper.removeTableRecipe(getModItem(TinkerConstruct.ID, "materials", 1, 11));
         TConstructHelper.removeTableRecipe(getModItem(TinkerConstruct.ID, "materials", 1, 22));
+        TConstructHelper.removeTableRecipe(getModItem(TinkerConstruct.ID, "GlassPane", 1, 0));
         TConstructHelper.removeMeltingRecipe(getModItem(Minecraft.ID, "snowball", 1, 0));
         TConstructHelper.removeMeltingRecipe(getModItem(ExtraUtilities.ID, "cobblestone_compressed", 1, 14));
         TConstructHelper.removeMeltingRecipe(getModItem(ExtraUtilities.ID, "cobblestone_compressed", 1, 15));
@@ -1875,6 +1876,13 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                 10,
                 250,
                 FluidRegistry.getFluidStack("ender", 2250));
+        // 3 blocks make 8 panes, same as the cutting machine
+        TConstructRegistry.getTableCasting().addCastingRecipe(
+                getModItem(TinkerConstruct.ID, "GlassPane", 1, 0),
+                FluidRegistry.getFluidStack("glass.molten", 375),
+                null,
+                false,
+                80);
         TConstructRegistry.getTableCasting().addCastingRecipe(
                 getModItem(Minecraft.ID, "glass_bottle", 1, 0),
                 FluidRegistry.getFluidStack("glass.molten", 1000),
