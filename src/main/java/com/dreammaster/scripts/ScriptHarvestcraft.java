@@ -913,6 +913,30 @@ public class ScriptHarvestcraft implements IScriptLoader {
         GTValues.RA.stdBuilder().itemInputs(getModItem(PamsHarvestCraft.ID, "figItem", 1, 0))
                 .itemOutputs(getModItem(PamsHarvestCraft.ID, "figjuiceItem", 1, 0)).duration(15 * SECONDS).eut(2)
                 .addTo(extractorRecipes);
+        GTValues.RA.stdBuilder().itemInputs(getModItem(PamsHarvestCraft.ID, "lemonItem", 1, 0))
+                .itemOutputs(getModItem(PamsHarvestCraft.ID, "lemonaideItem", 1, 0)).duration(15 * SECONDS).eut(2)
+                .addTo(extractorRecipes);
+        GTValues.RA.stdBuilder().itemInputs(getModItem(Forestry.ID, "fruits", 1, 3))
+                .itemOutputs(getModItem(PamsHarvestCraft.ID, "lemonaideItem", 1, 0)).duration(15 * SECONDS).eut(2)
+                .addTo(extractorRecipes);
+        GTValues.RA.stdBuilder().itemInputs(getModItem(PamsHarvestCraft.ID, "bananaItem", 1, 0))
+                .itemOutputs(getModItem(PamsHarvestCraft.ID, "bananajuiceItem", 1, 0)).duration(15 * SECONDS).eut(2)
+                .addTo(extractorRecipes);
+        GTValues.RA.stdBuilder().itemInputs(getModItem(ExtraTrees.ID, "food", 1, 28))
+                .itemOutputs(getModItem(PamsHarvestCraft.ID, "bananajuiceItem", 1, 0)).duration(15 * SECONDS).eut(2)
+                .addTo(extractorRecipes);
+        GTValues.RA.stdBuilder().itemInputs(getModItem(ExtraTrees.ID, "food", 1, 29))
+                .itemOutputs(getModItem(PamsHarvestCraft.ID, "bananajuiceItem", 1, 0)).duration(15 * SECONDS).eut(2)
+                .addTo(extractorRecipes);
+        GTValues.RA.stdBuilder().itemInputs(getModItem(PamsHarvestCraft.ID, "gooseberryItem", 1, 0))
+                .itemOutputs(getModItem(PamsHarvestCraft.ID, "gooseberryjuiceItem", 1, 0)).duration(15 * SECONDS).eut(2)
+                .addTo(extractorRecipes);
+        GTValues.RA.stdBuilder().itemInputs(getModItem(ExtraTrees.ID, "food", 1, 48))
+                .itemOutputs(getModItem(PamsHarvestCraft.ID, "gooseberryjuiceItem", 1, 0)).duration(15 * SECONDS).eut(2)
+                .addTo(extractorRecipes);
+        GTValues.RA.stdBuilder().itemInputs(getModItem(Natura.ID, "berry", 1, 3))
+                .itemOutputs(getModItem(PamsHarvestCraft.ID, "gooseberryjuiceItem", 1, 0)).duration(15 * SECONDS).eut(2)
+                .addTo(extractorRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(ExtraTrees.ID, "food", 1, 35))
                 .itemOutputs(getModItem(PamsHarvestCraft.ID, "oliveoilItem", 1, 0)).duration(15 * SECONDS).eut(2)
                 .addTo(extractorRecipes);
