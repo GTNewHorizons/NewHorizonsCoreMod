@@ -62,7 +62,6 @@ import bartworks.system.material.WerkstoffLoader;
 import cpw.mods.fml.common.registry.GameRegistry;
 import goodgenerator.items.GGMaterial;
 import gregtech.api.enums.Dyes;
-import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.Mods;
@@ -70,6 +69,7 @@ import gregtech.api.enums.OreDictNames;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.ToolDictNames;
 import gregtech.api.enums.Variants;
+import gregtech.api.enums.VoltageIndex;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTUtility;
@@ -986,9 +986,10 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
 
         final long BITSD = GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.REVERSIBLE;
 
-        for (int i = 9; i < GTValues.VN.length - 1; i++) {
+        for (int cableIndex = 0; cableIndex < cables.length; cableIndex++) {
+            final int i = VoltageIndex.UHV + cableIndex;
             try {
-                Materials cable = cables[i - 9];
+                Materials cable = cables[cableIndex];
                 ItemStack hull;
 
                 ItemStack machinehull;

@@ -2318,6 +2318,28 @@ public class ScriptEFR implements IScriptLoader {
                 .itemOutputs(getModItem(EtFuturumRequiem.ID, "creator_music_box_record", 1)).duration(60 * SECONDS)
                 .eut(TierEU.RECIPE_LV).addTo(formingPressRecipes);
 
+        // Bounce is found in the Sulfur Caves, home of the bouncy Sulfur Cube
+        GTValues.RA.stdBuilder()
+                .itemInputs(
+                        NHItemList.BlankMusicDisc.get(1),
+                        new OreDictItemStack("dyeYellow", 1),
+                        new OreDictItemStack("dyeBrown", 1),
+                        GTOreDictUnificator.get(OrePrefixes.dust, Materials.Sulfur, 1L),
+                        new ItemStack(Items.slime_ball, 1, 0))
+                .itemOutputs(getModItem(EtFuturumRequiem.ID, "bounce_record", 1)).duration(60 * SECONDS)
+                .eut(TierEU.RECIPE_LV).addTo(formingPressRecipes);
+
+        // Flurry is found in igloo basements, next to the golden apple
+        GTValues.RA.stdBuilder()
+                .itemInputs(
+                        NHItemList.BlankMusicDisc.get(1),
+                        new OreDictItemStack("dyeLightBlue", 1),
+                        new OreDictItemStack("dyeBlue", 1),
+                        new ItemStack(Items.snowball, 1, 0),
+                        new ItemStack(Items.golden_apple, 1, 0))
+                .itemOutputs(getModItem(EtFuturumRequiem.ID, "flurry_record", 1)).duration(60 * SECONDS)
+                .eut(TierEU.RECIPE_LV).addTo(formingPressRecipes);
+
     }
 
     // Oxidation Functions
