@@ -30,6 +30,7 @@ import static gregtech.api.enums.Mods.ZTones;
 import static gregtech.api.enums.OrePrefixes.pipeMedium;
 import static gregtech.api.enums.OrePrefixes.screw;
 import static gregtech.api.enums.Variants.AlteredPricing;
+import static gregtech.api.enums.Variants.RecursionSquared;
 import static gregtech.api.util.GTRecipeBuilder.WILDCARD;
 import static gtPlusPlus.core.material.MaterialsAlloy.AQUATIC_STEEL;
 import static gtPlusPlus.core.material.MaterialsAlloy.INCONEL_792;
@@ -105,7 +106,7 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
 
     @Override
     public void run() {
-        if (Variants.checkIfActive(AlteredPricing)) {
+        if (!Variants.checkIfActive(AlteredPricing, RecursionSquared)) {
             // UEV, UIV, UMV, UXV casings
             GTModHandler.addCraftingRecipe(
                     ItemList.Casing_UEV.get(1L),
@@ -374,7 +375,7 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
                 new Object[] { "PPP", "PIP", "PPP", 'P', OrePrefixes.plate.get(Materials.Infinity), 'I',
                         OrePrefixes.pipeLarge.get(Materials.MysteriousCrystal) });
 
-        if (!Variants.checkIfActive(AlteredPricing)) {
+        if (!Variants.checkIfActive(AlteredPricing, RecursionSquared)) {
             GTModHandler.addCraftingRecipe(
                     ItemList.Field_Generator_LV.get(1L),
                     GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.REVERSIBLE,

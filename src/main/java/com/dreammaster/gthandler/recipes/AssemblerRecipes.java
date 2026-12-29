@@ -58,6 +58,7 @@ import static gregtech.api.enums.Mods.Witchery;
 import static gregtech.api.enums.Mods.ZTones;
 import static gregtech.api.enums.OreMixes.getOrePrefixesVariants;
 import static gregtech.api.enums.Variants.AlteredPricing;
+import static gregtech.api.enums.Variants.RecursionSquared;
 import static gregtech.api.recipe.RecipeMaps.assemblerRecipes;
 import static gregtech.api.util.GTRecipeBuilder.HALF_INGOTS;
 import static gregtech.api.util.GTRecipeBuilder.INGOTS;
@@ -227,19 +228,19 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Hull_Bronze.get(1)).duration(2 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_LV / 2)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/bricked_bronze_hull")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/bricked_bronze_hull")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.Bronze, 5),
                         new ItemStack(Blocks.brick_block, 3))
                 .circuit(6).itemOutputs(ItemList.Hull_Bronze_Bricks.get(1)).duration(2 * SECONDS + 10 * TICKS)
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/steel_hull")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/steel_hull")
                 .itemInputs(GTOreDictUnificator.get(OrePrefixes.plate, Materials.Steel, 8)).circuit(7)
                 .itemOutputs(ItemList.Hull_HP.get(1)).duration(2 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_LV / 2)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/bricked_cast_iron_hull")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/bricked_cast_iron_hull")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.CastIron, 5),
                         new ItemStack(Blocks.brick_block, 3))
@@ -806,22 +807,22 @@ public class AssemblerRecipes implements Runnable {
                 .eut(TierEU.RECIPE_IV).addTo(assemblerRecipes);
 
         // UEV-UXV casings+hulls
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/uev_casing")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/uev_casing")
                 .itemInputs(GTOreDictUnificator.get(OrePrefixes.plate, Materials.Infinity, 8)).circuit(8)
                 .itemOutputs(ItemList.Casing_UEV.get(1L)).duration(2 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_LV / 2)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/uiv_casing")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/uiv_casing")
                 .itemInputs(GTOreDictUnificator.get(OrePrefixes.plate, Materials.TranscendentMetal, 8L)).circuit(8)
                 .itemOutputs(ItemList.Casing_UIV.get(1L)).duration(2 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_LV / 2)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/umv_casing")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/umv_casing")
                 .itemInputs(GTOreDictUnificator.get(OrePrefixes.plate, Materials.SpaceTime, 8L)).circuit(8)
                 .itemOutputs(ItemList.Casing_UMV.get(1L)).duration(2 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_LV / 2)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/uxv_casing")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/uxv_casing")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.MHDCSM, 4L),
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.MagMatter, 4L))
@@ -3483,7 +3484,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Electric_Motor_LV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/mv_motor")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/mv_motor")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.SteelMagnetic, 1L),
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Aluminium, 2L),
@@ -3492,7 +3493,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Electric_Motor_MV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/hv_motor")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/hv_motor")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.SteelMagnetic, 1L),
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.StainlessSteel, 2L),
@@ -3501,7 +3502,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Electric_Motor_HV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/ev_motor")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/ev_motor")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.NeodymiumMagnetic, 1L),
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Titanium, 2L),
@@ -3510,7 +3511,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Electric_Motor_EV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/iv_motor")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/iv_motor")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.NeodymiumMagnetic, 1L),
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.TungstenSteel, 2L),
@@ -3531,7 +3532,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Electric_Pump_LV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/mv_pump")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/mv_pump")
                 .itemInputs(
                         ItemList.Electric_Motor_MV.get(1L),
                         new OreDictItemStack("ringAnyRubber", 2),
@@ -3542,7 +3543,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Electric_Pump_MV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/hv_pump")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/hv_pump")
                 .itemInputs(
                         ItemList.Electric_Motor_HV.get(1L),
                         new OreDictItemStack("ringAnyRubber", 2),
@@ -3553,7 +3554,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Electric_Pump_HV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/ev_pump")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/ev_pump")
                 .itemInputs(
                         ItemList.Electric_Motor_EV.get(1L),
                         new OreDictItemStack("ringAnyRubber", 2),
@@ -3564,7 +3565,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Electric_Pump_EV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/iv_pump")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/iv_pump")
                 .itemInputs(
                         ItemList.Electric_Motor_IV.get(1L),
                         new OreDictItemStack("ringAnySyntheticRubber", 2),
@@ -3584,7 +3585,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Conveyor_Module_LV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/mv_conveyor")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/mv_conveyor")
                 .itemInputs(
                         ItemList.Electric_Motor_MV.get(2L),
                         new OreDictItemStack("plateAnyRubber", 6),
@@ -3592,7 +3593,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Conveyor_Module_MV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/hv_conveyor")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/hv_conveyor")
                 .itemInputs(
                         ItemList.Electric_Motor_HV.get(2L),
                         new OreDictItemStack("plateAnyRubber", 6),
@@ -3600,7 +3601,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Conveyor_Module_HV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/ev_conveyor")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/ev_conveyor")
                 .itemInputs(
                         ItemList.Electric_Motor_EV.get(2L),
                         new OreDictItemStack("plateAnyRubber", 6),
@@ -3608,7 +3609,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Conveyor_Module_EV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/iv_conveyor")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/iv_conveyor")
                 .itemInputs(
                         ItemList.Electric_Motor_IV.get(2L),
                         new OreDictItemStack("plateAnySyntheticRubber", 6),
@@ -3627,7 +3628,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Electric_Piston_LV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/mv_piston")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/mv_piston")
                 .itemInputs(
                         ItemList.Electric_Motor_MV.get(1L),
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.Aluminium, 3),
@@ -3637,7 +3638,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Electric_Piston_MV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/hv_piston")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/hv_piston")
                 .itemInputs(
                         ItemList.Electric_Motor_HV.get(1L),
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.StainlessSteel, 3),
@@ -3647,7 +3648,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Electric_Piston_HV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/ev_piston")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/ev_piston")
                 .itemInputs(
                         ItemList.Electric_Motor_EV.get(1L),
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.Titanium, 3),
@@ -3657,7 +3658,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Electric_Piston_EV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/iv_piston")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/iv_piston")
                 .itemInputs(
                         ItemList.Electric_Motor_IV.get(1L),
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.TungstenSteel, 3),
@@ -3678,7 +3679,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Robot_Arm_LV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/mv_robot_arm")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/mv_robot_arm")
                 .itemInputs(
                         ItemList.Electric_Motor_MV.get(2L),
                         ItemList.Electric_Piston_MV.get(1L),
@@ -3688,7 +3689,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Robot_Arm_MV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/hv_robot_arm")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/hv_robot_arm")
                 .itemInputs(
                         ItemList.Electric_Motor_HV.get(2L),
                         ItemList.Electric_Piston_HV.get(1L),
@@ -3698,7 +3699,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Robot_Arm_HV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/ev_robot_arm")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/ev_robot_arm")
                 .itemInputs(
                         ItemList.Electric_Motor_EV.get(2L),
                         ItemList.Electric_Piston_EV.get(1L),
@@ -3708,7 +3709,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Robot_Arm_EV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/iv_robot_arm")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/iv_robot_arm")
                 .itemInputs(
                         ItemList.Electric_Motor_IV.get(2L),
                         ItemList.Electric_Piston_IV.get(1L),
@@ -3728,7 +3729,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Emitter_LV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/mv_emitter")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/mv_emitter")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.gem, Materials.EnderPearl, 1),
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Electrum, 4),
@@ -3737,7 +3738,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Emitter_MV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/hv_emitter")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/hv_emitter")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.gem, Materials.EnderEye, 1),
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Chrome, 4),
@@ -3746,7 +3747,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Emitter_HV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/ev_emitter")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/ev_emitter")
                 .itemInputs(
                         ItemList.QuantumEye.get(1L),
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Platinum, 4),
@@ -3755,7 +3756,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Emitter_EV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/iv_emitter")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/iv_emitter")
                 .itemInputs(
                         ItemList.QuantumStar.get(1L),
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Iridium, 4),
@@ -3774,7 +3775,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Sensor_LV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/mv_sensor")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/mv_sensor")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.gemFlawless, Materials.Emerald, 1),
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.Aluminium, 4),
@@ -3783,7 +3784,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Sensor_MV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/hv_sensor")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/hv_sensor")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.gem, Materials.EnderEye, 1),
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.StainlessSteel, 4),
@@ -3792,7 +3793,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Sensor_HV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/ev_sensor")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/ev_sensor")
                 .itemInputs(
                         ItemList.QuantumEye.get(1L),
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.Titanium, 4),
@@ -3801,7 +3802,7 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Sensor_EV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/iv_sensor")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/iv_sensor")
                 .itemInputs(
                         ItemList.QuantumStar.get(1L),
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.TungstenSteel, 4),
@@ -3819,7 +3820,7 @@ public class AssemblerRecipes implements Runnable {
                 .fluidInputs(Materials.RedSteel.getMolten(288)).duration(30 * SECONDS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/mv_field_gen")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/mv_field_gen")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.EnderEye, 1),
                         GTOreDictUnificator.get(OrePrefixes.circuit, Materials.EV, 4))
@@ -3827,20 +3828,20 @@ public class AssemblerRecipes implements Runnable {
                 .fluidInputs(Materials.Titanium.getMolten(288)).duration(30 * SECONDS).eut(TierEU.RECIPE_MV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/hv_field_gen")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/hv_field_gen")
                 .itemInputs(ItemList.QuantumEye.get(1), GTOreDictUnificator.get(OrePrefixes.circuit, Materials.IV, 4))
                 .circuit(1).itemOutputs(ItemList.Field_Generator_HV.get(1))
                 .fluidInputs(Materials.NiobiumTitanium.getMolten(576)).duration(30 * SECONDS).eut(TierEU.RECIPE_HV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/ev_field_gen")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/ev_field_gen")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.gem, Materials.NetherStar, 1),
                         GTOreDictUnificator.get(OrePrefixes.circuit, Materials.LuV, 4))
                 .circuit(1).itemOutputs(ItemList.Field_Generator_EV.get(1)).fluidInputs(Materials.HSSG.getMolten(576))
                 .duration(30 * SECONDS).eut(TierEU.RECIPE_EV).addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/iv_field_gen")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/iv_field_gen")
                 .itemInputs(
                         ItemList.QuantumStar.get(1L),
                         GTOreDictUnificator.get(OrePrefixes.circuit, Materials.ZPM, 4))
