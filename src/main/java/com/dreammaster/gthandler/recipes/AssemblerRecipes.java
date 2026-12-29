@@ -228,7 +228,8 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Hull_Bronze.get(1)).duration(2 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_LV / 2)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/bricked_bronze_hull")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared)
+                .recipeID("assembler/bricked_bronze_hull")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.Bronze, 5),
                         new ItemStack(Blocks.brick_block, 3))
@@ -240,7 +241,8 @@ public class AssemblerRecipes implements Runnable {
                 .itemOutputs(ItemList.Hull_HP.get(1)).duration(2 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_LV / 2)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared).recipeID("assembler/bricked_cast_iron_hull")
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing, RecursionSquared)
+                .recipeID("assembler/bricked_cast_iron_hull")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.CastIron, 5),
                         new ItemStack(Blocks.brick_block, 3))
@@ -1308,7 +1310,7 @@ public class AssemblerRecipes implements Runnable {
                 .fluidInputs(Materials.Lubricant.getFluid(2000)).duration(10 * SECONDS).eut(TierEU.RECIPE_ULV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(RecursionSquared).recipeID("assembler/lv_energy_hatch")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.cableGt01, Materials.Tin, 2),
                         ItemList.Electric_Pump_LV.get(1),
@@ -1318,7 +1320,7 @@ public class AssemblerRecipes implements Runnable {
                 .circuit(4).itemOutputs(ItemList.Hatch_Energy_LV.get(1)).fluidInputs(Materials.Lubricant.getFluid(2000))
                 .duration(10 * SECONDS).eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(RecursionSquared).recipeID("assembler/mv_energy_hatch")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.cableGt01, Materials.Copper, 1),
                         ItemList.Electric_Pump_MV.get(1),
@@ -1341,7 +1343,7 @@ public class AssemblerRecipes implements Runnable {
                 .fluidInputs(Materials.Lubricant.getFluid(2000)).duration(10 * SECONDS).eut(TierEU.RECIPE_ULV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(RecursionSquared).recipeID("assembler/lv_dynamo_hatch")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.spring, Materials.Tin, 1),
                         ItemList.Electric_Pump_LV.get(1),
@@ -1351,7 +1353,7 @@ public class AssemblerRecipes implements Runnable {
                 .circuit(4).itemOutputs(ItemList.Hatch_Dynamo_LV.get(1)).fluidInputs(Materials.Lubricant.getFluid(2000))
                 .duration(10 * SECONDS).eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(RecursionSquared).recipeID("assembler/mv_dynamo_hatch")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.spring, Materials.Copper, 1),
                         ItemList.Electric_Pump_MV.get(1),
