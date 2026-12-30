@@ -138,9 +138,9 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 5),
                 getModItem(UtilitiesInExcess.ID, "compressed_cobblestone", 1, 4),
                 getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 5),
-                getModItem(UtilitiesInExcess.ID, "compressed_dirt", 1, 5),
+                getModItem(UtilitiesInExcess.ID, "compressed_dirt", 1, 3),
                 "gearDiamond",
-                getModItem(UtilitiesInExcess.ID, "compressed_dirt", 1, 5),
+                getModItem(UtilitiesInExcess.ID, "compressed_dirt", 1, 3),
                 getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 5),
                 getModItem(UtilitiesInExcess.ID, "compressed_cobblestone", 1, 4),
                 getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 5));
