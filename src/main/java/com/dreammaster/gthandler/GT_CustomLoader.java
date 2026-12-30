@@ -50,17 +50,17 @@ public class GT_CustomLoader {
                 OrePrefixes.wireGt02.get(Materials.Quantium), null, null, "blockGlassUMV", Materials.SpaceTime,
                 Materials.SpaceTime);
 
-        private Object _mCircuit;
-        private Object _mHeatingCoil;
-        private Object _mCoilWire;
-        private Object _mMachineCable;
-        private Object _mMachineCable4;
-        private Object _mGem;
-        private Object _mPowerGem;
-        private Object _mPlate;
-        private Object _mReinfGlass;
-        private Object _mPipe;
-        private Object _mPipeL;
+        private final Object _mCircuit;
+        private final Object _mHeatingCoil;
+        private final Object _mCoilWire;
+        private final Object _mMachineCable;
+        private final Object _mMachineCable4;
+        private final Object _mGem;
+        private final Object _mPowerGem;
+        private final Object _mPlate;
+        private final Object _mReinfGlass;
+        private final Object _mPipe;
+        private final Object _mPipeL;
 
         AdvancedGTMaterials(Object pCircuit, Object pHeatingCoil, Materials pCable, Object pCoilWire, Object pGem,
                 Object pPowerGem, Object glass, Materials pPlateMaterial, Materials pPipe) {
