@@ -2791,6 +2791,11 @@ public class ScriptMinecraft implements IScriptLoader {
                 "craftingToolSaw",
                 getModItem(Minecraft.ID, "mossy_cobblestone", 1, 0));
 
+        addShapelessRecipe(
+                cobblestoneSlab,
+                "craftingToolSaw",
+                getModItem(UtilitiesInExcess.ID, "colored_cobblestone", 1, OreDictionary.WILDCARD_VALUE));
+
         // Stone brick slabs
         ItemStack stoneBrickSlab = getModItem(Minecraft.ID, "stone_slab", 1, 5);
         ItemStack mossyStoneBrickOutputSlab = getModItem(EtFuturumRequiem.ID, "stone_slab", 1, 2);
