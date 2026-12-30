@@ -201,12 +201,12 @@ public class ScriptRemoteIO implements IScriptLoader {
                         GTOreDictUnificator.get(OrePrefixes.cableGt01, Materials.BlackSteel, 2L))
                 .itemOutputs(getModItem(RemoteIO.ID, "item.chip.transfer", 1, 10)).duration(10 * SECONDS)
                 .eut(TierEU.RECIPE_HV).addTo(assemblerRecipes);
-        // TODO: Transfer nodes
-        /*
-         * GTValues.RA.stdBuilder() .itemInputs(NHItemList.BlankPlatedChip.get(1), getModItem(ExtraUtilities.ID,
-         * "extractor_base", 2, 12)) .itemOutputs(getModItem(RemoteIO.ID, "item.chip.transfer", 1, 12)).duration(10 *
-         * SECONDS) .eut(TierEU.RECIPE_HV).addTo(assemblerRecipes);
-         */
+        GTValues.RA.stdBuilder()
+                .itemInputs(
+                        NHItemList.BlankPlatedChip.get(1),
+                        getModItem(UtilitiesInExcess.ID, "transfer_node_energy", 2, 0))
+                .itemOutputs(getModItem(RemoteIO.ID, "item.chip.transfer", 1, 12)).duration(10 * SECONDS)
+                .eut(TierEU.RECIPE_HV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         NHItemList.BlankPlatedChip.get(1),
