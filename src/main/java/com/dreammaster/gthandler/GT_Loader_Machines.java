@@ -5,6 +5,7 @@ import static gregtech.api.enums.GTValues.VP;
 import static gregtech.api.enums.Mods.CookingForBlockheads;
 import static gregtech.api.enums.Mods.PamsHarvestCraft;
 import static gregtech.api.enums.Variants.AlteredPricing;
+import static gregtech.api.enums.Variants.RecursionSquared;
 import static gregtech.api.recipe.RecipeMaps.assemblerRecipes;
 import static gregtech.api.recipe.RecipeMaps.cutterRecipes;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
@@ -1097,10 +1098,12 @@ public class GT_Loader_Machines {
         }
 
         for (int aTier = 10; aTier < 15; aTier++) {
-            GTValues.RA.stdBuilder().itemInputs(flInputs[aTier - 10]).circuit(1).itemOutputs(inHatches[aTier - 10])
+            GTValues.RA.stdBuilder().modifiedByVariant(RecursionSquared).recipeID("assembler/input_hatch_" + aTier)
+                    .itemInputs(flInputs[aTier - 10]).circuit(1).itemOutputs(inHatches[aTier - 10])
                     .fluidInputs(Materials.RadoxPolymer.getMolten((long) (2.25 * Math.pow(2, (aTier - 9)))))
                     .duration(24 * SECONDS).eut(VP[aTier]).addTo(assemblerRecipes);
-            GTValues.RA.stdBuilder().itemInputs(flInputs2[aTier - 10]).circuit(2).itemOutputs(outHatches[aTier - 10])
+            GTValues.RA.stdBuilder().modifiedByVariant(RecursionSquared).recipeID("assembler/output_hatch_" + aTier)
+                    .itemInputs(flInputs2[aTier - 10]).circuit(2).itemOutputs(outHatches[aTier - 10])
                     .fluidInputs(Materials.RadoxPolymer.getMolten((long) (2.25 * Math.pow(2, (aTier - 9)))))
                     .duration(24 * SECONDS).eut(VP[aTier]).addTo(assemblerRecipes);
         }
