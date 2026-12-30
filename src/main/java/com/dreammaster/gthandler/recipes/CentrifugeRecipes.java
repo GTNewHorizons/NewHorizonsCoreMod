@@ -403,7 +403,7 @@ public class CentrifugeRecipes implements Runnable {
                         GTOreDictUnificator.get(OrePrefixes.dust, Materials.Gallium, 9L),
                         GTOreDictUnificator.get(OrePrefixes.dust, Materials.Neutronium, 4L),
                         GTOreDictUnificator.get(OrePrefixes.dust, Materials.Bedrockium, 4L),
-                        GTOreDictUnificator.get(OrePrefixes.dust, Materials.Unstable, 4L))
+                        GTOreDictUnificator.get(OrePrefixes.dust, Materials.Inverted, 4L))
                 .outputChances(2500, 2000, 1500, 750, 250, 250).duration(6 * MINUTES + 28 * SECONDS + 16 * TICKS)
                 .eut(TierEU.RECIPE_LuV).addTo(centrifugeRecipes);
 
@@ -414,7 +414,7 @@ public class CentrifugeRecipes implements Runnable {
                         GTOreDictUnificator.get(OrePrefixes.dust, Materials.Niobium, 9L),
                         GTOreDictUnificator.get(OrePrefixes.dust, Materials.Neutronium, 4L),
                         GTOreDictUnificator.get(OrePrefixes.dust, Materials.Bedrockium, 4L),
-                        GTOreDictUnificator.get(OrePrefixes.dust, Materials.Unstable, 4L))
+                        GTOreDictUnificator.get(OrePrefixes.dust, Materials.Inverted, 4L))
                 .outputChances(2500, 2000, 1500, 750, 250, 250).duration(6 * MINUTES + 28 * SECONDS + 16 * TICKS)
                 .eut(TierEU.RECIPE_LuV).addTo(centrifugeRecipes);
 

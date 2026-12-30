@@ -23,7 +23,7 @@ dependencies {
     compileOnly("com.github.GTNewHorizons:Chisel:2.18.7-GTNH:dev") { transitive = false }
     compileOnly("com.github.GTNewHorizons:Botania:1.14.5-GTNH:dev")
     compileOnly("com.github.GTNewHorizons:BloodMagic:1.10.7:dev") { transitive = false }
-    compileOnly rfg.deobf("curse.maven:extra-utilities-225561:2264384")
+    compileOnly('com.fouristhenumber.utilitiesinexcess:UtilitiesInExcess:1.0.0:dev') { transitive = false }
     compileOnly("TGregworks:TGregworks:1.7.10-GTNH-1.0.26:deobf") { transitive = false }
     compileOnly("com.github.GTNewHorizons:amunra:0.9.2:dev") { transitive = false }
     compileOnly("com.github.GTNewHorizons:Galacticraft:3.5.7-GTNH:dev") { transitive = false }

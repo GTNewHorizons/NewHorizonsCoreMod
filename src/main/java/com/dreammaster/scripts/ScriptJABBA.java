@@ -4,12 +4,12 @@ import static com.dreammaster.scripts.IngredientFactory.getModItem;
 import static gregtech.api.enums.Mods.BiomesOPlenty;
 import static gregtech.api.enums.Mods.EnderStorage;
 import static gregtech.api.enums.Mods.ExtraTrees;
-import static gregtech.api.enums.Mods.ExtraUtilities;
 import static gregtech.api.enums.Mods.Forestry;
 import static gregtech.api.enums.Mods.JABBA;
 import static gregtech.api.enums.Mods.Minecraft;
 import static gregtech.api.enums.Mods.Natura;
 import static gregtech.api.enums.Mods.Railcraft;
+import static gregtech.api.enums.Mods.UtilitiesInExcess;
 import static gregtech.api.recipe.RecipeMaps.assemblerRecipes;
 import static gregtech.api.util.GTRecipeBuilder.MINUTES;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
@@ -37,7 +37,7 @@ public class ScriptJABBA implements IScriptLoader {
     @Override
     public List<Mods> getDependencies() {
         return Arrays
-                .asList(BiomesOPlenty, EnderStorage, ExtraTrees, ExtraUtilities, Forestry, JABBA, Natura, Railcraft);
+                .asList(BiomesOPlenty, EnderStorage, ExtraTrees, UtilitiesInExcess, Forestry, JABBA, Natura, Railcraft);
     }
 
     @Override
