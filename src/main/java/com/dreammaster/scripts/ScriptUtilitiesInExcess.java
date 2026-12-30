@@ -99,15 +99,15 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
         // Diamond-Etched Computational Matrix
         addShapedRecipe(
                 getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "endspark", 1, 11),
+                getModItem(UtilitiesInExcess.ID, "endspark", 1, 0),
                 "plateDiamond",
-                getModItem(UtilitiesInExcess.ID, "endspark", 1, 11),
+                getModItem(UtilitiesInExcess.ID, "endspark", 1, 0),
                 "plateTitanium",
                 "circuitData",
                 "plateTitanium",
-                getModItem(UtilitiesInExcess.ID, "endspark", 1, 11),
+                getModItem(UtilitiesInExcess.ID, "endspark", 1, 0),
                 "plateDiamond",
-                getModItem(UtilitiesInExcess.ID, "endspark", 1, 11));
+                getModItem(UtilitiesInExcess.ID, "endspark", 1, 0));
         // Blackout Curtains
         addShapedRecipe(
                 getModItem(UtilitiesInExcess.ID, "blackout_curtains", 1, 0),
