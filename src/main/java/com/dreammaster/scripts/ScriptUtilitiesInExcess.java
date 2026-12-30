@@ -1341,7 +1341,7 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 .itemOutputs(getModItem(UtilitiesInExcess.ID, "block_analyzer", 1, 0)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
 
-        // Heavenly Ring (Magic)
+        // Heavenly Ring (Feather)
         InfusionRecipe heavenlyRecipe = TCHelper.addInfusionCraftingRecipe(
                 "EXURINGS_CRAFTING",
                 getModItem(UtilitiesInExcess.ID, "heavenly_ring_feather", 1, 0),
@@ -1461,7 +1461,7 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 0,
                 8,
                 3,
-                getModItem(UtilitiesInExcess.ID, "heavenly_ring_magic", 1, 0))
+                getModItem(UtilitiesInExcess.ID, "heavenly_ring_feather", 1, 0))
                         .setParents("ICHORIUM", "BH_ALFHEIM", "ANGELBLOCK", "ALCHEMICCHEMSTRYSET").setConcealed()
                         .registerResearchItem();
 
