@@ -26,10 +26,11 @@ import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTOreDictUnificator;
 
-public class ExtractorRecipes implements Runnable {
+public final class ExtractorRecipes {
 
-    @Override
-    public void run() {
+    private ExtractorRecipes() {}
+
+    public static void load() {
         if (IndustrialCraft2.isModLoaded()) {
             GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemCellHydrant", 1, WILDCARD))
                     .itemOutputs(ItemList.Cell_Empty.get(1L)).duration(5 * SECONDS).eut(2).addTo(extractorRecipes);

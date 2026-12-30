@@ -84,17 +84,18 @@ import gregtech.api.util.GTModHandler;
 import gregtech.api.util.recipe.Sievert;
 import gregtech.loaders.postload.recipes.beamcrafter.BeamCrafterMetadata;
 
-public class BacteriaRegistry {
+public final class BacteriaRegistry {
 
-    public void runAllPostinit() {
+    private BacteriaRegistry() {}
+
+    public static void load() {
         regenerateBioFluids(); // this will generate bacteria fluids. needs to be called AFTER ALL breedable bacterias
         // have been registered.
         runBWRecipes();
         runGTRecipes();
-        new BW_Recipe_Loader().run();
     }
 
-    private void runAdditionalFuelRecipes() {
+    private static void runAdditionalFuelRecipes() {
         // XenoxRecycleRecipe
         GTValues.RA.stdBuilder().itemOutputs(Ash.getDust(1)).fluidInputs(Materials.XenoxeneDiluted.getFluid(1000))
                 .fluidOutputs(Xenoxene.getFluid(250), RadoxLight.getGas(300)).duration(30 * SECONDS)
@@ -119,7 +120,7 @@ public class BacteriaRegistry {
 
     }
 
-    private void runGTRecipes() {
+    private static void runGTRecipes() {
         GTValues.RA.stdBuilder().itemInputs(getModItem(GalaxySpace.ID, "barnardaClog", 64)).circuit(24)
                 .itemOutputs(Ash.getDust(8)).fluidInputs(Materials.Xenoxene.getFluid(1000))
                 .fluidOutputs(Materials.RadoxRaw.getFluid(1000)).duration(3 * MINUTES).eut(TierEU.RECIPE_UV)
@@ -169,7 +170,7 @@ public class BacteriaRegistry {
         runAdditionalFuelRecipes();
     }
 
-    private void bacterialVatRecipes() {
+    private static void bacterialVatRecipes() {
         GTValues.RA.stdBuilder().itemInputs(AntimonyTrioxide.getDust(16), Osmium.getDust(16))
                 .special(BioCultureEnum.getPetriDish(BioCultureEnum.XenoxeneXenoxsis.bioCulture))
                 .fluidInputs(Oil.getFluid(20)).fluidOutputs(Xenoxene.getFluid(20)).duration(3 * MINUTES)
@@ -376,7 +377,7 @@ public class BacteriaRegistry {
         }
     }
 
-    private void bioLabRecipes() {
+    private static void bioLabRecipes() {
         GTValues.RA.stdBuilder()
                 .itemInputs(ItemList.EmptyPetriDish.get(1), getModItem(GalaxySpace.ID, "barnardaClog", 1))
                 .itemOutputs(BioCultureEnum.getPetriDish(BioCultureEnum.BarnadafisArboriatoris.bioCulture))
@@ -467,7 +468,7 @@ public class BacteriaRegistry {
                 .eut(TierEU.RECIPE_ZPM).requiresCleanRoom().addTo(bioLabRecipes);
     }
 
-    private void beamCrafterRecipes() {
+    private static void beamCrafterRecipes() {
         GTValues.RA.stdBuilder()
                 .itemInputs(BioCultureEnum.getPetriDish(BioCultureEnum.BarnadafisArboriatoris.bioCulture))
                 .fluidInputs(Materials.Xenoxene.getFluid(250L))
@@ -479,7 +480,7 @@ public class BacteriaRegistry {
                 .outputChances(5000).eut(TierEU.RECIPE_UHV).duration(2 * SECONDS).addTo(beamcrafterRecipes);
     }
 
-    private void runBWRecipes() {
+    private static void runBWRecipes() {
         bioLabRecipes();
         bacterialVatRecipes();
         beamCrafterRecipes();

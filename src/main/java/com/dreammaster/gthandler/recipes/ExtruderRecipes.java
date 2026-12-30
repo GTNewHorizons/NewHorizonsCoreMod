@@ -18,10 +18,11 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTOreDictUnificator;
 
 @SuppressWarnings("PointlessArithmeticExpression")
-public class ExtruderRecipes implements Runnable {
+public final class ExtruderRecipes {
 
-    @Override
-    public void run() {
+    private ExtruderRecipes() {}
+
+    public static void load() {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(

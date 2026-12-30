@@ -17,10 +17,11 @@ import gregtech.loaders.misc.GTBees;
 import gtPlusPlus.core.fluids.GTPPFluids;
 import gtPlusPlus.core.material.MaterialsElements;
 
-public class VacuumFurnaceRecipes implements Runnable {
+public final class VacuumFurnaceRecipes {
 
-    @Override
-    public void run() {
+    private VacuumFurnaceRecipes() {}
+
+    public static void load() {
 
         if (Forestry.isModLoaded()) {
             GTValues.RA.stdBuilder()

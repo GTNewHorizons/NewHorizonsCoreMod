@@ -43,12 +43,11 @@ import gregtech.api.util.GTOreDictUnificator;
 import gtnhlanth.common.register.WerkstoffMaterialPool;
 import tectech.thing.block.BlockGodforgeGlass;
 
-public class CompressorRecipes implements Runnable {
+public final class CompressorRecipes {
 
-    ItemStack missing = new ItemStack(Blocks.fire);
+    private CompressorRecipes() {}
 
-    @Override
-    public void run() {
+    public static void load() {
         makeAdvancedSolarPanelRecipes();
         makeAvaritiaRecipes();
         makeBiomesOPlentyRecipes();
@@ -225,7 +224,7 @@ public class CompressorRecipes implements Runnable {
         }
     }
 
-    private void makeAdvancedSolarPanelRecipes() {
+    private static void makeAdvancedSolarPanelRecipes() {
         if (!AdvancedSolarPanel.isModLoaded()) {
             return;
         }
@@ -240,7 +239,7 @@ public class CompressorRecipes implements Runnable {
                 .eut(2).addTo(compressorRecipes);
     }
 
-    private void makeAvaritiaRecipes() {
+    private static void makeAvaritiaRecipes() {
         if (!Avaritia.isModLoaded()) {
             return;
         }
@@ -255,7 +254,7 @@ public class CompressorRecipes implements Runnable {
                 .addTo(compressorRecipes);
     }
 
-    private void makeBiomesOPlentyRecipes() {
+    private static void makeBiomesOPlentyRecipes() {
         if (!BiomesOPlenty.isModLoaded()) {
             return;
         }
@@ -270,7 +269,7 @@ public class CompressorRecipes implements Runnable {
                 .addTo(compressorRecipes);
     }
 
-    private void makeBloodMagicRecipes() {
+    private static void makeBloodMagicRecipes() {
         if (!BloodArsenal.isModLoaded() || !BloodMagic.isModLoaded()) {
             return;
         }
@@ -301,7 +300,7 @@ public class CompressorRecipes implements Runnable {
                 .addTo(compressorRecipes);
     }
 
-    private void makeExtraUtilitiesRecipes() {
+    private static void makeExtraUtilitiesRecipes() {
         if (!ExtraUtilities.isModLoaded()) {
             return;
         }
@@ -313,7 +312,7 @@ public class CompressorRecipes implements Runnable {
                 .addTo(compressorRecipes);
     }
 
-    private void makeHardcoreEnderExpansionRecipes() {
+    private static void makeHardcoreEnderExpansionRecipes() {
         if (!HardcoreEnderExpansion.isModLoaded()) {
             return;
         }
@@ -325,7 +324,7 @@ public class CompressorRecipes implements Runnable {
                 .addTo(compressorRecipes);
     }
 
-    private void makePamsHarvestCraftRecipes() {
+    private static void makePamsHarvestCraftRecipes() {
         if (!PamsHarvestCraft.isModLoaded()) {
             return;
         }
@@ -340,7 +339,7 @@ public class CompressorRecipes implements Runnable {
                 .addTo(compressorRecipes);
     }
 
-    private void makeRailcraftRecipes() {
+    private static void makeRailcraftRecipes() {
         if (!Railcraft.isModLoaded()) {
             return;
         }
@@ -358,7 +357,7 @@ public class CompressorRecipes implements Runnable {
                 .addTo(compressorRecipes);
     }
 
-    private void makeThaumcraftRecipes() {
+    private static void makeThaumcraftRecipes() {
         if (!Thaumcraft.isModLoaded() || !ThaumicBases.isModLoaded()) {
             return;
         }
@@ -382,7 +381,7 @@ public class CompressorRecipes implements Runnable {
                 .addTo(compressorRecipes);
     }
 
-    private void makeTinkerConstructRecipes() {
+    private static void makeTinkerConstructRecipes() {
         if (!TinkerConstruct.isModLoaded()) {
             return;
         }
@@ -416,7 +415,7 @@ public class CompressorRecipes implements Runnable {
                 .addTo(compressorRecipes);
     }
 
-    private void makeTinkersDefenceRecipes() {
+    private static void makeTinkersDefenceRecipes() {
         if (!TinkersDefence.isModLoaded()) {
             return;
         }

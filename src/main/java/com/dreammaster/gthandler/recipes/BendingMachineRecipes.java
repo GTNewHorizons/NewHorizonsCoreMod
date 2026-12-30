@@ -6,9 +6,6 @@ import static gregtech.api.recipe.RecipeMaps.benderRecipes;
 import static gregtech.api.util.GTRecipeBuilder.MINUTES;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
 
-import net.minecraft.init.Blocks;
-import net.minecraft.item.ItemStack;
-
 import com.dreammaster.item.NHItemList;
 
 import gregtech.api.enums.GTValues;
@@ -19,12 +16,11 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.objects.OreDictItemStack;
 import gregtech.api.util.GTOreDictUnificator;
 
-public class BendingMachineRecipes implements Runnable {
+public final class BendingMachineRecipes {
 
-    @Override
-    public void run() {
-        ItemStack missing = new ItemStack(Blocks.fire);
+    private BendingMachineRecipes() {}
 
+    public static void load() {
         GTValues.RA.stdBuilder().itemInputs(NHItemList.MicaInsulatorSheet.get()).circuit(1)
                 .itemOutputs(NHItemList.MicaInsulatorFoil.get(4)).duration(5 * SECONDS).eut(TierEU.RECIPE_LV)
                 .addTo(benderRecipes);

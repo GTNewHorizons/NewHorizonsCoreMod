@@ -11,10 +11,11 @@ import gregtech.api.enums.GTValues;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.TierEU;
 
-public class LatheRecipes implements Runnable {
+public final class LatheRecipes {
 
-    @Override
-    public void run() {
+    private LatheRecipes() {}
+
+    public static void load() {
 
         GTValues.RA.stdBuilder().itemInputs(CHRONOMATIC_GLASS.getPlate(1)).itemOutputs(NHItemList.ChromaticLens.get())
                 .duration(60 * SECONDS).eut(TierEU.RECIPE_UHV).addTo(latheRecipes);

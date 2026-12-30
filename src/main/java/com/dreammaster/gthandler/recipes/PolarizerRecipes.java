@@ -7,10 +7,11 @@ import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.TierEU;
 
-public class PolarizerRecipes implements Runnable {
+public final class PolarizerRecipes {
 
-    @Override
-    public void run() {
+    private PolarizerRecipes() {}
+
+    public static void load() {
         GTValues.RA.stdBuilder().itemInputs(ItemList.Neutronium_Casing.get(1))
                 .itemOutputs(ItemList.Neutronium_Active_Casing.get(1)).duration(20 * SECONDS).eut(TierEU.RECIPE_UV)
                 .addTo(polarizerRecipes);

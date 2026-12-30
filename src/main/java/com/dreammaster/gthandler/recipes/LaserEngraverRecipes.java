@@ -29,10 +29,11 @@ import gregtech.api.util.GTUtility;
 import gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList;
 import gtnhlanth.common.register.WerkstoffMaterialPool;
 
-public class LaserEngraverRecipes implements Runnable {
+public final class LaserEngraverRecipes {
 
-    @Override
-    public void run() {
+    private LaserEngraverRecipes() {}
+
+    public static void load() {
         // Energised tesseract
         GTValues.RA.stdBuilder().itemInputs(ItemList.Tesseract.get(1), GregtechItemList.Laser_Lens_Special.get(0))
                 .itemOutputs(ItemList.EnergisedTesseract.get(1)).fluidOutputs(Materials.ExcitedDTEC.getFluid(100))

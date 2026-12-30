@@ -20,10 +20,11 @@ import gregtech.api.enums.Materials;
 import gregtech.api.enums.TierEU;
 import gregtech.api.recipe.RecipeCategories;
 
-public class FluidExtractorRecipes implements Runnable {
+public final class FluidExtractorRecipes {
 
-    @Override
-    public void run() {
+    private FluidExtractorRecipes() {}
+
+    public static void load() {
 
         GTValues.RA.stdBuilder().itemInputs(new ItemStack(Items.glass_bottle, 1, 0))
                 .fluidOutputs(Materials.Glass.getMolten(144L)).duration(1 * SECONDS + 4 * TICKS).eut(54)

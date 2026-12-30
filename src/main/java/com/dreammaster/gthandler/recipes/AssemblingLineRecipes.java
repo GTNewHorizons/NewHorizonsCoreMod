@@ -79,10 +79,11 @@ import tectech.recipe.TTRecipeAdder;
 import tectech.thing.CustomItemList;
 import tectech.thing.block.BlockGodforgeGlass;
 
-public class AssemblingLineRecipes implements Runnable {
+public final class AssemblingLineRecipes {
 
-    @Override
-    public void run() {
+    private AssemblingLineRecipes() {}
+
+    public static void load() {
 
         Fluid solderUEV = FluidRegistry.getFluid("molten.mutatedlivingsolder") != null
                 ? FluidRegistry.getFluid("molten.mutatedlivingsolder")
@@ -2045,7 +2046,7 @@ public class AssemblingLineRecipes implements Runnable {
         }
     }
 
-    public void runLate() {
+    public static void loadLate() {
 
         Fluid solderUEV = FluidRegistry.getFluid("molten.mutatedlivingsolder") != null
                 ? FluidRegistry.getFluid("molten.mutatedlivingsolder")

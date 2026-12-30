@@ -7,10 +7,11 @@ import static gregtech.api.util.GTRecipeBuilder.WILDCARD;
 
 import gregtech.api.util.GTModHandler;
 
-public class RecipeRemoval implements Runnable {
+public final class RecipeRemoval {
 
-    @Override
-    public void run() {
+    private RecipeRemoval() {}
+
+    public static void load() {
 
         if (IndustrialCraft2.isModLoaded()) {
             GTModHandler.removeRecipeByOutput(GTModHandler.getIC2Item("quantumHelmet", 1, WILDCARD));

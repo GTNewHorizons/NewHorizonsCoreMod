@@ -25,12 +25,11 @@ import gregtech.api.metatileentity.implementations.MTEBasicMachineWithRecipe;
 import gregtech.api.util.GTModHandler;
 import gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList;
 
-public class GT_Loader_Machines {
+public final class GT_Loader_Machines {
 
-    private Materials LuVMat2;
+    private GT_Loader_Machines() {}
 
-    public void run() {
-        LuVMat2 = Materials.get("Rhodium-PlatedPalladium");
+    public static void load() {
         registerAlloySmelter();
         registerMatterAmplifier();
         registerAssemblingMachine();
@@ -66,7 +65,7 @@ public class GT_Loader_Machines {
         recipes();
     }
 
-    public void recipes() {
+    private static void recipes() {
 
         Materials LuVMat2 = Materials.get("Rhodium-PlatedPalladium");
 
@@ -1107,7 +1106,7 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerAlloySmelter() {
+    private static void registerAlloySmelter() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.AlloySmelterLuV.get(1L),
@@ -1166,7 +1165,7 @@ public class GT_Loader_Machines {
                 12);
     }
 
-    private void registerMatterAmplifier() {
+    private static void registerMatterAmplifier() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.AmplifabricatorLuV.get(1L),
@@ -1218,7 +1217,7 @@ public class GT_Loader_Machines {
                 12);
     }
 
-    private void registerAssemblingMachine() {
+    private static void registerAssemblingMachine() {
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.AssemblingMachineLuV.get(1L),
                 new Object[] { "ACA", "VMV", "WCW", 'M', MTEBasicMachineWithRecipe.X.HULL, 'V',
@@ -1276,7 +1275,7 @@ public class GT_Loader_Machines {
                 12);
     }
 
-    private void registerAutoclave() {
+    private static void registerAutoclave() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.AutoclaveLuV.get(1L),
@@ -1342,7 +1341,7 @@ public class GT_Loader_Machines {
                 12);
     }
 
-    private void registerBendingMachine() {
+    private static void registerBendingMachine() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.BendingMachineLuV.get(1L),
@@ -1398,7 +1397,7 @@ public class GT_Loader_Machines {
                 12);
     }
 
-    private void registerCompressor() {
+    private static void registerCompressor() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.CompressorLuV.get(1L),
@@ -1450,7 +1449,7 @@ public class GT_Loader_Machines {
                 12);
     }
 
-    private void registerCuttingMachine() {
+    private static void registerCuttingMachine() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.CuttingMachineLuV.get(1L),
@@ -1514,7 +1513,7 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerDistillery() {
+    private static void registerDistillery() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.DistilleryLuV.get(1L),
@@ -1580,7 +1579,7 @@ public class GT_Loader_Machines {
                 12);
     }
 
-    private void registerElectricFurnace() {
+    private static void registerElectricFurnace() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.ElectricFurnaceLuV.get(1L),
@@ -1639,7 +1638,7 @@ public class GT_Loader_Machines {
                 12);
     }
 
-    private void registerElectrolyzer() {
+    private static void registerElectrolyzer() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.ElectrolyzerLuV.get(1L),
@@ -1705,7 +1704,7 @@ public class GT_Loader_Machines {
                 12);
     }
 
-    private void registerElectromagneticSeparator() {
+    private static void registerElectromagneticSeparator() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.ElectromagneticSeparatorLuV.get(1L),
@@ -1771,7 +1770,7 @@ public class GT_Loader_Machines {
                 12);
     }
 
-    private void registerExtractor() {
+    private static void registerExtractor() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.ExtractorLuV.get(1L),
@@ -1838,7 +1837,7 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerExtruder() {
+    private static void registerExtruder() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.ExtruderLuV.get(1L),
@@ -1898,7 +1897,7 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerFluidSolidifier() {
+    private static void registerFluidSolidifier() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.FluidSolidifierLuV.get(1L),
@@ -1958,7 +1957,7 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerFormingPress() {
+    private static void registerFormingPress() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.FormingPressLuV.get(1L),
@@ -2011,7 +2010,7 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerForgeHammer() {
+    private static void registerForgeHammer() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.ForgeHammerLuV.get(1L),
@@ -2071,7 +2070,7 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerLathe() {
+    private static void registerLathe() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.LatheLuV.get(1L),
@@ -2135,7 +2134,7 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerPrecisionLaserEngraver() {
+    private static void registerPrecisionLaserEngraver() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.PrecisionLaserEngraverLuV.get(1L),
@@ -2195,7 +2194,7 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerMacerator() {
+    private static void registerMacerator() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.MaceratorLuV.get(1L),
@@ -2252,7 +2251,7 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerMicrowave() {
+    private static void registerMicrowave() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.MicrowaveLuV.get(1L),
@@ -2313,7 +2312,8 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerOreWashingPlant() {
+    private static void registerOreWashingPlant() {
+        final Materials LuVMat2 = Materials.get("Rhodium-PlatedPalladium");
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.OreWashingPlantLuV.get(1L),
@@ -2373,7 +2373,7 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerPolarizer() {
+    private static void registerPolarizer() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.PolarizerLuV.get(1L),
@@ -2433,7 +2433,7 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerRecycler() {
+    private static void registerRecycler() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.RecyclerLuV.get(1L),
@@ -2493,7 +2493,7 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerSiftingMachine() {
+    private static void registerSiftingMachine() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.SiftingMachineLuV.get(1L),
@@ -2550,7 +2550,7 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerThermalCentrifuge() {
+    private static void registerThermalCentrifuge() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.ThermalCentrifugeLuV.get(1L),
@@ -2610,7 +2610,7 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerWiremill() {
+    private static void registerWiremill() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.WiremillLuV.get(1L),
@@ -2663,7 +2663,8 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerArcFurnace() {
+    private static void registerArcFurnace() {
+        final Materials LuVMat2 = Materials.get("Rhodium-PlatedPalladium");
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.ArcFurnaceLuV.get(1L),
@@ -2729,7 +2730,7 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerCentrifuge() {
+    private static void registerCentrifuge() {
 
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.CentrifugeLuV.get(1L),
@@ -2782,7 +2783,7 @@ public class GT_Loader_Machines {
 
     }
 
-    private void registerCanningMachine() {
+    private static void registerCanningMachine() {
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.CanningMachineLuV.get(1L),
                 new Object[] { "WPW", "CMC", "GGG", 'M', MTEBasicMachineWithRecipe.X.HULL, 'P',
@@ -2836,7 +2837,7 @@ public class GT_Loader_Machines {
                 12);
     }
 
-    private void registerChemicalBath() {
+    private static void registerChemicalBath() {
         GTModHandler.addMachineCraftingRecipe(
                 ItemList.ChemicalBathLuV.get(1L),
                 new Object[] { "VGW", "PGV", "CMC", 'M', MTEBasicMachineWithRecipe.X.HULL, 'P',
@@ -2894,7 +2895,7 @@ public class GT_Loader_Machines {
                 12);
     }
 
-    private void registerCircuitAssembler() {
+    private static void registerCircuitAssembler() {
         GTModHandler.addCraftingRecipe(
                 ItemList.CircuitAssemblerUHV.get(1L),
                 GTModHandler.RecipeBits.BITSD | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
@@ -2928,7 +2929,7 @@ public class GT_Loader_Machines {
                         GT_CustomLoader.AdvancedGTMaterials.UMV.getCable() });
     }
 
-    private void registerMachines2() {
+    private static void registerMachines2() {
 
         // ===================================================================================================
         // Electric Oven - nah - daaaah

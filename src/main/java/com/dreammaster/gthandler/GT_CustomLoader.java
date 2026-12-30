@@ -15,7 +15,9 @@ import gregtech.api.enums.OrePrefixes;
 /**
  * How to add new Stuff: Ask Namikon
  */
-public class GT_CustomLoader {
+public final class GT_CustomLoader {
+
+    private GT_CustomLoader() {}
 
     public enum AdvancedGTMaterials {
 
@@ -123,37 +125,22 @@ public class GT_CustomLoader {
         }
     }
 
-    /*
-     * Changed to static final for performance and clear design reasons. Since these Classes arent modified anymore,
-     * final is a good choice here. Final variables will help the compiler optimize the code statically, which may
-     * result in faster code.
-     */
-    private static final GT_Loader_Items ItemLoader = new GT_Loader_Items();
-    private static final GT_Loader_Machines MachineLoader = new GT_Loader_Machines();
-    private static final GT_Loader_Materials MaterialLoader = new GT_Loader_Materials();
-    private static final GT_Loader_Wires WireLoader = new GT_Loader_Wires();
-    private static final GT_MachineRecipeLoader MachineRecipeLoader = new GT_MachineRecipeLoader();
-    private static final GT_CraftingRecipeLoader CraftingRecipeLoader = new GT_CraftingRecipeLoader();
-    private static final GT_Loader_OreDictionary OreDictionary = new GT_Loader_OreDictionary();
-    private static final GT_Recipe_Remover Remover = new GT_Recipe_Remover();
-    private static final GT_Loader_Molds MoldLoader = new GT_Loader_Molds();
-
-    public void run() {
+    public static void load() {
         if (EnderIO.isModLoaded()) {
             FrankenskullFix.fixEnderIO();
         }
         if (BiomesOPlenty.isModLoaded()) {
             BlockHarvestToolFix.fixBOPHarvestTools();
         }
-        MaterialLoader.run();
-        WireLoader.run();
-        ItemLoader.run();
-        MachineLoader.run();
-        Remover.run();
-        OreDictionary.run();
-        MachineRecipeLoader.run();
-        CraftingRecipeLoader.run();
-        MoldLoader.run();
+        GT_Loader_Materials.load();
+        GT_Loader_Wires.load();
+        GT_Loader_Items.load();
+        GT_Loader_Machines.load();
+        GT_Recipe_Remover.load();
+        GT_Loader_OreDictionary.load();
+        GT_MachineRecipeLoader.load();
+        GT_CraftingRecipeLoader.load();
+        GT_Loader_Molds.load();
         MechanicalArmorRecipes.run();
     }
 }
