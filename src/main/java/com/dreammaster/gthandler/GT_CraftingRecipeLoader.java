@@ -79,7 +79,7 @@ import gtneioreplugin.plugin.block.ModBlocks;
 import gtneioreplugin.util.DimensionHelper;
 import ic2.core.Ic2Items;
 
-public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingRecipeLoader implements Runnable {
+public class GT_CraftingRecipeLoader implements Runnable {
 
     private static final MantleManualRecipeRegistry MANTLE = MantleManualRecipeRegistry.getInstance();
     private static final String aTextMachineBeta = "machine.beta";
