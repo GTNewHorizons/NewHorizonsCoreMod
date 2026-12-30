@@ -274,9 +274,6 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 "plateLapis",
                 BlockList.SteelBars.get(),
                 "plateLapis");
-        addShapelessRecipe(
-                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 10),
-                getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 10));
         addShapedRecipe(
                 getModItem(UtilitiesInExcess.ID, "transfer_upgrade", 1, 2),
                 "plateLapis",
