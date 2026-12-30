@@ -1249,8 +1249,8 @@ public class ScriptDraconicEvolution implements IScriptLoader {
                                     UtilitiesInExcess.ID,
                                     "multi_part_item",
                                     1,
-                                    2,
-                                    "{mat:\"tile.utilitiesinexcess:inverted_block\"}"))
+                                    3,
+                                    "{mat:\"utilitiesinexcess:inverted_block\"}"))
                     .fluidInputs(new FluidStack(FluidRegistry.getFluid("water"), 10000))
                     .itemOutputs(getModItem(DraconicEvolution.ID, "earth", 1, 0)).duration(6 * SECONDS).eut(200)
                     .addTo(assemblerRecipes);
