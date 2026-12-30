@@ -1,13 +1,9 @@
 package com.dreammaster.gthandler;
 
-import static gregtech.api.enums.Mods.*;
-
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 
 import com.dreammaster.item.NHItemList;
-import com.dreammaster.modfixes.biomesoplenty.BlockHarvestToolFix;
-import com.dreammaster.modfixes.enderIO.FrankenskullFix;
 
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.OrePrefixes;
@@ -125,22 +121,4 @@ public final class GT_CustomLoader {
         }
     }
 
-    public static void load() {
-        if (EnderIO.isModLoaded()) {
-            FrankenskullFix.fixEnderIO();
-        }
-        if (BiomesOPlenty.isModLoaded()) {
-            BlockHarvestToolFix.fixBOPHarvestTools();
-        }
-        GT_Loader_Materials.load();
-        GT_Loader_Wires.load();
-        GT_Loader_Items.load();
-        GT_Loader_Machines.load();
-        GT_Recipe_Remover.load();
-        GT_Loader_OreDictionary.load();
-        GT_MachineRecipeLoader.load();
-        GT_CraftingRecipeLoader.load();
-        GT_Loader_Molds.load();
-        MechanicalArmorRecipes.run();
-    }
 }

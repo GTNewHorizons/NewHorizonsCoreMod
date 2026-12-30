@@ -38,7 +38,16 @@ import com.dreammaster.config.CoreModConfig;
 import com.dreammaster.creativetab.ModTabList;
 import com.dreammaster.detrav.ScannerTools;
 import com.dreammaster.fluids.FluidList;
-import com.dreammaster.gthandler.GT_CustomLoader;
+import com.dreammaster.gthandler.GT_CraftingRecipeLoader;
+import com.dreammaster.gthandler.GT_Loader_Items;
+import com.dreammaster.gthandler.GT_Loader_Machines;
+import com.dreammaster.gthandler.GT_Loader_Materials;
+import com.dreammaster.gthandler.GT_Loader_Molds;
+import com.dreammaster.gthandler.GT_Loader_OreDictionary;
+import com.dreammaster.gthandler.GT_Loader_Wires;
+import com.dreammaster.gthandler.GT_MachineRecipeLoader;
+import com.dreammaster.gthandler.GT_Recipe_Remover;
+import com.dreammaster.gthandler.MechanicalArmorRecipes;
 import com.dreammaster.gthandler.recipes.AssemblingLineRecipes;
 import com.dreammaster.gthandler.recipes.BECRecipes;
 import com.dreammaster.gthandler.recipes.CircuitAssemblyLineRecipes;
@@ -58,6 +67,8 @@ import com.dreammaster.modctt.CustomToolTipsHandler;
 import com.dreammaster.modcustomdrops.CustomDropsHandler;
 import com.dreammaster.modcustomfuels.CustomFuelsHandler;
 import com.dreammaster.modfixes.ModFixesMaster;
+import com.dreammaster.modfixes.biomesoplenty.BlockHarvestToolFix;
+import com.dreammaster.modfixes.enderIO.FrankenskullFix;
 import com.dreammaster.modfixes.minetweaker.MinetweakerFurnaceFix;
 import com.dreammaster.modfixes.oilgen.OilGeneratorFix;
 import com.dreammaster.modhazardousitems.HazardousItemsHandler;
@@ -360,7 +371,22 @@ public class MainRegistry {
             Module_CustomDrops.LoadConfig();
         }
 
-        GT_CustomLoader.load();
+        if (EnderIO.isModLoaded()) {
+            FrankenskullFix.fixEnderIO();
+        }
+        if (BiomesOPlenty.isModLoaded()) {
+            BlockHarvestToolFix.fixBOPHarvestTools();
+        }
+        GT_Loader_Materials.load();
+        GT_Loader_Wires.load();
+        GT_Loader_Items.load();
+        GT_Loader_Machines.load();
+        GT_Recipe_Remover.load();
+        GT_Loader_OreDictionary.load();
+        GT_MachineRecipeLoader.load();
+        GT_CraftingRecipeLoader.load();
+        GT_Loader_Molds.load();
+        MechanicalArmorRecipes.run();
 
         registerModFixes();
 
