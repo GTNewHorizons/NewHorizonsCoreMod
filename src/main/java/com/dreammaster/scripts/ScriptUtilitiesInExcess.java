@@ -528,7 +528,7 @@ public class ScriptUtilitiesInExcess implements IScriptLoader {
                 "blockWool");
         // Rain Muffler
         addShapedRecipe(
-                getModItem(UtilitiesInExcess.ID, "rain_muffler", 1, 1),
+                getModItem(UtilitiesInExcess.ID, "rain_muffler", 1, 0),
                 "blockWool",
                 getModItem(UtilitiesInExcess.ID, "sound_muffler", 1, 0),
                 "blockWool",
