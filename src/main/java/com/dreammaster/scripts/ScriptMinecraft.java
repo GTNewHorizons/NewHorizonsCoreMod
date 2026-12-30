@@ -1001,7 +1001,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeWhite",
                 "blockWool",
                 "blockWool",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "blockWool");
         addShapelessRecipe(getModItem(Minecraft.ID, "wool", 1, 0), "blockWool", "dyeWhite");
         addShapedRecipe(
@@ -1035,7 +1035,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeOrange",
                 "blockWool",
                 "blockWool",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "blockWool");
         addShapelessRecipe(getModItem(Minecraft.ID, "wool", 1, 1), "blockWool", "dyeOrange");
         addShapedRecipe(
@@ -1047,7 +1047,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeMagenta",
                 "blockWool",
                 "blockWool",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "blockWool");
         addShapelessRecipe(getModItem(Minecraft.ID, "wool", 1, 2), "blockWool", "dyeMagenta");
         addShapedRecipe(
@@ -1059,7 +1059,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeLightBlue",
                 "blockWool",
                 "blockWool",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "blockWool");
         addShapelessRecipe(getModItem(Minecraft.ID, "wool", 1, 3), "blockWool", "dyeLightBlue");
         addShapedRecipe(
@@ -1071,7 +1071,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeYellow",
                 "blockWool",
                 "blockWool",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "blockWool");
         addShapelessRecipe(getModItem(Minecraft.ID, "wool", 1, 4), "blockWool", "dyeYellow");
         addShapedRecipe(
@@ -1083,7 +1083,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeLime",
                 "blockWool",
                 "blockWool",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "blockWool");
         addShapelessRecipe(getModItem(Minecraft.ID, "wool", 1, 5), "blockWool", "dyeLime");
         addShapedRecipe(
@@ -1095,7 +1095,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyePink",
                 "blockWool",
                 "blockWool",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "blockWool");
         addShapelessRecipe(getModItem(Minecraft.ID, "wool", 1, 6), "blockWool", "dyePink");
         addShapedRecipe(
@@ -1107,7 +1107,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeGray",
                 "blockWool",
                 "blockWool",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "blockWool");
         addShapelessRecipe(getModItem(Minecraft.ID, "wool", 1, 7), "blockWool", "dyeGray");
         addShapedRecipe(
@@ -1119,7 +1119,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeLightGray",
                 "blockWool",
                 "blockWool",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "blockWool");
         addShapelessRecipe(getModItem(Minecraft.ID, "wool", 1, 8), "blockWool", "dyeLightGray");
         addShapedRecipe(
@@ -1131,7 +1131,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeCyan",
                 "blockWool",
                 "blockWool",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "blockWool");
         addShapelessRecipe(getModItem(Minecraft.ID, "wool", 1, 9), "blockWool", "dyeCyan");
         addShapedRecipe(
@@ -1143,7 +1143,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyePurple",
                 "blockWool",
                 "blockWool",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "blockWool");
         addShapelessRecipe(getModItem(Minecraft.ID, "wool", 1, 10), "blockWool", "dyePurple");
         addShapedRecipe(
@@ -1155,7 +1155,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeBlue",
                 "blockWool",
                 "blockWool",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "blockWool");
         addShapelessRecipe(getModItem(Minecraft.ID, "wool", 1, 11), "blockWool", "dyeBlue");
         addShapedRecipe(
@@ -1167,7 +1167,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeBrown",
                 "blockWool",
                 "blockWool",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "blockWool");
         addShapelessRecipe(getModItem(Minecraft.ID, "wool", 1, 12), "blockWool", "dyeBrown");
         addShapedRecipe(
@@ -1179,7 +1179,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeGreen",
                 "blockWool",
                 "blockWool",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "blockWool");
         addShapelessRecipe(getModItem(Minecraft.ID, "wool", 1, 13), "blockWool", "dyeGreen");
         addShapedRecipe(
@@ -1191,7 +1191,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeRed",
                 "blockWool",
                 "blockWool",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "blockWool");
         addShapelessRecipe(getModItem(Minecraft.ID, "wool", 1, 14), "blockWool", "dyeRed");
         addShapedRecipe(
@@ -1203,7 +1203,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeBlack",
                 "blockWool",
                 "blockWool",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "blockWool");
         addShapelessRecipe(getModItem(Minecraft.ID, "wool", 1, 15), "blockWool", "dyeBlack");
         addShapedRecipe(
@@ -1215,7 +1215,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeWhite",
                 "glass",
                 "glass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "glass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass", 1, 0), "glass", "dyeWhite");
         addShapedRecipe(
@@ -1227,7 +1227,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeOrange",
                 "glass",
                 "glass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "glass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass", 1, 1), "glass", "dyeOrange");
         addShapedRecipe(
@@ -1239,7 +1239,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeMagenta",
                 "glass",
                 "glass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "glass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass", 1, 2), "glass", "dyeMagenta");
         addShapedRecipe(
@@ -1251,7 +1251,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeLightBlue",
                 "glass",
                 "glass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "glass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass", 1, 3), "glass", "dyeLightBlue");
         addShapedRecipe(
@@ -1263,7 +1263,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeYellow",
                 "glass",
                 "glass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "glass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass", 1, 4), "glass", "dyeYellow");
         addShapedRecipe(
@@ -1275,7 +1275,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeLime",
                 "glass",
                 "glass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "glass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass", 1, 5), "glass", "dyeLime");
         addShapedRecipe(
@@ -1287,7 +1287,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyePink",
                 "glass",
                 "glass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "glass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass", 1, 6), "glass", "dyePink");
         addShapedRecipe(
@@ -1299,7 +1299,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeGray",
                 "glass",
                 "glass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "glass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass", 1, 7), "glass", "dyeGray");
         addShapedRecipe(
@@ -1311,7 +1311,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeLightGray",
                 "glass",
                 "glass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "glass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass", 1, 8), "glass", "dyeLightGray");
         addShapedRecipe(
@@ -1323,7 +1323,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeCyan",
                 "glass",
                 "glass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "glass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass", 1, 9), "glass", "dyeCyan");
         addShapedRecipe(
@@ -1335,7 +1335,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyePurple",
                 "glass",
                 "glass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "glass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass", 1, 10), "glass", "dyePurple");
         addShapedRecipe(
@@ -1347,7 +1347,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeBlue",
                 "glass",
                 "glass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "glass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass", 1, 11), "glass", "dyeBlue");
         addShapedRecipe(
@@ -1359,7 +1359,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeBrown",
                 "glass",
                 "glass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "glass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass", 1, 12), "glass", "dyeBrown");
         addShapedRecipe(
@@ -1371,7 +1371,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeGreen",
                 "glass",
                 "glass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "glass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass", 1, 13), "glass", "dyeGreen");
         addShapedRecipe(
@@ -1383,7 +1383,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeRed",
                 "glass",
                 "glass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "glass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass", 1, 14), "glass", "dyeRed");
         addShapedRecipe(
@@ -1395,7 +1395,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeBlack",
                 "glass",
                 "glass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "glass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass", 1, 15), "glass", "dyeBlack");
         addShapedRecipe(
@@ -1407,7 +1407,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeWhite",
                 "paneGlass",
                 "paneGlass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "paneGlass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass_pane", 1, 0), "paneGlass", "dyeWhite");
         addShapedRecipe(
@@ -1419,7 +1419,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeOrange",
                 "paneGlass",
                 "paneGlass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "paneGlass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass_pane", 1, 1), "paneGlass", "dyeOrange");
         addShapedRecipe(
@@ -1431,7 +1431,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeMagenta",
                 "paneGlass",
                 "paneGlass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "paneGlass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass_pane", 1, 2), "paneGlass", "dyeMagenta");
         addShapedRecipe(
@@ -1443,7 +1443,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeLightBlue",
                 "paneGlass",
                 "paneGlass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "paneGlass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass_pane", 1, 3), "paneGlass", "dyeLightBlue");
         addShapedRecipe(
@@ -1455,7 +1455,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeYellow",
                 "paneGlass",
                 "paneGlass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "paneGlass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass_pane", 1, 4), "paneGlass", "dyeYellow");
         addShapedRecipe(
@@ -1467,7 +1467,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeLime",
                 "paneGlass",
                 "paneGlass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "paneGlass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass_pane", 1, 5), "paneGlass", "dyeLime");
         addShapedRecipe(
@@ -1479,7 +1479,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyePink",
                 "paneGlass",
                 "paneGlass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "paneGlass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass_pane", 1, 6), "paneGlass", "dyePink");
         addShapedRecipe(
@@ -1491,7 +1491,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeGray",
                 "paneGlass",
                 "paneGlass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "paneGlass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass_pane", 1, 7), "paneGlass", "dyeGray");
         addShapedRecipe(
@@ -1503,7 +1503,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeLightGray",
                 "paneGlass",
                 "paneGlass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "paneGlass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass_pane", 1, 8), "paneGlass", "dyeLightGray");
         addShapedRecipe(
@@ -1515,7 +1515,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeCyan",
                 "paneGlass",
                 "paneGlass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "paneGlass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass_pane", 1, 9), "paneGlass", "dyeCyan");
         addShapedRecipe(
@@ -1527,7 +1527,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyePurple",
                 "paneGlass",
                 "paneGlass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "paneGlass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass_pane", 1, 10), "paneGlass", "dyePurple");
         addShapedRecipe(
@@ -1539,7 +1539,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeBlue",
                 "paneGlass",
                 "paneGlass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "paneGlass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass_pane", 1, 11), "paneGlass", "dyeBlue");
         addShapedRecipe(
@@ -1551,7 +1551,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeBrown",
                 "paneGlass",
                 "paneGlass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "paneGlass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass_pane", 1, 12), "paneGlass", "dyeBrown");
         addShapedRecipe(
@@ -1563,7 +1563,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeGreen",
                 "paneGlass",
                 "paneGlass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "paneGlass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass_pane", 1, 13), "paneGlass", "dyeGreen");
         addShapedRecipe(
@@ -1575,7 +1575,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeRed",
                 "paneGlass",
                 "paneGlass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "paneGlass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass_pane", 1, 14), "paneGlass", "dyeRed");
         addShapedRecipe(
@@ -1587,7 +1587,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeBlack",
                 "paneGlass",
                 "paneGlass",
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 "paneGlass");
         addShapelessRecipe(getModItem(Minecraft.ID, "stained_glass_pane", 1, 15), "paneGlass", "dyeBlack");
         addShapedRecipe(
@@ -1616,7 +1616,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeOrange",
                 getModItem(Minecraft.ID, "carpet", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "carpet", 1, 1),
@@ -1648,7 +1648,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeMagenta",
                 getModItem(Minecraft.ID, "carpet", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "carpet", 1, 2),
@@ -1680,7 +1680,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeLightBlue",
                 getModItem(Minecraft.ID, "carpet", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "carpet", 1, 3),
@@ -1712,7 +1712,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeYellow",
                 getModItem(Minecraft.ID, "carpet", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "carpet", 1, 4),
@@ -1744,7 +1744,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeLime",
                 getModItem(Minecraft.ID, "carpet", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "carpet", 1, 5),
@@ -1776,7 +1776,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyePink",
                 getModItem(Minecraft.ID, "carpet", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "carpet", 1, 6),
@@ -1808,7 +1808,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeGray",
                 getModItem(Minecraft.ID, "carpet", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "carpet", 1, 7),
@@ -1840,7 +1840,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeLightGray",
                 getModItem(Minecraft.ID, "carpet", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "carpet", 1, 8),
@@ -1872,7 +1872,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeCyan",
                 getModItem(Minecraft.ID, "carpet", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "carpet", 1, 9),
@@ -1904,7 +1904,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyePurple",
                 getModItem(Minecraft.ID, "carpet", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "carpet", 1, 10),
@@ -1936,7 +1936,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeBlue",
                 getModItem(Minecraft.ID, "carpet", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "carpet", 1, 11),
@@ -1968,7 +1968,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeBrown",
                 getModItem(Minecraft.ID, "carpet", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "carpet", 1, 12),
@@ -2000,7 +2000,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeGreen",
                 getModItem(Minecraft.ID, "carpet", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "carpet", 1, 13),
@@ -2032,7 +2032,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeRed",
                 getModItem(Minecraft.ID, "carpet", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "carpet", 1, 14),
@@ -2064,7 +2064,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeBlack",
                 getModItem(Minecraft.ID, "carpet", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "carpet", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "carpet", 1, 15),
@@ -2096,7 +2096,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeWhite",
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "stained_hardened_clay", 1, 0),
@@ -2111,7 +2111,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeOrange",
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "stained_hardened_clay", 1, 1),
@@ -2126,7 +2126,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeMagenta",
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "stained_hardened_clay", 1, 2),
@@ -2141,7 +2141,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeLightBlue",
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "stained_hardened_clay", 1, 3),
@@ -2156,7 +2156,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeYellow",
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "stained_hardened_clay", 1, 4),
@@ -2171,7 +2171,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeLime",
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "stained_hardened_clay", 1, 5),
@@ -2186,7 +2186,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyePink",
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "stained_hardened_clay", 1, 6),
@@ -2201,7 +2201,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeGray",
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "stained_hardened_clay", 1, 7),
@@ -2216,7 +2216,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeLightGray",
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "stained_hardened_clay", 1, 8),
@@ -2231,7 +2231,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeCyan",
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "stained_hardened_clay", 1, 9),
@@ -2246,7 +2246,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyePurple",
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "stained_hardened_clay", 1, 10),
@@ -2261,7 +2261,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeBlue",
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "stained_hardened_clay", 1, 11),
@@ -2276,7 +2276,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeBrown",
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "stained_hardened_clay", 1, 12),
@@ -2291,7 +2291,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeGreen",
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "stained_hardened_clay", 1, 13),
@@ -2306,7 +2306,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeRed",
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "stained_hardened_clay", 1, 14),
@@ -2321,7 +2321,7 @@ public class ScriptMinecraft implements IScriptLoader {
                 "dyeBlack",
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0),
-                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, OreDictionary.WILDCARD_VALUE),
+                getModItem(UtilitiesInExcess.ID, "paint_roller", 1, 0),
                 getModItem(Minecraft.ID, "hardened_clay", 1, 0));
         addShapelessRecipe(
                 getModItem(Minecraft.ID, "stained_hardened_clay", 1, 15),
