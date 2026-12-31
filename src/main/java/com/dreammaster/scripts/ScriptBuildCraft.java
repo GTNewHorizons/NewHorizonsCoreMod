@@ -278,39 +278,6 @@ public class ScriptBuildCraft implements IScriptLoader {
                 ItemList.Electric_Motor_MV.get(1L),
                 "gearGtSmallAluminium");
         addShapedRecipe(
-                getModItem(BuildCraftBuilders.ID, "builderBlock", 1, 0),
-                ItemList.Robot_Arm_HV.get(1L),
-                "crystalRedstone",
-                ItemList.Robot_Arm_HV.get(1L),
-                "circuitAdvanced",
-                ItemList.Hull_HV.get(1L),
-                "circuitAdvanced",
-                "gearGtSmallStainlessSteel",
-                ItemList.Electric_Motor_HV.get(1L),
-                "gearGtSmallStainlessSteel");
-        addShapedRecipe(
-                getModItem(BuildCraftBuilders.ID, "architectBlock", 1, 0),
-                ItemList.Robot_Arm_HV.get(1L),
-                getModItem(BuildCraftBuilders.ID, "templateItem", 1, 0),
-                ItemList.Robot_Arm_HV.get(1L),
-                "circuitAdvanced",
-                ItemList.Hull_HV.get(1L),
-                "circuitAdvanced",
-                "gearGtDiamond",
-                ItemList.Electric_Motor_HV.get(1L),
-                "gearGtDiamond");
-        addShapedRecipe(
-                getModItem(BuildCraftBuilders.ID, "libraryBlock", 1, 0),
-                "itemCasingStainlessSteel",
-                "crystalRedstone",
-                "itemCasingStainlessSteel",
-                "circuitData",
-                NHItemList.Display.get(),
-                "circuitData",
-                "itemCasingStainlessSteel",
-                "plateSteel",
-                "itemCasingStainlessSteel");
-        addShapedRecipe(
                 getModItem(BuildCraftFactory.ID, "floodGateBlock", 1, 0),
                 "itemCasingSteel",
                 ItemList.Electric_Pump_LV.get(1L),
@@ -447,11 +414,6 @@ public class ScriptBuildCraft implements IScriptLoader {
                         getModItem(ProjectRedCore.ID, "projectred.core.part", 1, 24))
                 .itemOutputs(getModItem(BuildCraftCore.ID, "pathMarkerBlock", 1, 0)).duration(5 * SECONDS)
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(getModItem(Minecraft.ID, "paper", 1, 0), getModItem(Minecraft.ID, "redstone", 1, 0))
-                .itemOutputs(getModItem(BuildCraftBuilders.ID, "templateItem", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("squidink", 144)).duration(5 * SECONDS).eut(TierEU.RECIPE_LV)
-                .addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(getModItem(Minecraft.ID, "paper", 1, 0), getModItem(Minecraft.ID, "redstone", 1, 0))
                 .itemOutputs(getModItem(BuildCraftBuilders.ID, "blueprintItem", 1, 0))
