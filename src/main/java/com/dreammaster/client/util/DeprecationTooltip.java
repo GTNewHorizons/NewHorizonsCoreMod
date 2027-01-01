@@ -1,5 +1,11 @@
 package com.dreammaster.client.util;
 
+import static gregtech.api.enums.Mods.BuildCraftBuilders;
+import static gregtech.api.enums.Mods.BuildCraftCompat;
+import static gregtech.api.enums.Mods.BuildCraftFactory;
+import static gregtech.api.enums.Mods.BuildCraftRobotics;
+import static gregtech.api.enums.Mods.BuildCraftSilicon;
+import static gregtech.api.enums.Mods.BuildCraftTransport;
 import static gregtech.api.enums.Mods.ElectroMagicTools;
 import static gregtech.api.enums.Mods.GraviSuite;
 import static gregtech.api.enums.Mods.GraviSuiteNEO;
@@ -65,6 +71,65 @@ public final class DeprecationTooltip {
         addItem(ElectroMagicTools, "QuantumGogglesRevealing", USE_MECHANICAL_ARMOR);
         addItem(ElectroMagicTools, "NanoBootsTraveller", USE_MECHANICAL_ARMOR);
         addItem(ElectroMagicTools, "QuantumBootsTraveller", USE_MECHANICAL_ARMOR);
+        addItem(BuildCraftBuilders, "fillerBlock", REMOVED);
+        addItem(BuildCraftBuilders, "builderBlock", REMOVED);
+        addItem(BuildCraftBuilders, "architectBlock", REMOVED);
+        addItem(BuildCraftBuilders, "libraryBlock", REMOVED);
+        addItem(BuildCraftFactory, "autoWorkbenchBlock", REMOVED);
+        addItem(BuildCraftFactory, "floodGateBlock", REMOVED);
+        addItem(BuildCraftRobotics, "zonePlan", REMOVED);
+        addItem(BuildCraftRobotics, "requester", REMOVED);
+        addItem(BuildCraftRobotics, "robot", REMOVED);
+        addItem(BuildCraftRobotics, "robotStation", REMOVED);
+        addItem(BuildCraftSilicon, "laserTableBlock", REMOVED); // Assembly, Integration, and the other tables
+        addItem(BuildCraftTransport, "pipeFacade", REMOVED);
+        addItem(BuildCraftTransport, "pipeGate", REMOVED);
+        addItem(BuildCraftTransport, "pipeWire", REMOVED);
+        addItem(BuildCraftTransport, "pipePlug", REMOVED);
+        addItem(BuildCraftTransport, "pipeLens", REMOVED);
+        addItem(BuildCraftTransport, "pipePowerAdapter", REMOVED);
+        addItem(BuildCraftTransport, "pipeWaterproof", REMOVED);
+        addItem(BuildCraftTransport, "gateCopier", REMOVED);
+        addItem(BuildCraftTransport, "filteredBufferBlock", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipeitemswood", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipeitemsemerald", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipeitemscobblestone", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipeitemsstone", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipeitemsquartz", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipeitemsiron", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipeitemsgold", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipeitemsdiamond", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipeitemsobsidian", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipeitemslapis", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipeitemsdaizuli", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipeitemssandstone", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipeitemsvoid", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipeitemsemzuli", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipeitemsstripes", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipeitemsclay", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipefluidswood", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipefluidscobblestone", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipefluidsstone", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipefluidsquartz", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipefluidsiron", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipefluidsgold", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipefluidsemerald", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipefluidsdiamond", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipefluidssandstone", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipefluidsvoid", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipefluidsclay", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipefluidsobsidian", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipepowerwood", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipepowercobblestone", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipepowerstone", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipepowerquartz", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipepoweriron", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipepowergold", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipepowerdiamond", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipepoweremerald", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipepowersandstone", REMOVED);
+        addItem(BuildCraftTransport, "item.buildcraftPipe.pipestructurecobblestone", REMOVED);
+        addItem(BuildCraftCompat, "item.buildcraftPipe.pipeitemspropolis", REMOVED);
     }
 
     @SubscribeEvent
