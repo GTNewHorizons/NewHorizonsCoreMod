@@ -28,10 +28,11 @@ import gtPlusPlus.core.material.MaterialsAlloy;
 import gtPlusPlus.core.material.MaterialsElements;
 import gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList;
 
-public class DTPFRecipes implements Runnable {
+public final class DTPFRecipes {
 
-    @Override
-    public void run() {
+    private DTPFRecipes() {}
+
+    public static void load() {
         // Dimensionally transcendent plasma forge recipes.
         // Ordered so that recipes using higher tier catalysts are prioritized.
 

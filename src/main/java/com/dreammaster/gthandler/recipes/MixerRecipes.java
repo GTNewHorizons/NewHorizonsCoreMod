@@ -45,10 +45,11 @@ import gregtech.api.util.GTOreDictUnificator;
 import gtPlusPlus.core.fluids.GTPPFluids;
 import gtPlusPlus.core.material.MaterialsElements;
 
-public class MixerRecipes implements Runnable {
+public final class MixerRecipes {
 
-    @Override
-    public void run() {
+    private MixerRecipes() {}
+
+    public static void load() {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.dust, Materials.CallistoIce, 1L),

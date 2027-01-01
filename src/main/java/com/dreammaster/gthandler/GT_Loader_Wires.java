@@ -7,13 +7,15 @@ import gregtech.api.metatileentity.implementations.MTECable;
 import gregtech.api.util.GTLanguageManager;
 import gregtech.api.util.GTOreDictUnificator;
 
-public class GT_Loader_Wires {
+public final class GT_Loader_Wires {
 
-    public void run() {
+    private GT_Loader_Wires() {}
+
+    public static void load() {
         registerWires();
     }
 
-    private void registerWires() {
+    private static void registerWires() {
 
         // Take a look in gt5u MetaTileEntityIDs for free spaces
 

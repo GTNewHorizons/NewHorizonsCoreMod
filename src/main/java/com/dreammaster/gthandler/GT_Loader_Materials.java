@@ -5,13 +5,15 @@ import gregtech.api.enums.OrePrefixes;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 
-public class GT_Loader_Materials {
+public final class GT_Loader_Materials {
 
-    public void run() {
+    private GT_Loader_Materials() {}
+
+    public static void load() {
         registerMaterialRecipes();
     }
 
-    private void registerMaterialRecipes() {
+    private static void registerMaterialRecipes() {
         GTModHandler.addShapelessCraftingRecipe(
                 GTOreDictUnificator.get(OrePrefixes.dust, Materials.Alumite, 3),
                 GTModHandler.RecipeBits.NOT_REMOVABLE,

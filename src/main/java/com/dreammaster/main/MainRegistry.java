@@ -23,6 +23,7 @@ import com.dreammaster.TwilightForest.TF_Loot_Chests;
 import com.dreammaster.TwilightForest.TwilightForestMajorFeatureOverride;
 import com.dreammaster.amazingtrophies.AchievementHandler;
 import com.dreammaster.bartworksHandler.BW_RadHatchMaterial;
+import com.dreammaster.bartworksHandler.BW_Recipe_Loader;
 import com.dreammaster.bartworksHandler.BacteriaRegistry;
 import com.dreammaster.bartworksHandler.BioItemLoader;
 import com.dreammaster.berriespp.BPPConverter;
@@ -37,7 +38,16 @@ import com.dreammaster.config.CoreModConfig;
 import com.dreammaster.creativetab.ModTabList;
 import com.dreammaster.detrav.ScannerTools;
 import com.dreammaster.fluids.FluidList;
-import com.dreammaster.gthandler.GT_CustomLoader;
+import com.dreammaster.gthandler.GT_CraftingRecipeLoader;
+import com.dreammaster.gthandler.GT_Loader_Items;
+import com.dreammaster.gthandler.GT_Loader_Machines;
+import com.dreammaster.gthandler.GT_Loader_Materials;
+import com.dreammaster.gthandler.GT_Loader_Molds;
+import com.dreammaster.gthandler.GT_Loader_OreDictionary;
+import com.dreammaster.gthandler.GT_Loader_Wires;
+import com.dreammaster.gthandler.GT_MachineRecipeLoader;
+import com.dreammaster.gthandler.GT_Recipe_Remover;
+import com.dreammaster.gthandler.MechanicalArmorRecipes;
 import com.dreammaster.gthandler.recipes.AssemblingLineRecipes;
 import com.dreammaster.gthandler.recipes.BECRecipes;
 import com.dreammaster.gthandler.recipes.CircuitAssemblyLineRecipes;
@@ -57,6 +67,8 @@ import com.dreammaster.modctt.CustomToolTipsHandler;
 import com.dreammaster.modcustomdrops.CustomDropsHandler;
 import com.dreammaster.modcustomfuels.CustomFuelsHandler;
 import com.dreammaster.modfixes.ModFixesMaster;
+import com.dreammaster.modfixes.biomesoplenty.BlockHarvestToolFix;
+import com.dreammaster.modfixes.enderIO.FrankenskullFix;
 import com.dreammaster.modfixes.minetweaker.MinetweakerFurnaceFix;
 import com.dreammaster.modfixes.oilgen.OilGeneratorFix;
 import com.dreammaster.modhazardousitems.HazardousItemsHandler;
@@ -130,11 +142,9 @@ public class MainRegistry {
     public static CustomToolTipsHandler Module_CustomToolTips;
     public static CustomFuelsHandler Module_CustomFuels;
     public static CustomDropsHandler Module_CustomDrops;
-    public static GT_CustomLoader GTCustomLoader;
     public static SimpleNetworkWrapper dispatcher;
     public static Random Rnd;
     public static final Logger LOGGER = LogManager.getLogger(Refstrings.MODID);
-    private static BacteriaRegistry BacteriaRegistry;
     private static boolean handleAchievements;
 
     /**
@@ -154,8 +164,8 @@ public class MainRegistry {
     public MainRegistry() {
         if (DetravScannerMod.isModLoaded()) GregTechAPI.sAfterGTPreload.add(ScannerTools::new);
 
-        GregTechAPI.sAfterGTPostload.add(new CircuitAssemblyLineRecipes());
-        GregTechAPI.sGTCompleteLoad.add(new SpaceAssemblerRecipes());
+        GregTechAPI.sAfterGTPostload.add(CircuitAssemblyLineRecipes::load);
+        GregTechAPI.sGTCompleteLoad.add(SpaceAssemblerRecipes::load);
     }
 
     @Mod.EventHandler
@@ -236,8 +246,6 @@ public class MainRegistry {
 
         LOGGER.debug("LOAD Register Fluids");
         FluidManager.RegisterItems(TabManager);
-
-        BacteriaRegistry = new BacteriaRegistry();
 
         if (Witchery.isModLoaded()) {
             new WitcheryPlugin();
@@ -363,8 +371,22 @@ public class MainRegistry {
             Module_CustomDrops.LoadConfig();
         }
 
-        GTCustomLoader = new GT_CustomLoader();
-        GTCustomLoader.run();
+        if (EnderIO.isModLoaded()) {
+            FrankenskullFix.fixEnderIO();
+        }
+        if (BiomesOPlenty.isModLoaded()) {
+            BlockHarvestToolFix.fixBOPHarvestTools();
+        }
+        GT_Loader_Materials.load();
+        GT_Loader_Wires.load();
+        GT_Loader_Items.load();
+        GT_Loader_Machines.load();
+        GT_Recipe_Remover.load();
+        GT_Loader_OreDictionary.load();
+        GT_MachineRecipeLoader.load();
+        GT_CraftingRecipeLoader.load();
+        GT_Loader_Molds.load();
+        MechanicalArmorRecipes.run();
 
         registerModFixes();
 
@@ -374,7 +396,8 @@ public class MainRegistry {
         ModFixesMaster.enableModFixes();
 
         LOGGER.debug("Add Bacteria Stuff to BartWorks");
-        BacteriaRegistry.runAllPostinit();
+        BacteriaRegistry.load();
+        BW_Recipe_Loader.load();
 
         LOGGER.debug("Nerf Platinum Metal Cauldron Cleaning");
         MetaGeneratedItem01
@@ -405,9 +428,9 @@ public class MainRegistry {
     public void CompleteLoad(FMLLoadCompleteEvent event) {
         RecipeRemover.run();
         ScriptLoader.run();
-        new DTPFRecipes().run();
-        new AssemblingLineRecipes().runLate();
-        new BECRecipes().runLate();
+        DTPFRecipes.load();
+        AssemblingLineRecipes.loadLate();
+        BECRecipes.loadLate();
 
         BW_RadHatchMaterial.runRadHatchAdder();
 

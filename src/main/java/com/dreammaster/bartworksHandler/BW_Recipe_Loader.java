@@ -21,10 +21,11 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTRecipeConstants;
 import gregtech.api.util.recipe.Scanning;
 
-public class BW_Recipe_Loader implements Runnable {
+public final class BW_Recipe_Loader {
 
-    @Override
-    public void run() {
+    private BW_Recipe_Loader() {}
+
+    public static void load() {
         GTValues.RA.stdBuilder().itemInputs(NHItemList.HeavyDutyAlloyIngotT4.get())
                 .itemOutputs(NHItemList.HeavyDutyPlateTier4.get(), Ruridit.get(dustTiny, 4))
                 .metadata(GTRecipeConstants.ADDITIVE_AMOUNT, 32).duration(1 * SECONDS).eut(TierEU.RECIPE_LV)

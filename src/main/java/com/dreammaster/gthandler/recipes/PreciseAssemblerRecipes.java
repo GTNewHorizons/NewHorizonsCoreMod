@@ -15,10 +15,11 @@ import gregtech.api.enums.TierEU;
 import gtPlusPlus.core.material.MaterialsElements;
 import gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList;
 
-public class PreciseAssemblerRecipes implements Runnable {
+public final class PreciseAssemblerRecipes {
 
-    @Override
-    public void run() {
+    private PreciseAssemblerRecipes() {}
+
+    public static void load() {
 
         if (TwilightForest.isModLoaded() && GalacticraftAmunRa.isModLoaded()) {
             GTValues.RA.stdBuilder()

@@ -9,10 +9,11 @@ import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTOreDictUnificator;
 
-public class SifterRecipes implements Runnable {
+public final class SifterRecipes {
 
-    @Override
-    public void run() {
+    private SifterRecipes() {}
+
+    public static void load() {
         GTValues.RA.stdBuilder()
                 .itemInputs(GTOreDictUnificator.get(OrePrefixes.crushedPurified, Materials.Cinnabar, 1L))
                 .itemOutputs(

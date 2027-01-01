@@ -28,10 +28,11 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.objects.OreDictItemStack;
 import gregtech.api.util.GTOreDictUnificator;
 
-public class BlastFurnaceRecipes implements Runnable {
+public final class BlastFurnaceRecipes {
 
-    @Override
-    public void run() {
+    private BlastFurnaceRecipes() {}
+
+    public static void load() {
 
         GTValues.RA.stdBuilder().itemInputs(NHItemList.UncookedSlush.get()).circuit(1)
                 .itemOutputs(NHItemList.GlowingMarshmallow.get()).duration(2 * MINUTES + 50 * SECONDS)

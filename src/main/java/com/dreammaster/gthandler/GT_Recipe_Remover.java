@@ -24,12 +24,14 @@ import net.minecraft.item.ItemStack;
 import gregtech.api.enums.ItemList;
 import gregtech.api.util.GTModHandler;
 
-public class GT_Recipe_Remover implements Runnable {
+public final class GT_Recipe_Remover {
+
+    private GT_Recipe_Remover() {}
 
     private static final String aTextMachineBeta = "machine.beta";
     private static final String aTextMachineAlpha = "machine.alpha";
 
-    public void run() {
+    public static void load() {
 
         // Vanilla
         GTModHandler.removeRecipeByOutputDelayed(new ItemStack(Blocks.iron_bars, 1, wildcard), true, false, true);

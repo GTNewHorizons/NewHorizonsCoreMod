@@ -15,10 +15,11 @@ import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTOreDictUnificator;
 
-public class VacuumFreezerRecipes implements Runnable {
+public final class VacuumFreezerRecipes {
 
-    @Override
-    public void run() {
+    private VacuumFreezerRecipes() {}
+
+    public static void load() {
 
         GTValues.RA.stdBuilder().itemInputs(NHItemList.GlowingMarshmallow.get())
                 .itemOutputs(NHItemList.Marshmallow.get()).duration(40 * MINUTES).eut(TierEU.RECIPE_EV)

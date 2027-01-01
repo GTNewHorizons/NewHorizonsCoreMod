@@ -26,12 +26,11 @@ import gregtech.api.enums.Materials;
 import gregtech.api.enums.TierEU;
 import gregtech.api.objects.OreDictItemStack;
 
-public class ForgeHammerRecipes implements Runnable {
+public final class ForgeHammerRecipes {
 
-    ItemStack missing = new ItemStack(Blocks.fire);
+    private ForgeHammerRecipes() {}
 
-    @Override
-    public void run() {
+    public static void load() {
         GTValues.RA.stdBuilder().itemInputs(ItemList.Circuit_Parts_RawCrystalChip.get(1L))
                 .itemOutputs(ItemList.Circuit_Parts_RawCrystalParts.get(9)).duration(5 * SECONDS).eut(TierEU.RECIPE_HV)
                 .addTo(hammerRecipes);

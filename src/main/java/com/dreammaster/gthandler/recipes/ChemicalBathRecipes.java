@@ -39,10 +39,11 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 
-public class ChemicalBathRecipes implements Runnable {
+public final class ChemicalBathRecipes {
 
-    @Override
-    public void run() {
+    private ChemicalBathRecipes() {}
+
+    public static void load() {
 
         ItemStack missing = new ItemStack(Blocks.fire);
 

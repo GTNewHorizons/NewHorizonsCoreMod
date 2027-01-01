@@ -24,10 +24,11 @@ import gregtech.api.objects.OreDictItemStack;
 import gregtech.api.util.GTOreDictUnificator;
 import gtPlusPlus.core.material.MaterialsAlloy;
 
-public class AlloySmelterRecipes implements Runnable {
+public final class AlloySmelterRecipes {
 
-    @Override
-    public void run() {
+    private AlloySmelterRecipes() {}
+
+    public static void load() {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(

@@ -29,13 +29,14 @@ import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTUtility;
 
 // All recipes from Avaritia's Neutronium Compressor - now in GT!
-public class NeutroniumCompressorRecipes implements Runnable {
+public final class NeutroniumCompressorRecipes {
+
+    private NeutroniumCompressorRecipes() {}
 
     // Use .metadata(COMPRESSION_TIER, 2) if you want a recipe to be black hole only
     // Use itemInputsUnsafe for stack sizes > 64
 
-    @Override
-    public void run() {
+    public static void load() {
 
         final CompressionTierKey COMPRESSION_TIER = CompressionTierKey.INSTANCE;
 

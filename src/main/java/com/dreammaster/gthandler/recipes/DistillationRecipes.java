@@ -14,15 +14,16 @@ import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTOreDictUnificator;
 
-public class DistillationRecipes implements Runnable {
+public final class DistillationRecipes {
 
-    @Override
-    public void run() {
+    private DistillationRecipes() {}
+
+    public static void load() {
         distilleryRecipes();
         distillationTowerRecipes();
     }
 
-    public static void distillationTowerRecipes() {
+    private static void distillationTowerRecipes() {
         GTValues.RA.stdBuilder().circuit(1).itemOutputs(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Ash, 1))
                 .fluidInputs(Materials.Pollution.getFluid(1000))
                 .fluidOutputs(
@@ -42,7 +43,7 @@ public class DistillationRecipes implements Runnable {
                 .duration(30 * SECONDS).eut(TierEU.RECIPE_EV).addTo(distillationTowerRecipes);
     }
 
-    public static void distilleryRecipes() {
+    private static void distilleryRecipes() {
         // Sodium Potassium
         GTValues.RA.stdBuilder().itemInputs(Materials.RockSalt.getDust(1)).fluidInputs(Materials.Sodium.getFluid(1000))
                 .fluidOutputs(Materials.SodiumPotassium.getFluid(1000)).duration(20 * SECONDS).eut(TierEU.RECIPE_LV)
