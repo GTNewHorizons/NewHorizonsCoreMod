@@ -5483,6 +5483,9 @@ public class ScriptThaumcraft implements IScriptLoader {
                 getModItem(GalacticraftCore.ID, "tile.moonBlock", 1, 14),
                 new AspectList().add(Aspect.ELDRITCH, 4).add(DarkAspects.WRATH, 1).add(DarkAspects.PRIDE, 1));
         ThaumcraftApi.registerObjectTag(
+                NHItemList.EdibleSalt.get(),
+                new AspectList().add(Aspect.EARTH, 1).add(Aspect.WATER, 1).add(Aspect.ENTROPY, 1));
+        ThaumcraftApi.registerObjectTag(
                 NHItemList.MoonStoneDust.get(),
                 new AspectList().add(Aspect.ELDRITCH, 1).add(Aspect.ENTROPY, 1));
         ThaumcraftApi.registerObjectTag(
