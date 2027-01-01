@@ -1857,7 +1857,7 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                 800);
         TConstructRegistry.getTableCasting().addCastingRecipe(
                 GTOreDictUnificator.get(OrePrefixes.ingot, Materials.Electrum, 1L),
-                FluidRegistry.getFluidStack("elctrum.molten", 144),
+                FluidRegistry.getFluidStack("electrum.molten", 144),
                 getModItem(TinkerConstruct.ID, "metalPattern", 1, 0),
                 false,
                 300);
