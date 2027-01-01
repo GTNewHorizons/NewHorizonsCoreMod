@@ -36,10 +36,11 @@ import gregtech.api.recipe.RecipeCategories;
 import gregtech.api.util.GTOreDictUnificator;
 import gtPlusPlus.core.material.MaterialsElements;
 
-public class MaceratorRecipes implements Runnable {
+public final class MaceratorRecipes {
 
-    @Override
-    public void run() {
+    private MaceratorRecipes() {}
+
+    public static void load() {
         GTValues.RA.stdBuilder().itemInputs(new ItemStack(Items.glass_bottle, 1, 0))
                 .itemOutputs(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Glass, 1L)).outputChances(10000)
                 .duration(4 * SECONDS).eut(TierEU.RECIPE_ULV).addTo(maceratorRecipes);

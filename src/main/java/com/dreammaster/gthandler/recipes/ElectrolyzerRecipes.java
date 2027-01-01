@@ -13,10 +13,11 @@ import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTOreDictUnificator;
 
-public class ElectrolyzerRecipes implements Runnable {
+public final class ElectrolyzerRecipes {
 
-    @Override
-    public void run() {
+    private ElectrolyzerRecipes() {}
+
+    public static void load() {
         // Twilight Stuff
         if (TwilightForest.isModLoaded()) {
 

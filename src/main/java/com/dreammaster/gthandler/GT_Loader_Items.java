@@ -13,13 +13,15 @@ import net.minecraft.util.StatCollector;
 
 import com.dreammaster.item.NHItemList;
 
-public class GT_Loader_Items {
+public final class GT_Loader_Items {
 
-    public void run() {
+    private GT_Loader_Items() {}
+
+    public static void load() {
         registerTooltips();
     }
 
-    private void registerTooltips() {
+    private static void registerTooltips() {
         registerTieredTooltip(NHItemList.PikoCircuit.get(), UMV);
         registerTieredTooltip(NHItemList.QuantumCircuit.get(), UXV);
         registerTieredTooltip(NHItemList.PlanckCircuit.get(), MAX);

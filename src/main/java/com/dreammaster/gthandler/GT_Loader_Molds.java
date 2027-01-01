@@ -4,9 +4,11 @@ import com.dreammaster.item.NHItemList;
 
 import gtPlusPlus.xmod.gregtech.api.metatileentity.implementations.MTEHatchSolidifier;
 
-public class GT_Loader_Molds {
+public final class GT_Loader_Molds {
 
-    public static void run() {
+    private GT_Loader_Molds() {}
+
+    public static void load() {
         MTEHatchSolidifier.solidifierMolds.add(NHItemList.MoldHelmet.get());
         MTEHatchSolidifier.solidifierMolds.add(NHItemList.MoldChestplate.get());
         MTEHatchSolidifier.solidifierMolds.add(NHItemList.MoldLeggings.get());

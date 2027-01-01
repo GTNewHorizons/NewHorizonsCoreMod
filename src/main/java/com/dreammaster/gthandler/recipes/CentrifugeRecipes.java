@@ -32,10 +32,11 @@ import gregtech.common.items.CombType;
 import gregtech.loaders.misc.GTBees;
 import gtnhlanth.common.register.WerkstoffMaterialPool;
 
-public class CentrifugeRecipes implements Runnable {
+public final class CentrifugeRecipes {
 
-    @Override
-    public void run() {
+    private CentrifugeRecipes() {}
+
+    public static void load() {
 
         GTValues.RA.stdBuilder().itemInputs(NHItemList.AdsorptionFilterDirty.get()).circuit(1)
                 .itemOutputs(

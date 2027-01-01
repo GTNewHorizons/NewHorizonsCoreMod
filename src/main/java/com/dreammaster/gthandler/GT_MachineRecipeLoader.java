@@ -43,53 +43,54 @@ import com.dreammaster.gthandler.recipes.VacuumFreezerRecipes;
 import com.dreammaster.gthandler.recipes.VacuumFurnaceRecipes;
 import com.dreammaster.gthandler.recipes.WiremillRecipes;
 
-public class GT_MachineRecipeLoader implements Runnable {
+public final class GT_MachineRecipeLoader {
 
-    @Override
-    public void run() {
-        new RecipeRemoval().run();
+    private GT_MachineRecipeLoader() {}
 
-        new AlloySmelterRecipes().run();
-        new ArcFurnaceRecipes().run();
-        new AssemblerRecipes().run();
-        new AssemblingLineRecipes().run();
-        new AutoclaveRecipes().run();
-        new BECRecipes().run();
-        new BendingMachineRecipes().run();
-        new BlastFurnaceRecipes().run();
-        new BrewingMachineRecipes().run();
-        new CannerRecipes().run();
-        new CentrifugeRecipes().run();
-        new ChemicalBathRecipes().run();
-        new ChemicalReactorRecipes().run();
-        new CircuitAssemblerRecipes().run();
-        new CompressorRecipes().run();
-        new CuttingMachineRecipes().run();
-        new DistillationRecipes().run();
-        new ElectrolyzerRecipes().run();
-        new ExtractorRecipes().run();
-        new ExtruderRecipes().run();
-        new FermenterRecipes().run();
-        new FluidExtractorRecipes().run();
-        new FluidHeaterRecipes().run();
-        new FluidSolidifierRecipes().run();
-        new ForgeHammerRecipes().run();
-        new FormingPressRecipes().run();
-        new ImplosionCompressorRecipes().run();
-        new LaserEngraverRecipes().run();
-        new LatheRecipes().run();
-        new MaceratorRecipes().run();
-        new MixerRecipes().run();
-        new NeutroniumCompressorRecipes().run();
-        new SifterRecipes().run();
-        new SolarFactoryRecipes().run();
-        new VacuumFreezerRecipes().run();
-        new WiremillRecipes().run();
-        new CrackingRecipes().run();
-        new VacuumFurnaceRecipes().run();
-        new PolarizerRecipes().run();
-        new PreciseAssemblerRecipes().run();
-        new BeamcraftingRecipes().run();
+    public static void load() {
+        RecipeRemoval.load();
+
+        AlloySmelterRecipes.load();
+        ArcFurnaceRecipes.load();
+        AssemblerRecipes.load();
+        AssemblingLineRecipes.load();
+        AutoclaveRecipes.load();
+        BECRecipes.load();
+        BendingMachineRecipes.load();
+        BlastFurnaceRecipes.load();
+        BrewingMachineRecipes.load();
+        CannerRecipes.load();
+        CentrifugeRecipes.load();
+        ChemicalBathRecipes.load();
+        ChemicalReactorRecipes.load();
+        CircuitAssemblerRecipes.load();
+        CompressorRecipes.load();
+        CuttingMachineRecipes.load();
+        DistillationRecipes.load();
+        ElectrolyzerRecipes.load();
+        ExtractorRecipes.load();
+        ExtruderRecipes.load();
+        FermenterRecipes.load();
+        FluidExtractorRecipes.load();
+        FluidHeaterRecipes.load();
+        FluidSolidifierRecipes.load();
+        ForgeHammerRecipes.load();
+        FormingPressRecipes.load();
+        ImplosionCompressorRecipes.load();
+        LaserEngraverRecipes.load();
+        LatheRecipes.load();
+        MaceratorRecipes.load();
+        MixerRecipes.load();
+        NeutroniumCompressorRecipes.load();
+        SifterRecipes.load();
+        SolarFactoryRecipes.load();
+        VacuumFreezerRecipes.load();
+        WiremillRecipes.load();
+        CrackingRecipes.load();
+        VacuumFurnaceRecipes.load();
+        PolarizerRecipes.load();
+        PreciseAssemblerRecipes.load();
+        BeamcraftingRecipes.load();
     }
 
 }
