@@ -480,6 +480,7 @@ public class RecipeRemover {
         GTModHandler.removeFurnaceSmelting(getModItem(TinkerConstruct.ID, "materials", 1, 40));
         GTModHandler.removeFurnaceSmelting(getModItem(TinkerConstruct.ID, "CraftedSoil", 1, 1));
         GTModHandler.removeFurnaceSmelting(getModItem(TinkerConstruct.ID, "CraftedSoil", 1, 6));
+        GTModHandler.removeFurnaceSmelting(getModItem(TaintedMagic.ID, "BlockShadowOre", 1, wildcard));
         GTModHandler.removeFurnaceSmelting(getModItem(TwilightForest.ID, "item.ironwoodRaw", 1, wildcard));
         removeRecipeByOutputDelayed(getModItem(AdvancedSolarPanel.ID, "BlockMolecularTransformer", 1, 0));
         removeRecipeByOutputDelayed(getModItem(AdvancedSolarPanel.ID, "asp_crafting_items", 1, 0));
