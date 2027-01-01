@@ -1746,6 +1746,12 @@ public class ScriptTinkersConstruct implements IScriptLoader {
         TConstructHelper.getMeltingAdder(FluidType.getFluidType("Gold"), 200, 144)
                 .smelteryGroup(OrePrefixes.ore, Materials.Gold).add(melterStacksGold);
 
+        // Electrum
+        List<ItemStack> melterStacksElectrum = new ArrayList<>();
+        addOresForMaterial(Materials.Electrum, melterStacksElectrum);
+        TConstructHelper.getMeltingAdder(FluidType.getFluidType("Electrum"), 250, 144)
+                .smelteryGroup(OrePrefixes.ore, Materials.Electrum).add(melterStacksElectrum);
+
         // Aluminum
         List<ItemStack> melterStacksAluminum = new ArrayList<>();
         addOresForMaterial(Materials.Aluminium, melterStacksAluminum);
@@ -1849,6 +1855,12 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                 getModItem(TinkerConstruct.ID, "metalPattern", 1, 0),
                 false,
                 800);
+        TConstructRegistry.getTableCasting().addCastingRecipe(
+                GTOreDictUnificator.get(OrePrefixes.ingot, Materials.Electrum, 1L),
+                FluidRegistry.getFluidStack("elctrum.molten", 144),
+                getModItem(TinkerConstruct.ID, "metalPattern", 1, 0),
+                false,
+                300);
         TConstructRegistry.getBasinCasting().addCastingRecipe(
                 getModItem(TinkerConstruct.ID, "Smeltery", 1, 4),
                 FluidRegistry.getFluidStack("stone.seared", 360),
