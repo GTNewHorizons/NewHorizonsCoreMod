@@ -11,7 +11,6 @@ import static gregtech.api.enums.Mods.DraconicEvolution;
 import static gregtech.api.enums.Mods.ElectroMagicTools;
 import static gregtech.api.enums.Mods.EnderStorage;
 import static gregtech.api.enums.Mods.EternalSingularity;
-import static gregtech.api.enums.Mods.ExtraUtilities;
 import static gregtech.api.enums.Mods.ForbiddenMagic;
 import static gregtech.api.enums.Mods.ForgeMicroblocks;
 import static gregtech.api.enums.Mods.HardcoreEnderExpansion;
@@ -30,6 +29,7 @@ import static gregtech.api.enums.Mods.ThaumicHorizons;
 import static gregtech.api.enums.Mods.ThaumicTinkerer;
 import static gregtech.api.enums.Mods.TinkerConstruct;
 import static gregtech.api.enums.Mods.TwilightForest;
+import static gregtech.api.enums.Mods.UtilitiesInExcess;
 import static gregtech.api.enums.Mods.WitchingGadgets;
 import static gregtech.api.recipe.RecipeMaps.electrolyzerNonCellRecipes;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
@@ -84,7 +84,7 @@ public class ScriptTCCoreMod implements IScriptLoader {
                 ElectroMagicTools,
                 EnderStorage,
                 EternalSingularity,
-                ExtraUtilities,
+                UtilitiesInExcess,
                 ForbiddenMagic,
                 ForgeMicroblocks,
                 HardcoreEnderExpansion,
@@ -134,6 +134,7 @@ public class ScriptTCCoreMod implements IScriptLoader {
                 getModItem(Minecraft.ID, "skull", 1, 1));
         TCHelper.addResearchPage("WITHERRING", new ResearchPage(infusionRecipe));
         ThaumcraftApi.addWarpToResearch("WITHERRING", 2);
+        // TODO: again need to figure out what we are doing with pages
         new ResearchItem(
                 "EMINENCESTONE",
                 "NEWHORIZONS",
@@ -142,12 +143,12 @@ public class ScriptTCCoreMod implements IScriptLoader {
                 0,
                 4,
                 3,
-                getModItem(ExtraUtilities.ID, "decorativeBlock1", 1, 14)).setParents("INFUSION")
-                        .setPages(new ResearchPage("ExtraUtilities.research_page.EMINENCESTONE"))
+                getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 11)).setParents("INFUSION")
+                        .setPages(new ResearchPage("UtilitiesInExcess.research_page.EMINENCESTONE"))
                         .registerResearchItem();
         arcaneRecipe = ThaumcraftApi.addArcaneCraftingRecipe(
                 "EMINENCESTONE",
-                getModItem(ExtraUtilities.ID, "decorativeBlock1", 2, 14),
+                getModItem(UtilitiesInExcess.ID, "decorative_block", 2, 11),
                 new AspectList().add(Aspect.AIR, 50).add(Aspect.FIRE, 50).add(Aspect.EARTH, 50).add(Aspect.WATER, 50)
                         .add(Aspect.ORDER, 50).add(Aspect.ENTROPY, 50),
                 "abc",
@@ -179,24 +180,24 @@ public class ScriptTCCoreMod implements IScriptLoader {
                 2,
                 6,
                 3,
-                getModItem(ExtraUtilities.ID, "dark_portal", 1, 2)).setParents("EMINENCESTONE", "OCULUS").setConcealed()
-                        .setPages(new ResearchPage("ExtraUtilities.research_page.PORTALMILLENIUM"))
+                getModItem(UtilitiesInExcess.ID, "temporal_gate", 1, 0)).setParents("EMINENCESTONE", "OCULUS")
+                        .setConcealed().setPages(new ResearchPage("UtilitiesInExcess.research_page.PORTALMILLENIUM"))
                         .registerResearchItem();
         infusionRecipe = TCHelper.addInfusionCraftingRecipe(
                 "PORTALMILLENIUM",
-                getModItem(ExtraUtilities.ID, "dark_portal", 1, 2),
+                getModItem(UtilitiesInExcess.ID, "temporal_gate", 1, 0),
                 4,
                 new AspectList().add(Aspect.ELDRITCH, 75).add(Aspect.SENSES, 25).add(Aspect.MAGIC, 75)
                         .add(Aspect.EARTH, 25).add(Aspect.VOID, 75),
                 getModItem(Minecraft.ID, "clock", 1, 0),
-                getModItem(ExtraUtilities.ID, "decorativeBlock1", 1, 14),
-                getModItem(ExtraUtilities.ID, "decorativeBlock1", 1, 2),
-                getModItem(ExtraUtilities.ID, "decorativeBlock1", 1, 14),
-                getModItem(ExtraUtilities.ID, "decorativeBlock1", 1, 2),
-                getModItem(ExtraUtilities.ID, "decorativeBlock1", 1, 14),
-                getModItem(ExtraUtilities.ID, "decorativeBlock1", 1, 2),
-                getModItem(ExtraUtilities.ID, "decorativeBlock1", 1, 14),
-                getModItem(ExtraUtilities.ID, "decorativeBlock1", 1, 2));
+                getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 11),
+                getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 2),
+                getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 11),
+                getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 2),
+                getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 11),
+                getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 2),
+                getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 11),
+                getModItem(UtilitiesInExcess.ID, "decorative_block", 1, 2));
         TCHelper.addResearchPage("PORTALMILLENIUM", new ResearchPage(infusionRecipe));
         ThaumcraftApi.addWarpToResearch("PORTALMILLENIUM", 2);
         new ResearchItem(
@@ -207,12 +208,12 @@ public class ScriptTCCoreMod implements IScriptLoader {
                 2,
                 8,
                 3,
-                getModItem(ExtraUtilities.ID, "dark_portal", 1, 0)).setParents("PORTALMILLENIUM", "ICHOR")
-                        .setConcealed().setPages(new ResearchPage("ExtraUtilities.research_page.PORTALDEEPDARK"))
+                getModItem(UtilitiesInExcess.ID, "underworld_portal", 1, 0)).setParents("PORTALMILLENIUM", "ICHOR")
+                        .setConcealed().setPages(new ResearchPage("UtilitiesInExcess.research_page.PORTALDEEPDARK"))
                         .registerResearchItem();
         infusionRecipe = TCHelper.addInfusionCraftingRecipe(
                 "PORTALDEEPDARK",
-                getModItem(ExtraUtilities.ID, "dark_portal", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "underworld_portal", 1, 0),
                 32,
                 new AspectList().add(Aspect.VOID, 512).add((Aspect) MagicBeesAPI.thaumcraftAspectTempus, 512)
                         .add(DarkAspects.LUST, 512).add(Aspect.ELDRITCH, 512).add(Lucrum.ULTRA_DEATH, 512)
@@ -236,11 +237,12 @@ public class ScriptTCCoreMod implements IScriptLoader {
                 -2,
                 6,
                 3,
-                getModItem(ExtraUtilities.ID, "decorativeBlock1", 1, 8)).setParents("EMINENCESTONE").setConcealed()
-                        .setPages(new ResearchPage("ExtraUtilities.research_page.MAGICALWOOD")).registerResearchItem();
+                getModItem(UtilitiesInExcess.ID, "magic_wood", 1, 0)).setParents("EMINENCESTONE").setConcealed()
+                        .setPages(new ResearchPage("UtilitiesInExcess.research_page.MAGICALWOOD"))
+                        .registerResearchItem();
         arcaneRecipe = ThaumcraftApi.addArcaneCraftingRecipe(
                 "MAGICALWOOD",
-                getModItem(ExtraUtilities.ID, "decorativeBlock1", 4, 8),
+                getModItem(UtilitiesInExcess.ID, "magic_wood", 4, 0),
                 new AspectList().add(Aspect.AIR, 10).add(Aspect.FIRE, 10).add(Aspect.EARTH, 10).add(Aspect.WATER, 10)
                         .add(Aspect.ORDER, 10).add(Aspect.ENTROPY, 10),
                 "abc",
@@ -272,11 +274,12 @@ public class ScriptTCCoreMod implements IScriptLoader {
                 -2,
                 8,
                 3,
-                getModItem(ExtraUtilities.ID, "angelBlock", 1, 0)).setParents("MAGICALWOOD").setConcealed()
-                        .setPages(new ResearchPage("ExtraUtilities.research_page.ANGELBLOCK")).registerResearchItem();
+                getModItem(UtilitiesInExcess.ID, "heavenly_block", 1, 0)).setParents("MAGICALWOOD").setConcealed()
+                        .setPages(new ResearchPage("UtilitiesInExcess.research_page.ANGELBLOCK"))
+                        .registerResearchItem();
         arcaneRecipe = ThaumcraftApi.addArcaneCraftingRecipe(
                 "ANGELBLOCK",
-                getModItem(ExtraUtilities.ID, "angelBlock", 1, 0),
+                getModItem(UtilitiesInExcess.ID, "heavenly_block", 1, 0),
                 new AspectList().add(Aspect.AIR, 50),
                 "abc",
                 "def",
