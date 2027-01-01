@@ -1749,8 +1749,12 @@ public class ScriptTinkersConstruct implements IScriptLoader {
         // Electrum
         List<ItemStack> melterStacksElectrum = new ArrayList<>();
         addOresForMaterial(Materials.Electrum, melterStacksElectrum);
-        TConstructHelper.getMeltingAdder(FluidType.getFluidType("Electrum"), 250, 144)
-                .smelteryGroup(OrePrefixes.ore, Materials.Electrum).add(melterStacksElectrum);
+        TConstructHelper.getMeltingAdder(
+                GameRegistry.findBlock(TinkerConstruct.ID, "MetalBlock"),
+                7,
+                650,
+                "electrum.molten",
+                144).smelteryGroup(OrePrefixes.ore, Materials.Electrum).add(melterStacksElectrum);
 
         // Aluminum
         List<ItemStack> melterStacksAluminum = new ArrayList<>();
