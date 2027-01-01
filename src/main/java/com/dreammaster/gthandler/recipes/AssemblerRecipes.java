@@ -1319,7 +1319,7 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        GTOreDictUnificator.get(OrePrefixes.cableGt01, Materials.Copper, 1),
+                        new OreDictItemStack("cableGt01AnyCopper", 1),
                         ItemList.Electric_Pump_MV.get(1),
                         ItemList.Hull_MV.get(1),
                         ItemList.MV_Coil.get(2),
@@ -1352,7 +1352,7 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
-                        GTOreDictUnificator.get(OrePrefixes.spring, Materials.Copper, 1),
+                        new OreDictItemStack("springAnyCopper", 1),
                         ItemList.Electric_Pump_MV.get(1),
                         ItemList.Hull_MV.get(1),
                         ItemList.MV_Coil.get(2),
@@ -3537,7 +3537,7 @@ public class AssemblerRecipes implements Runnable {
                         new OreDictItemStack("ringAnyRubber", 2),
                         GTOreDictUnificator.get(OrePrefixes.rotor, Materials.Bronze, 1),
                         GTOreDictUnificator.get(OrePrefixes.screw, Materials.Bronze, 1),
-                        GTOreDictUnificator.get(OrePrefixes.cableGt01, Materials.Copper, 1),
+                        new OreDictItemStack("cableGt01AnyCopper", 1),
                         GTOreDictUnificator.get(OrePrefixes.pipeMedium, Materials.Steel, 1))
                 .itemOutputs(ItemList.Electric_Pump_MV.get(1L)).duration(20 * TICKS).eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
