@@ -245,7 +245,7 @@ public class ScriptAvaritiaAddons implements IScriptLoader {
                     .itemOutputs(getModItem(EternalSingularity.ID, "combined_singularity", 1, 15))
                     .fluidInputs(
                             MaterialLibAPI.getFluidStack(Materials.MHDCSM, FluidShapes.fluidMolten, 288),
-                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidLiquid, 10000))
+                            MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidGt, 10000))
                     .fluidOutputs(
                             MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidPlasma, 576),
                             MaterialLibAPI.getFluidStack(Materials.Helium, FluidShapes.fluidPlasma, 576))

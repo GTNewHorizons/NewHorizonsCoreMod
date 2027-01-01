@@ -23,7 +23,6 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
-import gregtech.api.material.MaterialUtils;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTUtility;
 
@@ -114,8 +113,7 @@ public class AutoclaveRecipes implements Runnable {
                         ItemList.Circuit_Silicon_Wafer6.get(1L),
                         MaterialLibAPI.getStack(Materials.Hypogen, Shapes.dust, 1))
                 .itemOutputs(ItemList.Circuit_Wafer_Bioware.get(1L)).outputChances(10000)
-                .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidLiquid, 8_000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidGt, 8_000))
                 .duration(15 * SECONDS).eut(TierEU.RECIPE_UHV).addTo(autoclaveRecipes);
 
     }
@@ -134,13 +132,15 @@ public class AutoclaveRecipes implements Runnable {
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Emerald, Shapes.gemExquisite, 12))
                 .itemOutputs(ItemList.Tool_DataOrb.get(1L)).outputChances(10000)
-                .fluidInputs(MaterialUtils.fluid(Materials.UUMatter, 250L)).requiresEnvironment(CLEANROOM, LOW_GRAVITY)
-                .duration(10 * MINUTES).eut(TierEU.RECIPE_EV).addTo(autoclaveRecipes);
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.UUMatter, FluidShapes.fluidGt, (int) 250L))
+                .requiresEnvironment(CLEANROOM, LOW_GRAVITY).duration(10 * MINUTES).eut(TierEU.RECIPE_EV)
+                .addTo(autoclaveRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Olivine, Shapes.gemExquisite, 12))
                 .itemOutputs(ItemList.Tool_DataOrb.get(1L)).outputChances(10000)
-                .fluidInputs(MaterialUtils.fluid(Materials.UUMatter, 250L)).requiresEnvironment(CLEANROOM, LOW_GRAVITY)
-                .duration(10 * MINUTES).eut(TierEU.RECIPE_EV).addTo(autoclaveRecipes);
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.UUMatter, FluidShapes.fluidGt, (int) 250L))
+                .requiresEnvironment(CLEANROOM, LOW_GRAVITY).duration(10 * MINUTES).eut(TierEU.RECIPE_EV)
+                .addTo(autoclaveRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(NHItemList.StargateDustAncients.get().splitStack(64))
                 .itemOutputs(NHItemList.StargateCrystalAncients.get()).outputChances(10000)

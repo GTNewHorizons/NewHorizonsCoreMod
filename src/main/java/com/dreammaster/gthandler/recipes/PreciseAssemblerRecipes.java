@@ -32,7 +32,7 @@ public class PreciseAssemblerRecipes implements Runnable {
                     .fluidInputs(
                             MaterialLibAPI.getFluidStack(Materials.Hypogen, FluidShapes.fluidMolten, 1 * STACKS),
                             MaterialLibAPI
-                                    .getFluidStack(Materials.NaquadahBasedLiquidFuelMkV, FluidShapes.fluidLiquid, 4000))
+                                    .getFluidStack(Materials.NaquadahBasedLiquidFuelMkV, FluidShapes.fluidGt, 4000))
                     .duration(30 * SECONDS).eut(TierEU.RECIPE_UHV).metadata(PRECISE_ASSEMBLER_CASING_TIER, 3)
                     .addTo(GoodGeneratorRecipeMaps.preciseAssemblerRecipes);
         }

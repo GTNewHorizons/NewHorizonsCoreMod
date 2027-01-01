@@ -8,7 +8,6 @@ import static gregtech.api.enums.Mods.Botania;
 import static gregtech.api.enums.Mods.EnderIO;
 import static gregtech.api.enums.Mods.GalaxySpace;
 import static gregtech.api.enums.Mods.Genetics;
-import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.Mods.Thaumcraft;
 import static gregtech.api.recipe.RecipeEnvironment.CLEANROOM;
 import static gregtech.api.recipe.RecipeEnvironment.LOW_GRAVITY;
@@ -67,29 +66,29 @@ public class BacteriaRegistry {
     private void runAdditionalFuelRecipes() {
         // XenoxRecycleRecipe
         GTValues.RA.stdBuilder().itemOutputs(MaterialLibAPI.getStack(Materials.Ash, Shapes.dust, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.XenoxeneDiluted, FluidShapes.fluidLiquid, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.XenoxeneDiluted, FluidShapes.fluidGt, 1000))
                 .fluidOutputs(
-                        MaterialLibAPI.getFluidStack(Materials.Xenoxene, FluidShapes.fluidLiquid, 250),
-                        MaterialLibAPI.getFluidStack(Materials.RadoxLight, FluidShapes.fluidGas, 300))
+                        MaterialLibAPI.getFluidStack(Materials.Xenoxene, FluidShapes.fluidGt, 250),
+                        MaterialLibAPI.getFluidStack(Materials.RadoxLight, FluidShapes.fluidGt, 300))
                 .duration(30 * SECONDS).eut(TierEU.RECIPE_UV).addTo(distillationTowerRecipes);
 
         // LightRadox + Nq -> Enriched Naquadah condensation
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Naquadah, Shapes.dust, 1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.NaquadahEnriched, Shapes.dust, 3)).outputChances(10000)
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.RadoxLight, FluidShapes.fluidGas, 2000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.RadoxLight, FluidShapes.fluidGt, 2000))
                 .requiresEnvironment(LOW_GRAVITY).duration(17 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_IV)
                 .addTo(autoclaveRecipes);
 
         // super heavy -> heavy radox conversion
         GTValues.RA.stdBuilder().itemOutputs()
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.RadoxSuperHeavy, FluidShapes.fluidLiquid, 1000))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.RadoxHeavy, FluidShapes.fluidLiquid, 2000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.RadoxSuperHeavy, FluidShapes.fluidGt, 1000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.RadoxHeavy, FluidShapes.fluidGt, 2000))
                 .duration(50 * MINUTES).eut(TierEU.RECIPE_UV).addTo(centrifugeRecipes);
 
         // heavy radox + Nq+ -> Nq*
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.NaquadahEnriched, Shapes.dust, 1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Naquadria, Shapes.dust, 3)).outputChances(10000)
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.RadoxHeavy, FluidShapes.fluidLiquid, 4000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.RadoxHeavy, FluidShapes.fluidGt, 4000))
                 .requiresEnvironment(LOW_GRAVITY).duration(17 * SECONDS + 10 * TICKS).eut(TierEU.RECIPE_ZPM)
                 .addTo(autoclaveRecipes);
 
@@ -98,45 +97,45 @@ public class BacteriaRegistry {
     private void runGTRecipes() {
         GTValues.RA.stdBuilder().itemInputs(getModItem(GalaxySpace.ID, "barnardaClog", 64)).circuit(24)
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Ash, Shapes.dust, 8))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Xenoxene, FluidShapes.fluidLiquid, 1000))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.RadoxRaw, FluidShapes.fluidLiquid, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Xenoxene, FluidShapes.fluidGt, 1000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.RadoxRaw, FluidShapes.fluidGt, 1000))
                 .duration(3 * MINUTES).eut(TierEU.RECIPE_UV).addTo(pyrolyseRecipes, industrialCokeOvenRecipes);
 
         GTValues.RA.stdBuilder().itemOutputs(MaterialLibAPI.getStack(Materials.Ash, Shapes.dust, 5))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.RadoxRaw, FluidShapes.fluidLiquid, 5000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.RadoxRaw, FluidShapes.fluidGt, 5000))
                 .fluidOutputs(
-                        MaterialLibAPI.getFluidStack(Materials.OilHeavy, FluidShapes.fluidLiquid, 600),
-                        MaterialLibAPI.getFluidStack(Materials.Oil, FluidShapes.fluidLiquid, 300),
-                        MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidLiquid, 1000),
+                        MaterialLibAPI.getFluidStack(Materials.OilHeavy, FluidShapes.fluidGt, 600),
+                        MaterialLibAPI.getFluidStack(Materials.Oil, FluidShapes.fluidGt, 300),
+                        MaterialLibAPI.getFluidStack(Materials.Creosote, FluidShapes.fluidGt, 1000),
                         GTUtility.getWater(1400),
-                        MaterialLibAPI.getFluidStack(Materials.FermentedBacterialSludge, FluidShapes.fluidLiquid, 50),
-                        MaterialLibAPI.getFluidStack(Materials.FermentedBiomass, FluidShapes.fluidLiquid, 50),
-                        MaterialLibAPI.getFluidStack(Materials.RadoxSuperHeavy, FluidShapes.fluidLiquid, 100),
-                        MaterialLibAPI.getFluidStack(Materials.RadoxHeavy, FluidShapes.fluidLiquid, 150),
-                        MaterialLibAPI.getFluidStack(Materials.XenoxeneDiluted, FluidShapes.fluidLiquid, 50),
-                        MaterialLibAPI.getFluidStack(Materials.RadoxLight, FluidShapes.fluidGas, 300),
-                        MaterialLibAPI.getFluidStack(Materials.RadoxSuperLight, FluidShapes.fluidGas, 500))
+                        MaterialLibAPI.getFluidStack(Materials.FermentedBacterialSludge, FluidShapes.fluidGt, 50),
+                        MaterialLibAPI.getFluidStack(Materials.FermentedBiomass, FluidShapes.fluidGt, 50),
+                        MaterialLibAPI.getFluidStack(Materials.RadoxSuperHeavy, FluidShapes.fluidGt, 100),
+                        MaterialLibAPI.getFluidStack(Materials.RadoxHeavy, FluidShapes.fluidGt, 150),
+                        MaterialLibAPI.getFluidStack(Materials.XenoxeneDiluted, FluidShapes.fluidGt, 50),
+                        MaterialLibAPI.getFluidStack(Materials.RadoxLight, FluidShapes.fluidGt, 300),
+                        MaterialLibAPI.getFluidStack(Materials.RadoxSuperLight, FluidShapes.fluidGt, 500))
                 .duration(40 * SECONDS).eut(TierEU.RECIPE_UHV).addTo(distillationTowerRecipes);
 
         GTValues.RA.stdBuilder().circuit(24)
                 .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.RadoxSuperLight, FluidShapes.fluidGas, 100),
+                        MaterialLibAPI.getFluidStack(Materials.RadoxSuperLight, FluidShapes.fluidGt, 100),
                         MaterialLibAPI.getFluidStack(Materials.Silver, FluidShapes.fluidPlasma, 1))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.RadoxCracked, FluidShapes.fluidGas, 100))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.RadoxCracked, FluidShapes.fluidGt, 100))
                 .duration(25 * SECONDS).eut(TierEU.RECIPE_UV).addTo(crackingRecipes);
 
         GTValues.RA.stdBuilder().itemOutputs(MaterialLibAPI.getStack(Materials.Ash, Shapes.dust, 1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.RadoxCracked, FluidShapes.fluidGas, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.RadoxCracked, FluidShapes.fluidGt, 1000))
                 .fluidOutputs(
-                        MaterialLibAPI.getFluidStack(Materials.RadoxGas, FluidShapes.fluidGas, 100),
-                        MaterialLibAPI.getFluidStack(Materials.RadoxLight, FluidShapes.fluidGas, 200))
+                        MaterialLibAPI.getFluidStack(Materials.RadoxGas, FluidShapes.fluidGt, 100),
+                        MaterialLibAPI.getFluidStack(Materials.RadoxLight, FluidShapes.fluidGt, 200))
                 .duration(30 * SECONDS).eut(TierEU.RECIPE_UV).addTo(distillationTowerRecipes);
 
         // Ti & O Plasma Recipes
         GTValues.RA.stdBuilder()
                 .fluidInputs(
                         MaterialLibAPI.getFluidStack(Materials.Aluminium, FluidShapes.fluidMolten, 144),
-                        MaterialLibAPI.getFluidStack(Materials.Fluorine, FluidShapes.fluidGas, 144))
+                        MaterialLibAPI.getFluidStack(Materials.Fluorine, FluidShapes.fluidGt, 144))
                 .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Titanium, FluidShapes.fluidPlasma, 144))
                 .duration(8 * SECONDS).eut(49_152).metadata(FUSION_THRESHOLD, 180_000_000L).addTo(fusionRecipes);
 
@@ -156,7 +155,7 @@ public class BacteriaRegistry {
 
         GTValues.RA.stdBuilder().circuit(2)
                 .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.RadoxGas, FluidShapes.fluidGas, 2160),
+                        MaterialLibAPI.getFluidStack(Materials.RadoxGas, FluidShapes.fluidGt, 2160),
                         MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidPlasma, 7500),
                         MaterialLibAPI.getFluidStack(Materials.Titanium, FluidShapes.fluidPlasma, 100))
                 .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.RadoxPolymer, FluidShapes.fluidMolten, 720))
@@ -171,8 +170,8 @@ public class BacteriaRegistry {
                         MaterialLibAPI.getStack(Materials.AntimonyTrioxide, Shapes.dust, 16),
                         MaterialLibAPI.getStack(Materials.Osmium, Shapes.dust, 16))
                 .special(BioCultureEnum.getPetriDish(BioCultureEnum.XenoxeneXenoxsis.bioCulture))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oil, FluidShapes.fluidLiquid, 20))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Xenoxene, FluidShapes.fluidLiquid, 20))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oil, FluidShapes.fluidGt, 20))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Xenoxene, FluidShapes.fluidGt, 20))
                 .duration(3 * MINUTES).eut(TierEU.RECIPE_UEV).metadata(GLASS, 8)
                 .metadata(SIEVERT, new Sievert(BWUtil.calculateSv(Materials.NaquadahEnriched), false))
                 .addTo(bacterialVatRecipes);
@@ -184,8 +183,8 @@ public class BacteriaRegistry {
                         NHItemList.TCetiESeaweedExtract.get(4),
                         MaterialLibAPI.getStack(Materials.Tritanium, Shapes.dust, 4))
                 .special(BioCultureEnum.getPetriDish(BioCultureEnum.DerivanturCellulaEvolutionis.bioCulture))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumRaw, FluidShapes.fluidLiquid, 8))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.BioMediumRaw, FluidShapes.fluidLiquid, 2))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumRaw, FluidShapes.fluidGt, 8))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.BioMediumRaw, FluidShapes.fluidGt, 2))
                 .duration(3 * MINUTES).eut(TierEU.RECIPE_LuV).metadata(GLASS, 6)
                 .metadata(SIEVERT, new Sievert(BWUtil.calculateSv(Materials.Plutonium), true))
                 .addTo(bacterialVatRecipes);
@@ -197,8 +196,8 @@ public class BacteriaRegistry {
                         NHItemList.TCetiESeaweedExtract.get(8),
                         MaterialLibAPI.getStack(Materials.InfinityCatalyst, Shapes.dustTiny, 4))
                 .special(BioCultureEnum.getPetriDish(BioCultureEnum.CellulaBiologicumEvolutione.bioCulture))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumRaw, FluidShapes.fluidLiquid, 5))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.BioMediumRaw, FluidShapes.fluidLiquid, 5))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumRaw, FluidShapes.fluidGt, 5))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.BioMediumRaw, FluidShapes.fluidGt, 5))
                 .duration(3 * MINUTES).eut(TierEU.RECIPE_ZPM).metadata(GLASS, 7)
                 .metadata(SIEVERT, new Sievert(BWUtil.calculateSv(Materials.NaquadahEnriched), true))
                 .addTo(bacterialVatRecipes);
@@ -209,8 +208,8 @@ public class BacteriaRegistry {
                         NHItemList.TCetiESeaweedExtract.get(16),
                         MaterialLibAPI.getStack(Materials.InfinityCatalyst, Shapes.dust, 4))
                 .special(BioCultureEnum.getPetriDish(BioCultureEnum.CellulaBiologicumEvolutione.bioCulture))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumRaw, FluidShapes.fluidLiquid, 5))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.BioMediumRaw, FluidShapes.fluidLiquid, 10))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumRaw, FluidShapes.fluidGt, 5))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.BioMediumRaw, FluidShapes.fluidGt, 10))
                 .duration(3 * MINUTES).eut(TierEU.RECIPE_UV).metadata(GLASS, 8)
                 .metadata(SIEVERT, new Sievert(BWUtil.calculateSv(Materials.Naquadria), true))
                 .requiresEnvironment(CLEANROOM).addTo(bacterialVatRecipes);
@@ -245,7 +244,7 @@ public class BacteriaRegistry {
                 .metadata(SIEVERT, new Sievert(BWUtil.calculateSv(Materials.Uranium), false))
                 .addTo(bacterialVatRecipes);
 
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemBiochaff", 4, 0))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.IC2_BioChaff.get(4))
                 .special(BioCultureEnum.getPetriDish(BioCultureEnum.BinniBacteria.bioCulture))
                 .fluidInputs(GTModHandler.getDistilledWater(4L))
                 .fluidOutputs(FluidRegistry.getFluidStack("binnie.bacteria", 2)).duration(15 * SECONDS)
@@ -425,13 +424,13 @@ public class BacteriaRegistry {
         GTValues.RA.stdBuilder().itemInputs(ItemList.EmptyPetriDish.get(1), ItemList.Circuit_Chip_Stemcell.get(1L))
                 .itemOutputs(BioCultureEnum.getPetriDish(BioCultureEnum.DerivanturCellulaEvolutionis.bioCulture))
                 .outputChances(7_50)
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumRaw, FluidShapes.fluidLiquid, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumRaw, FluidShapes.fluidGt, 1000))
                 .duration(2 * MINUTES).eut(TierEU.RECIPE_ZPM).requiresEnvironment(CLEANROOM).addTo(bioLabRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(ItemList.EmptyPetriDish.get(1), ItemList.Circuit_Chip_Biocell.get(1L))
                 .itemOutputs(BioCultureEnum.getPetriDish(BioCultureEnum.CellulaBiologicumEvolutione.bioCulture))
                 .outputChances(7_50)
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.BioMediumRaw, FluidShapes.fluidLiquid, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.BioMediumRaw, FluidShapes.fluidGt, 1000))
                 .duration(3 * MINUTES).eut(TierEU.RECIPE_UV).requiresEnvironment(CLEANROOM).addTo(bioLabRecipes);
 
         GTValues.RA.stdBuilder().itemInputs(ItemList.EmptyPetriDish.get(1), getModItem(Genetics.ID, "misc", 1, 4))
@@ -457,8 +456,7 @@ public class BacteriaRegistry {
                 .fluidInputs(FluidRegistry.getFluidStack("binnie.growthmedium", 500)).duration(7 * SECONDS + 10 * TICKS)
                 .eut(TierEU.RECIPE_EV).addTo(bioLabRecipes);
 
-        GTValues.RA.stdBuilder()
-                .itemInputs(ItemList.EmptyPetriDish.get(1), getModItem(IndustrialCraft2.ID, "itemBiochaff", 16, 0))
+        GTValues.RA.stdBuilder().itemInputs(ItemList.EmptyPetriDish.get(1), ItemList.IC2_BioChaff.get(16))
                 .itemOutputs(BioCultureEnum.getPetriDish(BioCultureEnum.BinniBacteria.bioCulture)).outputChances(60_00)
                 .fluidInputs(FluidRegistry.getFluidStack("binnie.bacteria", 1000)).duration(15 * SECONDS)
                 .eut(TierEU.RECIPE_HV).addTo(bioLabRecipes);
@@ -520,7 +518,7 @@ public class BacteriaRegistry {
     private void beamCrafterRecipes() {
         GTValues.RA.stdBuilder()
                 .itemInputs(BioCultureEnum.getPetriDish(BioCultureEnum.BarnadafisArboriatoris.bioCulture))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Xenoxene, FluidShapes.fluidLiquid, 250))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Xenoxene, FluidShapes.fluidGt, 250))
                 .itemOutputs(BioCultureEnum.getPetriDish(BioCultureEnum.XenoxeneXenoxsis.bioCulture))
                 .metadata(
                         BEAMCRAFTER_METADATA,

@@ -18,6 +18,7 @@ import static gregtech.api.util.GTRecipeBuilder.TICKS;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.fluids.FluidRegistry;
 
 import com.dreammaster.item.NHItemList;
 import com.ruling_0.materiallib.api.MaterialLibAPI;
@@ -29,7 +30,6 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
-import gregtech.api.material.MaterialUtils;
 import gregtech.api.objects.OreDictItemStack;
 import gregtech.api.util.GTUtility;
 
@@ -302,13 +302,13 @@ public class FormingPressRecipes implements Runnable {
                 .itemOutputs(ItemList.Shape_Extruder_Turbine_Blade.get(1L)).duration(10 * SECONDS)
                 .eut(TierEU.RECIPE_HV / 2).addTo(formingPressRecipes);
 
-        GTValues.RA.stdBuilder().itemInputs(ItemList.Shape_Empty.get(1L), NHItemList.ExtruderShapeBoat.get(0))
-                .itemOutputs(NHItemList.ExtruderShapeBoat.get(1)).duration(10 * SECONDS).eut(TierEU.RECIPE_HV / 2)
+        GTValues.RA.stdBuilder().itemInputs(ItemList.Shape_Empty.get(1L), ItemList.Shape_Extruder_Boat.get(0))
+                .itemOutputs(ItemList.Shape_Extruder_Boat.get(1)).duration(10 * SECONDS).eut(TierEU.RECIPE_HV / 2)
                 .addTo(formingPressRecipes);
 
-        GTValues.RA.stdBuilder().itemInputs(ItemList.Shape_Empty.get(1L), ItemList.Shape_Extruder_ToolHeadDrill.get(0))
-                .itemOutputs(ItemList.Shape_Extruder_ToolHeadDrill.get(1)).duration(10 * SECONDS)
-                .eut(TierEU.RECIPE_HV / 2).addTo(formingPressRecipes);
+        GTValues.RA.stdBuilder().itemInputs(ItemList.Shape_Empty.get(1L), ItemList.Shape_Extruder_Drill.get(0))
+                .itemOutputs(ItemList.Shape_Extruder_Drill.get(1)).duration(10 * SECONDS).eut(TierEU.RECIPE_HV / 2)
+                .addTo(formingPressRecipes);
 
         GTValues.RA.stdBuilder()
                 .itemInputs(MaterialLibAPI.getStack(Materials.Glass, Shapes.dust, 1), ItemList.Shape_Mold_Ball.get(0L))
@@ -529,7 +529,7 @@ public class FormingPressRecipes implements Runnable {
                         NHItemList.BlankMusicDisc.get(1),
                         MaterialLibAPI.getStack(Materials.CallistoIce, Shapes.dust, 9),
                         MaterialLibAPI.getStack(Materials.Ledox, Shapes.dust, 9))
-                .fluidInputs(MaterialUtils.solid(Materials.Ice, 256_000))
+                .fluidInputs(FluidRegistry.getFluidStack("ice", 256_000))
                 .itemOutputs(NHItemList.AbsoluteZeroDisc.get(1)).duration(60 * SECONDS).eut(TierEU.RECIPE_IV)
                 .addTo(formingPressRecipes);
 
@@ -555,7 +555,7 @@ public class FormingPressRecipes implements Runnable {
                     .itemInputs(
                             NHItemList.BlankMusicDisc.get(1),
                             getModItem(PamsHarvestCraft.ID, "frosteddonutItem", 1))
-                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Milk, FluidShapes.fluidLiquid, BUCKETS))
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Milk, FluidShapes.fluidGt, BUCKETS))
                     .itemOutputs(NHItemList.LunchBreakDisc.get(1)).duration(60 * SECONDS).eut(TierEU.RECIPE_LV)
                     .addTo(formingPressRecipes);
         }

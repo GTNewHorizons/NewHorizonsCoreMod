@@ -324,7 +324,7 @@ public class ScriptMatterManipulator implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.NaquadahAlloy, Shapes.screw, 16))
                 .fluidInputs(
                         MaterialLibAPI.getFluidStack(Materials.Indalloy140, FluidShapes.fluidMolten, INGOTS * 16),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 32000))
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 32000))
                 .itemOutputs(MMItemList.PowerCore3.get(1)).duration(1 * MINUTES).eut((int) TierEU.RECIPE_ZPM)
                 .addTo(AssemblyLine);
 
@@ -340,7 +340,7 @@ public class ScriptMatterManipulator implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.NaquadahAlloy, Shapes.screw, 16))
                 .fluidInputs(
                         MaterialLibAPI.getFluidStack(Materials.Indalloy140, FluidShapes.fluidMolten, INGOTS * 32),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 64000))
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 64000))
                 .itemOutputs(MMItemList.ComputerCore3.get(1)).duration(1 * MINUTES).eut((int) TierEU.RECIPE_ZPM)
                 .addTo(AssemblyLine);
 
@@ -362,7 +362,7 @@ public class ScriptMatterManipulator implements IScriptLoader {
                         MaterialLibAPI.getFluidStack(Materials.Indalloy140, FluidShapes.fluidMolten, INGOTS * 16),
                         MaterialLibAPI.getFluidStack(Materials.MysteriousCrystal, FluidShapes.fluidMolten, INGOTS * 16),
                         MaterialLibAPI.getFluidStack(Materials.Tritanium, FluidShapes.fluidMolten, INGOTS * 16),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 32000))
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 32000))
                 .itemOutputs(MMItemList.TeleporterCore3.get(1)).duration(1 * MINUTES).eut((int) TierEU.RECIPE_ZPM)
                 .addTo(AssemblyLine);
 
@@ -555,7 +555,7 @@ public class ScriptMatterManipulator implements IScriptLoader {
                 new FluidStack[] {
                         MaterialLibAPI.getFluidStack(Materials.Indalloy140, FluidShapes.fluidMolten, 144 * 64),
                         MaterialLibAPI.getFluidStack(Materials.CosmicNeutronium, FluidShapes.fluidMolten, 144 * 32),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 256_000), },
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 256_000), },
                 MMItemList.UpgradePowerP2P.get(1),
                 10 * SECONDS,
                 (int) TierEU.RECIPE_UEV);

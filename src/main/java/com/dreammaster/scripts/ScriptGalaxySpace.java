@@ -272,7 +272,7 @@ public class ScriptGalaxySpace implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.Carbon, Shapes.dust, 1),
                         MaterialLibAPI.getStack(Materials.Hafnia, Shapes.dust, 1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.HafniumCarbide, Shapes.dust, 1))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 2000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 2000))
                 .duration(20 * SECONDS).eut(TierEU.RECIPE_LV).addTo(UniversalChemical);
 
         // Mixer
@@ -289,12 +289,12 @@ public class ScriptGalaxySpace implements IScriptLoader {
                 .itemInputs(MaterialLibAPI.getStack(Materials.TantalumCarbideHafniumCarbideMixture, Shapes.dust, 1))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.TantalumHafniumCarbide, Shapes.ingot, 1))
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Nitrogen, FluidShapes.fluidPlasma, 2))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Nitrogen, FluidShapes.fluidGas, 1))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Nitrogen, FluidShapes.fluidGt, 1))
                 .duration(5 * TICKS).eut(TierEU.RECIPE_IV).addTo(arcFurnaceRecipes);
 
         // Vacuum Freezer
-        GTValues.RA.stdBuilder().fluidInputs(MaterialLibAPI.getFluidStack(Materials.Helium, FluidShapes.fluidGas, 1000))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.LiquidHelium, FluidShapes.fluidLiquid, 1000))
+        GTValues.RA.stdBuilder().fluidInputs(MaterialLibAPI.getFluidStack(Materials.Helium, FluidShapes.fluidGt, 1000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.LiquidHelium, FluidShapes.fluidGt, 1000))
                 .duration(1 * MINUTES + 30 * SECONDS).eut(TierEU.RECIPE_MV).addTo(vacuumFreezerRecipes);
 
         // Autoclave
@@ -303,9 +303,8 @@ public class ScriptGalaxySpace implements IScriptLoader {
                 .fluidInputs(GTUtility.getWater(1000)).duration(3 * MINUTES).eut(TierEU.RECIPE_HV)
                 .addTo(autoclaveRecipes);
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.MysteriousCrystal, Shapes.dust, 1))
-                .itemOutputs(getGSItem("item.UnknowCrystal", 1, 0))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 1000)).duration(2 * MINUTES)
-                .eut(TierEU.RECIPE_HV).addTo(autoclaveRecipes);
+                .itemOutputs(getGSItem("item.UnknowCrystal", 1, 0)).fluidInputs(GTModHandler.getDistilledWater(1000))
+                .duration(2 * MINUTES).eut(TierEU.RECIPE_HV).addTo(autoclaveRecipes);
         GTValues.RA.stdBuilder().itemInputs(ItemList.TaHfNanoparticles.get(1))
                 .itemOutputs(ItemList.TaHfCNanofibers.get(5))
                 .fluidInputs(
@@ -427,7 +426,7 @@ public class ScriptGalaxySpace implements IScriptLoader {
         addDecorativeMetalBlockRecipe(8, getGSItem("item.CompressedPlates", 1, 9));
 
         addShapedRecipe(
-                ItemList.PlanetaryGasSiphonCasing.get(1),
+                ItemList.PlanetaryGasSiphonCasing.get(8),
                 "MWM",
                 "CTC",
                 "MWM",

@@ -138,9 +138,9 @@ public class ScriptCoreMod implements IScriptLoader {
                 "itemCasingTitanium",
                 "lensRuby",
                 "itemCasingTitanium",
-                getModItem(IndustrialCraft2.ID, "reactorCoolantSix", 1, 1),
+                ItemList.Reactor_Coolant_He_1.get(1),
                 ItemList.Emitter_HV.get(1L),
-                getModItem(IndustrialCraft2.ID, "reactorCoolantSix", 1, 1),
+                ItemList.Reactor_Coolant_He_1.get(1),
                 "plateAlloyAdvanced",
                 "plateAlloyAdvanced",
                 "plateAlloyAdvanced");
@@ -655,7 +655,7 @@ public class ScriptCoreMod implements IScriptLoader {
                 'e',
                 getModItem(Minecraft.ID, "piston", 1, 0));
         TConstructRegistry.getTableCasting().addCastingRecipe(
-                NHItemList.ExtruderShapeBoat.get(),
+                ItemList.Shape_Extruder_Boat.get(1),
                 FluidRegistry.getFluidStack("steel.molten", 576),
                 NHItemList.ShapeBoat.get(),
                 true,
@@ -868,40 +868,34 @@ public class ScriptCoreMod implements IScriptLoader {
                 .itemOutputs(getModItem(GalaxySpace.ID, "item.UnknowCrystal", 1, 0)).outputChances(10000)
                 .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Void, FluidShapes.fluidMolten, 288))
                 .duration(1 * MINUTES).eut(TierEU.RECIPE_HV).addTo(autoclaveRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemFuelPlantBall", 16, 0))
-                .itemOutputs(NHItemList.RawBioFiber.get()).outputChances(3300)
-                .fluidInputs(FluidRegistry.getFluidStack("ic2biomass", 8)).duration(10 * SECONDS).eut(20)
+        GTValues.RA.stdBuilder().itemInputs(ItemList.IC2_Plantball.get(16)).itemOutputs(NHItemList.RawBioFiber.get())
+                .outputChances(3300)
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Biomass, FluidShapes.fluidGt, 8))
+                .duration(10 * SECONDS).eut(20).addTo(autoclaveRecipes);
+        GTValues.RA.stdBuilder().itemInputs(ItemList.IC2_Plantball.get(16)).itemOutputs(NHItemList.RawBioFiber.get())
+                .outputChances(5000).fluidInputs(FluidRegistry.getFluidStack("methanol", 8))
+                .duration(7 * SECONDS + 10 * TICKS).eut(20).addTo(autoclaveRecipes);
+        GTValues.RA.stdBuilder().itemInputs(ItemList.IC2_Plantball.get(16)).itemOutputs(NHItemList.RawBioFiber.get())
+                .outputChances(9000).fluidInputs(FluidRegistry.getFluidStack("fuel", 8)).duration(5 * SECONDS).eut(20)
                 .addTo(autoclaveRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemFuelPlantBall", 16, 0))
-                .itemOutputs(NHItemList.RawBioFiber.get()).outputChances(5000)
-                .fluidInputs(FluidRegistry.getFluidStack("methanol", 8)).duration(7 * SECONDS + 10 * TICKS).eut(20)
-                .addTo(autoclaveRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemFuelPlantBall", 16, 0))
-                .itemOutputs(NHItemList.RawBioFiber.get()).outputChances(9000)
-                .fluidInputs(FluidRegistry.getFluidStack("fuel", 8)).duration(5 * SECONDS).eut(20)
-                .addTo(autoclaveRecipes);
-        GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemFuelPlantBall", 16, 0))
-                .itemOutputs(NHItemList.RawBioFiber.get()).outputChances(10000)
-                .fluidInputs(FluidRegistry.getFluidStack("nitrofuel", 8)).duration(2 * SECONDS + 10 * TICKS).eut(20)
-                .addTo(autoclaveRecipes);
+        GTValues.RA.stdBuilder().itemInputs(ItemList.IC2_Plantball.get(16)).itemOutputs(NHItemList.RawBioFiber.get())
+                .outputChances(10000).fluidInputs(FluidRegistry.getFluidStack("nitrofuel", 8))
+                .duration(2 * SECONDS + 10 * TICKS).eut(20).addTo(autoclaveRecipes);
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Uranium, Shapes.dust, 1))
                 .fluidInputs(FluidRegistry.getFluidStack("bacterialsludge", 750))
-                .fluidOutputs(
-                        MaterialLibAPI.getFluidStack(Materials.EnrichedBacterialSludge, FluidShapes.fluidLiquid, 750))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.EnrichedBacterialSludge, FluidShapes.fluidGt, 750))
                 .duration(6 * SECONDS + 8 * TICKS).eut(4).addTo(brewingRecipes);
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Uranium235, Shapes.dustTiny, 1))
                 .fluidInputs(FluidRegistry.getFluidStack("bacterialsludge", 750))
-                .fluidOutputs(
-                        MaterialLibAPI.getFluidStack(Materials.EnrichedBacterialSludge, FluidShapes.fluidLiquid, 750))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.EnrichedBacterialSludge, FluidShapes.fluidGt, 750))
                 .duration(6 * SECONDS + 8 * TICKS).eut(4).addTo(brewingRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0))
                 .itemOutputs(NHItemList.IridiumAlloyItemCasing.get(2))
                 .fluidInputs(FluidRegistry.getFluidStack("water", 288)).duration(1 * MINUTES).eut(TierEU.RECIPE_HV / 2)
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0))
-                .itemOutputs(NHItemList.IridiumAlloyItemCasing.get(2))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 160)).duration(1 * MINUTES)
-                .eut(TierEU.RECIPE_HV / 2).addTo(cutterRecipes);
+                .itemOutputs(NHItemList.IridiumAlloyItemCasing.get(2)).fluidInputs(GTModHandler.getDistilledWater(160))
+                .duration(1 * MINUTES).eut(TierEU.RECIPE_HV / 2).addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0))
                 .itemOutputs(NHItemList.IridiumAlloyItemCasing.get(2))
                 .fluidInputs(FluidRegistry.getFluidStack("lubricant", 64)).duration(30 * SECONDS)
@@ -909,14 +903,11 @@ public class ScriptCoreMod implements IScriptLoader {
         GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "itemPartIridium", 1, 0))
                 .itemOutputs(NHItemList.IridiumAlloyItemCasing.get(2))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 10))
+                        MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 10))
                 .duration(12 * SECONDS).eut(TierEU.RECIPE_HV / 2).addTo(cutterRecipes);
         GTValues.RA.stdBuilder()
-                .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.EnrichedBacterialSludge, FluidShapes.fluidLiquid, 750))
-                .fluidOutputs(
-                        MaterialLibAPI.getFluidStack(Materials.FermentedBacterialSludge, FluidShapes.fluidLiquid, 75))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.EnrichedBacterialSludge, FluidShapes.fluidGt, 750))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.FermentedBacterialSludge, FluidShapes.fluidGt, 75))
                 .duration(2 * MINUTES).eut(2).addTo(fermentingRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
@@ -1051,8 +1042,7 @@ public class ScriptCoreMod implements IScriptLoader {
                 .itemOutputs(NHItemList.EngravedGoldChip.get()).duration(5 * SECONDS).eut(TierEU.RECIPE_MV)
                 .addTo(laserEngraverRecipes);
         GTValues.RA.stdBuilder().circuit(3)
-                .fluidInputs(
-                        MaterialLibAPI.getFluidStack(Materials.FermentedBacterialSludge, FluidShapes.fluidLiquid, 10))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.FermentedBacterialSludge, FluidShapes.fluidGt, 10))
                 .fluidOutputs(FluidRegistry.getFluidStack("mutagen", 1)).duration(3 * SECONDS).eut(TierEU.RECIPE_EV)
                 .addTo(distilleryRecipes);
         GTValues.RA.stdBuilder()
@@ -1254,13 +1244,12 @@ public class ScriptCoreMod implements IScriptLoader {
                 .addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(new ItemStack(Blocks.obsidian))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Obsidian, Shapes.plate, 2))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 5))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 5))
                 .duration(11 * SECONDS).eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(new ItemStack(Blocks.obsidian))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Obsidian, Shapes.plate, 2))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 1))
+                        MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 1))
                 .duration(4 * SECONDS).eut(TierEU.RECIPE_LV).addTo(cutterRecipes);
         GTValues.RA.stdBuilder().itemInputs(new ItemStack(Blocks.obsidian))
                 .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Obsidian, FluidShapes.fluidMolten, 288))

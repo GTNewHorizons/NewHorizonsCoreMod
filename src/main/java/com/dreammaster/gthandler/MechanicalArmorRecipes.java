@@ -281,7 +281,7 @@ public class MechanicalArmorRecipes {
                 .fluidInputs(
                         MaterialLibAPI.getFluidStack(Materials.NaquadahEnriched, FluidShapes.fluidMolten, INGOTS * 4),
                         MaterialLibAPI.getFluidStack(Materials.Sunnarium, FluidShapes.fluidMolten, INGOTS * 4),
-                        MaterialLibAPI.getFluidStack(Materials.Krypton, FluidShapes.fluidLiquid, BUCKETS * 2))
+                        MaterialLibAPI.getFluidStack(Materials.Krypton, FluidShapes.fluidGt, BUCKETS * 2))
                 .itemOutputs(ItemList.Armor_Chip_T3.get(1)).duration(5 * SECONDS).eut(TierEU.RECIPE_ZPM)
                 .metadata(PRECISE_ASSEMBLER_CASING_TIER, 1).addTo(GoodGeneratorRecipeMaps.preciseAssemblerRecipes);
 

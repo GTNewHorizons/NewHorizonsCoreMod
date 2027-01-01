@@ -1966,6 +1966,17 @@ public class ScriptAppliedEnergistics2 implements IScriptLoader {
                 getModItem(AppliedEnergistics2.ID, "tile.BlockEnergyCell", 1, 0),
                 "craftingToolWrench");
         addShapedRecipe(
+                getModItem(AppliedEnergistics2.ID, "item.ToolPortableCellWorkbench", 1, 0),
+                null,
+                AE2_HOUSING,
+                null,
+                "screwTitanium",
+                getModItem(AppliedEnergistics2.ID, "tile.BlockCellWorkbench", 1, 0),
+                "screwTitanium",
+                "craftingToolScrewdriver",
+                getModItem(AppliedEnergistics2.ID, "item.ItemMultiMaterial", 1, 47),
+                "craftingToolWrench");
+        addShapedRecipe(
                 getModItem(AppliedEnergistics2.ID, "tile.BlockInscriber", 1, 0),
                 "plateTitanium",
                 "gemFluix",
@@ -2129,11 +2140,6 @@ public class ScriptAppliedEnergistics2 implements IScriptLoader {
                         getModItem(Minecraft.ID, "chest", 1, 0))
                 .itemOutputs(getModItem(AppliedEnergistics2.ID, "tile.BlockSkyChest", 1, 1)).duration(10 * SECONDS)
                 .eut(TierEU.RECIPE_LV).addTo(assemblerRecipes);
-        GTValues.RA.stdBuilder()
-                .itemInputs(
-                        getModItem(AppliedEnergistics2.ID, "tile.BlockCraftingUnit", 1, 0),
-                        getModItem(AppliedEnergistics2.ID, "item.ItemMultiMaterial", 2, 24))
-                .itemOutputs(CoCraftingUnit1x).duration(20 * SECONDS).eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         getModItem(AppliedEnergistics2.ID, "tile.BlockCraftingUnit", 1, 0),
@@ -2407,6 +2413,15 @@ public class ScriptAppliedEnergistics2 implements IScriptLoader {
                         getModItem(AppliedEnergistics2.ID, "tile.BlockEnergyCell", 1, 0))
                 .itemOutputs(getModItem(AppliedEnergistics2.ID, "item.ToolPortableCell", 1, 0)).duration(10 * SECONDS)
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
+        // Portable Cell Workbench
+        GTValues.RA.stdBuilder()
+                .itemInputs(
+                        AE2_HOUSING,
+                        MaterialLibAPI.getStack(Materials.Titanium, Shapes.screw, 2),
+                        getModItem(AppliedEnergistics2.ID, "tile.BlockCellWorkbench", 1, 0),
+                        getModItem(AppliedEnergistics2.ID, "item.ItemMultiMaterial", 1, 47))
+                .itemOutputs(getModItem(AppliedEnergistics2.ID, "item.ToolPortableCellWorkbench", 1, 0))
+                .duration(10 * SECONDS).eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
         // Pattern repeater
         GTValues.RA.stdBuilder()
                 .itemInputs(
@@ -2452,8 +2467,8 @@ public class ScriptAppliedEnergistics2 implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.CertusQuartzCharged, Shapes.dust, 3),
                         MaterialLibAPI.getStack(Materials.Sodium, Shapes.dust, 1))
                 .itemOutputs(getModItem(AppliedEnergistics2.ID, "item.ItemMultiMaterial", 3, 1))
-                .fluidInputs(FluidRegistry.getFluidStack("ic2distilledwater", 1000)).duration(35 * SECONDS)
-                .eut(TierEU.RECIPE_LV).addTo(UniversalChemical);
+                .fluidInputs(GTModHandler.getDistilledWater(1000)).duration(35 * SECONDS).eut(TierEU.RECIPE_LV)
+                .addTo(UniversalChemical);
         GTValues.RA.stdBuilder().itemInputs(getModItem(AppliedEnergistics2.ID, "tile.BlockFluix", 1, 0))
                 .itemOutputs(getModItem(AppliedEnergistics2.ID, "item.ItemMultiMaterial", 4, 8)).outputChances(10000)
                 .duration(15 * SECONDS).eut(2).addTo(maceratorRecipes);

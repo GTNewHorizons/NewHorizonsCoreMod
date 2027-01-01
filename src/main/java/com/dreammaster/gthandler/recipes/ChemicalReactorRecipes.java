@@ -34,7 +34,6 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
-import gregtech.api.material.MaterialUtils;
 import gregtech.api.util.GTUtility;
 import gregtech.common.items.CombType;
 import gregtech.loaders.misc.GTBees;
@@ -49,14 +48,14 @@ public class ChemicalReactorRecipes implements Runnable {
 
         // Cr + 2O = CrO2
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.Chrome, Shapes.dust, 1)).circuit(1)
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGas, 2000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Oxygen, FluidShapes.fluidGt, 2000))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.ChromiumDioxide, Shapes.dust, 3)).duration(40 * SECONDS)
                 .eut(TierEU.RECIPE_LV).addTo(UniversalChemical);
         // Rock Salt
 
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.PotassiumHydroxide, Shapes.dust, 3))
                 .circuit(2).itemOutputs(MaterialLibAPI.getStack(Materials.RockSalt, Shapes.dust, 2))
-                .fluidInputs(MaterialUtils.fluid(Materials.HydrochloricAcid, 1000))
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.HydrochloricAcid, FluidShapes.fluidGt, 1000))
                 .fluidOutputs(GTUtility.getWater(1000)).duration(5 * SECONDS).eut(TierEU.RECIPE_LV)
                 .addTo(UniversalChemical);
 
@@ -75,7 +74,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         ItemList.Circuit_Board_Phenolic.get(1L),
                         MaterialLibAPI.getStack(Materials.Gold, Shapes.foil, 4))
                 .itemOutputs(ItemList.Circuit_Board_Phenolic_Good.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.IronIIIChloride, FluidShapes.fluidLiquid, 100))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.IronIIIChloride, FluidShapes.fluidGt, 100))
                 .duration(30 * SECONDS).eut(TierEU.RECIPE_LV).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder()
@@ -83,7 +82,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         ItemList.Circuit_Board_Phenolic.get(1L),
                         MaterialLibAPI.getStack(Materials.Gold, Shapes.foil, 4))
                 .itemOutputs(ItemList.Circuit_Board_Phenolic_Good.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SodiumPersulfate, FluidShapes.fluidLiquid, 200))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SodiumPersulfate, FluidShapes.fluidGt, 200))
                 .duration(30 * SECONDS).eut(TierEU.RECIPE_LV).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder()
@@ -91,7 +90,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Polyethylene, Shapes.plate, 1),
                         MaterialLibAPI.getStack(Materials.Copper, Shapes.foil, 4))
                 .itemOutputs(ItemList.Circuit_Board_Plastic.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidLiquid, 500))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidGt, 500))
                 .duration(25 * SECONDS).eut(10).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder()
@@ -99,7 +98,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.PolyvinylChloride, Shapes.plate, 1),
                         MaterialLibAPI.getStack(Materials.Copper, Shapes.foil, 4))
                 .itemOutputs(ItemList.Circuit_Board_Plastic.get(2L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidLiquid, 500))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidGt, 500))
                 .duration(25 * SECONDS).eut(10).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder()
@@ -107,7 +106,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Polytetrafluoroethylene, Shapes.plate, 1),
                         MaterialLibAPI.getStack(Materials.Copper, Shapes.foil, 4))
                 .itemOutputs(ItemList.Circuit_Board_Plastic.get(4L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidLiquid, 500))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidGt, 500))
                 .duration(25 * SECONDS).eut(10).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder()
@@ -115,7 +114,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Polybenzimidazole, Shapes.plate, 1),
                         MaterialLibAPI.getStack(Materials.Copper, Shapes.foil, 4))
                 .itemOutputs(ItemList.Circuit_Board_Plastic.get(8L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidLiquid, 500))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidGt, 500))
                 .duration(25 * SECONDS).eut(10).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder()
@@ -123,7 +122,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         ItemList.Circuit_Board_Plastic.get(1L),
                         MaterialLibAPI.getStack(Materials.Copper, Shapes.foil, 6))
                 .itemOutputs(ItemList.Circuit_Board_Plastic_Advanced.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.IronIIIChloride, FluidShapes.fluidLiquid, 250))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.IronIIIChloride, FluidShapes.fluidGt, 250))
                 .duration(40 * SECONDS).eut(TierEU.RECIPE_LV).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder()
@@ -131,7 +130,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         ItemList.Circuit_Board_Plastic.get(1L),
                         MaterialLibAPI.getStack(Materials.Copper, Shapes.foil, 6))
                 .itemOutputs(ItemList.Circuit_Board_Plastic_Advanced.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SodiumPersulfate, FluidShapes.fluidLiquid, 500))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SodiumPersulfate, FluidShapes.fluidGt, 500))
                 .duration(40 * SECONDS).eut(TierEU.RECIPE_LV).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder()
@@ -139,7 +138,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Epoxid, Shapes.plate, 1),
                         MaterialLibAPI.getStack(Materials.Gold, Shapes.foil, 8))
                 .itemOutputs(ItemList.Circuit_Board_Epoxy.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidLiquid, 500))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidGt, 500))
                 .duration(30 * SECONDS).eut(TierEU.RECIPE_LV).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder()
@@ -147,7 +146,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         ItemList.Circuit_Board_Epoxy.get(1L),
                         MaterialLibAPI.getStack(Materials.Electrum, Shapes.foil, 8))
                 .itemOutputs(ItemList.Circuit_Board_Epoxy_Advanced.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.IronIIIChloride, FluidShapes.fluidLiquid, 500))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.IronIIIChloride, FluidShapes.fluidGt, 500))
                 .duration(60 * SECONDS).eut(TierEU.RECIPE_LV).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder()
@@ -155,7 +154,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         ItemList.Circuit_Board_Epoxy.get(1L),
                         MaterialLibAPI.getStack(Materials.Electrum, Shapes.foil, 8))
                 .itemOutputs(ItemList.Circuit_Board_Epoxy_Advanced.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SodiumPersulfate, FluidShapes.fluidLiquid, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SodiumPersulfate, FluidShapes.fluidGt, 1000))
                 .duration(60 * SECONDS).eut(TierEU.RECIPE_LV).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder()
@@ -163,7 +162,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.EpoxidFiberReinforced, Shapes.plate, 1),
                         MaterialLibAPI.getStack(Materials.Aluminium, Shapes.foil, 12))
                 .itemOutputs(ItemList.Circuit_Board_Fiberglass.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidLiquid, 500))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidGt, 500))
                 .duration(25 * SECONDS).eut(10).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder()
@@ -171,7 +170,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         ItemList.Circuit_Board_Fiberglass.get(1L),
                         MaterialLibAPI.getStack(Materials.EnergeticAlloy, Shapes.foil, 12))
                 .itemOutputs(ItemList.Circuit_Board_Fiberglass_Advanced.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.IronIIIChloride, FluidShapes.fluidLiquid, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.IronIIIChloride, FluidShapes.fluidGt, 1000))
                 .requiresEnvironment(CLEANROOM).duration(1 * MINUTES + 30 * SECONDS).eut(TierEU.RECIPE_LV)
                 .addTo(UniversalChemical);
 
@@ -180,7 +179,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         ItemList.Circuit_Board_Fiberglass.get(1L),
                         MaterialLibAPI.getStack(Materials.EnergeticAlloy, Shapes.foil, 12))
                 .itemOutputs(ItemList.Circuit_Board_Fiberglass_Advanced.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SodiumPersulfate, FluidShapes.fluidLiquid, 2000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SodiumPersulfate, FluidShapes.fluidGt, 2000))
                 .requiresEnvironment(CLEANROOM).duration(1 * MINUTES + 30 * SECONDS).eut(TierEU.RECIPE_LV)
                 .addTo(UniversalChemical);
 
@@ -189,7 +188,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         ItemList.Circuit_Board_Fiberglass.get(2L),
                         MaterialLibAPI.getStack(Materials.Palladium, Shapes.foil, 16))
                 .itemOutputs(ItemList.Circuit_Board_Multifiberglass.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidLiquid, 500))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SulfuricAcid, FluidShapes.fluidGt, 500))
                 .requiresEnvironment(CLEANROOM).duration(30 * SECONDS).eut(TierEU.RECIPE_HV).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder()
@@ -197,7 +196,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         ItemList.Circuit_Board_Multifiberglass.get(1L),
                         MaterialLibAPI.getStack(Materials.Platinum, Shapes.foil, 8))
                 .itemOutputs(ItemList.Circuit_Board_Multifiberglass_Elite.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.IronIIIChloride, FluidShapes.fluidLiquid, 2000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.IronIIIChloride, FluidShapes.fluidGt, 2000))
                 .requiresEnvironment(CLEANROOM).duration(2 * MINUTES).eut(TierEU.RECIPE_MV).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder()
@@ -205,7 +204,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         ItemList.Circuit_Board_Wetware.get(1L),
                         MaterialLibAPI.getStack(Materials.NiobiumTitanium, Shapes.foil, 32))
                 .itemOutputs(ItemList.Circuit_Board_Wetware_Extreme.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.IronIIIChloride, FluidShapes.fluidLiquid, 5000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.IronIIIChloride, FluidShapes.fluidGt, 5000))
                 .requiresEnvironment(CLEANROOM).duration(2 * MINUTES + 30 * SECONDS).eut(TierEU.RECIPE_HV)
                 .addTo(UniversalChemical);
 
@@ -214,7 +213,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         ItemList.Circuit_Board_Multifiberglass.get(1L),
                         MaterialLibAPI.getStack(Materials.Platinum, Shapes.foil, 8))
                 .itemOutputs(ItemList.Circuit_Board_Multifiberglass_Elite.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SodiumPersulfate, FluidShapes.fluidLiquid, 4000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SodiumPersulfate, FluidShapes.fluidGt, 4000))
                 .requiresEnvironment(CLEANROOM).duration(2 * MINUTES).eut(TierEU.RECIPE_MV).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder()
@@ -222,7 +221,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         ItemList.Circuit_Board_Wetware.get(1L),
                         MaterialLibAPI.getStack(Materials.NiobiumTitanium, Shapes.foil, 32))
                 .itemOutputs(ItemList.Circuit_Board_Wetware_Extreme.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SodiumPersulfate, FluidShapes.fluidLiquid, 10000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SodiumPersulfate, FluidShapes.fluidGt, 10000))
                 .requiresEnvironment(CLEANROOM).duration(2 * MINUTES + 30 * SECONDS).eut(TierEU.RECIPE_HV)
                 .addTo(UniversalChemical);
 
@@ -231,7 +230,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         ItemList.Circuit_Board_Bio.get(1L),
                         MaterialLibAPI.getStack(Materials.Neutronium, Shapes.foil, 24))
                 .itemOutputs(ItemList.Circuit_Board_Bio_Ultra.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.IronIIIChloride, FluidShapes.fluidLiquid, 7500))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.IronIIIChloride, FluidShapes.fluidGt, 7500))
                 .requiresEnvironment(CLEANROOM).duration(3 * MINUTES).eut(TierEU.RECIPE_EV).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder()
@@ -239,7 +238,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         ItemList.Circuit_Board_Bio.get(1L),
                         MaterialLibAPI.getStack(Materials.Neutronium, Shapes.foil, 24))
                 .itemOutputs(ItemList.Circuit_Board_Bio_Ultra.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SodiumPersulfate, FluidShapes.fluidLiquid, 15000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.SodiumPersulfate, FluidShapes.fluidGt, 15000))
                 .requiresEnvironment(CLEANROOM).duration(3 * MINUTES).eut(TierEU.RECIPE_EV).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder()
@@ -290,7 +289,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         ItemList.Circuit_Wafer_NanoCPU.get(1L),
                         MaterialLibAPI.getStack(Materials.IndiumGalliumPhosphide, Shapes.dust, 1))
                 .itemOutputs(ItemList.Circuit_Wafer_QuantumCPU.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Radon, FluidShapes.fluidGas, 50))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Radon, FluidShapes.fluidGt, 50))
                 .requiresEnvironment(CLEANROOM).duration(60 * SECONDS).eut(TierEU.RECIPE_EV).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder().itemInputs(ItemList.Circuit_Wafer_NanoCPU.get(1L), ItemList.QuantumEye.get(2L))
@@ -303,7 +302,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Potassium, Shapes.dustTiny, 1),
                         MaterialLibAPI.getStack(Materials.Lithium, Shapes.dustTiny, 1))
                 .fluidInputs(GTUtility.getWater(1000L))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.SaltWater, FluidShapes.fluidLiquid, 1000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.SaltWater, FluidShapes.fluidGt, 1000))
                 .duration(20 * SECONDS).eut(TierEU.RECIPE_LV).addTo(UniversalChemical);
 
         GTValues.RA.stdBuilder().itemInputs(new ItemStack(Items.ghast_tear, 9, 0)).circuit(9)
@@ -311,7 +310,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.Potassium, Shapes.dust, 1),
                         MaterialLibAPI.getStack(Materials.Lithium, Shapes.dust, 1))
                 .fluidInputs(GTUtility.getWater(9000L))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.SaltWater, FluidShapes.fluidLiquid, 9000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.SaltWater, FluidShapes.fluidGt, 9000))
                 .duration(3 * MINUTES).eut(TierEU.RECIPE_LV).addTo(UniversalChemical);
 
         if (HardcoreEnderExpansion.isModLoaded()) {
@@ -355,7 +354,10 @@ public class ChemicalReactorRecipes implements Runnable {
 
         if (Gendustry.isModLoaded() && IndustrialCraft2.isModLoaded()) {
 
-            GTValues.RA.stdBuilder().itemInputs(NHItemList.TheBigEgg.get(), ItemList.IC2_Uranium_238.get(64))
+            GTValues.RA.stdBuilder()
+                    .itemInputs(
+                            NHItemList.TheBigEgg.get(),
+                            MaterialLibAPI.getStack(Materials.Uranium, Shapes.ingot, 64))
                     .itemOutputs(NHItemList.MutatedEgg.get()).fluidInputs(FluidRegistry.getFluidStack("mutagen", 1000))
                     .requiresEnvironment(CLEANROOM).duration(60 * MINUTES).eut(TierEU.RECIPE_HV / 2)
                     .addTo(UniversalChemical);
@@ -395,7 +397,8 @@ public class ChemicalReactorRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.SodiumHydroxide, Shapes.dust, 9),
                         MaterialLibAPI.getStack(Materials.Aluminiumhydroxide, Shapes.dust, 4))
                 .itemOutputs(MaterialLibAPI.getStack(Materials.Cryolite, Shapes.dust, 10))
-                .fluidInputs(MaterialUtils.fluid(Materials.HydrofluoricAcid, 6000L))
+                .fluidInputs(
+                        MaterialLibAPI.findFluidStack(Materials.HydrofluoricAcid, FluidShapes.fluidGt, (int) 6000L))
                 .fluidOutputs(GTUtility.getWater(6000L)).duration(15 * SECONDS).eut(TierEU.RECIPE_LV)
                 .addTo(chemicalReactorRecipes);
 
@@ -419,7 +422,8 @@ public class ChemicalReactorRecipes implements Runnable {
                 .itemOutputs(
                         MaterialLibAPI.getStack(Materials.Cryolite, Shapes.dust, 64),
                         MaterialLibAPI.getStack(Materials.Cryolite, Shapes.dust, 6))
-                .fluidInputs(MaterialUtils.fluid(Materials.HydrofluoricAcid, 42000L))
+                .fluidInputs(
+                        MaterialLibAPI.findFluidStack(Materials.HydrofluoricAcid, FluidShapes.fluidGt, (int) 42000L))
                 .fluidOutputs(GTUtility.getWater(42000L)).duration(30 * SECONDS).eut(TierEU.RECIPE_HV)
                 .addTo(multiblockChemicalReactorRecipes);
 
@@ -431,9 +435,9 @@ public class ChemicalReactorRecipes implements Runnable {
                 .circuit(24).itemOutputs(MaterialLibAPI.getStack(Materials.SodiumAluminate, Shapes.dust, 64))
                 .fluidInputs(GTUtility.getWater(2000L))
                 .fluidOutputs(
-                        MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGas, 1000),
-                        MaterialLibAPI.getFluidStack(Materials.CarbonDioxide, FluidShapes.fluidGas, 4000),
-                        MaterialLibAPI.getFluidStack(Materials.RedMud, FluidShapes.fluidLiquid, 1000))
+                        MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGt, 1000),
+                        MaterialLibAPI.getFluidStack(Materials.CarbonDioxide, FluidShapes.fluidGt, 4000),
+                        MaterialLibAPI.getFluidStack(Materials.RedMud, FluidShapes.fluidGt, 1000))
                 .duration(20 * SECONDS).eut(TierEU.RECIPE_HV).addTo(multiblockChemicalReactorRecipes);
 
         GTValues.RA.stdBuilder()
@@ -541,7 +545,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.SodiumHydroxide, Shapes.dust, 48))
                 .circuit(24).itemOutputs(MaterialLibAPI.getStack(Materials.SodiumAluminate, Shapes.dust, 64))
                 .fluidInputs(GTUtility.getWater(16000L))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGas, 48000))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Hydrogen, FluidShapes.fluidGt, 48000))
                 .duration(20 * SECONDS).eut(TierEU.RECIPE_HV).addTo(multiblockChemicalReactorRecipes);
 
         GTValues.RA.stdBuilder()
@@ -556,7 +560,7 @@ public class ChemicalReactorRecipes implements Runnable {
                         MaterialLibAPI.getStack(Materials.RadoxPolymer, Shapes.dust, 1),
                         NHItemList.TCetiESeaweedExtract.get(1))
                 .itemOutputs(ItemList.Circuit_Wafer_APIC.get(1L))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidLiquid, 1000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidGt, 1000))
                 .requiresEnvironment(CLEANROOM).duration(60 * SECONDS).eut(TierEU.RECIPE_UEV)
                 .addTo(multiblockChemicalReactorRecipes);
 
@@ -586,7 +590,7 @@ public class ChemicalReactorRecipes implements Runnable {
                             MaterialLibAPI.getStack(Materials.Indium, Shapes.crushed, 4),
                             GTBees.combs.getStackForType(CombType.INDIUM, 16))
                     .itemOutputs(MaterialLibAPI.getStack(Materials.Indium, Shapes.crushedPurified, 12))
-                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.PhthalicAcid, FluidShapes.fluidLiquid, 2688))
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.PhthalicAcid, FluidShapes.fluidGt, 2688))
                     .duration(14 * SECONDS + 8 * TICKS).eut(TierEU.RECIPE_IV).addTo(UniversalChemical);
 
             GTValues.RA.stdBuilder()
@@ -597,7 +601,7 @@ public class ChemicalReactorRecipes implements Runnable {
                             MaterialLibAPI.getStack(Materials.Copper, Shapes.dust, 1),
                             MaterialLibAPI.getStack(Materials.Indium, Shapes.dust, 3),
                             MaterialLibAPI.getStack(Materials.Sulfur, Shapes.dust, 2))
-                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.PhthalicAcid, FluidShapes.fluidLiquid, 90))
+                    .fluidInputs(MaterialLibAPI.getFluidStack(Materials.PhthalicAcid, FluidShapes.fluidGt, 90))
                     .duration(3 * SECONDS + 4 * TICKS).eut(TierEU.RECIPE_HV).addTo(multiblockChemicalReactorRecipes);
         }
     }

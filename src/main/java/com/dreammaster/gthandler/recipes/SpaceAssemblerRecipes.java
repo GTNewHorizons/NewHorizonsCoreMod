@@ -80,6 +80,33 @@ public class SpaceAssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
+                        ItemList.Emitter_UMV.get(1),
+                        MaterialLibAPI.getStack(Materials.Naquadria, Shapes.plateSuperdense, 4),
+                        MaterialLibAPI.getStack(Materials.Naquadria, Shapes.plateSuperdense, 4),
+                        ItemList.Emitter_UMV.get(1),
+                        MaterialLibAPI.getStack(Materials.Eternity, Shapes.plate, 8),
+                        ItemList.Black_Hole_Opener.get(4),
+                        ItemList.Black_Hole_Opener.get(4),
+                        MaterialLibAPI.getStack(Materials.Eternity, Shapes.plate, 8),
+                        MaterialLibAPI.getStack(Materials.Eternity, Shapes.plate, 8),
+                        ItemList.Black_Hole_Opener.get(4),
+                        ItemList.Black_Hole_Opener.get(4),
+                        MaterialLibAPI.getStack(Materials.Eternity, Shapes.plate, 8),
+                        ItemList.Emitter_UMV.get(1),
+                        MaterialLibAPI.getStack(Materials.Naquadria, Shapes.plateSuperdense, 4),
+                        MaterialLibAPI.getStack(Materials.Naquadria, Shapes.plateSuperdense, 4),
+                        ItemList.Emitter_UMV.get(1))
+                .fluidInputs(
+                        MaterialLibAPI.getFluidStack(Materials.Creon, FluidShapes.fluidMolten, 64 * 144),
+                        MaterialLibAPI.getFluidStack(Materials.Draconium, FluidShapes.fluidMolten, 64 * 144),
+                        MaterialLibAPI.getFluidStack(Materials.Manyullyn, FluidShapes.fluidMolten, 64 * 144),
+                        MaterialLibAPI
+                                .getFluidStack(Materials.SuperconductorUMVBase, FluidShapes.fluidMolten, 64 * 144))
+                .itemOutputs(ItemList.Supermassive_Black_Hole_Opener.get(1)).metadata(IGRecipeMaps.MODULE_TIER, 3)
+                .duration(120 * SECONDS).eut(TierEU.RECIPE_UMV).addTo(IGRecipeMaps.spaceAssemblerRecipes);
+
+        GTValues.RA.stdBuilder()
+                .itemInputs(
                         ItemList.Sensor_UHV.get(1),
                         MaterialLibAPI.getStack(Materials.Naquadria, Shapes.plateDense, 16),
                         MaterialLibAPI.getStack(Materials.Naquadria, Shapes.plateDense, 16),
@@ -247,7 +274,7 @@ public class SpaceAssemblerRecipes implements Runnable {
                 .fluidInputs(
                         new FluidStack(solderUEV, 2880),
                         MaterialLibAPI.getFluidStack(Materials.WhiteDwarfMatter, FluidShapes.fluidMolten, 144),
-                        MaterialLibAPI.getFluidStack(Materials.RawStarMatter, FluidShapes.fluidLiquid, 500))
+                        MaterialLibAPI.getFluidStack(Materials.RawStarMatter, FluidShapes.fluidGt, 500))
                 .itemOutputs(ItemList.ZPM2.get(1)).metadata(IGRecipeMaps.MODULE_TIER, 2).duration(50 * SECONDS)
                 .eut(TierEU.RECIPE_UEV).addTo(IGRecipeMaps.spaceAssemblerRecipes);
 
@@ -376,7 +403,7 @@ public class SpaceAssemblerRecipes implements Runnable {
                             getModItem(AppliedEnergistics2.ID, "item.ItemMultiMaterial", 3, 54))
                     .fluidInputs(
                             new FluidStack(solderUEV, 2304),
-                            MaterialLibAPI.getFluidStack(Materials.Grade7PurifiedWater, FluidShapes.fluidLiquid, 4000))
+                            MaterialLibAPI.getFluidStack(Materials.Grade7PurifiedWater, FluidShapes.fluidGt, 4000))
                     .itemOutputs(ItemList.Hatch_CraftingInput_Bus_ME.get(1)).metadata(IGRecipeMaps.MODULE_TIER, 1)
                     .duration(15 * SECONDS).eut(TierEU.RECIPE_UHV).addTo(IGRecipeMaps.spaceAssemblerRecipes);
 
@@ -395,10 +422,8 @@ public class SpaceAssemblerRecipes implements Runnable {
                     ItemList.EnergisedTesseract.get(1))
                     .fluidInputs(
                             new FluidStack(solderUEV, 2304),
-                            MaterialLibAPI.getFluidStack(
-                                    Materials.DimensionallyShiftedSuperfluid,
-                                    FluidShapes.fluidLiquid,
-                                    4000))
+                            MaterialLibAPI
+                                    .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 4000))
                     .itemOutputs(ItemList.Hatch_CraftingInput_Bus_Slave.get(1)).metadata(IGRecipeMaps.MODULE_TIER, 2)
                     .duration(15 * SECONDS).eut(TierEU.RECIPE_UIV).addTo(IGRecipeMaps.spaceAssemblerRecipes);
         }

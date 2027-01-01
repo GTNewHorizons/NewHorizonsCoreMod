@@ -1532,13 +1532,17 @@ public class ScriptTinkersConstruct implements IScriptLoader {
         TConstructHelper.removeBasinRecipe(getModItem(TinkerConstruct.ID, "Smeltery", 1, 4));
         TConstructHelper.removeBasinRecipe(getModItem(TinkerConstruct.ID, "Smeltery", 1, 5));
         TConstructHelper.removeBasinRecipe(getModItem(TinkerConstruct.ID, "MetalBlock", 1, 10));
-        TConstructHelper.removeMeltingRecipe(getModItem(TinkerConstruct.ID, "SearedBrick", 1, 1));
+        for (ItemStack cobaltOre : OreDictionary.getOres("oreCobalt")) {
+            TConstructHelper.removeMeltingRecipe(cobaltOre);
+        }
         TConstructHelper.removeMeltingRecipe(getModItem(GalaxySpace.ID, "phobosblocks", 1, 4));
         TConstructHelper.removeMeltingRecipe(getModItem(TinkerConstruct.ID, "GravelOre", 1, 5));
         TConstructHelper.removeMeltingRecipe(getModItem(TinkerConstruct.ID, "materials", 1, 39));
         TConstructHelper.removeMeltingRecipe(MaterialLibAPI.getStack(Materials.Cobalt, Shapes.dust, 1));
         TConstructHelper.removeMeltingRecipe(MaterialLibAPI.getStack(Materials.Steel, Shapes.dust, 1));
-        TConstructHelper.removeMeltingRecipe(getModItem(TinkerConstruct.ID, "SearedBrick", 1, 2));
+        for (ItemStack arditeOre : OreDictionary.getOres("oreArdite")) {
+            TConstructHelper.removeMeltingRecipe(arditeOre);
+        }
         TConstructHelper.removeMeltingRecipe(getModItem(TinkerConstruct.ID, "materials", 1, 38));
         TConstructHelper.removeMeltingRecipe(MaterialLibAPI.getStack(Materials.Ardite, Shapes.dust, 1));
         TConstructHelper.removeMeltingRecipe(getModItem(TinkerConstruct.ID, "materials", 1, 29));
@@ -1573,14 +1577,13 @@ public class ScriptTinkersConstruct implements IScriptLoader {
         TConstructHelper.removeMeltingRecipe(getModItem(Minecraft.ID, "chainmail_leggings", 1, 0));
         TConstructHelper.removeMeltingRecipe(getModItem(Minecraft.ID, "chainmail_boots", 1, 0));
         TConstructHelper.removeMeltingRecipe(MaterialLibAPI.getStack(Materials.Cobalt, Shapes.nugget, 1));
-        TConstructHelper.removeMeltingRecipe(getModItem(TinkerConstruct.ID, "materials", 1, 3));
-        TConstructHelper.removeMeltingRecipe(MaterialLibAPI.getStack(Materials.Cobalt, Shapes.ingot, 1));
         TConstructHelper.removeMeltingRecipe(MaterialLibAPI.getStack(Materials.Cobalt, BlockShapes.block, 1));
         TConstructHelper.removeBasinRecipe(getModItem(TinkerConstruct.ID, "MetalBlock", 1, 0));
         TConstructHelper.removeBasinRecipe(getModItem(BloodArsenal.ID, "blood_infused_iron_block", 1, 0));
         TConstructHelper.removeMeltingRecipe(getModItem(Minecraft.ID, "sand", 1, 0));
         TConstructHelper.removeSmelterAlloyMix(FluidRegistry.getFluidStack("alumite.molten", 32));
         TConstructHelper.removeSmelterAlloyMix(FluidRegistry.getFluidStack("aluminumbrass.molten", 32));
+        TConstructHelper.removeSmelterAlloyMix(FluidRegistry.getFluidStack("manyullyn.molten", 32));
         TConstructHelper.removeMeltingRecipe(getModItem(TinkerConstruct.ID, "CraftedSoil", 1, 1));
         TConstructHelper.removeTableRecipe(getModItem(Minecraft.ID, "golden_apple", 1, 0));
         TConstructHelper.removeTableRecipe(getModItem(TinkerConstruct.ID, "gearCast", 1, 0));
@@ -1706,6 +1709,7 @@ public class ScriptTinkersConstruct implements IScriptLoader {
         addOresForMaterial(Materials.BrownLimonite, melterStacksIron);
         addOresForMaterial(Materials.YellowLimonite, melterStacksIron);
         addOresForMaterial(Materials.BandedIron, melterStacksIron);
+        addOresForMaterial(Materials.BasalticMineralSand, melterStacksIron);
         addOresForMaterial(Materials.GraniticMineralSand, melterStacksIron);
         addOresForMaterial(Materials.Magnetite, melterStacksIron);
         addOresForMaterial(Materials.Pyrite, melterStacksIron);
@@ -1810,7 +1814,9 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                 ItemList.Shape_Extruder_Rotor.get(1L),
                 ItemList.Shape_Extruder_Small_Gear.get(1L),
                 ItemList.Shape_Extruder_Turbine_Blade.get(1L),
-                NHItemList.ExtruderShapeBoat.get(1),
+                ItemList.Shape_Extruder_Boat.get(1L),
+                ItemList.Shape_Extruder_Pellet.get(1L),
+                ItemList.Shape_Extruder_Shaft.get(1L),
                 NHItemList.MarshmallowForm.get(),
                 NHItemList.MoldChestplate.get(),
                 NHItemList.MoldHelmet.get(),
@@ -1823,12 +1829,6 @@ public class ScriptTinkersConstruct implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.Rubber, Shapes.plate, 1))
                 .withAmount(576).add(getModItem(ElectroMagicTools.ID, "EMTItems", 1, 10)).withAmount(288)
                 .add(getModItem(ElectroMagicTools.ID, "EMTItems", 1, 8));
-        Smeltery.addMelting(
-                MaterialLibAPI.getStack(Materials.Cobalt, Shapes.ingot, 1),
-                GameRegistry.findBlock(TinkerConstruct.ID, "GravelOre"),
-                5,
-                650,
-                FluidRegistry.getFluidStack("cobalt.molten", 144));
         TConstructRegistry.getTableCasting().addCastingRecipe(
                 getModItem(TinkerConstruct.ID, "materials", 1, 12),
                 FluidRegistry.getFluidStack("aluminum.molten", 144),

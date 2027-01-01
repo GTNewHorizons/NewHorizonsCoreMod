@@ -1048,7 +1048,7 @@ public class ScriptGregtech implements IScriptLoader {
                 true,
                 100);
         TConstructRegistry.getTableCasting().addCastingRecipe(
-                ItemList.Shape_Extruder_ToolHeadDrill.get(1),
+                ItemList.Shape_Extruder_Drill.get(1),
                 FluidRegistry.getFluidStack("steel.molten", 576),
                 NHItemList.ShapeDrillHead.get(1),
                 true,
@@ -1084,7 +1084,7 @@ public class ScriptGregtech implements IScriptLoader {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         MaterialLibAPI.getStack(Materials.Iron, Shapes.plateDense, 6),
-                        ItemList.IC2_Plutonium.get(3))
+                        MaterialLibAPI.getStack(Materials.Plutonium, Shapes.ingot, 3))
                 .itemOutputs(getModItem(IndustrialCraft2.ID, "itemRTGPellet", 1, 0))
                 .fluidInputs(FluidRegistry.getFluidStack("ic2coolant", 1000)).duration(1 * MINUTES)
                 .eut(TierEU.RECIPE_MV).addTo(assemblerRecipes);
@@ -1225,7 +1225,7 @@ public class ScriptGregtech implements IScriptLoader {
                 .duration(50 * SECONDS).eut(TierEU.RECIPE_LV).addTo(autoclaveRecipes);
         GTValues.RA.stdBuilder().itemInputs(MaterialLibAPI.getStack(Materials.PotassiumHydroxide, Shapes.dust, 3))
                 .circuit(1).itemOutputs(MaterialLibAPI.getStack(Materials.Saltpeter, Shapes.dust, 5))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.NitricAcid, FluidShapes.fluidLiquid, 5000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.NitricAcid, FluidShapes.fluidGt, 5000))
                 .fluidOutputs(GTModHandler.getSteam(16000)).duration(10).eut(TierEU.RECIPE_LV).addTo(UniversalChemical);
         GTValues.RA.stdBuilder()
                 .itemInputs(

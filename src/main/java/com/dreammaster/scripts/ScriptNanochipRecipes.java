@@ -6,6 +6,7 @@ import static gregtech.api.enums.Mods.AE2FluidCraft;
 import static gregtech.api.enums.Mods.AppliedEnergistics2;
 import static gregtech.api.enums.Mods.OpenComputers;
 import static gregtech.api.enums.Mods.UniversalSingularities;
+import static gregtech.api.enums.Variants.AlteredPricing;
 import static gregtech.api.recipe.RecipeMaps.arcFurnaceRecipes;
 import static gregtech.api.recipe.RecipeMaps.assemblerRecipes;
 import static gregtech.api.recipe.RecipeMaps.autoclaveRecipes;
@@ -43,12 +44,12 @@ import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Mods;
 import gregtech.api.enums.TierEU;
+import gregtech.api.enums.Variants;
 import gregtech.api.enums.VoltageIndex;
 import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.enums.materials.TEBlockShapes;
-import gregtech.api.material.MaterialUtils;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.recipe.metadata.BoardProcessingModuleFluidKey;
@@ -109,9 +110,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                                                                                                        // Singularity
                         ItemList.Field_Generator_UHV.get(1) },
                 new FluidStack[] {
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 128 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.Oganesson, FluidShapes.fluidLiquid, 16000),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 128 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.Oganesson, FluidShapes.fluidGt, 16000),
                         MaterialLibAPI
                                 .getFluidStack(Materials.SuperconductorUEVBase, FluidShapes.fluidMolten, 16 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.RadoxPolymer, FluidShapes.fluidMolten, 4 * INGOTS) },
@@ -133,9 +133,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         ItemList.Optically_Perfected_CPU.get(2), ItemList.Optically_Compatible_Memory.get(2),
                         CustomItemList.DATApipe.get(16) },
                 new FluidStack[] {
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 16 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.Xenoxene, FluidShapes.fluidLiquid, 16 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 16 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.Xenoxene, FluidShapes.fluidGt, 16 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.TengamPurified, FluidShapes.fluidMolten, 16 * INGOTS), },
                 ItemList.ComputationalMatrixNanochipCasing.get(4),
                 60 * SECONDS,
@@ -148,8 +147,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.RoseGold, Shapes.wireFine, 64),
                         GregtechItemList.Laser_Lens_Special.get(0))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.ReactiveIonEtchingMixture, FluidShapes.fluidLiquid, 2000))
+                        MaterialLibAPI.getFluidStack(Materials.ReactiveIonEtchingMixture, FluidShapes.fluidGt, 2000))
                 .itemOutputs(ItemList.ComplexNanochipGlass.get(8)).duration(15 * SECONDS).eut(TierEU.RECIPE_UHV)
                 .addTo(laserEngraverRecipes);
 
@@ -172,8 +170,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         ItemList.VacuumConveyorPipe.get(8))
                 .fluidInputs(
                         MaterialLibAPI.getFluidStack(Materials.BlackPlutonium, FluidShapes.fluidMolten, 8 * INGOTS),
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 8 * INGOTS))
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 8 * INGOTS))
                 .itemOutputs(ItemList.MeshInterfaceNanochipCasing.get(8)).duration(7 * SECONDS + 10 * TICKS)
                 .eut(TierEU.RECIPE_UHV).metadata(PRECISE_ASSEMBLER_CASING_TIER, 3).addTo(preciseAssemblerRecipes);
 
@@ -185,8 +182,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         ItemList.Conveyor_Module_UEV.get(1),
                         ItemList.VacuumConveyorPipe.get(8))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 4 * INGOTS))
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 4 * INGOTS))
                 .itemOutputs(ItemList.Hatch_VacuumConveyor_Input.get(1)).duration(15 * SECONDS).eut(TierEU.RECIPE_UEV)
                 .addTo(assemblerRecipes);
 
@@ -198,8 +194,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         ItemList.Conveyor_Module_UEV.get(1),
                         ItemList.VacuumConveyorPipe.get(8))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 4 * INGOTS))
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 4 * INGOTS))
                 .itemOutputs(ItemList.Hatch_VacuumConveyor_Output.get(1)).duration(15 * SECONDS).eut(TierEU.RECIPE_UEV)
                 .addTo(assemblerRecipes);
 
@@ -241,8 +236,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         ItemList.Sensor_UEV.get(4), ItemList.Emitter_UEV.get(4),
                         getModItem(OpenComputers.ID, "screen3", 1, 0), getModItem(OpenComputers.ID, "keyboard", 1, 0) },
                 new FluidStack[] {
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 256 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 256 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.CelestialTungsten, FluidShapes.fluidPlasma, 64 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.Americium, FluidShapes.fluidPlasma, 64 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.AstralTitanium, FluidShapes.fluidPlasma, 64 * INGOTS) },
@@ -266,8 +260,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.Infinity, Shapes.plateSuperdense, 4),
                         MaterialLibAPI.getStack(Materials.Silver, Shapes.nanite, 1))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 32 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 32 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.NaquadahAlloy, FluidShapes.fluidMolten, 32 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.Infinity, FluidShapes.fluidMolten, 32 * INGOTS))
                 .itemOutputs(ItemList.NanoChipModule_AssemblyMatrix.get(1)).duration(60 * SECONDS)
@@ -285,8 +278,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         ItemList.Circuit_Parts_Crystal_Chip_Wetware.get(16),
                         ItemList.Circuit_Parts_Crystal_Chip_Master.get(16))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 32 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 32 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.EnrichedHolmium, FluidShapes.fluidMolten, 32 * INGOTS))
                 .itemOutputs(ItemList.NanoChipModule_EtchingArray.get(1)).duration(60 * SECONDS).eut(TierEU.RECIPE_UHV)
                 .metadata(IGRecipeMaps.MODULE_TIER, 1).addTo(spaceAssemblerRecipes);
@@ -303,8 +295,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.Polyethylene, Shapes.foil, 64),
                         ItemList.Circuit_Parts_InductorXSMD.get(64))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 32 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 32 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.RadoxPolymer, FluidShapes.fluidMolten, 32 * INGOTS))
                 .itemOutputs(ItemList.NanoChipModule_PartProcessor.get(1)).duration(60 * SECONDS).eut(TierEU.RECIPE_UHV)
                 .metadata(IGRecipeMaps.MODULE_TIER, 1).addTo(spaceAssemblerRecipes);
@@ -321,8 +312,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         ItemList.Circuit_Board_Bio_Ultra.get(16),
                         ItemList.Circuit_Board_Wetware_Extreme.get(16))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 32 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 32 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.Octiron, FluidShapes.fluidMolten, 32 * INGOTS))
                 .itemOutputs(ItemList.NanoChipModule_BoardProcessor.get(1)).duration(60 * SECONDS)
                 .eut(TierEU.RECIPE_UHV).metadata(IGRecipeMaps.MODULE_TIER, 1).addTo(spaceAssemblerRecipes);
@@ -339,8 +329,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         ItemList.Circuit_Chip_BioCPU.get(16),
                         ItemList.Circuit_Chip_NeuroCPU.get(16))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 32 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 32 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.Tritanium, FluidShapes.fluidMolten, 32 * INGOTS))
                 .itemOutputs(ItemList.NanoChipModule_BiologicalCoordinator.get(1)).duration(60 * SECONDS)
                 .eut(TierEU.RECIPE_UHV).metadata(IGRecipeMaps.MODULE_TIER, 1).addTo(spaceAssemblerRecipes);
@@ -357,8 +346,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.Diamond, Shapes.lens, 1),
                         NHItemList.ChromaticLens.get(1))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 32 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 32 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.Neutronium, FluidShapes.fluidMolten, 32 * INGOTS))
                 .itemOutputs(ItemList.NanoChipModule_CuttingChamber.get(1)).duration(60 * SECONDS)
                 .eut(TierEU.RECIPE_UHV).metadata(IGRecipeMaps.MODULE_TIER, 1).addTo(spaceAssemblerRecipes);
@@ -375,8 +363,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.Draconium, TEBlockShapes.wireGt16, 16),
                         MaterialLibAPI.getStack(Materials.BlackPlutonium, TEBlockShapes.wireGt16, 16))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 32 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 32 * INGOTS),
                         MaterialLibAPI
                                 .getFluidStack(Materials.SuperconductorUHVBase, FluidShapes.fluidMolten, 32 * INGOTS))
                 .itemOutputs(ItemList.NanoChipModule_WireTracer.get(1)).duration(60 * SECONDS).eut(TierEU.RECIPE_UHV)
@@ -394,8 +381,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         ItemList.Automation_ItemDistributor_MAX.get(1),
                         ItemList.Sensor_UEV.get(1))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 32 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 32 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.Kevlar, FluidShapes.fluidMolten, 32 * INGOTS))
                 .itemOutputs(ItemList.NanoChipModule_Splitter.get(1)).duration(60 * SECONDS).eut(TierEU.RECIPE_UHV)
                 .metadata(IGRecipeMaps.MODULE_TIER, 1).addTo(spaceAssemblerRecipes);
@@ -412,8 +398,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         ItemList.Electromagnet_Tengam.get(1),
                         ItemList.Reactor_Coolant_Sp_6.get(1))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 32 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 32 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.Naquadria, FluidShapes.fluidMolten, 32 * INGOTS))
                 .itemOutputs(ItemList.NanoChipModule_SuperconductorSplitter.get(1)).duration(60 * SECONDS)
                 .eut(TierEU.RECIPE_UHV).metadata(IGRecipeMaps.MODULE_TIER, 1).addTo(spaceAssemblerRecipes);
@@ -430,8 +415,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         ItemList.Optically_Perfected_CPU.get(16),
                         ItemList.Optically_Compatible_Memory.get(16))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 32 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 32 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.DraconiumAwakened, FluidShapes.fluidMolten, 32 * INGOTS))
                 .itemOutputs(ItemList.NanoChipModule_OpticalOrganizer.get(1)).duration(60 * SECONDS)
                 .eut(TierEU.RECIPE_UHV).metadata(IGRecipeMaps.MODULE_TIER, 1).addTo(spaceAssemblerRecipes);
@@ -448,8 +432,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         MaterialLibAPI.getStack(Materials.Tritanium, TEBlockShapes.frameGt, 16),
                         MaterialLibAPI.getStack(Materials.Polybenzimidazole, Shapes.foil, 64))
                 .fluidInputs(
-                        MaterialLibAPI
-                                .getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 32 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 32 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.Quantium, FluidShapes.fluidMolten, 32 * INGOTS))
                 .itemOutputs(ItemList.NanoChipModule_EncasementWrapper.get(1)).duration(60 * SECONDS)
                 .eut(TierEU.RECIPE_UHV).metadata(IGRecipeMaps.MODULE_TIER, 1).addTo(spaceAssemblerRecipes);
@@ -470,7 +453,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
     }
 
     private static void addAssemblyMatrixRecipe(List<Object> input, List<FluidStack> fluidInputs,
-            CircuitComponent output, int duration, long eut, int recipeTier) {
+            CircuitComponent output, int duration, long eut, int recipeTier, Variants... variants) {
         if (output.realComponent == null) {
             throw new IllegalArgumentException("No real circuit was defined for given output!");
         }
@@ -495,7 +478,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             }
         }
 
-        GTValues.RA.stdBuilder().metadata(NanochipAssemblyMatrixTierKey.INSTANCE, recipeTier)
+        GTValues.RA.stdBuilder().modifiedByVariant(variants)
+                .metadata(NanochipAssemblyMatrixTierKey.INSTANCE, recipeTier)
                 .metadata(GTRecipeConstants.CIRCUIT_CALIBRATION_TYPE, output.circuitType).itemInputs(inputs)
                 .fluidInputs(fluidInputs.toArray(new FluidStack[0])).itemOutputs(output.getFakeStack(1))
                 .duration(duration).eut(eut).addTo(RecipeMaps.nanochipAssemblyMatrixRecipes);
@@ -503,7 +487,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
     // Overload that allows for the output to be more than one item
     private static void addAssemblyMatrixRecipe(List<Object> input, List<FluidStack> fluidInputs,
-            CircuitComponentStack output, int duration, long eut, int recipeTier) {
+            CircuitComponentStack output, int duration, long eut, int recipeTier, Variants... variants) {
         if (output.getCircuitComponent().realComponent == null) {
             throw new IllegalArgumentException("No real circuit was defined for given output!");
         }
@@ -525,7 +509,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             }
         }
 
-        GTValues.RA.stdBuilder().metadata(NanochipAssemblyMatrixTierKey.INSTANCE, recipeTier)
+        GTValues.RA.stdBuilder().modifiedByVariant(variants)
+                .metadata(NanochipAssemblyMatrixTierKey.INSTANCE, recipeTier)
                 .metadata(GTRecipeConstants.CIRCUIT_CALIBRATION_TYPE, output.getCircuitComponent().circuitType)
                 .itemInputs(inputs).fluidInputs(fluidInputs.toArray(new FluidStack[0]))
                 .itemOutputs(output.getCircuitComponent().getFakeStack(output.getSize())).duration(duration).eut(eut)
@@ -547,20 +532,20 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
     private static void registerRealWorldRecipes() {
         // Realized Quantum Circuit Rack
-        GTValues.RA.stdBuilder().itemInputs(ItemList.LostQuantumCircuitRack.get(1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidLiquid, 1000))
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).itemInputs(ItemList.LostQuantumCircuitRack.get(1))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidGt, 1000))
                 .itemOutputs(ItemList.RealizedQuantumCircuitRack.get(1)).duration(1 * SECONDS).eut(TierEU.RECIPE_UMV)
                 .addTo(autoclaveRecipes);
 
         // Isolated Black Dwarf Matter Strands
         GTValues.RA.stdBuilder().itemInputs(ItemList.MacrocosmicStrands.get(1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Time, FluidShapes.fluidLiquid, 72))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Time, FluidShapes.fluidGt, 72))
                 .itemOutputs(ItemList.IsolatedBDMStrands.get(1)).duration(1 * SECONDS).eut(TierEU.RECIPE_UMV)
                 .metadata(CentrifugeRecipeKey.INSTANCE, true).addTo(centrifugeNonCellRecipes);
 
         // Unbound White Dwarf Matter Strands
         GTValues.RA.stdBuilder().itemInputs(ItemList.PulsatingWDMStrands.get(1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Time, FluidShapes.fluidLiquid, 72))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Time, FluidShapes.fluidGt, 72))
                 .itemOutputs(ItemList.UnboundWDMStrands.get(1)).duration(1 * SECONDS).eut(TierEU.RECIPE_UMV)
                 .metadata(CentrifugeRecipeKey.INSTANCE, true).addTo(centrifugeNonCellRecipes);
 
@@ -570,7 +555,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         MaterialLibAPI.getFluidStack(Materials.Eternity, FluidShapes.fluidMolten, 10 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.MagMatter, FluidShapes.fluidMolten, 10 * INGOTS))
                 .itemOutputs(ItemList.BlossomingManifoldBud.get(1))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidLiquid, 10 * INGOTS))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidGt, 10 * INGOTS))
                 .duration(10 * SECONDS).eut(TierEU.RECIPE_UMV).addTo(arcFurnaceRecipes);
 
         // Calabi Yau Manifold
@@ -578,7 +563,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 .itemOutputs(ItemList.CalabiYauManifold.get(1))
                 .fluidOutputs(
                         MaterialLibAPI.getFluidStack(Materials.Eternity, FluidShapes.fluidMolten, 10 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidLiquid, 10000))
+                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidGt, 10000))
                 .duration(1 * SECONDS).eut(TierEU.RECIPE_UMV).addTo(hammerRecipes);
     }
 
@@ -586,7 +571,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
         // Living Crystal Chip
         addSimpleProcessingRecipe(
                 CircuitComponent.ChipLivingCrystal,
-                MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidLiquid, 5),
+                MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidGt, 5),
                 CircuitComponent.ProcessedChipLivingCrystal,
                 TierEU.RECIPE_UHV,
                 16 * SECONDS,
@@ -595,7 +580,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
         // Bio Processing Unit
         addSimpleProcessingRecipe(
                 CircuitComponent.BioProcessingUnit,
-                MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidLiquid, 50),
+                MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidGt, 50),
                 CircuitComponent.ProcessedBioProcessingUnit,
                 TierEU.RECIPE_UEV,
                 32 * SECONDS,
@@ -604,7 +589,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
         // Living Bio Chip
         addSimpleProcessingRecipe(
                 CircuitComponent.LivingBioChip,
-                MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidLiquid, 50),
+                MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidGt, 50),
                 CircuitComponent.ProcessedLivingBioChip,
                 TierEU.RECIPE_UEV,
                 32 * SECONDS,
@@ -612,7 +597,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
         addSimpleProcessingRecipe(
                 CircuitComponent.ProcessedBoardMultifiberglassElite,
-                MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidLiquid, 20),
+                MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidGt, 20),
                 CircuitComponent.UnattunedCircuitry,
                 TierEU.RECIPE_UHV,
                 1 * SECONDS,
@@ -628,8 +613,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
         // Elite Board fake recipe
         GTValues.RA.stdBuilder().fake().itemInputs(CircuitComponent.BoardMultifiberglassElite.getFakeStack(1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.IronIIIChloride, FluidShapes.fluidLiquid, 0))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.IronIIChloride, FluidShapes.fluidLiquid, 0))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.IronIIIChloride, FluidShapes.fluidGt, 0))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.IronIIChloride, FluidShapes.fluidGt, 0))
                 .itemOutputs(CircuitComponent.ProcessedBoardMultifiberglassElite.getFakeStack(1)).duration(10 * SECONDS)
                 .eut(TierEU.RECIPE_UV).addTo(RecipeMaps.nanochipBoardProcessorRecipes);
 
@@ -641,8 +626,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
         // Wetware Board fake recipe
         GTValues.RA.stdBuilder().fake().itemInputs(CircuitComponent.BoardWetwareLifesupport.getFakeStack(1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumSterilized, FluidShapes.fluidLiquid, 0))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumRaw, FluidShapes.fluidLiquid, 0))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumSterilized, FluidShapes.fluidGt, 0))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.GrowthMediumRaw, FluidShapes.fluidGt, 0))
                 .itemOutputs(CircuitComponent.ProcessedBoardWetwareLifesupport.getFakeStack(1)).duration(16 * SECONDS)
                 .eut(TierEU.RECIPE_UHV).addTo(RecipeMaps.nanochipBoardProcessorRecipes);
 
@@ -654,8 +639,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
         // Bio Board fake recipe
         GTValues.RA.stdBuilder().fake().itemInputs(CircuitComponent.BoardBioMutated.getFakeStack(1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidLiquid, 0))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.BioMediumRaw, FluidShapes.fluidLiquid, 0))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidGt, 0))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.BioMediumRaw, FluidShapes.fluidGt, 0))
                 .itemOutputs(CircuitComponent.ProcessedBoardBioMutated.getFakeStack(1)).duration(16 * SECONDS)
                 .eut(TierEU.RECIPE_UEV).addTo(RecipeMaps.nanochipBoardProcessorRecipes);
 
@@ -667,8 +652,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
         // Optical Board fake recipe
         GTValues.RA.stdBuilder().fake().itemInputs(CircuitComponent.BoardOptical.getFakeStack(1))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.PrismaticAcid, FluidShapes.fluidLiquid, 0))
-                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.PrismaticGas, FluidShapes.fluidLiquid, 0))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.PrismaticAcid, FluidShapes.fluidGt, 0))
+                .fluidOutputs(MaterialLibAPI.getFluidStack(Materials.PrismaticGas, FluidShapes.fluidGt, 0))
                 .itemOutputs(CircuitComponent.ProcessedBoardOptical.getFakeStack(1)).duration(30 * SECONDS)
                 .eut(TierEU.RECIPE_UEV).addTo(RecipeMaps.nanochipBoardProcessorRecipes);
 
@@ -680,8 +665,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
         // Pico Board fake recipe
         GTValues.RA.stdBuilder().fake().itemInputs(CircuitComponent.BoardPico.getFakeStack(1))
-                .fluidInputs(MaterialUtils.fluid(Materials.UUMatter, 0))
-                .fluidOutputs(MaterialUtils.fluid(Materials.UUAmplifier, 0))
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.UUMatter, FluidShapes.fluidGt, 0))
+                .fluidOutputs(MaterialLibAPI.findFluidStack(Materials.UUAmplifier, FluidShapes.fluidGt, 0))
                 .itemOutputs(CircuitComponent.CleansedBoardPico.getFakeStack(1)).duration(40 * SECONDS)
                 .eut(TierEU.RECIPE_UMV).addTo(nanochipBoardProcessorRecipes);
 
@@ -693,8 +678,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
         // Quantum Board fake recipe
         GTValues.RA.stdBuilder().fake().itemInputs(CircuitComponent.BoardQuantum.getFakeStack(1))
-                .fluidInputs(MaterialUtils.fluid(Materials.UUMatter, 0))
-                .fluidOutputs(MaterialUtils.fluid(Materials.UUAmplifier, 0))
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.UUMatter, FluidShapes.fluidGt, 0))
+                .fluidOutputs(MaterialLibAPI.findFluidStack(Materials.UUAmplifier, FluidShapes.fluidGt, 0))
                 .itemOutputs(CircuitComponent.CleansedBoardQuantum.getFakeStack(1)).duration(20 * SECONDS)
                 .eut(TierEU.RECIPE_UXV).addTo(nanochipBoardProcessorRecipes);
 
@@ -706,8 +691,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
         // Planck Board fake recipe
         GTValues.RA.stdBuilder().fake().itemInputs(CircuitComponent.BoardPlanck.getFakeStack(1))
-                .fluidInputs(MaterialUtils.fluid(Materials.UUMatter, 0))
-                .fluidOutputs(MaterialUtils.fluid(Materials.UUAmplifier, 0))
+                .fluidInputs(MaterialLibAPI.findFluidStack(Materials.UUMatter, FluidShapes.fluidGt, 0))
+                .fluidOutputs(MaterialLibAPI.findFluidStack(Materials.UUAmplifier, FluidShapes.fluidGt, 0))
                 .itemOutputs(CircuitComponent.CleansedBoardPlanck.getFakeStack(1)).duration(10 * SECONDS)
                 .eut(TierEU.RECIPE_MAX).addTo(nanochipBoardProcessorRecipes);
     }
@@ -718,7 +703,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // CPU
             addSimpleProcessingRecipe(
                     CircuitComponent.ChipNanoCPU,
-                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 50),
+                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 50),
                     CircuitComponent.ProcessedChipNanoCPU,
                     TierEU.RECIPE_LuV,
                     1 * SECONDS,
@@ -727,7 +712,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // RAM
             addSimpleProcessingRecipe(
                     CircuitComponent.ChipRAM,
-                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 50),
+                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 50),
                     CircuitComponent.ProcessedChipRAM,
                     TierEU.RECIPE_LuV,
                     1 * SECONDS,
@@ -736,7 +721,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // NOR
             addSimpleProcessingRecipe(
                     CircuitComponent.ChipNOR,
-                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 50),
+                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 50),
                     CircuitComponent.ProcessedChipNOR,
                     TierEU.RECIPE_LuV,
                     1 * SECONDS,
@@ -745,7 +730,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // NAND
             addSimpleProcessingRecipe(
                     CircuitComponent.ChipNAND,
-                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 50),
+                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 50),
                     CircuitComponent.ProcessedChipNAND,
                     TierEU.RECIPE_LuV,
                     1 * SECONDS,
@@ -754,7 +739,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // ASoC
             addSimpleProcessingRecipe(
                     CircuitComponent.ChipASOC,
-                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 50),
+                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 50),
                     CircuitComponent.ProcessedChipASOC,
                     TierEU.RECIPE_LuV,
                     1 * SECONDS,
@@ -763,7 +748,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // APIC
             addSimpleProcessingRecipe(
                     CircuitComponent.ChipAttoPIC,
-                    MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 10),
+                    MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 10),
                     CircuitComponent.ProcessedChipAttoPIC,
                     TierEU.RECIPE_UMV,
                     10 * SECONDS,
@@ -772,7 +757,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // ZPIC
             addSimpleProcessingRecipe(
                     CircuitComponent.ChipZeptoPIC,
-                    MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 10),
+                    MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 10),
                     CircuitComponent.ProcessedChipZeptoPIC,
                     TierEU.RECIPE_UMV,
                     20 * SECONDS,
@@ -781,7 +766,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // YPIC
             addSimpleProcessingRecipe(
                     CircuitComponent.ChipYoctoPIC,
-                    MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 10),
+                    MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 10),
                     CircuitComponent.ProcessedChipYoctoPIC,
                     TierEU.RECIPE_UXV,
                     10 * SECONDS,
@@ -793,7 +778,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // Enriched Holmium
             addSimpleProcessingRecipe(
                     CircuitComponent.BoltEnrichedHolmium,
-                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 20),
+                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 20),
                     CircuitComponent.ProcessedBoltEnrichedHolmium,
                     TierEU.RECIPE_LuV,
                     1 * SECONDS,
@@ -802,7 +787,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // Transcendent Metal
             addSimpleProcessingRecipe(
                     CircuitComponent.BoltTranscendentMetal,
-                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 20),
+                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 20),
                     CircuitComponent.ProcessedBoltTranscendentMetal,
                     TierEU.RECIPE_ZPM,
                     1 * SECONDS,
@@ -811,7 +796,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // Yttrium Barium Cuprate
             addSimpleProcessingRecipe(
                     CircuitComponent.BoltYttriumBariumCuprate,
-                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 20),
+                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 20),
                     CircuitComponent.ProcessedBoltYttriumBariumCuprate,
                     TierEU.RECIPE_LuV,
                     1 * SECONDS,
@@ -820,7 +805,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // Cosmic Neutronium
             addSimpleProcessingRecipe(
                     CircuitComponent.BoltCosmicNeutronium,
-                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 20),
+                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 20),
                     CircuitComponent.ProcessedBoltCosmicNeutronium,
                     TierEU.RECIPE_ZPM,
                     1 * SECONDS,
@@ -829,7 +814,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // Chromatic Glass
             addSimpleProcessingRecipe(
                     CircuitComponent.BoltChromaticGlass,
-                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 20),
+                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 20),
                     CircuitComponent.ProcessedBoltChromaticGlass,
                     TierEU.RECIPE_ZPM,
                     1 * SECONDS,
@@ -838,7 +823,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // SC Base UMV
             addSimpleProcessingRecipe(
                     CircuitComponent.BoltUMVSuperconductor,
-                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 20),
+                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 20),
                     CircuitComponent.ProcessedBoltUMVSuperconductor,
                     TierEU.RECIPE_ZPM,
                     1 * SECONDS,
@@ -847,7 +832,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // White Dwarf Matter
             addSimpleProcessingRecipe(
                     CircuitComponent.BoltWhiteDwarfMatter,
-                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 20),
+                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 20),
                     CircuitComponent.ProcessedBoltWhiteDwarfMatter,
                     TierEU.RECIPE_UV,
                     1 * SECONDS,
@@ -856,7 +841,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // Copper Bolt
             addSimpleProcessingRecipe(
                     CircuitComponent.BoltCopper,
-                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 5),
+                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 5),
                     CircuitComponent.ProcessedBoltCopper,
                     TierEU.RECIPE_LuV,
                     1 * SECONDS,
@@ -865,7 +850,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // Red Alloy Bolt
             addSimpleProcessingRecipe(
                     CircuitComponent.BoltRedAlloy,
-                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 5),
+                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 5),
                     CircuitComponent.ProcessedBoltRedAlloy,
                     TierEU.RECIPE_LuV,
                     1 * SECONDS,
@@ -874,7 +859,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // Platinum Bolt
             addSimpleProcessingRecipe(
                     CircuitComponent.BoltPlatinum,
-                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 5),
+                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 5),
                     CircuitComponent.ProcessedBoltPlatinum,
                     TierEU.RECIPE_LuV,
                     1 * SECONDS,
@@ -883,7 +868,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // Niobium Titanium Bolt
             addSimpleProcessingRecipe(
                     CircuitComponent.BoltNiobiumTitanium,
-                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidLiquid, 5),
+                    MaterialLibAPI.getFluidStack(Materials.Lubricant, FluidShapes.fluidGt, 5),
                     CircuitComponent.ProcessedBoltNiobiumTitanium,
                     TierEU.RECIPE_LuV,
                     1 * SECONDS,
@@ -894,7 +879,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // Aluminium
             addSimpleProcessingRecipe(
                     CircuitComponent.FrameboxAluminium,
-                    MaterialLibAPI.getFluidStack(Materials.Grade1PurifiedWater, FluidShapes.fluidLiquid, 500),
+                    MaterialLibAPI.getFluidStack(Materials.Grade1PurifiedWater, FluidShapes.fluidGt, 500),
                     CircuitComponent.ProcessedFrameboxAluminium,
                     TierEU.RECIPE_UV,
                     10 * SECONDS,
@@ -902,7 +887,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
             addSimpleProcessingRecipe(
                     CircuitComponent.FrameboxAluminium,
-                    MaterialLibAPI.getFluidStack(Materials.Grade2PurifiedWater, FluidShapes.fluidLiquid, 250),
+                    MaterialLibAPI.getFluidStack(Materials.Grade2PurifiedWater, FluidShapes.fluidGt, 250),
                     CircuitComponent.ProcessedFrameboxAluminium,
                     TierEU.RECIPE_UV,
                     5 * SECONDS,
@@ -911,7 +896,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // Tritanium
             addSimpleProcessingRecipe(
                     CircuitComponent.FrameboxTritanium,
-                    MaterialLibAPI.getFluidStack(Materials.Grade3PurifiedWater, FluidShapes.fluidLiquid, 500),
+                    MaterialLibAPI.getFluidStack(Materials.Grade3PurifiedWater, FluidShapes.fluidGt, 500),
                     CircuitComponent.ProcessedFrameboxTritanium,
                     TierEU.RECIPE_UHV,
                     20 * SECONDS,
@@ -919,7 +904,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
             addSimpleProcessingRecipe(
                     CircuitComponent.FrameboxTritanium,
-                    MaterialLibAPI.getFluidStack(Materials.Grade4PurifiedWater, FluidShapes.fluidLiquid, 250),
+                    MaterialLibAPI.getFluidStack(Materials.Grade4PurifiedWater, FluidShapes.fluidGt, 250),
                     CircuitComponent.ProcessedFrameboxTritanium,
                     TierEU.RECIPE_UHV,
                     10 * SECONDS,
@@ -928,7 +913,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // Transcendent Metal
             addSimpleProcessingRecipe(
                     CircuitComponent.FrameboxCelestialTungsten,
-                    MaterialLibAPI.getFluidStack(Materials.Grade5PurifiedWater, FluidShapes.fluidLiquid, 250),
+                    MaterialLibAPI.getFluidStack(Materials.Grade5PurifiedWater, FluidShapes.fluidGt, 250),
                     CircuitComponent.ProcessedFrameboxCelestialTungsten,
                     TierEU.RECIPE_UEV,
                     20 * SECONDS,
@@ -936,7 +921,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
             addSimpleProcessingRecipe(
                     CircuitComponent.FrameboxCelestialTungsten,
-                    MaterialLibAPI.getFluidStack(Materials.Grade6PurifiedWater, FluidShapes.fluidLiquid, 250),
+                    MaterialLibAPI.getFluidStack(Materials.Grade6PurifiedWater, FluidShapes.fluidGt, 250),
                     CircuitComponent.ProcessedFrameboxCelestialTungsten,
                     TierEU.RECIPE_UEV,
                     10 * SECONDS,
@@ -945,7 +930,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // Hypogen
             addSimpleProcessingRecipe(
                     CircuitComponent.FrameboxHypogen,
-                    MaterialLibAPI.getFluidStack(Materials.Grade7PurifiedWater, FluidShapes.fluidLiquid, 500),
+                    MaterialLibAPI.getFluidStack(Materials.Grade7PurifiedWater, FluidShapes.fluidGt, 500),
                     CircuitComponent.ProcessedFrameboxHypogen,
                     TierEU.RECIPE_UIV,
                     20 * SECONDS,
@@ -953,7 +938,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
 
             addSimpleProcessingRecipe(
                     CircuitComponent.FrameboxHypogen,
-                    MaterialLibAPI.getFluidStack(Materials.Grade8PurifiedWater, FluidShapes.fluidLiquid, 250),
+                    MaterialLibAPI.getFluidStack(Materials.Grade8PurifiedWater, FluidShapes.fluidGt, 250),
                     CircuitComponent.ProcessedFrameboxHypogen,
                     TierEU.RECIPE_UIV,
                     10 * SECONDS,
@@ -962,16 +947,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             // Magmatter
             addSimpleProcessingRecipe(
                     CircuitComponent.FrameboxMagMatter,
-                    MaterialLibAPI.getFluidStack(Materials.Grade8PurifiedWater, FluidShapes.fluidLiquid, 500),
-                    CircuitComponent.ProcessedFrameboxMagMatter,
-                    TierEU.RECIPE_UMV,
-                    20 * SECONDS,
-                    RecipeMaps.nanochipCuttingChamber);
-
-            addSimpleProcessingRecipe(
-                    CircuitComponent.FrameboxMagMatter,
-                    MaterialLibAPI
-                            .getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidLiquid, 100),
+                    MaterialLibAPI.getFluidStack(Materials.DimensionallyShiftedSuperfluid, FluidShapes.fluidGt, 100),
                     CircuitComponent.ProcessedFrameboxMagMatter,
                     TierEU.RECIPE_UMV,
                     10 * SECONDS,
@@ -1086,32 +1062,32 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 .eut(TierEU.RECIPE_MAX).addTo(RecipeMaps.nanochipEncasementWrapper);
 
         // Pico CPU
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
                 .itemInputs(
                         CircuitComponent.OpticalMainframeRack.getFakeStack(1),
                         CircuitComponent.ProcessedPlateRhugnor.getFakeStack(2),
                         CircuitComponent.ProcessedChipAttoPIC.getFakeStack(8))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidLiquid, 250))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidGt, 250))
                 .itemOutputs(CircuitComponent.PicoCPU.getFakeStack(1)).duration(20 * SECONDS).eut(TierEU.RECIPE_UMV)
                 .addTo(nanochipEncasementWrapper);
 
         // Quantum CPU
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
                 .itemInputs(
                         CircuitComponent.PicoCircuitRack.getFakeStack(1),
                         CircuitComponent.ProcessedPlateMetastableOganesson.getFakeStack(2),
                         CircuitComponent.ProcessedChipZeptoPIC.getFakeStack(8))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidLiquid, 500))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidGt, 500))
                 .itemOutputs(CircuitComponent.QuantumCPU.getFakeStack(1)).duration(20 * SECONDS).eut(TierEU.RECIPE_UXV)
                 .addTo(nanochipEncasementWrapper);
 
         // Planck CPU
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
                 .itemInputs(
                         CircuitComponent.RealizedQuantumCircuitRack.getFakeStack(1),
                         CircuitComponent.ProcessedPlateHexanite.getFakeStack(2),
                         CircuitComponent.ProcessedChipYoctoPIC.getFakeStack(8))
-                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidLiquid, 1_000))
+                .fluidInputs(MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidGt, 1_000))
                 .itemOutputs(CircuitComponent.PlanckCPU.getFakeStack(1)).duration(7 * SECONDS).eut(TierEU.RECIPE_MAX)
                 .addTo(nanochipEncasementWrapper);
     }
@@ -1166,7 +1142,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 nanochipEtchingArray);
 
         // Optical Mainframe Rack
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
                 .itemInputs(
                         CircuitComponent.OpticalMainframe.getFakeStack(2),
                         CircuitComponent.ScrewEnrichedNaquadahAlloy.getFakeStack(2))
@@ -1174,7 +1150,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 .eut(TierEU.RECIPE_UXV).addTo(nanochipEtchingArray);
 
         // Pico Circuit Rack
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
                 .itemInputs(
                         CircuitComponent.OrganizedPicoCircuit.getFakeStack(2),
                         CircuitComponent.ScrewQuantum.getFakeStack(2))
@@ -1184,7 +1160,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 .duration(20 * SECONDS).eut(TierEU.RECIPE_UMV).addTo(nanochipEtchingArray);
 
         // Lost Quantum Circuit Rack
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing)
                 .itemInputs(
                         CircuitComponent.OrganizedQuantumCircuit.getFakeStack(2),
                         CircuitComponent.ScrewEternity.getFakeStack(2))
@@ -1388,7 +1364,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         CircuitComponent.ProcessedBoardOptical.getFakeStack(4))
                 .fluidInputs(
                         MaterialLibAPI.getFluidStack(Materials.RadoxPolymer, FluidShapes.fluidMolten, 1 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidLiquid, 1000))
+                        MaterialLibAPI.getFluidStack(Materials.DTR, FluidShapes.fluidGt, 1000))
                 .itemOutputs(CircuitComponent.BoardQuantum.getFakeStack(1)).duration(10 * SECONDS)
                 .eut(TierEU.RECIPE_UMV).addTo(nanochipPartProcessorRecipes);
 
@@ -1421,8 +1397,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         CircuitComponent.ProcessedBoardOptical.getFakeStack(8))
                 .fluidInputs(
                         MaterialLibAPI.getFluidStack(Materials.Shirabon, FluidShapes.fluidMolten, 1 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.RawStarMatter, FluidShapes.fluidLiquid, 1000),
-                        MaterialLibAPI.getFluidStack(Materials.QuarkGluonPlasma, FluidShapes.fluidLiquid, 1000))
+                        MaterialLibAPI.getFluidStack(Materials.RawStarMatter, FluidShapes.fluidGt, 1000),
+                        MaterialLibAPI.getFluidStack(Materials.QuarkGluonPlasma, FluidShapes.fluidGt, 1000))
                 .itemOutputs(CircuitComponent.BoardPlanck.getFakeStack(1)).duration(3 * SECONDS).eut(TierEU.RECIPE_MAX)
                 .addTo(nanochipPartProcessorRecipes);
 
@@ -1719,7 +1695,7 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.ProcessedOpticalSMDDiode.getFakeStack(4),
                 CircuitComponent.ProcessedBoltCosmicNeutronium.getFakeStack(2), CircuitComponent.CasingKevlar.getFakeStack(1))
             .itemOutputs(CircuitComponent.PrimedUnattunedCircuitry.getFakeStack(1))
-            .fluidInputs(MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 20), MaterialLibAPI.getFluidStack(Materials.Void, FluidShapes.fluidMolten, 144))
+            .fluidInputs(MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 20), MaterialLibAPI.getFluidStack(Materials.Void, FluidShapes.fluidMolten, 72))
             .metadata(NanochipAssemblyMatrixTierKey.INSTANCE, VoltageIndex.UV)
             .metadata(GTRecipeConstants.CIRCUIT_CALIBRATION_TYPE, CircuitComponent.PrimedUnattunedCircuitry.circuitType)
             .duration(25 * SECONDS).eut(TierEU.RECIPE_UHV).addTo(RecipeMaps.nanochipAssemblyMatrixRecipes);
@@ -1736,7 +1712,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             new CircuitComponentStack(CircuitComponent.NandChip,64),
             25 * SECONDS,
             TierEU.RECIPE_UV,
-            VoltageIndex.UV);
+            VoltageIndex.UV,
+                AlteredPricing);
 
         // LV - 32
         addAssemblyMatrixRecipe(
@@ -1750,7 +1727,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             new CircuitComponentStack(CircuitComponent.Microprocessor,32),
             25 * SECONDS,
             TierEU.RECIPE_UV,
-            VoltageIndex.UV);
+            VoltageIndex.UV,
+                AlteredPricing);
         // MV - 16
         addAssemblyMatrixRecipe(
             Arrays.asList(
@@ -1763,7 +1741,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             new CircuitComponentStack(CircuitComponent.IntegratedProcessor,16),
             25 * SECONDS,
             TierEU.RECIPE_UV,
-            VoltageIndex.UV);
+            VoltageIndex.UV,
+                AlteredPricing);
         // HV - 8
         addAssemblyMatrixRecipe(
             Arrays.asList(
@@ -1776,7 +1755,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
             new CircuitComponentStack(CircuitComponent.NanoProcessor,8),
             25 * SECONDS,
             TierEU.RECIPE_UV,
-            VoltageIndex.UV);
+            VoltageIndex.UV,
+            AlteredPricing);
         // EV - 4
         addAssemblyMatrixRecipe(
             Arrays.asList(
@@ -1785,11 +1765,12 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                  new CircuitComponentStack(CircuitComponent.ProcessedBoltNiobiumTitanium, 16),
                  new CircuitComponentStack(CircuitComponent.ProcessedWirePlatinum, 16)
             ),
-            Arrays.asList(MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 8)),
+            Arrays.asList(MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 8)),
             new CircuitComponentStack(CircuitComponent.QuantumProcessor,4),
             25 * SECONDS,
             TierEU.RECIPE_UV,
-            VoltageIndex.UV);
+            VoltageIndex.UV,
+                AlteredPricing);
 
 
         // ======= //
@@ -1826,8 +1807,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.CrystalProcessor,
                 2 * SECONDS + 10 * TICKS,
                 TierEU.RECIPE_UHV,
-                VoltageIndex.UV);
-
+                VoltageIndex.UV,
+                AlteredPricing);
         addAssemblyMatrixRecipe(
                 Arrays.asList(
                         new CircuitComponentStack(CircuitComponent.ProcessedBoardMultifiberglassElite, 1),
@@ -1840,7 +1821,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.CrystalAssembly,
                 5 * SECONDS,
                 TierEU.RECIPE_UHV,
-                VoltageIndex.UV);
+                VoltageIndex.UV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -1854,7 +1836,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.CrystalComputer,
                 10 * SECONDS,
                 TierEU.RECIPE_UHV,
-                VoltageIndex.UV);
+                VoltageIndex.UV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -1868,7 +1851,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.CrystalMainframe,
                 20 * SECONDS,
                 TierEU.RECIPE_UHV,
-                VoltageIndex.UV);
+                VoltageIndex.UV,
+                AlteredPricing);
 
         // ======= //
         // Wetware //
@@ -1904,7 +1888,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.WetwareProcessor,
                 11 * SECONDS + 4 * TICKS,
                 TierEU.RECIPE_UEV,
-                VoltageIndex.UV);
+                VoltageIndex.UV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -1918,7 +1903,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.WetwareAssembly,
                 22 * SECONDS + 10 * TICKS,
                 TierEU.RECIPE_UEV,
-                VoltageIndex.UV);
+                VoltageIndex.UV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -1932,7 +1918,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.WetwareComputer,
                 45 * SECONDS,
                 TierEU.RECIPE_UEV,
-                VoltageIndex.UV);
+                VoltageIndex.UV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -1955,11 +1942,12 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 Arrays.asList(
                         MaterialLibAPI.getFluidStack(Materials.Indalloy140, FluidShapes.fluidMolten, 2 * INGOTS),
                         FluidRegistry.getFluidStack("ic2coolant", 10000),
-                        MaterialLibAPI.getFluidStack(Materials.Radon, FluidShapes.fluidGas, 2500)),
+                        MaterialLibAPI.getFluidStack(Materials.Radon, FluidShapes.fluidGt, 2500)),
                 CircuitComponent.WetwareMainframe,
                 90 * SECONDS,
                 TierEU.RECIPE_UEV,
-                VoltageIndex.UV);
+                VoltageIndex.UV,
+                AlteredPricing);
 
         // ======= //
         // Bioware //
@@ -2011,7 +1999,8 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                 CircuitComponent.BiowareProcessor,
                 11 * SECONDS + 5 * TICKS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         // SoC
         addAssemblyMatrixRecipe(
@@ -2020,11 +2009,12 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         new CircuitComponentStack(CircuitComponent.ProcessedLivingBioChip, 1),
                         new CircuitComponentStack(CircuitComponent.ProcessedWireNiobiumTitanium, 16),
                         new CircuitComponentStack(CircuitComponent.ProcessedBoltChromaticGlass, 4)),
-                Arrays.asList(MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 9)),
+                Arrays.asList(MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 9)),
                 CircuitComponent.BiowareProcessor,
                 11 * SECONDS + 5 * TICKS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -2033,12 +2023,13 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         new CircuitComponentStack(CircuitComponent.ProcessedOpticalSMDInductor, 3),
                         new CircuitComponentStack(CircuitComponent.ProcessedOpticalSMDCapacitor, 4),
                         new CircuitComponentStack(CircuitComponent.ProcessedChipRAM, 32),
-                        new CircuitComponentStack(CircuitComponent.ProcessedWireYttriumBariumCuprate, 24)),
+                        new CircuitComponentStack(CircuitComponent.ProcessedWireNiobiumTitanium, 24)),
                 Arrays.asList(MaterialLibAPI.getFluidStack(Materials.Indalloy140, FluidShapes.fluidMolten, 9)),
                 CircuitComponent.BiowareAssembly,
                 22 * SECONDS + 10 * TICKS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -2056,13 +2047,14 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                             new CircuitComponentStack(CircuitComponent.ProcessedFoilStyreneRubber,64)
                         }),
                 Arrays.asList(
-                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 10 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidLiquid, 5 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 10000)),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 10 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidGt, 5 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 10000)),
                 CircuitComponent.BiowareComputer,
                 45 * SECONDS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -2081,13 +2073,14 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                             new CircuitComponentStack(CircuitComponent.ProcessedSuperconductorUMV, 8),
                         }),
                 Arrays.asList(
-                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 20 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidLiquid, 10 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 20000)),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 20 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.BioMediumSterilized, FluidShapes.fluidGt, 10 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 20000)),
                 CircuitComponent.BiowareMainframe,
                 90 * SECONDS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         // ======= //
         // Optical //
@@ -2123,11 +2116,12 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         new CircuitComponentStack(CircuitComponent.ProcessedOpticalSMDDiode, 16),
                         new CircuitComponentStack(CircuitComponent.ProcessedCableOpticalFiber, 4),
                         new CircuitComponentStack(CircuitComponent.ProcessedBoltEnrichedHolmium, 4)),
-                Arrays.asList(MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 18)),
+                Arrays.asList(MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 18)),
                 CircuitComponent.OpticalProcessor,
                 25 * SECONDS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -2144,14 +2138,15 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                             new CircuitComponentStack(CircuitComponent.ProcessedFoilStyreneRubber,64)
                         }),
                 Arrays.asList(
-                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 10 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 10 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.Radon, FluidShapes.fluidPlasma, 10 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 10000),
-                        MaterialLibAPI.getFluidStack(Materials.Oganesson, FluidShapes.fluidLiquid, 500)),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 10000),
+                        MaterialLibAPI.getFluidStack(Materials.Oganesson, FluidShapes.fluidGt, 500)),
                 CircuitComponent.OpticalAssembly,
                 50 * SECONDS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -2170,14 +2165,15 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         },
                         new CircuitComponentStack(CircuitComponent.ProcessedFoilPolybenzimidazole, 64)),
                 Arrays.asList(
-                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 20 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 20 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.Radon, FluidShapes.fluidPlasma, 20 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 20000),
-                        MaterialLibAPI.getFluidStack(Materials.Oganesson, FluidShapes.fluidLiquid, 1000)),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 20000),
+                        MaterialLibAPI.getFluidStack(Materials.Oganesson, FluidShapes.fluidGt, 1000)),
                 CircuitComponent.OpticalComputer,
                 100 * SECONDS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         addAssemblyMatrixRecipe(
                 Arrays.asList(
@@ -2195,14 +2191,15 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                             new CircuitComponentStack(CircuitComponent.ProcessedSuperconductorUMV, 16),
                         }),
                 Arrays.asList(
-                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 40 * INGOTS),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 40 * INGOTS),
                         MaterialLibAPI.getFluidStack(Materials.Radon, FluidShapes.fluidPlasma, 40 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidLiquid, 40000),
-                        MaterialLibAPI.getFluidStack(Materials.Oganesson, FluidShapes.fluidLiquid, 2000)),
+                        MaterialLibAPI.getFluidStack(Materials.SuperCoolant, FluidShapes.fluidGt, 40000),
+                        MaterialLibAPI.getFluidStack(Materials.Oganesson, FluidShapes.fluidGt, 2000)),
                 CircuitComponent.OpticalMainframe,
                 200 * SECONDS,
                 TierEU.RECIPE_UIV,
-                VoltageIndex.UHV);
+                VoltageIndex.UHV,
+                AlteredPricing);
 
         // ======= //
         // Special //
@@ -2245,13 +2242,14 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         new CircuitComponentStack(CircuitComponent.ProcessedBoltTranscendentMetal, 32),
                         new CircuitComponentStack(CircuitComponent.ProcessedWireInfinity, 8)),
                 Arrays.asList(
-                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 16 * INGOTS),
-                        MaterialUtils.fluid(Materials.UUMatter, 8000),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 16 * INGOTS),
+                        MaterialLibAPI.findFluidStack(Materials.UUMatter, FluidShapes.fluidGt, 8000),
                         MaterialLibAPI.getFluidStack(Materials.PreciousMetalsAlloy, FluidShapes.fluidMolten, 8 * INGOTS)),
                 CircuitComponent.PicoCircuit,
                 200 * SECONDS,
                 TierEU.RECIPE_MAX,
-                VoltageIndex.UEV);
+                VoltageIndex.UEV,
+                AlteredPricing);
 
         // Quantum
 
@@ -2297,14 +2295,15 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         new CircuitComponentStack(CircuitComponent.ProcessedBoltUMVSuperconductor, 64),
                         new CircuitComponentStack(CircuitComponent.ProcessedWireSpacetime, 8)),
                 Arrays.asList(
-                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidLiquid, 32 * INGOTS),
-                        MaterialUtils.fluid(Materials.UUMatter, 16000),
+                        MaterialLibAPI.getFluidStack(Materials.MutatedLivingSolder, FluidShapes.fluidGt, 32 * INGOTS),
+                        MaterialLibAPI.findFluidStack(Materials.UUMatter, FluidShapes.fluidGt, 16000),
                         MaterialLibAPI.getFluidStack(Materials.SixPhasedCopper, FluidShapes.fluidMolten, 1 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidLiquid, 1000)),
+                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTEC, FluidShapes.fluidGt, 1000)),
                 CircuitComponent.QuantumCircuit,
                 400 * SECONDS,
                 TierEU.RECIPE_MAX,
-                VoltageIndex.UIV);
+                VoltageIndex.UIV,
+                AlteredPricing);
 
         // Planck
 
@@ -2352,10 +2351,10 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         new CircuitComponentStack(CircuitComponent.ProcessedWireMagMatter, 8),
                         new CircuitComponentStack(CircuitComponent.ProcessedFoilShirabon, 64)),
                 Arrays.asList(
-                        MaterialLibAPI.getFluidStack(Materials.BoundlessCosmicSolder, FluidShapes.fluidLiquid, 1000),
-                        MaterialLibAPI.getFluidStack(Materials.PrimordialMatter, FluidShapes.fluidLiquid, 1000),
+                        MaterialLibAPI.getFluidStack(Materials.BoundlessCosmicSolder, FluidShapes.fluidGt, 1000),
+                        MaterialLibAPI.getFluidStack(Materials.PrimordialMatter, FluidShapes.fluidGt, 1000),
                         MaterialLibAPI.getFluidStack(Materials.RadoxPolymer, FluidShapes.fluidMolten, 16 * INGOTS),
-                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidLiquid, 4000)),
+                        MaterialLibAPI.getFluidStack(Materials.ExcitedDTSC, FluidShapes.fluidGt, 4000)),
                 CircuitComponent.RawManifoldBud,
                 200 * SECONDS,
                 TierEU.RECIPE_MAX,
@@ -2377,14 +2376,15 @@ public class ScriptNanochipRecipes implements IScriptLoader {
                         new CircuitComponentStack(CircuitComponent.ProcessedBoltWhiteDwarfMatter, 32),
                         new CircuitComponentStack(CircuitComponent.ProcessedCoiledThermalSuperconductor, 8)),
                 Arrays.asList(
-                        MaterialLibAPI.getFluidStack(Materials.BoundlessCosmicSolder, FluidShapes.fluidLiquid, 4000),
-                        MaterialLibAPI.getFluidStack(Materials.PrimordialMatter, FluidShapes.fluidLiquid, 4000),
-                        MaterialLibAPI.getFluidStack(Materials.PhononMedium, FluidShapes.fluidLiquid, 1000),
-                        MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidLiquid, 4000)),
+                        MaterialLibAPI.getFluidStack(Materials.BoundlessCosmicSolder, FluidShapes.fluidGt, 4000),
+                        MaterialLibAPI.getFluidStack(Materials.PrimordialMatter, FluidShapes.fluidGt, 4000),
+                        MaterialLibAPI.getFluidStack(Materials.PhononMedium, FluidShapes.fluidGt, 1000),
+                        MaterialLibAPI.getFluidStack(Materials.Space, FluidShapes.fluidGt, 4000)),
                 CircuitComponent.PlanckCircuit,
                 600 * SECONDS,
                 TierEU.RECIPE_MAX,
-                VoltageIndex.UMV);
+                VoltageIndex.UMV,
+                AlteredPricing);
     }
     // spotless:on
 }
