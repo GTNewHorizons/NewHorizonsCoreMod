@@ -18,10 +18,11 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.loaders.postload.recipes.beamcrafter.BeamCrafterMetadata;
 
-public class BeamcraftingRecipes implements Runnable {
+public final class BeamcraftingRecipes {
 
-    @Override
-    public void run() {
+    private BeamcraftingRecipes() {}
+
+    public static void load() {
 
         // note: xenoxene xenoxsis culture recipe is loaded in BacteriaRegistry.java
 

@@ -22,10 +22,11 @@ import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTOreDictUnificator;
 
-public class ImplosionCompressorRecipes implements Runnable {
+public final class ImplosionCompressorRecipes {
 
-    @Override
-    public void run() {
+    private ImplosionCompressorRecipes() {}
+
+    public static void load() {
         if (GalaxySpace.isModLoaded()) {
 
             GTValues.RA.stdBuilder()

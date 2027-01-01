@@ -30,10 +30,11 @@ import gregtech.api.objects.OreDictItemStack;
 import gregtech.api.util.GTOreDictUnificator;
 import gtPlusPlus.core.material.MaterialsAlloy;
 
-public class FormingPressRecipes implements Runnable {
+public final class FormingPressRecipes {
 
-    @Override
-    public void run() {
+    private FormingPressRecipes() {}
+
+    public static void load() {
 
         GTValues.RA.stdBuilder().itemInputs(NHItemList.MalformedSlush.get(2), NHItemList.MarshmallowForm.get(0))
                 .itemOutputs(NHItemList.UncookedSlush.get()).duration(60 * SECONDS).eut(TierEU.RECIPE_IV)

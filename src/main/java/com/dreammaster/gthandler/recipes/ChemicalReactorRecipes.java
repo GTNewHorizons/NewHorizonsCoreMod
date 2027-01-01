@@ -40,10 +40,11 @@ import gregtech.common.items.CombType;
 import gregtech.loaders.misc.GTBees;
 import ic2.core.Ic2Items;
 
-public class ChemicalReactorRecipes implements Runnable {
+public final class ChemicalReactorRecipes {
 
-    @Override
-    public void run() {
+    private ChemicalReactorRecipes() {}
+
+    public static void load() {
         singleBlockOnly();
         multiBlockOnly();
 
@@ -363,7 +364,7 @@ public class ChemicalReactorRecipes implements Runnable {
 
     }
 
-    public static void singleBlockOnly() {
+    private static void singleBlockOnly() {
         // 6HF + Al(OH)3 + 3NaOH = Na3AlF6 + 6H2O
 
         GTValues.RA.stdBuilder()
@@ -384,7 +385,7 @@ public class ChemicalReactorRecipes implements Runnable {
 
     }
 
-    public static void multiBlockOnly() {
+    private static void multiBlockOnly() {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(

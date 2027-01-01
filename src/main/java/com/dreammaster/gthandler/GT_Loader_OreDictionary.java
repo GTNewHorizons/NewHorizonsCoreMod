@@ -37,10 +37,11 @@ import gregtech.api.enums.Materials;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.util.GTOreDictUnificator;
 
-public class GT_Loader_OreDictionary extends gregtech.loaders.preload.LoaderGTOreDictionary implements Runnable {
+public final class GT_Loader_OreDictionary {
 
-    @Override
-    public void run() {
+    private GT_Loader_OreDictionary() {}
+
+    public static void load() {
         LOGGER.debug("NHCore: Register OreDict Entries of Non-GT-Items.");
 
         // Custom Stuff

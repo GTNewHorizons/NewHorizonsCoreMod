@@ -80,7 +80,9 @@ import gtneioreplugin.plugin.block.ModBlocks;
 import gtneioreplugin.util.DimensionHelper;
 import ic2.core.Ic2Items;
 
-public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingRecipeLoader implements Runnable {
+public final class GT_CraftingRecipeLoader {
+
+    private GT_CraftingRecipeLoader() {}
 
     private static final MantleManualRecipeRegistry MANTLE = MantleManualRecipeRegistry.getInstance();
     private static final String aTextMachineBeta = "machine.beta";
@@ -104,8 +106,7 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
         return true;
     }
 
-    @Override
-    public void run() {
+    public static void load() {
         if (!Variants.checkIfActive(AlteredPricing, RecursionSquared)) {
             // UEV, UIV, UMV, UXV casings
             GTModHandler.addCraftingRecipe(
@@ -2794,7 +2795,7 @@ public class GT_CraftingRecipeLoader extends gregtech.loaders.postload.CraftingR
                         "componentCircuitDiode"));
     }
 
-    private Consumer<Recipe> shapelessUnremovableGtRecipes() {
+    private static Consumer<Recipe> shapelessUnremovableGtRecipes() {
         return craft -> GTModHandler.addShapelessCraftingRecipe(
                 craft.getResult(),
                 GTModHandler.RecipeBits.NOT_REMOVABLE,

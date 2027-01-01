@@ -39,21 +39,23 @@ import gregtech.api.util.GTUtility;
 import gtPlusPlus.core.material.MaterialMisc;
 import gtPlusPlus.core.material.MaterialsElements;
 
-public class CircuitAssemblerRecipes implements Runnable {
+public final class CircuitAssemblerRecipes {
 
-    public final ItemStack[] RocketMaterial = new ItemStack[] { getModItem(GalacticraftCore.ID, "item.heavyPlating", 1),
-            getModItem(GalacticraftMars.ID, "item.null", 1, 3),
+    private CircuitAssemblerRecipes() {}
+
+    private static final ItemStack[] RocketMaterial = new ItemStack[] {
+            getModItem(GalacticraftCore.ID, "item.heavyPlating", 1), getModItem(GalacticraftMars.ID, "item.null", 1, 3),
             getModItem(GalacticraftMars.ID, "item.itemBasicAsteroids", 1), NHItemList.HeavyDutyPlateTier4.get(),
             NHItemList.HeavyDutyPlateTier5.get(), NHItemList.HeavyDutyPlateTier6.get(),
             NHItemList.HeavyDutyPlateTier7.get(), NHItemList.HeavyDutyPlateTier8.get() };
 
-    public final ItemStack[] RocketChip = new ItemStack[] { NHItemList.SchematicsTier1.get(),
+    private static final ItemStack[] RocketChip = new ItemStack[] { NHItemList.SchematicsTier1.get(),
             NHItemList.SchematicsTier2.get(), NHItemList.SchematicsTier3.get(), NHItemList.SchematicsTier4.get(),
             NHItemList.SchematicsTier5.get(), NHItemList.SchematicsTier6.get(), NHItemList.SchematicsTier7.get(),
             NHItemList.SchematicsTier8.get(), };
 
     // Rocket Circuits
-    public final long[] EUperRecipe = new long[] { TierEU.RECIPE_HV, // t2 = HV
+    private static final long[] EUperRecipe = new long[] { TierEU.RECIPE_HV, // t2 = HV
             TierEU.RECIPE_EV, // t3 = EV
             TierEU.RECIPE_IV, // t4 = IV
             TierEU.RECIPE_LuV, // t5 = LuV (Gated behind Assline)
@@ -62,10 +64,10 @@ public class CircuitAssemblerRecipes implements Runnable {
             TierEU.RECIPE_UV, // t8 = UV
     };
 
-    public final ItemStack[] ExtraChips = new ItemStack[] { NHItemList.SchematicsMoonBuggy.get(),
+    private static final ItemStack[] ExtraChips = new ItemStack[] { NHItemList.SchematicsMoonBuggy.get(),
             NHItemList.SchematicsCargoRocket.get(), NHItemList.SchematicsAstroMiner.get() };
 
-    private void recipesEditedByBW() {
+    private static void recipesEditedByBW() {
         nerfedRecipes();
         Fluid solderIndalloy = FluidRegistry.getFluid("molten.indalloy140") != null
                 ? FluidRegistry.getFluid("molten.indalloy140")
@@ -576,7 +578,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .duration(2 * SECONDS + 10 * TICKS).eut(2400).addTo(circuitAssemblerRecipes);
     }
 
-    private void nerfedRecipes() {
+    private static void nerfedRecipes() {
         Fluid solderIndalloy = FluidRegistry.getFluid("molten.indalloy140");
         Fluid solderUEV = FluidRegistry.getFluid("molten.mutatedlivingsolder");
 
@@ -831,10 +833,9 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .duration(80 * SECONDS).eut(614400).addTo(circuitAssemblerRecipes);
     }
 
-    @Override
-    public void run() {
+    public static void load() {
         recipesEditedByBW();
-        this.solderingMaterials();
+        solderingMaterials();
         // Wetware Board
 
         GTValues.RA.stdBuilder()
@@ -938,7 +939,7 @@ public class CircuitAssemblerRecipes implements Runnable {
                 .requireMods(AppliedEnergistics2).eut(TierEU.RECIPE_HV).addTo(circuitAssemblerRecipes);
     }
 
-    public void solderingMaterials() {
+    private static void solderingMaterials() {
 
         // Rocket Circuits
 

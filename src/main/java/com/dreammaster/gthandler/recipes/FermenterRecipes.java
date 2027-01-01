@@ -9,10 +9,11 @@ import gregtech.api.enums.GTValues;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.TierEU;
 
-public class FermenterRecipes implements Runnable {
+public final class FermenterRecipes {
 
-    @Override
-    public void run() {
+    private FermenterRecipes() {}
+
+    public static void load() {
         GTValues.RA.stdBuilder().fluidInputs(FluidRegistry.getFluidStack("concrete", 1000))
                 .fluidOutputs(Materials.Concrete.getMolten(1000)).duration(1 * SECONDS).eut(TierEU.RECIPE_LV / 2)
                 .addTo(fermentingRecipes);

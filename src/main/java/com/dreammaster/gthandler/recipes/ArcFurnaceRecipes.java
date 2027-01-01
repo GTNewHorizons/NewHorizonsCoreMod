@@ -22,10 +22,11 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTOreDictUnificator;
 import gtPlusPlus.core.material.MaterialsElements;
 
-public class ArcFurnaceRecipes implements Runnable {
+public final class ArcFurnaceRecipes {
 
-    @Override
-    public void run() {
+    private ArcFurnaceRecipes() {}
+
+    public static void load() {
         GTValues.RA.stdBuilder().itemInputs(getModItem(IndustrialCraft2.ID, "blockMiningPipe", 1))
                 .itemOutputs(GTOreDictUnificator.get(OrePrefixes.nugget, Materials.Steel, 2L))
                 .duration(2 * SECONDS + 10 * TICKS).eut(90).addTo(UniversalArcFurnace);

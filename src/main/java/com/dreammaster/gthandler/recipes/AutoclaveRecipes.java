@@ -23,10 +23,11 @@ import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 import gtPlusPlus.core.material.MaterialsElements;
 
-public class AutoclaveRecipes implements Runnable {
+public final class AutoclaveRecipes {
 
-    @Override
-    public void run() {
+    private AutoclaveRecipes() {}
+
+    public static void load() {
         spaceRecipes();
 
         GTValues.RA.stdBuilder().itemInputs(NHItemList.LapotronDust.get(30))
@@ -113,7 +114,7 @@ public class AutoclaveRecipes implements Runnable {
 
     }
 
-    public static void spaceRecipes() {
+    private static void spaceRecipes() {
 
         GTValues.RA.stdBuilder().itemInputs(GTOreDictUnificator.get(OrePrefixes.gemExquisite, Materials.Emerald, 1))
                 .itemOutputs(ItemList.Circuit_Parts_RawCrystalChip.get(1L)).outputChances(1000)

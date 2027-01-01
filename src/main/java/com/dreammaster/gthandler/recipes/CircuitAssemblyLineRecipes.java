@@ -26,9 +26,11 @@ import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTUtility;
 
-public class CircuitAssemblyLineRecipes implements Runnable {
+public final class CircuitAssemblyLineRecipes {
 
-    public void run() {
+    private CircuitAssemblyLineRecipes() {}
+
+    public static void load() {
 
         // ModLoader check because the Imprint is not set if Forestry is not loaded, preventing map creation in dev env
         // without forestry

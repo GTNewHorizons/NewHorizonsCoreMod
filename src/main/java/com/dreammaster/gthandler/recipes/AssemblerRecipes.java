@@ -129,12 +129,11 @@ import gtnhlanth.common.register.LanthItemList;
 import gtnhlanth.common.register.WerkstoffMaterialPool;
 import kekztech.common.TileEntities;
 
-public class AssemblerRecipes implements Runnable {
+public final class AssemblerRecipes {
 
-    ItemStack missing = new ItemStack(Blocks.fire);
+    private AssemblerRecipes() {}
 
-    @Override
-    public void run() {
+    public static void load() {
 
         // New organized methods -- Most of these still need RA2 conversions done, but at least they're in more workable
         // chunks.
@@ -3429,7 +3428,7 @@ public class AssemblerRecipes implements Runnable {
         }
     }
 
-    private void makeStoneToolRecipes() {
+    private static void makeStoneToolRecipes() {
         GTValues.RA.stdBuilder()
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.stick, Materials.Wood, 1L),
@@ -3466,7 +3465,7 @@ public class AssemblerRecipes implements Runnable {
                 .eut(TierEU.RECIPE_ULV).addTo(assemblerRecipes);
     }
 
-    private void makeElectricMachinePartRecipes() {
+    private static void makeElectricMachinePartRecipes() {
         // Motors
         GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/lv_motor_iron")
                 .itemInputs(
@@ -3852,7 +3851,7 @@ public class AssemblerRecipes implements Runnable {
 
     }
 
-    private void makeCircuitPartRecipes() {
+    private static void makeCircuitPartRecipes() {
         // Circuits and Boards
 
         GTValues.RA.stdBuilder()
@@ -4347,7 +4346,7 @@ public class AssemblerRecipes implements Runnable {
 
     }
 
-    private void makeAirFilterRecipes() {
+    private static void makeAirFilterRecipes() {
         // Air Filter stuff
 
         GTValues.RA.stdBuilder()
@@ -4439,7 +4438,7 @@ public class AssemblerRecipes implements Runnable {
 
     }
 
-    private void makeEnderIORecipes() {
+    private static void makeEnderIORecipes() {
         if (!EnderIO.isModLoaded()) {
             return;
         }
@@ -4576,7 +4575,7 @@ public class AssemblerRecipes implements Runnable {
 
     }
 
-    private void makeAE2Recipes() {
+    private static void makeAE2Recipes() {
         if (!AppliedEnergistics2.isModLoaded()) {
             return;
         }
@@ -5059,7 +5058,7 @@ public class AssemblerRecipes implements Runnable {
                 .eut(TierEU.RECIPE_IV).addTo(assemblerRecipes);
     }
 
-    private void makeTinkersConstructRecipes() {
+    private static void makeTinkersConstructRecipes() {
         if (!TinkerConstruct.isModLoaded()) {
             return;
         }
@@ -5160,7 +5159,7 @@ public class AssemblerRecipes implements Runnable {
 
     }
 
-    private void makeForestryRecipes() {
+    private static void makeForestryRecipes() {
         if (!Forestry.isModLoaded()) {
             return;
         }
@@ -5270,7 +5269,7 @@ public class AssemblerRecipes implements Runnable {
 
     }
 
-    private void makeOpenComputersRecipes() {
+    private static void makeOpenComputersRecipes() {
         if (!OpenComputers.isModLoaded()) {
             return;
         }
@@ -6185,7 +6184,7 @@ public class AssemblerRecipes implements Runnable {
 
     }
 
-    private void makeJabbaRecipes() {
+    private static void makeJabbaRecipes() {
         if (!JABBA.isModLoaded()) {
             return;
         }
@@ -6312,7 +6311,7 @@ public class AssemblerRecipes implements Runnable {
                 .eut(TierEU.RECIPE_LV / 2).addTo(assemblerRecipes);
     }
 
-    private void makeZTonesRecipes() {
+    private static void makeZTonesRecipes() {
         if (!ZTones.isModLoaded()) {
             return;
         }
@@ -6405,7 +6404,7 @@ public class AssemblerRecipes implements Runnable {
         }
     }
 
-    private void makeGalacticraftRocketRecipes() {
+    private static void makeGalacticraftRocketRecipes() {
         if (!GalaxySpace.isModLoaded()) {
             return;
         }
@@ -6611,7 +6610,7 @@ public class AssemblerRecipes implements Runnable {
 
     }
 
-    private void makeIronTanksRecipes() {
+    private static void makeIronTanksRecipes() {
         if (!IronTanks.isModLoaded() || !BuildCraftFactory.isModLoaded()) {
             return;
         }
@@ -6815,7 +6814,7 @@ public class AssemblerRecipes implements Runnable {
                 .addTo(assemblerRecipes);
     }
 
-    private void makeChiselRecipes() {
+    private static void makeChiselRecipes() {
         if (!Chisel.isModLoaded()) {
             return;
         }
@@ -7066,7 +7065,7 @@ public class AssemblerRecipes implements Runnable {
         }
     }
 
-    private void makeReinforcedIronPlateRecipes() {
+    private static void makeReinforcedIronPlateRecipes() {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
@@ -7142,7 +7141,7 @@ public class AssemblerRecipes implements Runnable {
 
     }
 
-    private void makeMixedMetalIngotRecipes() {
+    private static void makeMixedMetalIngotRecipes() {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(
@@ -7826,7 +7825,7 @@ public class AssemblerRecipes implements Runnable {
 
     }
 
-    private void makeCoinRecipes() {
+    private static void makeCoinRecipes() {
         // Coins
 
         GTValues.RA.stdBuilder().itemInputs(NHItemList.CoinAdventure.get(10)).circuit(10)
@@ -8279,7 +8278,7 @@ public class AssemblerRecipes implements Runnable {
 
     }
 
-    private void makeCoilRecipes() {
+    private static void makeCoilRecipes() {
 
         GTValues.RA.stdBuilder().modifiedByVariant(AlteredPricing).recipeID("assembler/coil_Cupronickel_wool")
                 .itemInputs(
@@ -8378,7 +8377,7 @@ public class AssemblerRecipes implements Runnable {
 
     }
 
-    private OrePrefixes[] getOresFromMaterial(Materials materials) {
+    private static OrePrefixes[] getOresFromMaterial(Materials materials) {
         List<OrePrefixes> variants = new ArrayList<>(Arrays.asList(getOrePrefixesVariants(materials)));
 
         // still add the following variants, in case the ores got obtained by meteor / void miner / space miner
@@ -8402,7 +8401,7 @@ public class AssemblerRecipes implements Runnable {
         return variants.toArray(new OrePrefixes[0]);
     }
 
-    private void makeNEIPlanetRecipes() {
+    private static void makeNEIPlanetRecipes() {
         if (!Botania.isModLoaded()) {
             return;
         }
@@ -8924,7 +8923,7 @@ public class AssemblerRecipes implements Runnable {
         }
     }
 
-    private void makeSolderingAlloyRecipes() {
+    private static void makeSolderingAlloyRecipes() {
 
         if (StevesCarts2.isModLoaded()) {
 
@@ -9768,7 +9767,7 @@ public class AssemblerRecipes implements Runnable {
         }
     }
 
-    private void makeMachineRecipes() {
+    private static void makeMachineRecipes() {
 
         // Advanced Network Switch
         GTValues.RA.stdBuilder()
@@ -9803,7 +9802,7 @@ public class AssemblerRecipes implements Runnable {
                 .duration(30 * SECONDS).eut((int) TierEU.RECIPE_EV).addTo(assemblerRecipes);
     }
 
-    private void makeBeamcraftingRecipes() {
+    private static void makeBeamcraftingRecipes() {
 
         GTValues.RA.stdBuilder()
                 .itemInputs(

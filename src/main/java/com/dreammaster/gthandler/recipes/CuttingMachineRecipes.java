@@ -21,10 +21,11 @@ import gregtech.api.enums.Materials;
 import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTModHandler;
 
-public class CuttingMachineRecipes implements Runnable {
+public final class CuttingMachineRecipes {
 
-    @Override
-    public void run() {
+    private CuttingMachineRecipes() {}
+
+    public static void load() {
 
         GTValues.RA.stdBuilder().itemInputs(ItemList.Circuit_Wafer_ILC.get(1L))
                 .itemOutputs(ItemList.Circuit_Chip_ILC.get(8L)).duration(45 * SECONDS).eut(TierEU.RECIPE_MV / 2)

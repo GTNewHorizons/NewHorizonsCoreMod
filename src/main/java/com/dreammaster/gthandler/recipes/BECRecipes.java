@@ -49,19 +49,20 @@ import tectech.thing.CustomItemList;
 /// | Family 3 | Phononic Medium, Universium, MHDCSM, QGP, MagMatter, Cosmic Solder, Eternity |
 /// | Family 4 | Phononic Medium, Celestial Tungsten, Infinity, Neutronium, Cosmic Neutronium, Hypogen, Bedrockium |
 /// | Family 5 | SpaceTime, Space, MHDCSM, QGP, DSS, Cosmic Solder, Eternity |
-public class BECRecipes implements Runnable {
+public final class BECRecipes {
+
+    private BECRecipes() {}
 
     private static final NaniteTier[] TIER_TO_NANITE = { NaniteTier.Carbon, NaniteTier.Silver, NaniteTier.Gold,
             NaniteTier.Transcendent, NaniteTier.SixPhasedCopper, NaniteTier.WhiteDwarf, NaniteTier.BlackDwarf,
             NaniteTier.Universium, NaniteTier.Eternity, NaniteTier.MagMatter };
 
-    @Override
-    public void run() {
+    public static void load() {
         addCircuitArrayRecipes();
         if (UniversalSingularities.isModLoaded()) addComputationSingularityRecipes();
     }
 
-    public void runLate() {
+    public static void loadLate() {
         if (EternalSingularity.isModLoaded()) {
             addSGRecipes();
 
@@ -96,7 +97,7 @@ public class BECRecipes implements Runnable {
         }
     }
 
-    private void addComputationSingularityRecipes() {
+    private static void addComputationSingularityRecipes() {
         final int duration = 32_000_000 * SECONDS;
 
         final ItemStack[] hulls = new ItemStack[15];
@@ -227,7 +228,7 @@ public class BECRecipes implements Runnable {
         }
     }
 
-    private void addSGRecipes() {
+    private static void addSGRecipes() {
 
         final int baseStargateTime = 8_000_000 * SECONDS;
 
@@ -326,7 +327,7 @@ public class BECRecipes implements Runnable {
                 TierEU.RECIPE_UXV);
     }
 
-    private void addCircuitArrayRecipes() {
+    private static void addCircuitArrayRecipes() {
 
         final int duration = 50_000 * SECONDS;
 
@@ -493,15 +494,15 @@ public class BECRecipes implements Runnable {
                 TierEU.RECIPE_UXV);
     }
 
-    private void addBec(ItemStack output, ItemStack[] inputs, NaniteTier[] nanites, FluidStack[] condensates,
+    private static void addBec(ItemStack output, ItemStack[] inputs, NaniteTier[] nanites, FluidStack[] condensates,
             int duration, long eut) {
         GTValues.RA.stdBuilder().itemInputs(inputs).fluidInputs(condensates).itemOutputs(output)
                 .metadata(NANITE_TIERS, nanites).duration(duration).eut(eut)
                 .addTo(TecTechRecipeMaps.condensateAssemblingRecipes);
     }
 
-    private void addBecUnsafe(ItemStack output, ItemStack[] inputs, NaniteTier[] nanites, FluidStack[] condensates,
-            int duration, long eut) {
+    private static void addBecUnsafe(ItemStack output, ItemStack[] inputs, NaniteTier[] nanites,
+            FluidStack[] condensates, int duration, long eut) {
         GTValues.RA.stdBuilder().itemInputsUnsafe(inputs).fluidInputs(condensates).itemOutputs(output)
                 .metadata(NANITE_TIERS, nanites).duration(duration).eut(eut)
                 .addTo(TecTechRecipeMaps.condensateAssemblingRecipes);

@@ -12,10 +12,11 @@ import gregtech.api.enums.Materials;
 import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTModHandler;
 
-public class FluidHeaterRecipes implements Runnable {
+public final class FluidHeaterRecipes {
 
-    @Override
-    public void run() {
+    private FluidHeaterRecipes() {}
+
+    public static void load() {
 
         GTValues.RA.stdBuilder().fluidInputs(Materials.Steam.getGas(3840))
                 .fluidOutputs(GTModHandler.getSuperHeatedSteam(3840)).duration(5 * SECONDS).eut(TierEU.RECIPE_LuV)

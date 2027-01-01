@@ -26,10 +26,11 @@ import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTOreDictUnificator;
 
-public class FluidSolidifierRecipes implements Runnable {
+public final class FluidSolidifierRecipes {
 
-    @Override
-    public void run() {
+    private FluidSolidifierRecipes() {}
+
+    public static void load() {
         makeAvaritiaRecipes();
 
         // Sodium Dust
@@ -435,7 +436,7 @@ public class FluidSolidifierRecipes implements Runnable {
         }
     }
 
-    private void makeAvaritiaRecipes() {
+    private static void makeAvaritiaRecipes() {
         if (!Avaritia.isModLoaded()) {
             return;
         }

@@ -19,10 +19,11 @@ import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.TierEU;
 
-public class BrewingMachineRecipes implements Runnable {
+public final class BrewingMachineRecipes {
 
-    @Override
-    public void run() {
+    private BrewingMachineRecipes() {}
+
+    public static void load() {
 
         GTValues.RA.stdBuilder().itemInputs(getModItem(Genetics.ID, "misc", 6, 4))
                 .fluidInputs(FluidRegistry.getFluidStack("water", 750))

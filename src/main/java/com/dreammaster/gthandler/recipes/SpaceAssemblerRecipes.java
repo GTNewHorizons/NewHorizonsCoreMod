@@ -37,10 +37,11 @@ import gtnhintergalactic.recipe.IGRecipeMaps;
 import tectech.thing.CustomItemList;
 import tectech.thing.casing.TTCasingsContainer;
 
-public class SpaceAssemblerRecipes implements Runnable {
+public final class SpaceAssemblerRecipes {
 
-    @Override
-    public void run() {
+    private SpaceAssemblerRecipes() {}
+
+    public static void load() {
 
         Fluid solderUEV = FluidRegistry.getFluid("molten.mutatedlivingsolder") != null
                 ? FluidRegistry.getFluid("molten.mutatedlivingsolder")
