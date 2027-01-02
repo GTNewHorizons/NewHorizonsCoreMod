@@ -1670,7 +1670,7 @@ public final class AssemblerRecipes {
                     .addTo(assemblerRecipes);
         }
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(RecursionSquared).recipeID("assembler/uev_quad_hatch")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.pipeQuadruple, Materials.Infinity, 1L),
                         ItemList.Hull_UEV.get(1L))
@@ -1678,7 +1678,7 @@ public final class AssemblerRecipes {
                 .fluidInputs(Materials.Polybenzimidazole.getMolten(2304L)).duration(30 * SECONDS).eut(TierEU.RECIPE_UEV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(RecursionSquared).recipeID("assembler/uiv_quad_hatch")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.pipeQuadruple, Materials.TranscendentMetal, 1L),
                         ItemList.Hull_UIV.get(1L))
@@ -3164,7 +3164,7 @@ public final class AssemblerRecipes {
                 .itemOutputs(TileEntities.lsc.getStackForm(1)).duration(5 * SECONDS).eut(TierEU.RECIPE_HV)
                 .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(RecursionSquared).recipeID("assembler/umv_quad_hatch")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.pipeQuadruple, Materials.SpaceTime, 1),
                         ItemList.Hull_UMV.get(1))
@@ -3172,7 +3172,7 @@ public final class AssemblerRecipes {
                 .itemOutputs(ItemList.Hatch_Input_Multi_2x2_UMV.get(1)).duration(30 * SECONDS).eut(TierEU.RECIPE_UMV)
                 .addTo(assemblerRecipes);
         // Spacetime quadruple is temp replacement until Universium Pipes.
-        GTValues.RA.stdBuilder()
+        GTValues.RA.stdBuilder().modifiedByVariant(RecursionSquared).recipeID("assembler/uxv_quad_hatch")
                 .itemInputs(
                         GTOreDictUnificator.get(OrePrefixes.pipeQuadruple, Materials.SpaceTime, 4),
                         ItemList.Hull_UXV.get(1))
