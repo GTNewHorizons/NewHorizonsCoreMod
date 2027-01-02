@@ -33,7 +33,6 @@ import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTUtility;
 import gtPlusPlus.core.material.MaterialsElements;
-import gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList;
 import tectech.recipe.TecTechRecipeMaps;
 import tectech.thing.CustomItemList;
 
@@ -100,15 +99,6 @@ public final class BECRecipes {
     private static void addComputationSingularityRecipes() {
         final int duration = 32_000_000 * SECONDS;
 
-        final ItemStack[] hulls = new ItemStack[15];
-        final ItemStack[] energyHatches = new ItemStack[15];
-        for (int i = 0; i < 14; ++i) {
-            hulls[i] = ItemList.MACHINE_HULLS[i].get(64);
-            energyHatches[i] = ItemList.WIRELESS_ENERGY_HATCHES[i].get(64);
-        }
-        hulls[14] = CustomItemList.TimeAccelerationFieldGeneratorTier8.get(64);
-        energyHatches[14] = CustomItemList.StabilisationFieldGeneratorTier8.get(64);
-
         final ItemStack[] circuitSingularities = new ItemStack[] {
                 GTModHandler.getModItem(UniversalSingularities.ID, "universal.circuit.singularity", 1, 0),
                 GTModHandler.getModItem(UniversalSingularities.ID, "universal.circuit.singularity", 1, 1),
@@ -126,23 +116,10 @@ public final class BECRecipes {
                 GTModHandler.getModItem(UniversalSingularities.ID, "universal.circuit2.singularity", 1, 3),
                 GTModHandler.getModItem(UniversalSingularities.ID, "universal.circuit2.singularity", 1, 4) };
 
-        final ItemStack[] coalCasings = new ItemStack[] { GregtechItemList.GTPP_Casing_ULV.get(64),
-                ItemRefer.Compassline_Casing_LV.get(64), ItemRefer.Compassline_Casing_MV.get(64),
-                ItemRefer.Compassline_Casing_HV.get(64), ItemRefer.Compassline_Casing_EV.get(64),
-                ItemRefer.Compassline_Casing_IV.get(64), ItemRefer.Compassline_Casing_LuV.get(64),
-                ItemRefer.Compassline_Casing_ZPM.get(64), ItemRefer.Compassline_Casing_UV.get(64),
-                ItemRefer.Compassline_Casing_UHV.get(64), ItemRefer.Compassline_Casing_UEV.get(64),
-                ItemRefer.Compassline_Casing_UIV.get(64), ItemRefer.Compassline_Casing_UMV.get(64),
-                ItemRefer.Compassline_Casing_UXV.get(64),
-                CustomItemList.SpacetimeCompressionFieldGeneratorTier8.get(64) };
+        final ItemRefer[] coalCasings = new ItemRefer[] { ItemRefer.Compassline_Casing_UIV,
+                ItemRefer.Compassline_Casing_UMV, ItemRefer.Compassline_Casing_UXV };
 
-        final ItemStack[] batteries = new ItemStack[] { ItemList.Battery_RE_ULV_Tantalum.get(64),
-                ItemList.Battery_RE_LV_Lithium.get(64), ItemList.Battery_RE_MV_Lithium.get(64),
-                ItemList.Battery_RE_HV_Lithium.get(64), GTModHandler.getIC2Item("lapotronCrystal", 64L, 26),
-                ItemList.Energy_LapotronicOrb.get(64), ItemList.Energy_LapotronicOrb2.get(64),
-                ItemList.Energy_Module.get(64), ItemList.Energy_Cluster.get(64), ItemList.BatteryHull_UHV_Full.get(64),
-                ItemList.BatteryHull_UEV_Full.get(64), ItemList.BatteryHull_UIV_Full.get(64), ItemList.ZPM3.get(64),
-                ItemList.ZPM4.get(64), ItemList.ZPM5.get(64) };
+        final ItemList[] batteries = new ItemList[] { ItemList.ZPM3, ItemList.ZPM4, ItemList.ZPM5 };
 
         final ItemStack[] material1 = new ItemStack[] {
                 GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.Lead, 64),
@@ -213,14 +190,16 @@ public final class BECRecipes {
                 CondensateType.Bedrockium.getEntangled(1_024_000 * INGOTS) };
 
         for (int t = 0; t < 15; ++t) {
+            int div5 = t / 5;
+            int div5pow = (int) Math.pow(2, 1 + t - div5 * 5);
             addBec(
                     circuitSingularities[t],
                     new ItemStack[] {
                             GTModHandler.getModItem(UniversalSingularities.ID, "universal.circuit2.singularity", 1, 6),
-                            hulls[t], coalCasings[t], material1[t], energyConduits[t / 5], compCircuits[t],
-                            compCircuits[t], energyConduits[t / 5], energyConduits[t / 5], compCircuits[t],
-                            compCircuits[t], energyConduits[t / 5], material2[t], energyHatches[t], batteries[t],
-                            material3[t] },
+                            coalCasings[div5].get(div5pow * 2), coalCasings[div5].get(div5pow * 2), material1[t],
+                            energyConduits[div5], compCircuits[t], compCircuits[t], energyConduits[div5],
+                            energyConduits[t / 5], compCircuits[t], compCircuits[t], energyConduits[div5], material2[t],
+                            batteries[div5].get(div5pow), batteries[div5].get(div5pow), material3[t] },
                     nanites(10, 5, 9, 1, 4, 8, 8, 4, 4, 8, 8, 4, 2, 6, 7, 3),
                     condensates,
                     duration,
@@ -331,18 +310,6 @@ public final class BECRecipes {
 
         final int duration = 50_000 * SECONDS;
 
-        final ItemStack[] dynamoHatch = new ItemStack[15];
-        final ItemStack[] energyHatch = new ItemStack[15];
-        final ItemStack[] wetTransformer = new ItemStack[15];
-        for (int i = 0; i < 14; ++i) {
-            dynamoHatch[i] = ItemList.HATCHES_DYNAMO[i].get(64);
-            energyHatch[i] = ItemList.HATCHES_ENERGY[i].get(64);
-            wetTransformer[i] = ItemList.POWER_TRANSFORMERS[i].get(64);
-        }
-        dynamoHatch[14] = CustomItemList.TimeAccelerationFieldGeneratorTier8.get(64);
-        energyHatch[14] = CustomItemList.SpacetimeCompressionFieldGeneratorTier8.get(64);
-        wetTransformer[14] = CustomItemList.StabilisationFieldGeneratorTier8.get(64);
-
         final ItemStack[] circuits = new ItemStack[] { GTUtility.copyAmountUnsafe(8_388_608, ItemList.NandChip.get(1)),
                 GTUtility.copyAmountUnsafe(8_388_608 / 2, ItemList.Circuit_Microprocessor.get(1)),
                 GTUtility.copyAmountUnsafe(8_388_608 / 4, ItemList.Circuit_Processor.get(1)),
@@ -368,22 +335,22 @@ public final class BECRecipes {
                 NHItemList.Compressed_Circuit_Array_UIV.get(1), NHItemList.Compressed_Circuit_Array_UMV.get(1),
                 NHItemList.Compressed_Circuit_Array_UXV.get(1), NHItemList.Compressed_Circuit_Array_MAX.get(1), };
 
-        final ItemStack[] longRod = new ItemStack[] {
-                GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.CastIron, 64),
-                GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.Steel, 64),
-                GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.Aluminium, 64),
-                GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.StainlessSteel, 64),
-                GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.Titanium, 64),
-                GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.TungstenSteel, 64),
-                WerkstoffLoader.RhodiumPlatedPalladium.get(OrePrefixes.stickLong, 64),
-                GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.Iridium, 64),
-                GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.Osmium, 64),
-                GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.Neutronium, 64),
-                GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.Infinity, 64),
-                GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.TranscendentMetal, 64),
-                GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.SpaceTime, 64),
-                GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.MHDCSM, 64),
-                GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.MagMatter, 64), };
+        final ItemStack[] frameBox = new ItemStack[] {
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.CastIron, 64),
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Steel, 64),
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Aluminium, 64),
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.StainlessSteel, 64),
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Titanium, 64),
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.TungstenSteel, 64),
+                WerkstoffLoader.RhodiumPlatedPalladium.get(OrePrefixes.frameGt, 64),
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Iridium, 64),
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Osmium, 64),
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Neutronium, 64),
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Infinity, 64),
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.TranscendentMetal, 64),
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.SpaceTime, 64),
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.MHDCSM, 64),
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.MagMatter, 64), };
 
         final ItemStack[] boltSD = new ItemStack[] {
                 GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.RedAlloy, 64),
@@ -436,23 +403,6 @@ public final class BECRecipes {
                 GTOreDictUnificator.get(OrePrefixes.wireGt16, Materials.Infinity, 64),
                 GTOreDictUnificator.get(OrePrefixes.wireGt16, Materials.SpaceTime, 64), };
 
-        final ItemStack[] hugePipe = new ItemStack[] {
-                GTOreDictUnificator.get(OrePrefixes.pipeHuge, Materials.Lead, 64),
-                GTOreDictUnificator.get(OrePrefixes.pipeHuge, Materials.Steel, 64),
-                GTOreDictUnificator.get(OrePrefixes.pipeHuge, Materials.StainlessSteel, 64),
-                GTOreDictUnificator.get(OrePrefixes.pipeHuge, Materials.Titanium, 64),
-                GTOreDictUnificator.get(OrePrefixes.pipeHuge, Materials.TungstenSteel, 64),
-                GTOreDictUnificator.get(OrePrefixes.pipeHuge, Materials.NiobiumTitanium, 64),
-                GTOreDictUnificator.get(OrePrefixes.pipeHuge, Materials.Enderium, 64),
-                GTOreDictUnificator.get(OrePrefixes.pipeHuge, Materials.Naquadah, 64),
-                GTOreDictUnificator.get(OrePrefixes.pipeHuge, Materials.Neutronium, 64),
-                GTOreDictUnificator.get(OrePrefixes.pipeHuge, Materials.Bedrockium, 64),
-                GTOreDictUnificator.get(OrePrefixes.pipeHuge, Materials.Infinity, 64),
-                GTOreDictUnificator.get(OrePrefixes.pipeHuge, Materials.TranscendentMetal, 64),
-                GTOreDictUnificator.get(OrePrefixes.pipeHuge, Materials.SpaceTime, 64),
-                CustomItemList.Godforge_HarmonicPhononTransmissionConduit.get(64),
-                ItemList.CoherencePreservingPlasmaConduit.get(64), };
-
         final FluidStack[] condensates = new FluidStack[] { CondensateType.BoundlessCosmicSolder.getEntangled(10_000),
                 CondensateType.Space.getEntangled(72 * INGOTS), CondensateType.Time.getEntangled(72 * INGOTS),
                 CondensateType.SpaceTime.getEntangled(10_240 * INGOTS) };
@@ -460,10 +410,10 @@ public final class BECRecipes {
         for (int t = 0; t < 15; ++t) {
             addBecUnsafe(
                     circuitArrays[t],
-                    new ItemStack[] { NHItemList.Compressed_Circuit_Array_Empty.get(1), boltSD[t], wireSD[t],
-                            dynamoHatch[t], longRod[t], circuits[t], circuits[t], longRod[t], longRod[t], circuits[t],
-                            circuits[t], longRod[t], energyHatch[t], superconductor[t], hugePipe[t],
-                            wetTransformer[t] },
+                    new ItemStack[] { NHItemList.Compressed_Circuit_Array_Empty.get(1), boltSD[t], boltSD[t],
+                            frameBox[t], superconductor[t], circuits[t], circuits[t], superconductor[t],
+                            superconductor[t], circuits[t], circuits[t], superconductor[t], frameBox[t], wireSD[t],
+                            wireSD[t], frameBox[t] },
                     nanites(10, 5, 9, 1, 4, 8, 8, 4, 4, 8, 8, 4, 2, 6, 7, 3),
                     condensates,
                     duration,
@@ -474,7 +424,7 @@ public final class BECRecipes {
                 new ItemStack[] { ItemList.Circuit_Board_Optical.get(64),
                         ItemList.FirewallProjectionNanochipCasing.get(64),
                         ItemList.ComputationalMatrixNanochipCasing.get(64),
-                        CustomItemList.SpacetimeCompressionFieldGeneratorTier8.get(8L),
+                        CustomItemList.SpacetimeCompressionFieldGeneratorTier8.get(16L),
                         GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.SpaceTime, 64),
                         NHItemList.Display.get(64), new ItemStack(ItemRegistry.bw_glasses[0], 8, 10),
                         GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.WhiteDwarfMatter, 16),
@@ -482,7 +432,7 @@ public final class BECRecipes {
                         IngredientFactory.getModItem(OpenComputers.ID, "case3", 64, 0),
                         IngredientFactory.getModItem(OpenComputers.ID, "screen3", 64, 0),
                         GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.Universium, 4),
-                        CustomItemList.TimeAccelerationFieldGeneratorTier8.get(8L),
+                        CustomItemList.TimeAccelerationFieldGeneratorTier8.get(16L),
                         CustomItemList.dataOut_Wireless_Hatch.get(64L), CustomItemList.dataIn_Wireless_Hatch.get(64L),
                         ItemList.Machine_Multi_BlackHoleCompressor.get(64), },
                 nanites(2, 2, 4, 10, 1, 3, 4, 3, 6, 6, 7, 7, 5, 5, 8, 9),
